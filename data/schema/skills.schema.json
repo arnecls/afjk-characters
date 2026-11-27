@@ -768,6 +768,10 @@
         "area_count": {
           "$ref": "#/$defs/areaCount"
         },
+        "in_path": {
+          "type": "boolean",
+          "description": "Sidecar hint. False marks an effect that is not part of the skill's path charge or line, so path wording elsewhere in the skill text does not turn it into a path effect. Omitted or true keeps the default. Not written to analysis output."
+        },
         "cc-type": {
           "$ref": "#/$defs/ccType"
         },

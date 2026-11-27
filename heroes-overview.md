@@ -560,6 +560,7 @@ These are the **4** strongest pairings:
 **Best overall replacement**
 
 - Faramor (52% `Damage`)
+- Frieren (51% `Damage` `Crowd Control`)
 
 **Similar Skills**
 
@@ -576,8 +577,8 @@ These are the **4** strongest pairings:
 **Crowd Control**
 
 - Antandra (100% `Knock down` `Taunt`)
-- Phraesto (60% `Taunt`)
-- Sylphira (60% `Knock down`)
+- Sylphira (87% `Knock down`)
+- Voracia (87% `Knock down`)
 
 ### Summary for Aneva
 
@@ -598,9 +599,9 @@ These are the **4** strongest pairings:
 
 #### Debuffs provided by Aneva
 
-- ATK SPD — Area — `average`
+- ATK SPD — Single target — `average`
 - Max HP — Area — `high`
-- Movement speed — Area — `average`
+- Movement speed — Single target — `average`
 - Phys DEF — Area — `average`
 - Stat buffs (Mythic+) — Single target — `low`
 - Vitality (Mythic+) — Single target — `average`
@@ -611,8 +612,7 @@ These are the **4** strongest pairings:
 - Unaffected (Supreme+) — Self — Conditional
 - Knock down — Area — `low`
 - Knock down — Single target — `low`
-- Taunt — Area — `low`
-- Taunt (Supreme+) — Single target — `low`
+- Taunt — Single target — `low`
 
 ## Antandra
 
@@ -3509,7 +3509,7 @@ Common buffers are **Rolan**, **Solise**, **Contess**, or **Gunnar**.
 
 Daimon provides ATK to single targets `high`, Lifedrain to single targets `low`, and Shield to multiple targets `low`.
 
-**27** units include this provider among their top 6 synergy partners. Why the match is common:
+**26** units include this provider among their top 6 synergy partners. Why the match is common:
 
 - ally buffs or enablers that match many receivers' benefit stats or Requires labels
 
@@ -4373,7 +4373,7 @@ Common buffers are **Contess**, **Daimon**, **Twins**, or **Evie**.
 
 Estrilda provides ATK (Mythic+) in an area `high` and Damage taken (Mythic+) in an area `average`.
 
-**10** units include this provider among their top 6 synergy partners. Why the match is common:
+**11** units include this provider among their top 6 synergy partners. Why the match is common:
 
 - ally buffs or enablers that match many receivers' benefit stats or Requires labels
 
@@ -6387,7 +6387,7 @@ Common buffers are **Smokey & Meerky**, **Hugin**, **Twins**, or **Rolan**.
 
 Hewynn provides Direct healing to single targets `high`, Healing over time to all units `high`, Damage taken (Mythic+) to all units `average`, and Haste (Supreme+) to single targets `average`.
 
-**8** units include this provider among their top 6 synergy partners. Why the match is common:
+**7** units include this provider among their top 6 synergy partners. Why the match is common:
 
 - **Haste** / **ATK SPD** buffs on all allies fuel slow signature skills via the signature-fuel weight
 
@@ -7966,7 +7966,7 @@ Common buffers are **Twins**, **Rolan**, **Parisa**, or **Contess**.
 
 Kordan provides ATK in an area `high`, Damage dealt in an area `average`, Lifedrain in an area `average`, and DEF Penetration (Supreme+) in an area `high`.
 
-**69** units include this provider among their top 6 synergy partners. Why the match is common:
+**70** units include this provider among their top 6 synergy partners. Why the match is common:
 
 - ally buffs or enablers that match many receivers' benefit stats or Requires labels
 
@@ -10626,7 +10626,7 @@ Common buffers are **Twins**, **Lorsan**, **Rolan**, or **Parisa**.
 
 Mikola provides ATK to all units `average`, Direct healing to multiple targets `high`, Haste to multiple targets `average`, Healing over time to all units `low`, Magic DEF to multiple targets `average`, Phys DEF to multiple targets `average`, Ranged DEF to multiple targets `average`, and Vitality (EX+10) to multiple targets `high`.
 
-**64** units include this provider among their top 6 synergy partners. Why the match is common:
+**66** units include this provider among their top 6 synergy partners. Why the match is common:
 
 - **Haste** / **ATK SPD** buffs on all allies fuel slow signature skills via the signature-fuel weight
 
@@ -15460,7 +15460,7 @@ Common buffers are **Twins**, **Hugin**, **Rolan**, or **Contess**.
 
 Smokey & Meerky provides ATK in an area `average`, Direct healing in an area `high`, Energy in an area `low`, Haste in an area `average`, and Healing over time in an area `high`.
 
-**58** units include this provider among their top 6 synergy partners. Why the match is common:
+**56** units include this provider among their top 6 synergy partners. Why the match is common:
 
 - **Haste** / **ATK SPD** buffs on multiple allies fuel slow signature skills via the signature-fuel weight
 - **Energy recovery** helps slow-ultimate units reach their first Ultimate sooner
@@ -16119,24 +16119,28 @@ Temporarily increase allied ATK behind the caster and grant a named ally Energy.
 ### Units improving Taichi & Agumon
 
 Look for units providing: `ATK` `Max HP` `Shield` `Energy` `DEF Penetration`  
-Common buffers are **Ravion**, **Rowan**, **Rolan**, or **Smokey & Meerky**.
+Common buffers are **Ravion**, **Rowan**, **Rolan**, or **Twins**.
 
+- **Kordan**
+  - ATK (area, average)
+  - DEF Penetration (area, high)
+  - Enables Buff zone (frontline) via Damage dealt (area, average), Lifedrain (area, average)
+- **Mikola**
+  - ATK (all units, high)
+  - ATK SPD via Haste (multiple targets, low) `signature fuel`
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+- **Estrilda**
+  - ATK (area, high)
+  - Enables Buff zone (enemy backline) via Damage taken (area, average)
+- **Shakir**
+  - ATK SPD via Haste (area, high) `signature fuel`
+  - Enables Buff zone (frontline) via Damage taken (area, high)
+- **Perseus**
+  - ATK (multiple targets, average)
+  - Enables Buff zone (frontline) via Magic DEF (multiple targets, low), Phys DEF (multiple targets, low)
 - **Lyca**
   - Energy (all units, average) `signature fuel`
   - ATK SPD (all units, average) `signature fuel`
-- **Pang**
-  - ATK (multiple targets, average)
-- **Sonja**
-  - ATK (multiple targets, average)
-- **Alna**
-  - Max HP (single target, high)
-  - Protection via DMG+CC immunity (single target, recurring)
-- **Dunlingr**
-  - ATK (single target, low)
-  - ATK SPD via Haste (single target, low) `signature fuel`
-- **Isabella**
-  - ATK (single target, low, conditional (frequent))
-  - ATK SPD via Haste (single target, low) `signature fuel`
 
 ### Units benefitting most from Taichi & Agumon
 
@@ -16149,7 +16153,9 @@ Taichi & Agumon provides ATK (Supreme+) in an area `average`.
 
 **Best overall replacement**
 
-- Aneva (50% `Damage`)
+- Aneva (61% `Damage`)
+- Perseus (55% `Crowd Control` `Buffs on allies`)
+- Estrilda (51% `Crowd Control` `Buffs on allies`)
 
 **Buffs on allies**
 
@@ -16390,7 +16396,7 @@ extra secondary form use gained per assist or kill
 ### Units improving Tasi
 
 Look for units providing: `ATK` `Haste` `Max HP`  
-Common buffers are **Rolan**, **Smokey & Meerky**, **Hugin**, or **Twins**.
+Common buffers are **Rolan**, **Twins**, **Hugin**, or **Lorsan**.
 
 - **Ravion**
   - ATK (multiple targets, high)
@@ -16403,16 +16409,17 @@ Common buffers are **Rolan**, **Smokey & Meerky**, **Hugin**, or **Twins**.
 - **Rowan**
   - ATK (single target, high)
   - Energy via Energy recovery (energy potion, start of battle) `signature fuel`
+- **Mikola**
+  - ATK (all units, high)
+  - Haste (multiple targets, low) `signature fuel`
+  - ATK SPD via Haste (multiple targets, low) `signature fuel`
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+- **Estrilda**
+  - ATK (area, high)
+  - Enables Buff zone (enemy backline) via Damage taken (area, average)
 - **Hewynn**
   - Haste (single target, average) `signature fuel`
   - ATK SPD via Haste (single target, average) `signature fuel`
-- **Kazim**
-  - Haste (all units, average) `signature fuel`
-  - ATK SPD via Haste (all units, average) `signature fuel`
-- **Dunlingr**
-  - ATK (single target, low)
-  - Haste (single target, low) `signature fuel`
-  - ATK SPD via Haste (single target, low) `signature fuel`
 
 ### Units benefitting most from Tasi
 
@@ -16431,8 +16438,8 @@ Common buffers are **Rolan**, **Smokey & Meerky**, **Hugin**, or **Twins**.
 **Damage**
 
 - Frieren (100% `DoT` `Magic`)
+- Thador (100% `DoT`)
 - Cyran (100% `DoT` `Magic`)
-- Nerion (96% `DoT` `Magic`)
 
 ### Summary for Tasi
 

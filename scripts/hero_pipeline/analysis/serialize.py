@@ -690,6 +690,9 @@ def _legacy_spatial_from_schema(effect: dict[str, Any]) -> dict[str, Any]:
     zone_anchor = effect.get("zone_anchor")
     if zone_anchor:
         fields["zone_anchor"] = zone_anchor
+    in_path = effect.get("in_path")
+    if in_path is not None:
+        fields["in_path"] = in_path
     return fields
 
 

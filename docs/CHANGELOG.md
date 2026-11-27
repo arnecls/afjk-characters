@@ -12,12 +12,15 @@
 ### Fixed
 
 - Thane now shows his Prydwen tiers.
+- Aneva's ultimate now shows the guillotine taunt, damage over time, and
+  slow effects as single target. Only the charge effects show as path.
+- Aneva's ultimate charge now shows its 3-tile width.
 
 ### Character changes
 
 | Character | What changed |
 |---|---|
-| aneva | - Added as new hero<br>- Walk speed is veryfast |
+| aneva | - Added as new hero<br>- Walk speed is veryfast<br>- Guillotine taunt, damage, and debuffs are single target<br>- Charge effects are 3 tiles wide |
 | sherlock-holmes | - Added as new hero<br>- Walk speed is normal |
 | thane | - Added the Prydwen tiers: AFK Stages B, PVP A+, Dream Realm A, Dream Realm Endless A+ |
 
@@ -32,9 +35,18 @@
   Aneva replaces Berial in the list of heroes that benefit from Aurora.
 - Aneva and Sherlock Holmes have no Prydwen page yet. Their role falls back
   to the class.
-- Known issue: on Aneva's ultimate, the guillotine taunt, DoT and debuff
-  chips show as path. The cause is `_apply_path_area_to_clause_effects`
-  in `postprocess.py`. It applies a path cue to all effects of a skill.
+- Added the optional effect field `in_path` to `skills.schema.json`.
+  - `in_path: false` marks an effect outside the path charge of a skill.
+  - `_apply_path_area_to_clause_effects` skips these effects.
+  - `_apply_scalar_upgrades` skips them for active-use and path text.
+  - `merge_effects` keeps them apart from path effects.
+  - Local analysis does not write the field to `analysis.json`.
+- `_apply_path_area_to_clause_effects` no longer narrows an explicit path
+  width from `ai.json`.
+- `aneva/ai.json`: set `in_path: false` on the four guillotine effects.
+- `extract-skill-effects`: documented when to set `in_path`.
+- `test_path_targeting.py`: new tests for `in_path` and Aneva. They guard
+  Temesia, which keeps its path effects.
 - Known failures that existed before this change:
   - The Sinbad replacement test in `test_render_site.py`.
   - The Aster and Senea `Summoning` checks.

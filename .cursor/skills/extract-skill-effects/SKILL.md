@@ -180,6 +180,14 @@ just validate
   Combat Fury adjacency) need `Ally DoT on enemies` in `special_provides`
   when the ally is the damage source. Wording like `damage … each time` on
   cooldowns is **not** DoT.
+- **Mixed path and non-path effects:** local analysis turns every enemy
+  damage, CC, and debuff row of a skill into a `path` row when any sentence of
+  that skill describes a charge or line (for example "enemies in her path").
+  When the skill also has enemy effects outside that line (a passive summon
+  that taunts one target, a single-target debuff), set `in_path: false` on
+  those rows. They then keep their own `targeting_label` and `area`. Omit the
+  field for effects that the charge hits. The field is read from `ai.json`
+  only and is not written to `analysis.json`. Example: Aneva's Ultimate.
 - **Do not** edit local-analysis regex tables for effect fixes.
 
 ## Staleness

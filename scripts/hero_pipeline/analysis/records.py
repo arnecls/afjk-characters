@@ -31,6 +31,7 @@ class EffectRecord(TypedDict):
     area: str | None
     area_direction: str | None
     zone_anchor: NotRequired[str | None]
+    in_path: NotRequired[bool]
     skill_cooldown: NotRequired[float | None]
     source_section: str | None
     scoring_weight: float | None
@@ -184,6 +185,7 @@ def Effect(
     signature_cc: bool = False,
     battle_start_energy: bool = False,
     zone_anchor: str | None = None,
+    in_path: bool | None = None,
 ) -> EffectRecord:
     record: EffectRecord = {
         "category": category,
@@ -209,6 +211,8 @@ def Effect(
     }
     if zone_anchor is not None:
         record["zone_anchor"] = zone_anchor
+    if in_path is not None:
+        record["in_path"] = in_path
     return record
 
 

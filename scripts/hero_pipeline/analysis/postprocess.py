@@ -108,6 +108,11 @@ def _effect_from_clause(effect: EffectRecord, clause: str) -> bool:
             return True
     return False
 
+_ACTIVE_ONLY_UPGRADE_RE = re.compile(
+    r"\bused actively\b|\bwhen actively used\b|\bactively (?:used|cast)\b"
+)
+
+
 def _apply_path_area_to_clause_effects(
     effects: list[EffectRecord], text: str
 ) -> None:
@@ -117,14 +122,23 @@ def _apply_path_area_to_clause_effects(
         return
     width, direction = cue
     for effect in effects:
+        if effect.get("in_path") is False:
+            continue
         if not _effect_from_clause(effect, text):
             continue
         if effect["category"] == "buff":
             continue
         if effect["category"] in ("damage", "cc", "debuff"):
             effect["targeting"] = "Area"
+        existing_count = effect["area_count"]
+        keep_wider = (
+            effect["area"] == "path"
+            and existing_count is not None
+            and existing_count > width
+        )
         effect["area"] = "path"
-        effect["area_count"] = width
+        if not keep_wider:
+            effect["area_count"] = width
         effect["area_direction"] = direction
 
 def _resolve_area_count(text: str, targeting: str) -> int | None:
@@ -524,10 +538,21 @@ def _apply_scalar_upgrades(
 
     is_scalar_upgrade = _is_damage_scalar_upgrade_chunk(text)
 
+    active_only = bool(
+        _ACTIVE_ONLY_UPGRADE_RE.search(t) or parse_path_area_cue(t)
+    )
+
     def bump(category: str, label: str, val: float) -> None:
         if category == "buff" and not _upgrade_chunk_relates_to_buff(text, label):
             return
-        matches = [e for e in effects if e["category"] == category and e["label"] == label]
+        matches = [
+            e
+            for e in effects
+            if e["category"] == category
+            and e["label"] == label
+            # Rows marked in_path: false sit outside the active charge.
+            and not (active_only and e.get("in_path") is False)
+        ]
         if category == "buff" and len(matches) > 1:
             for e in matches:
                 if not _scalar_upgrade_targets_effect(text, e):

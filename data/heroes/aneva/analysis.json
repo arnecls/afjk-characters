@@ -72,15 +72,8 @@
             "target": "enemy",
             "area": "path",
             "target_count": -1,
-            "area_count": 1,
+            "area_count": 3,
             "area_direction": "selected_target",
-            "conditions": [
-              {
-                "type": "trigger_condition",
-                "trigger": "crowd_control",
-                "enemy": true
-              }
-            ],
             "type": "damage",
             "damage_type": "physical",
             "name": "Physical",
@@ -99,7 +92,7 @@
             "target": "enemy",
             "area": "path",
             "target_count": -1,
-            "area_count": 1,
+            "area_count": 3,
             "area_direction": "selected_target",
             "type": "crowd_control",
             "cc-type": "knock_down"
@@ -111,7 +104,7 @@
             "target": "enemy",
             "area": "path",
             "target_count": -1,
-            "area_count": 1,
+            "area_count": 3,
             "area_direction": "selected_target",
             "type": "debuff",
             "name": "Max HP",
@@ -125,13 +118,11 @@
           },
           {
             "tier": "base",
-            "targeting_label": "Area",
+            "targeting_label": "Single target",
             "is_max_known": true,
             "target": "enemy",
-            "area": "path",
-            "target_count": -1,
-            "area_count": 1,
-            "area_direction": "selected_target",
+            "area": "single",
+            "target_count": 1,
             "conditions": [
               {
                 "type": "trigger_condition",
@@ -154,13 +145,36 @@
           },
           {
             "tier": "base",
-            "targeting_label": "Area",
+            "targeting_label": "Single target",
             "is_max_known": true,
             "target": "enemy",
-            "area": "path",
-            "target_count": -1,
-            "area_count": 1,
-            "area_direction": "selected_target",
+            "area": "single",
+            "target_count": 1,
+            "conditions": [
+              {
+                "type": "trigger_condition",
+                "trigger": "crowd_control",
+                "enemy": true
+              }
+            ],
+            "type": "damage",
+            "damage_type": "physical",
+            "name": "Physical",
+            "label": "damage_normal",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 66.0
+              }
+            ]
+          },
+          {
+            "tier": "base",
+            "targeting_label": "Single target",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "single",
+            "target_count": 1,
             "conditions": [
               {
                 "type": "trigger_condition",
@@ -173,13 +187,11 @@
           },
           {
             "tier": "base",
-            "targeting_label": "Area",
+            "targeting_label": "Single target",
             "is_max_known": true,
             "target": "enemy",
-            "area": "path",
-            "target_count": -1,
-            "area_count": 1,
-            "area_direction": "selected_target",
+            "area": "single",
+            "target_count": 1,
             "conditions": [
               {
                 "type": "status_condition",
@@ -198,13 +210,11 @@
           },
           {
             "tier": "base",
-            "targeting_label": "Area",
+            "targeting_label": "Single target",
             "is_max_known": true,
             "target": "enemy",
-            "area": "path",
-            "target_count": -1,
-            "area_count": 1,
-            "area_direction": "selected_target",
+            "area": "single",
+            "target_count": 1,
             "conditions": [
               {
                 "type": "status_condition",
@@ -231,7 +241,7 @@
             "label": "DoT"
           },
           {
-            "label": "ATK SPD — path",
+            "label": "ATK SPD",
             "polarity": "debuff"
           },
           {
@@ -239,14 +249,14 @@
             "polarity": "debuff"
           },
           {
-            "label": "Movement speed — path",
+            "label": "Movement speed",
             "polarity": "debuff"
           },
           {
             "label": "Knock down — path"
           },
           {
-            "label": "Taunt — path"
+            "label": "Taunt — Single target"
           }
         ]
       },
@@ -1300,7 +1310,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "bc0ada98434c670de18f6a43cd215ddd27cb3e45dffeb36a17cdcd09dc0d3cef",
+    "inputs_hash": "f8ab3b21e195d6b78687bfd0f1de52e15bd4eae440f68b8504d8e37089821ba5",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

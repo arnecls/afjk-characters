@@ -102,20 +102,27 @@ def merge_effects(
     merged: list[Any] = []
     for eff in effects:
         section = eff.get("source_section") if keep_section_in_key else None
-        key = _effect_dedupe_key(
-            eff["category"],
-            eff["label"],
-            section,
-            targeting=eff["targeting"],
+        # Rows marked in_path: false never merge into path rows.
+        key = (
+            _effect_dedupe_key(
+                eff["category"],
+                eff["label"],
+                section,
+                targeting=eff["targeting"],
+            ),
+            eff.get("in_path") is False,
         )
         existing = [
             row
             for row in merged
-            if _effect_dedupe_key(
-                row["category"],
-                row["label"],
-                row.get("source_section") if keep_section_in_key else None,
-                targeting=row["targeting"],
+            if (
+                _effect_dedupe_key(
+                    row["category"],
+                    row["label"],
+                    row.get("source_section") if keep_section_in_key else None,
+                    targeting=row["targeting"],
+                ),
+                row.get("in_path") is False,
             )
             == key
         ]
@@ -330,4 +337,5 @@ def _copy_effect(effect: Mapping[str, Any]) -> EffectRecord:
         area_direction=effect.get("area_direction"),
         source_section=effect.get("source_section"),
         zone_anchor=effect.get("zone_anchor"),
+        in_path=effect.get("in_path"),
     )
