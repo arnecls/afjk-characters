@@ -1,5 +1,45 @@
 # Changelog
 
+## 2026-11-27
+
+### New Features
+
+- Added Aneva (Hypogean · Warrior · Physical), Abyssal Slayer. Prydwen has
+  no tiers for her yet.
+- Added Sherlock Holmes (Dimensional · Support · Physical), Master of
+  Deduction. Prydwen has no tiers for him yet.
+
+### Fixed
+
+- Thane now shows his Prydwen tiers.
+
+### Character changes
+
+| Character | What changed |
+|---|---|
+| aneva | - Added as new hero<br>- Walk speed is veryfast |
+| sherlock-holmes | - Added as new hero<br>- Walk speed is normal |
+| thane | - Added the Prydwen tiers: AFK Stages B, PVP A+, Dream Realm A, Dream Realm Endless A+ |
+
+### Implementation changes
+
+- `sources_web.py`: added Aneva and Sherlock Holmes to `HERO_NAMES`.
+- `test_per_hero_storage.py`: the roster size is now 134 heroes.
+- `test_summoner_registry.py`: the registry now holds 19 summoners.
+  - The test now checks Aneva and Sherlock Holmes.
+  - The old count of 18 did not match the registry before this change.
+- `test_render_site.py`: the Aurora test now checks Aneva, not Berial.
+  Aneva replaces Berial in the list of heroes that benefit from Aurora.
+- Aneva and Sherlock Holmes have no Prydwen page yet. Their role falls back
+  to the class.
+- Known issue: on Aneva's ultimate, the guillotine taunt, DoT and debuff
+  chips show as path. The cause is `_apply_path_area_to_clause_effects`
+  in `postprocess.py`. It applies a path cue to all effects of a skill.
+- Known failures that existed before this change:
+  - The Sinbad replacement test in `test_render_site.py`.
+  - The Aster and Senea `Summoning` checks.
+  - The Kulu counter overview sentence count.
+
 ## 2026-11-17
 
 ### New Features
