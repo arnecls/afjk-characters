@@ -51,13 +51,15 @@ rs = _load_rs()
 
 
 class SummonerRegistryTests(unittest.TestCase):
-    def test_registry_has_eighteen_summoners(self):
+    def test_registry_has_nineteen_summoners(self):
         heroes = sr.summoner_heroes()
-        self.assertEqual(len(heroes), 18)
+        self.assertEqual(len(heroes), 19)
         self.assertIn("Lucy", heroes)
         self.assertIn("Galahad", heroes)
         self.assertIn("Berial", heroes)
         self.assertIn("Pandora", heroes)
+        self.assertIn("Aneva", heroes)
+        self.assertIn("Sherlock Holmes", heroes)
         self.assertNotIn("Marcille", heroes)
         self.assertNotIn("Chippy", heroes)
 

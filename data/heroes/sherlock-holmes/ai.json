@@ -1,0 +1,615 @@
+{
+  "schema_version": 1,
+  "skill_effects": {
+    "title": "Sherlock Holmes - Master of Deduction",
+    "skills": {
+      "Ultimate": {
+        "source_hash": "070cacd126424e76c429e23a202d862d1c1dc65580c5006bf33106f46036f7f0",
+        "is_max_known": true,
+        "tiers": {
+          "base": {
+            "effects": [
+              {
+                "tier": "base",
+                "targeting_label": "Multiple targets",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "debuff",
+                "area": "single",
+                "target_count": -1,
+                "name": "Energy",
+                "label": "debuff_stat",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 60.0
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "stack_count",
+                    "stacks": 100,
+                    "stack_comparison": "at_max"
+                  }
+                ]
+              },
+              {
+                "tier": "base",
+                "targeting_label": "Multiple targets",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "debuff",
+                "area": "single",
+                "target_count": -1,
+                "name": "Basic stats",
+                "label": "debuff_stat",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 32.0
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "stack_count",
+                    "stacks": 100,
+                    "stack_comparison": "at_max"
+                  }
+                ]
+              },
+              {
+                "tier": "base",
+                "targeting_label": "All units",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "debuff",
+                "area": "single",
+                "target_count": -1,
+                "name": "Damage dealt",
+                "label": "debuff_stat",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 15.0
+                  }
+                ],
+                "duration": 10.0
+              },
+              {
+                "tier": "base",
+                "targeting_label": "All units",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "debuff",
+                "area": "single",
+                "target_count": -1,
+                "name": "Damage taken",
+                "label": "debuff_stat",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 12.0
+                  }
+                ],
+                "duration": 10.0
+              }
+            ],
+            "summon_effects": [],
+            "immunities": [],
+            "special_provides": [
+              {
+                "label": "Summoning",
+                "tier": "base",
+                "targeting": "Single target",
+                "description": "Before battle, a projection of Sherlock Holmes fights nearby enemies in a simulation that does not count toward battle time."
+              },
+              {
+                "label": "Start-of-battle cast",
+                "tier": "base",
+                "targeting": "All units",
+                "description": "A pre-battle simulation marks the enemies that attacked the projection as Suspects and names the top damage dealer the Culprit."
+              },
+              {
+                "label": "Stacked resource",
+                "tier": "base",
+                "targeting": "Multiple targets",
+                "description": "Clues build on each Suspect every second, faster on the Culprit and on controlled Suspects, until they are exposed."
+              },
+              {
+                "label": "Debuff application",
+                "tier": "base",
+                "targeting": "All units",
+                "description": "The active damage-dealt and damage-taken debuffs are twice as strong against Suspects."
+              }
+            ],
+            "special_requires": []
+          }
+        }
+      },
+      "Skill1": {
+        "source_hash": "ffa23a34eaa59b2cc5b3dfde212894d374a1e14014caf0db2331d8e27f5132a9",
+        "is_max_known": true,
+        "tiers": {
+          "base": {
+            "effects": [
+              {
+                "tier": "base",
+                "targeting_label": "Area",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "damage",
+                "area": "radius",
+                "target_count": -1,
+                "damage_type": "physical",
+                "label": "damage_normal",
+                "name": "Physical",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 300.0
+                  }
+                ],
+                "area_count": 1,
+                "anchor": "tile"
+              },
+              {
+                "tier": "base",
+                "targeting_label": "Area",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "debuff",
+                "area": "radius",
+                "target_count": -1,
+                "name": "ATK",
+                "label": "debuff_offensive",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 30.0
+                  }
+                ],
+                "area_count": 1,
+                "anchor": "tile",
+                "duration": 8.0
+              },
+              {
+                "tier": "base",
+                "targeting_label": "Area",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "crowd_control",
+                "area": "radius",
+                "target_count": -1,
+                "cc-type": "blind",
+                "label": "cc",
+                "area_count": 1,
+                "anchor": "tile",
+                "duration": 8.0,
+                "conditions": [
+                  {
+                    "type": "status_condition",
+                    "status": "active_state"
+                  }
+                ]
+              }
+            ],
+            "summon_effects": [],
+            "immunities": [],
+            "special_provides": [
+              {
+                "label": "Stacked resource",
+                "tier": "base",
+                "targeting": "Multiple targets",
+                "description": "Extra clues build each second on Suspects inside the Crime Scene area."
+              }
+            ],
+            "special_requires": []
+          }
+        }
+      },
+      "Skill2": {
+        "source_hash": "8a34dbf41a274b3305b9b0749a366f1e0bb437435a3f268f89893b34b1fa6648",
+        "is_max_known": true,
+        "tiers": {
+          "base": {
+            "effects": [
+              {
+                "tier": "base",
+                "targeting_label": "Multiple targets",
+                "target": "ally",
+                "is_max_known": true,
+                "type": "shield",
+                "area": "single",
+                "target_count": 2,
+                "name": "Shield",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 440.0
+                  }
+                ],
+                "duration": 10.0
+              },
+              {
+                "tier": "base",
+                "targeting_label": "Multiple targets",
+                "target": "ally",
+                "is_max_known": true,
+                "type": "buff",
+                "area": "single",
+                "target_count": 2,
+                "name": "Damage taken",
+                "label": "buff_defensive",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 30.0
+                  }
+                ],
+                "persistence": "temporary",
+                "duration": 10.0,
+                "conditions": [
+                  {
+                    "type": "status_condition",
+                    "status": "shielded"
+                  }
+                ]
+              }
+            ],
+            "summon_effects": [],
+            "immunities": [],
+            "special_provides": [],
+            "special_requires": []
+          }
+        }
+      },
+      "Unlocks at Legendary+": {
+        "source_hash": "447223beb921175c98dab3405ad7a254ffc3efef49838d9e02ecc570221979ae",
+        "is_max_known": true,
+        "tiers": {
+          "legendary+": {
+            "effects": [
+              {
+                "tier": "legendary+",
+                "targeting_label": "Self",
+                "target": "self",
+                "is_max_known": true,
+                "type": "buff",
+                "area": "single",
+                "target_count": 1,
+                "name": "Haste",
+                "label": "buff_offensive",
+                "value": [
+                  {
+                    "type": "flat",
+                    "value": 15.0
+                  }
+                ],
+                "persistence": "permanent"
+              },
+              {
+                "tier": "legendary+",
+                "targeting_label": "Self",
+                "target": "self",
+                "is_max_known": true,
+                "type": "buff",
+                "area": "single",
+                "target_count": 1,
+                "name": "Haste",
+                "label": "buff_offensive",
+                "value": [
+                  {
+                    "type": "flat",
+                    "value": 10.0
+                  }
+                ],
+                "persistence": "permanent",
+                "conditions": [
+                  {
+                    "type": "trigger_condition",
+                    "trigger": "debuff",
+                    "enemy": true
+                  }
+                ]
+              }
+            ],
+            "summon_effects": [],
+            "immunities": [],
+            "special_provides": [],
+            "special_requires": []
+          }
+        }
+      },
+      "Ex. Skill": {
+        "source_hash": "634ddf5496f50bf04b53678cbdbf94740f03c61823fd80431d927a54d6f6352f",
+        "is_max_known": true,
+        "tiers": {
+          "mythic+": {
+            "effects": [],
+            "summon_effects": [
+              {
+                "tier": "mythic+",
+                "targeting_label": "Owned summons",
+                "target": "own_summons",
+                "is_max_known": true,
+                "type": "buff",
+                "area": "single",
+                "target_count": -1,
+                "name": "Energy",
+                "label": "buff_summon_stat",
+                "value": [
+                  {
+                    "type": "flat",
+                    "value": 200.0
+                  }
+                ],
+                "persistence": "permanent"
+              }
+            ],
+            "immunities": [],
+            "special_provides": [
+              {
+                "label": "Summoning",
+                "tier": "mythic+",
+                "targeting": "Single target",
+                "description": "After the simulation, a projection with the hero's stats enters battle in his place."
+              },
+              {
+                "label": "Invincibility",
+                "tier": "mythic+",
+                "targeting": "Self",
+                "description": "Sherlock Holmes stays behind the scenes and invincible until the projection is defeated."
+              },
+              {
+                "label": "Stacked resource",
+                "tier": "mythic+",
+                "targeting": "Multiple targets",
+                "description": "Clues are gathered more efficiently while he is behind the scenes."
+              }
+            ],
+            "special_requires": []
+          },
+          "ex+5": {
+            "effects": [],
+            "summon_effects": [
+              {
+                "tier": "ex+5",
+                "targeting_label": "Owned summons",
+                "target": "own_summons",
+                "is_max_known": true,
+                "type": "buff",
+                "area": "single",
+                "target_count": -1,
+                "name": "Energy",
+                "label": "buff_summon_stat",
+                "value": [
+                  {
+                    "type": "flat",
+                    "value": 300.0
+                  }
+                ],
+                "persistence": "permanent"
+              }
+            ],
+            "immunities": [],
+            "special_provides": [],
+            "special_requires": []
+          },
+          "ex+10": {
+            "effects": [
+              {
+                "tier": "ex+10",
+                "targeting_label": "Multiple targets",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "debuff",
+                "area": "single",
+                "target_count": -1,
+                "name": "Healing",
+                "label": "debuff_healing",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 99.0
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "stack_count",
+                    "stacks": 100,
+                    "stack_comparison": "at_max"
+                  }
+                ]
+              },
+              {
+                "tier": "ex+10",
+                "targeting_label": "Multiple targets",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "debuff",
+                "area": "single",
+                "target_count": -1,
+                "name": "Shield",
+                "label": "debuff_defensive",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 99.0
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "stack_count",
+                    "stacks": 100,
+                    "stack_comparison": "at_max"
+                  }
+                ]
+              },
+              {
+                "tier": "ex+10",
+                "targeting_label": "Multiple targets",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "debuff",
+                "area": "single",
+                "target_count": -1,
+                "name": "HP loss modifier",
+                "label": "debuff_hp_loss_modifier",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 10.0
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "stack_count",
+                    "stacks": 100,
+                    "stack_comparison": "at_max"
+                  }
+                ]
+              }
+            ],
+            "summon_effects": [],
+            "immunities": [],
+            "special_provides": [],
+            "special_requires": []
+          },
+          "ex+15": {
+            "effects": [],
+            "summon_effects": [
+              {
+                "tier": "ex+15",
+                "targeting_label": "Owned summons",
+                "target": "own_summons",
+                "is_max_known": true,
+                "type": "buff",
+                "area": "single",
+                "target_count": -1,
+                "name": "Energy",
+                "label": "buff_summon_stat",
+                "value": [
+                  {
+                    "type": "flat",
+                    "value": 400.0
+                  }
+                ],
+                "persistence": "permanent"
+              }
+            ],
+            "immunities": [],
+            "special_provides": [],
+            "special_requires": []
+          }
+        }
+      },
+      "Unlocks at Supreme+": {
+        "source_hash": "c566fc4278120ed04a49134ae5981b0f60d1d1d5999ddbb554086229925356d0",
+        "is_max_known": true,
+        "tiers": {
+          "supreme+": {
+            "effects": [
+              {
+                "tier": "supreme+",
+                "targeting_label": "Multiple targets",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "crowd_control",
+                "area": "single",
+                "target_count": -1,
+                "cc-type": "silence",
+                "label": "cc",
+                "duration": 7.0,
+                "conditions": [
+                  {
+                    "type": "battle_phase",
+                    "phase": "start_of_battle"
+                  }
+                ]
+              },
+              {
+                "tier": "supreme+",
+                "targeting_label": "Multiple targets",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "crowd_control",
+                "area": "single",
+                "target_count": -1,
+                "cc-type": "disarm",
+                "label": "cc",
+                "duration": 7.0,
+                "conditions": [
+                  {
+                    "type": "battle_phase",
+                    "phase": "start_of_battle"
+                  }
+                ]
+              },
+              {
+                "tier": "supreme+",
+                "targeting_label": "Single target",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "debuff",
+                "area": "single",
+                "target_count": 1,
+                "name": "HP loss modifier",
+                "label": "debuff_hp_loss_modifier",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 22.1
+                  }
+                ],
+                "duration": 13.0,
+                "conditions": [
+                  {
+                    "type": "unit_type",
+                    "unit_type": "boss"
+                  }
+                ]
+              }
+            ],
+            "summon_effects": [],
+            "immunities": [],
+            "special_provides": [],
+            "special_requires": []
+          }
+        }
+      }
+    }
+  },
+  "behavior_tags": [
+    "ally-shielder",
+    "enemy-debuffer",
+    "energy-inhibitor",
+    "heal-inhibitor",
+    "interrupt",
+    "invincibility",
+    "mark-target",
+    "summoner"
+  ],
+  "summon_profile": {
+    "has_ranged_summons": true,
+    "sources": [
+      {
+        "section": "Ultimate",
+        "tier": "base"
+      },
+      {
+        "section": "Ex. Skill",
+        "tier": "mythic+"
+      }
+    ]
+  },
+  "skill_summaries": {
+    "ultimate": "pre-battle simulation marks enemies for clue-based Energy and stat cuts; active cuts damage dealt, raises damage taken",
+    "skill1": "ranged AoE damage with ATK reduction, plus blind on marked enemies",
+    "skill2": "shields the frontmost and weakest allies, reducing damage taken from marked enemies",
+    "skill3": "permanent Haste, with extra Haste when a marked enemy is exposed or defeated",
+    "skill4": "clone fights in place of the caster, who is invincible; later cuts healing, shields, and adds HP-loss vulnerability",
+    "skill5": "marked enemies are silenced or disarmed after the simulation; marked bosses take extra HP loss"
+  },
+  "play_overview": "[[Sherlock Holmes]] settles the fight **before it starts**: a projection of himself brawls with nearby enemies, and everyone who hit it becomes a **Suspect**, with the top damage dealer named the **Culprit**. He then gathers clues every second, and a fully exposed Suspect loses **Energy recovery and basic stats**, faster for the Culprit and for controlled targets. His ultimate cuts all enemy damage and raises their damage taken, doubled on Suspects. Pipe throws blind and weaken Suspects, and Contingency Plan **shields the frontmost and weakest allies** against them. He works best against teams that fight near his mirrored tile and lean on ultimates, and he struggles when the simulation tags low-value units.",
+  "counter_overview": "[[Sherlock Holmes]] only has a target list because of who stands within one tile of his mirrored tile when the fight begins. Keep carries off that tile and park a sturdy frontliner there so a low-value unit becomes the Culprit. Once exposure lands, Energy recovery drops, so favor non-ult carries like [[Gwyneth]] or [[Ravion]] over slow ultimates. If a projection takes the field, Holmes is **invincible** behind the scenes, so hit the projection first and wait for it to fall before focusing him. Lasting coverage from [[Frieren]] or [[Shemira]] handles both."
+}

@@ -1,0 +1,1306 @@
+{
+  "schema_version": 2,
+  "id": "aneva",
+  "display_name": "Aneva",
+  "local": {
+    "long_name": "Aneva - Abyssal Slayer",
+    "faction": "hypogean",
+    "class": "warrior",
+    "role_category": "damage_dealer",
+    "is_energy_provider": false,
+    "is_melee": true,
+    "is_dual_range": false,
+    "default_range": 1,
+    "release_date": "2026-11-26",
+    "season": "Veil of Memories",
+    "season_number": 8,
+    "skills": {
+      "Execution Rush": {
+        "category": "ultimate",
+        "description": {
+          "raw": "Passive. Whenever an enemy within 3 tiles of Aneva is knocked down or suffers max HP reduction equal to 20% of their initial max HP, she summons a guillotine beside them. The guillotine taunts the target and deals 60% (ATK-based) + 6% (SP-based) physical damage to them every 1s. It starts with 5 HP and loses 1 HP every 1s and each time it is hit by a normal attack. After executing the same target for 3s without interruption, it permanently reduces their movement speed by 50% and their ATK SPD by 30. If the target is knocked down again during execution, the guillotine recovers 2 HP and its max HP increases by the same amount. It can gain up to 2 max HP in total. Active. Aneva charges from the edge of the battlefield along a 3-tile-wide line that passes through the most enemies. She deals 620% (ATK-based) + 60% (SP-based) damage to enemies in her path, knocks them down, and applies max HP reduction equal to 150% (ATK-based) + 10% (SP-based). She then returns to her original position. Aneva is invincible while casting this skill.",
+          "passive": [
+            "Whenever an enemy within 3 tiles of Aneva is knocked down or suffers max HP reduction equal to 20% of their initial max HP, she summons a guillotine beside them.",
+            "The guillotine taunts the target and deals 60% (ATK-based) + 6% (SP-based) physical damage to them every 1s.",
+            "It starts with 5 HP and loses 1 HP every 1s and each time it is hit by a normal attack.",
+            "After executing the same target for 3s without interruption, it permanently reduces their movement speed by 50% and their ATK SPD by 30.",
+            "If the target is knocked down again during execution, the guillotine recovers 2 HP and its max HP increases by the same amount.",
+            "It can gain up to 2 max HP in total."
+          ],
+          "active": [
+            "Aneva charges from the edge of the battlefield along a 3-tile-wide line that passes through the most enemies.",
+            "She deals 620% (ATK-based) + 60% (SP-based) damage to enemies in her path, knocks them down, and applies max HP reduction equal to 150% (ATK-based) + 10% (SP-based).",
+            "She then returns to her original position.",
+            "Aneva is invincible while casting this skill."
+          ],
+          "upgrades": [
+            {
+              "level": "2",
+              "unlock": "Unlocks at Level 51",
+              "text": [
+                "Increases damage dealt to 630% (ATK-based) + 60% (SP-based) when this skill is used actively."
+              ]
+            },
+            {
+              "level": "3",
+              "unlock": "Unlocks at Level 111",
+              "text": [
+                "Increases damage dealt to 640% (ATK-based) + 60% (SP-based) when this skill is used actively."
+              ]
+            },
+            {
+              "level": "4",
+              "unlock": "Unlocks at Level 171",
+              "text": [
+                "Increases damage dealt to 650% (ATK-based) + 60% (SP-based) when this skill is used actively."
+              ]
+            },
+            {
+              "level": "5",
+              "unlock": "Unlocks at Level 231",
+              "text": [
+                "Increases damage dealt to 660% (ATK-based) + 60% (SP-based) when this skill is used actively."
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "tier": "base",
+            "targeting_label": "Area",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "path",
+            "target_count": -1,
+            "area_count": 1,
+            "area_direction": "selected_target",
+            "conditions": [
+              {
+                "type": "trigger_condition",
+                "trigger": "crowd_control",
+                "enemy": true
+              }
+            ],
+            "type": "damage",
+            "damage_type": "physical",
+            "name": "Physical",
+            "label": "damage_normal",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 720.0
+              }
+            ]
+          },
+          {
+            "tier": "base",
+            "targeting_label": "Area",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "path",
+            "target_count": -1,
+            "area_count": 1,
+            "area_direction": "selected_target",
+            "type": "crowd_control",
+            "cc-type": "knock_down"
+          },
+          {
+            "tier": "base",
+            "targeting_label": "Area",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "path",
+            "target_count": -1,
+            "area_count": 1,
+            "area_direction": "selected_target",
+            "type": "debuff",
+            "name": "Max HP",
+            "label": "debuff_stat",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 150.0
+              }
+            ]
+          },
+          {
+            "tier": "base",
+            "targeting_label": "Area",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "path",
+            "target_count": -1,
+            "area_count": 1,
+            "area_direction": "selected_target",
+            "conditions": [
+              {
+                "type": "trigger_condition",
+                "trigger": "crowd_control",
+                "enemy": true
+              }
+            ],
+            "type": "dot",
+            "damage_type": "dot",
+            "name": "DoT",
+            "label": "dot",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 60.0
+              }
+            ],
+            "duration": 5.0,
+            "tick": 1.0
+          },
+          {
+            "tier": "base",
+            "targeting_label": "Area",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "path",
+            "target_count": -1,
+            "area_count": 1,
+            "area_direction": "selected_target",
+            "conditions": [
+              {
+                "type": "trigger_condition",
+                "trigger": "crowd_control",
+                "enemy": true
+              }
+            ],
+            "type": "crowd_control",
+            "cc-type": "taunt"
+          },
+          {
+            "tier": "base",
+            "targeting_label": "Area",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "path",
+            "target_count": -1,
+            "area_count": 1,
+            "area_direction": "selected_target",
+            "conditions": [
+              {
+                "type": "status_condition",
+                "status": "active_state"
+              }
+            ],
+            "type": "debuff",
+            "name": "Movement speed",
+            "label": "debuff_stat",
+            "value": [
+              {
+                "type": "flat",
+                "value": 50.0
+              }
+            ]
+          },
+          {
+            "tier": "base",
+            "targeting_label": "Area",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "path",
+            "target_count": -1,
+            "area_count": 1,
+            "area_direction": "selected_target",
+            "conditions": [
+              {
+                "type": "status_condition",
+                "status": "active_state"
+              }
+            ],
+            "type": "debuff",
+            "name": "ATK SPD",
+            "label": "debuff_offensive",
+            "value": [
+              {
+                "type": "flat",
+                "value": 30.0
+              }
+            ]
+          }
+        ],
+        "initial_energy": 500.0,
+        "skill_card_tags": [
+          {
+            "label": "Physical"
+          },
+          {
+            "label": "DoT"
+          },
+          {
+            "label": "ATK SPD — path",
+            "polarity": "debuff"
+          },
+          {
+            "label": "Max HP — path",
+            "polarity": "debuff"
+          },
+          {
+            "label": "Movement speed — path",
+            "polarity": "debuff"
+          },
+          {
+            "label": "Knock down — path"
+          },
+          {
+            "label": "Taunt — path"
+          }
+        ]
+      },
+      "Rending Hook": {
+        "category": "skill1",
+        "description": {
+          "raw": "Aneva throws a chain at the target and gains a 500% (ATK-based) chainsaw shield for 8s. While the shield lasts, she deals 50% (ATK-based) damage to enemies within 1 tile every 0.5s. She then pulls herself to the target, knocks them down, and runs them over repeatedly, dealing 120% (ATK-based) total damage. She finishes with a stomp that deals 220% (ATK-based) + 20% (SP-based) damage to the target and surrounding enemies within 1 tile. Each enemy within 1 tile of her landing spot increases the shield by 100% (ATK-based) + 10% (SP-based). This skill prioritizes the enemy hero surrounded by the most other enemy units. On its first cast, it targets the enemy hero closest to Aneva's mirrored position instead.",
+          "active": [
+            "Aneva throws a chain at the target and gains a 500% (ATK-based) chainsaw shield for 8s.",
+            "While the shield lasts, she deals 50% (ATK-based) damage to enemies within 1 tile every 0.5s.",
+            "She then pulls herself to the target, knocks them down, and runs them over repeatedly, dealing 120% (ATK-based) total damage.",
+            "She finishes with a stomp that deals 220% (ATK-based) + 20% (SP-based) damage to the target and surrounding enemies within 1 tile.",
+            "Each enemy within 1 tile of her landing spot increases the shield by 100% (ATK-based) + 10% (SP-based).",
+            "This skill prioritizes the enemy hero surrounded by the most other enemy units.",
+            "On its first cast, it targets the enemy hero closest to Aneva's mirrored position instead."
+          ],
+          "upgrades": [
+            {
+              "level": "2",
+              "unlock": "Unlocks at Level 71",
+              "text": [
+                "Increases crushing damage to 130% (ATK-based) and stomp damage to 230% (ATK-based) + 20% (SP-based)."
+              ]
+            },
+            {
+              "level": "3",
+              "unlock": "Unlocks at Level 131",
+              "text": [
+                "Increases crushing damage to 140% (ATK-based) and stomp damage to 240% (ATK-based) + 20% (SP-based)."
+              ]
+            },
+            {
+              "level": "4",
+              "unlock": "Unlocks at Level 191",
+              "text": [
+                "Increases crushing damage to 150% (ATK-based) and stomp damage to 250% (ATK-based) + 20% (SP-based)."
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "tier": "base",
+            "targeting_label": "Self",
+            "is_max_known": true,
+            "target": "self",
+            "area": "single",
+            "target_count": 1,
+            "conditions": [
+              {
+                "type": "affects",
+                "enemy": true
+              }
+            ],
+            "type": "shield",
+            "name": "Shield",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 500.0
+              }
+            ],
+            "duration": 8.0
+          },
+          {
+            "tier": "base",
+            "targeting_label": "Area",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "radius",
+            "target_count": -1,
+            "area_count": 1,
+            "type": "dot",
+            "damage_type": "dot",
+            "name": "DoT",
+            "label": "dot",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 50.0
+              }
+            ],
+            "duration": 8.0,
+            "tick": 0.5
+          },
+          {
+            "tier": "base",
+            "targeting_label": "Area",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "radius",
+            "target_count": -1,
+            "area_count": 1,
+            "type": "damage",
+            "damage_type": "physical",
+            "name": "Physical",
+            "label": "damage_normal",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 500.0
+              }
+            ]
+          },
+          {
+            "tier": "base",
+            "targeting_label": "Single target",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "single",
+            "target_count": 1,
+            "type": "crowd_control",
+            "cc-type": "knock_down"
+          }
+        ],
+        "cooldown": 10.0,
+        "skill_card_tags": [
+          {
+            "label": "DoT"
+          },
+          {
+            "label": "Physical"
+          },
+          {
+            "label": "Shield — Self",
+            "polarity": "buff"
+          },
+          {
+            "label": "Knock down — Single target"
+          }
+        ]
+      },
+      "Shredstorm": {
+        "category": "skill2",
+        "description": {
+          "raw": "Aneva spins, slashing several times with her saw blade. The attack deals 270% (ATK-based) + 30% (SP-based) damage to enemies within 1 tile and reduces their Phys DEF by 20% for 10s. During this time, they also lose 85% (ATK-based) HP per second.",
+          "active": [
+            "Aneva spins, slashing several times with her saw blade.",
+            "The attack deals 270% (ATK-based) + 30% (SP-based) damage to enemies within 1 tile and reduces their Phys DEF by 20% for 10s.",
+            "During this time, they also lose 85% (ATK-based) HP per second."
+          ],
+          "upgrades": [
+            {
+              "level": "2",
+              "unlock": "Unlocks at Level 91",
+              "text": [
+                "Increases the damage of each slash to 280% (ATK-based) + 30% (SP-based)."
+              ]
+            },
+            {
+              "level": "3",
+              "unlock": "Unlocks at Level 151",
+              "text": [
+                "Increases the damage of each slash to 290% (ATK-based) + 30% (SP-based)."
+              ]
+            },
+            {
+              "level": "4",
+              "unlock": "Unlocks at Level 211",
+              "text": [
+                "Increases the damage of each slash to 300% (ATK-based) + 30% (SP-based)."
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "tier": "base",
+            "targeting_label": "Area",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "radius",
+            "target_count": -1,
+            "area_count": 1,
+            "type": "damage",
+            "damage_type": "physical",
+            "name": "Physical",
+            "label": "damage_normal",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 330.0
+              }
+            ]
+          },
+          {
+            "tier": "base",
+            "targeting_label": "Area",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "radius",
+            "target_count": -1,
+            "area_count": 1,
+            "type": "debuff",
+            "name": "Phys DEF",
+            "label": "debuff_defensive",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 20.0
+              }
+            ]
+          },
+          {
+            "tier": "base",
+            "targeting_label": "Area",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "radius",
+            "target_count": -1,
+            "area_count": 1,
+            "type": "dot",
+            "damage_type": "dot",
+            "name": "DoT",
+            "label": "dot",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 85.0
+              }
+            ],
+            "duration": 10.0,
+            "tick": 1.0
+          },
+          {
+            "tier": "base",
+            "targeting_label": "Area",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "radius",
+            "target_count": -1,
+            "area_count": 1,
+            "type": "damage",
+            "damage_type": "hp_loss",
+            "name": "HP loss",
+            "label": "damage_hp_loss",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 85.0
+              }
+            ]
+          }
+        ],
+        "cooldown": 6.0,
+        "initial_cooldown": 3.0,
+        "skill_range": 1,
+        "skill_card_tags": [
+          {
+            "label": "Physical"
+          },
+          {
+            "label": "DoT"
+          },
+          {
+            "label": "HP loss"
+          },
+          {
+            "label": "Phys DEF — Area",
+            "polarity": "debuff"
+          }
+        ]
+      },
+      "Hero Focus": {
+        "category": "skill3",
+        "description": {
+          "raw": "Aneva takes 16% less damage during battle. Each guillotine she summons reduces her damage taken by a further 2%, up to a total reduction of 24%.",
+          "active": [
+            "Aneva takes 16% less damage during battle.",
+            "Each guillotine she summons reduces her damage taken by a further 2%, up to a total reduction of 24%."
+          ],
+          "upgrades": [
+            {
+              "level": "2",
+              "unlock": null,
+              "text": [
+                "Aneva takes 18% less damage during battle.",
+                "Each guillotine she summons reduces her damage taken by a further 3%, up to a total reduction of 30%."
+              ]
+            },
+            {
+              "level": "3",
+              "unlock": null,
+              "text": [
+                "Aneva takes 20% less damage during battle.",
+                "Each guillotine she summons reduces her damage taken by a further 4%, up to a total reduction of 36%."
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "tier": "legendary+",
+            "targeting_label": "Self",
+            "is_max_known": true,
+            "target": "self",
+            "area": "single",
+            "target_count": 1,
+            "conditions": [
+              {
+                "type": "stack_count",
+                "stacks": 8,
+                "stack_comparison": "up_to"
+              }
+            ],
+            "type": "buff",
+            "name": "Damage taken",
+            "label": "buff_stat",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 20.0
+              }
+            ],
+            "persistence": "permanent"
+          }
+        ],
+        "skill_range": 1,
+        "skill_card_tags": [
+          {
+            "label": "Damage taken — Self",
+            "polarity": "buff"
+          }
+        ]
+      },
+      "Death Sentence": {
+        "category": "skill4",
+        "description": {
+          "raw": "When Aneva's Ultimate applies its active effect to an enemy, she upgrades that enemy's current guillotine and any she summons for them afterward. An upgraded guillotine's current and max HP are both set to 10. If the target is knocked down again during execution, the guillotine can still recover HP, but its max HP no longer increases. It also deals an extra 100% (ATK-based) true damage to the target every 1s. While it executes a non-boss target, their Vitality is reduced by 60 and all their stat buffs are temporarily disabled.",
+          "active": [
+            "When Aneva's Ultimate applies its active effect to an enemy, she upgrades that enemy's current guillotine and any she summons for them afterward.",
+            "An upgraded guillotine's current and max HP are both set to 10.",
+            "If the target is knocked down again during execution, the guillotine can still recover HP, but its max HP no longer increases.",
+            "It also deals an extra 100% (ATK-based) true damage to the target every 1s.",
+            "While it executes a non-boss target, their Vitality is reduced by 60 and all their stat buffs are temporarily disabled."
+          ],
+          "upgrades": [
+            {
+              "level": "2",
+              "unlock": "Unlocks at EX. +5",
+              "text": [
+                "Increases the true damage an upgraded guillotine deals every 1s to 110% (ATK-based)."
+              ]
+            },
+            {
+              "level": "3",
+              "unlock": "Unlocks at EX. +10",
+              "text": [
+                "Increases the true damage an upgraded quillotine deals every 1s to 120% (ATK-based)."
+              ]
+            },
+            {
+              "level": "4",
+              "unlock": "Unlocks at EX. +15",
+              "text": [
+                "When an enemy hero is defeated, Aneva immediately summons an upgraded guillotine on their tile to destroy their body.",
+                "She gains 30% of their basic stats.",
+                "The total gained for each stat is capped at 90% of her own initial value for that stat.",
+                "Rending Hook and Shredstorm also apply max HP reduction equal to 20% of the actual damage they deal.",
+                "Each enemy hero defeated increases this ratio by 20%, up to a maximum max HP reduction of 60% of the actual damage dealt.",
+                "When the first enemy hero is defeated, Aneva immediately summons guillotines beside enemies within 3 tiles of her, and does so again every 10s.",
+                "Each enemy hero defeated after that reduces this interval by 3s and increases the guillotines' damage by 50%.",
+                "These effects can trigger up to 2 times."
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "tier": "mythic+",
+            "targeting_label": "Single target",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "single",
+            "target_count": 1,
+            "conditions": [
+              {
+                "type": "trigger_condition",
+                "trigger": "cast",
+                "self": true,
+                "skill_type": "ultimate"
+              }
+            ],
+            "type": "dot",
+            "damage_type": "dot",
+            "name": "DoT",
+            "label": "dot",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 120.0
+              }
+            ],
+            "duration": 10.0,
+            "tick": 1.0
+          },
+          {
+            "tier": "mythic+",
+            "targeting_label": "Single target",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "single",
+            "target_count": 1,
+            "conditions": [
+              {
+                "type": "trigger_condition",
+                "trigger": "cast",
+                "self": true,
+                "skill_type": "ultimate"
+              }
+            ],
+            "type": "damage",
+            "damage_type": "true",
+            "name": "True damage",
+            "label": "damage_true",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 120.0
+              }
+            ]
+          },
+          {
+            "tier": "mythic+",
+            "targeting_label": "Single target",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "single",
+            "target_count": 1,
+            "conditions": [
+              {
+                "type": "unit_type",
+                "unit_type": "non_boss"
+              }
+            ],
+            "type": "debuff",
+            "name": "Vitality",
+            "label": "debuff_defensive",
+            "value": [
+              {
+                "type": "flat",
+                "value": 60.0
+              }
+            ]
+          },
+          {
+            "tier": "mythic+",
+            "targeting_label": "Single target",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "single",
+            "target_count": 1,
+            "conditions": [
+              {
+                "type": "unit_type",
+                "unit_type": "non_boss"
+              }
+            ],
+            "type": "debuff",
+            "name": "Stat buffs",
+            "label": "debuff_stat"
+          },
+          {
+            "tier": "ex+15",
+            "targeting_label": "Self",
+            "is_max_known": true,
+            "target": "self",
+            "area": "single",
+            "target_count": 1,
+            "conditions": [
+              {
+                "type": "trigger_condition",
+                "trigger": "defeat",
+                "enemy": true
+              }
+            ],
+            "type": "buff",
+            "name": "Stat Steal",
+            "label": "buff_stat",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 30.0
+              }
+            ],
+            "persistence": "permanent"
+          },
+          {
+            "tier": "ex+15",
+            "targeting_label": "Single target",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "single",
+            "target_count": 1,
+            "conditions": [
+              {
+                "type": "trigger_condition",
+                "trigger": "damage",
+                "self": true
+              }
+            ],
+            "type": "debuff",
+            "name": "Max HP",
+            "label": "debuff_stat",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 60.0
+              }
+            ]
+          },
+          {
+            "tier": "ex+15",
+            "targeting_label": "Owned summons",
+            "is_max_known": true,
+            "target": "own_summons",
+            "area": "single",
+            "target_count": 1,
+            "conditions": [
+              {
+                "type": "stack_count",
+                "stacks": 2,
+                "stack_comparison": "up_to"
+              }
+            ],
+            "type": "buff",
+            "name": "Damage dealt",
+            "label": "buff_summon_stat",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 100.0
+              }
+            ],
+            "persistence": "permanent"
+          }
+        ],
+        "skill_card_tags": [
+          {
+            "label": "DoT"
+          },
+          {
+            "label": "True damage"
+          },
+          {
+            "label": "DoT (EX+5)"
+          },
+          {
+            "label": "True damage (EX+5)"
+          },
+          {
+            "label": "DoT (EX+10)"
+          },
+          {
+            "label": "True damage (EX+10)"
+          },
+          {
+            "label": "Damage dealt — Owned (EX+15)",
+            "polarity": "buff"
+          },
+          {
+            "label": "Stat Steal — Self (EX+15)",
+            "polarity": "buff"
+          },
+          {
+            "label": "Stat buffs",
+            "polarity": "debuff"
+          },
+          {
+            "label": "Vitality",
+            "polarity": "debuff"
+          },
+          {
+            "label": "Max HP (EX+15)",
+            "polarity": "debuff"
+          }
+        ]
+      },
+      "Enhance Force": {
+        "category": "skill5",
+        "description": {
+          "raw": "When a battle starts, Aneva summons a guillotine to execute the enemy hero closest to her mirrored position. When she casts Rending Hook, she gains an enhanced chainsaw shield. While it lasts, she takes 30% less damage and is unaffected.",
+          "active": [
+            "When a battle starts, Aneva summons a guillotine to execute the enemy hero closest to her mirrored position.",
+            "When she casts Rending Hook, she gains an enhanced chainsaw shield.",
+            "While it lasts, she takes 30% less damage and is unaffected."
+          ]
+        },
+        "effects": [
+          {
+            "tier": "supreme+",
+            "targeting_label": "Single target",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "single",
+            "target_count": 1,
+            "conditions": [
+              {
+                "type": "battle_phase",
+                "phase": "start_of_battle"
+              }
+            ],
+            "type": "dot",
+            "damage_type": "dot",
+            "name": "DoT",
+            "label": "dot",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 60.0
+              }
+            ],
+            "duration": 5.0,
+            "tick": 1.0
+          },
+          {
+            "tier": "supreme+",
+            "targeting_label": "Single target",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "single",
+            "target_count": 1,
+            "conditions": [
+              {
+                "type": "battle_phase",
+                "phase": "start_of_battle"
+              }
+            ],
+            "type": "damage",
+            "damage_type": "physical",
+            "name": "Physical",
+            "label": "damage_normal",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 60.0
+              }
+            ]
+          },
+          {
+            "tier": "supreme+",
+            "targeting_label": "Single target",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "single",
+            "target_count": 1,
+            "conditions": [
+              {
+                "type": "battle_phase",
+                "phase": "start_of_battle"
+              }
+            ],
+            "type": "crowd_control",
+            "cc-type": "taunt"
+          },
+          {
+            "tier": "supreme+",
+            "targeting_label": "Self",
+            "is_max_known": true,
+            "target": "self",
+            "area": "single",
+            "target_count": 1,
+            "conditions": [
+              {
+                "type": "trigger_condition",
+                "trigger": "skill_cast"
+              }
+            ],
+            "type": "buff",
+            "name": "Damage taken",
+            "label": "buff_stat",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 30.0
+              }
+            ],
+            "duration": 8.0,
+            "persistence": "temporary"
+          },
+          {
+            "type": "immunity",
+            "tier": "supreme+",
+            "immunity_type": "unaffected",
+            "timing": "conditional",
+            "targeting_label": "Self",
+            "target": "self",
+            "area": "single",
+            "target_count": 1
+          }
+        ],
+        "skill_card_tags": [
+          {
+            "label": "DoT"
+          },
+          {
+            "label": "Physical"
+          },
+          {
+            "label": "Damage taken — Self",
+            "polarity": "buff"
+          },
+          {
+            "label": "Taunt — Single target"
+          },
+          {
+            "label": "Unaffected — Self"
+          }
+        ]
+      }
+    },
+    "synergy_profile": {
+      "provides": [
+        {
+          "label": "Invincibility",
+          "tier": "base",
+          "targeting": "Self",
+          "description": "Aneva is invincible while casting her active charge."
+        },
+        {
+          "label": "Summoning",
+          "tier": "base",
+          "targeting": "Single target",
+          "description": "A guillotine is summoned beside an enemy that is knocked down or loses enough max HP near Aneva."
+        },
+        {
+          "label": "Enhanced form",
+          "tier": "mythic+",
+          "targeting": "Single target",
+          "description": "An upgraded guillotine gains more HP and a fixed HP cap when the ultimate's active effect hits its target."
+        },
+        {
+          "label": "Summoning",
+          "tier": "ex+15",
+          "targeting": "Area",
+          "description": "When an enemy hero is defeated, an upgraded guillotine is summoned on their tile; after the first defeat, guillotines are summoned beside enemies near Aneva on a repeating interval."
+        },
+        {
+          "label": "Stat steal",
+          "tier": "ex+15",
+          "targeting": "Self",
+          "description": "Aneva gains part of a defeated enemy hero's basic stats, capped per stat."
+        }
+      ],
+      "requires": []
+    },
+    "damage_entries": [
+      [
+        "physical",
+        "Area, Single target"
+      ],
+      [
+        "dot",
+        "Area, Single target"
+      ],
+      [
+        "hp_loss",
+        "Area"
+      ],
+      [
+        "true",
+        "Single target"
+      ]
+    ],
+    "benefit_stats": [
+      "atk_spd",
+      "max_hp",
+      "shield"
+    ],
+    "scalar_stat_shares": {
+      "atk": 1.0
+    },
+    "id": "aneva",
+    "display_name": "Aneva",
+    "positional_tile_buff_labels": [],
+    "proximity_aura_buff_labels": [],
+    "proximity_aura_radius": null,
+    "primary_damage_type": "Physical",
+    "signature_calculated": "ultimate",
+    "skill_chunks": [
+      [
+        "base",
+        "Whenever an enemy within 3 tiles of Aneva is knocked down or suffers max HP reduction equal to 20% of their initial max HP, she summons a guillotine beside them.",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "The guillotine taunts the target and deals 60% (ATK-based) + 6% (SP-based) physical damage to them every 1s.",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "It starts with 5 HP and loses 1 HP every 1s and each time it is hit by a normal attack.",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "After executing the same target for 3s without interruption, it permanently reduces their movement speed by 50% and their ATK SPD by 30.",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "If the target is knocked down again during execution, the guillotine recovers 2 HP and its max HP increases by the same amount.",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "It can gain up to 2 max HP in total.",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "Aneva charges from the edge of the battlefield along a 3-tile-wide line that passes through the most enemies.",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "She deals 620% (ATK-based) + 60% (SP-based) damage to enemies in her path, knocks them down, and applies max HP reduction equal to 150% (ATK-based) + 10% (SP-based).",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "She then returns to her original position.",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "Aneva is invincible while casting this skill.",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "Increases damage dealt to 630% (ATK-based) + 60% (SP-based) when this skill is used actively.",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "Increases damage dealt to 640% (ATK-based) + 60% (SP-based) when this skill is used actively.",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "Increases damage dealt to 650% (ATK-based) + 60% (SP-based) when this skill is used actively.",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "Increases damage dealt to 660% (ATK-based) + 60% (SP-based) when this skill is used actively.",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "Aneva throws a chain at the target and gains a 500% (ATK-based) chainsaw shield for 8s.",
+        "Skill1"
+      ],
+      [
+        "base",
+        "While the shield lasts, she deals 50% (ATK-based) damage to enemies within 1 tile every 0.5s.",
+        "Skill1"
+      ],
+      [
+        "base",
+        "She then pulls herself to the target, knocks them down, and runs them over repeatedly, dealing 120% (ATK-based) total damage.",
+        "Skill1"
+      ],
+      [
+        "base",
+        "She finishes with a stomp that deals 220% (ATK-based) + 20% (SP-based) damage to the target and surrounding enemies within 1 tile.",
+        "Skill1"
+      ],
+      [
+        "base",
+        "Each enemy within 1 tile of her landing spot increases the shield by 100% (ATK-based) + 10% (SP-based).",
+        "Skill1"
+      ],
+      [
+        "base",
+        "This skill prioritizes the enemy hero surrounded by the most other enemy units.",
+        "Skill1"
+      ],
+      [
+        "base",
+        "On its first cast, it targets the enemy hero closest to Aneva's mirrored position instead.",
+        "Skill1"
+      ],
+      [
+        "base",
+        "Increases crushing damage to 130% (ATK-based) and stomp damage to 230% (ATK-based) + 20% (SP-based).",
+        "Skill1"
+      ],
+      [
+        "base",
+        "Increases crushing damage to 140% (ATK-based) and stomp damage to 240% (ATK-based) + 20% (SP-based).",
+        "Skill1"
+      ],
+      [
+        "base",
+        "Increases crushing damage to 150% (ATK-based) and stomp damage to 250% (ATK-based) + 20% (SP-based).",
+        "Skill1"
+      ],
+      [
+        "base",
+        "Aneva spins, slashing several times with her saw blade.",
+        "Skill2"
+      ],
+      [
+        "base",
+        "The attack deals 270% (ATK-based) + 30% (SP-based) damage to enemies within 1 tile and reduces their Phys DEF by 20% for 10s.",
+        "Skill2"
+      ],
+      [
+        "base",
+        "During this time, they also lose 85% (ATK-based) HP per second.",
+        "Skill2"
+      ],
+      [
+        "base",
+        "Increases the damage of each slash to 280% (ATK-based) + 30% (SP-based).",
+        "Skill2"
+      ],
+      [
+        "base",
+        "Increases the damage of each slash to 290% (ATK-based) + 30% (SP-based).",
+        "Skill2"
+      ],
+      [
+        "base",
+        "Increases the damage of each slash to 300% (ATK-based) + 30% (SP-based).",
+        "Skill2"
+      ],
+      [
+        "Legendary+",
+        "Aneva takes 16% less damage during battle.",
+        "Unlocks at Legendary+"
+      ],
+      [
+        "Legendary+",
+        "Each guillotine she summons reduces her damage taken by a further 2%, up to a total reduction of 24%.",
+        "Unlocks at Legendary+"
+      ],
+      [
+        "Legendary+",
+        "Aneva takes 18% less damage during battle.",
+        "Unlocks at Legendary+"
+      ],
+      [
+        "Legendary+",
+        "Each guillotine she summons reduces her damage taken by a further 3%, up to a total reduction of 30%.",
+        "Unlocks at Legendary+"
+      ],
+      [
+        "Legendary+",
+        "Aneva takes 20% less damage during battle.",
+        "Unlocks at Legendary+"
+      ],
+      [
+        "Legendary+",
+        "Each guillotine she summons reduces her damage taken by a further 4%, up to a total reduction of 36%.",
+        "Unlocks at Legendary+"
+      ],
+      [
+        "Mythic+",
+        "When Aneva's Ultimate applies its active effect to an enemy, she upgrades that enemy's current guillotine and any she summons for them afterward.",
+        "Ex. Skill"
+      ],
+      [
+        "Mythic+",
+        "An upgraded guillotine's current and max HP are both set to 10.",
+        "Ex. Skill"
+      ],
+      [
+        "Mythic+",
+        "If the target is knocked down again during execution, the guillotine can still recover HP, but its max HP no longer increases.",
+        "Ex. Skill"
+      ],
+      [
+        "Mythic+",
+        "It also deals an extra 100% (ATK-based) true damage to the target every 1s.",
+        "Ex. Skill"
+      ],
+      [
+        "Mythic+",
+        "While it executes a non-boss target, their Vitality is reduced by 60 and all their stat buffs are temporarily disabled.",
+        "Ex. Skill"
+      ],
+      [
+        "EX+5",
+        "Increases the true damage an upgraded guillotine deals every 1s to 110% (ATK-based).",
+        "Ex. Skill"
+      ],
+      [
+        "EX+10",
+        "Increases the true damage an upgraded quillotine deals every 1s to 120% (ATK-based).",
+        "Ex. Skill"
+      ],
+      [
+        "EX+15",
+        "When an enemy hero is defeated, Aneva immediately summons an upgraded guillotine on their tile to destroy their body.",
+        "Ex. Skill"
+      ],
+      [
+        "EX+15",
+        "She gains 30% of their basic stats.",
+        "Ex. Skill"
+      ],
+      [
+        "EX+15",
+        "The total gained for each stat is capped at 90% of her own initial value for that stat.",
+        "Ex. Skill"
+      ],
+      [
+        "EX+15",
+        "Rending Hook and Shredstorm also apply max HP reduction equal to 20% of the actual damage they deal.",
+        "Ex. Skill"
+      ],
+      [
+        "EX+15",
+        "Each enemy hero defeated increases this ratio by 20%, up to a maximum max HP reduction of 60% of the actual damage dealt.",
+        "Ex. Skill"
+      ],
+      [
+        "EX+15",
+        "When the first enemy hero is defeated, Aneva immediately summons guillotines beside enemies within 3 tiles of her, and does so again every 10s.",
+        "Ex. Skill"
+      ],
+      [
+        "EX+15",
+        "Each enemy hero defeated after that reduces this interval by 3s and increases the guillotines' damage by 50%.",
+        "Ex. Skill"
+      ],
+      [
+        "EX+15",
+        "These effects can trigger up to 2 times.",
+        "Ex. Skill"
+      ],
+      [
+        "Supreme+",
+        "When a battle starts, Aneva summons a guillotine to execute the enemy hero closest to her mirrored position.",
+        "Unlocks at Supreme+"
+      ],
+      [
+        "Supreme+",
+        "When she casts Rending Hook, she gains an enhanced chainsaw shield.",
+        "Unlocks at Supreme+"
+      ],
+      [
+        "Supreme+",
+        "While it lasts, she takes 30% less damage and is unaffected.",
+        "Unlocks at Supreme+"
+      ]
+    ]
+  },
+  "provenance": {
+    "inputs_hash": "bc0ada98434c670de18f6a43cd215ddd27cb3e45dffeb36a17cdcd09dc0d3cef",
+    "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
+  }
+}

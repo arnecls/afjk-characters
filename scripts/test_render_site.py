@@ -160,11 +160,12 @@ class RenderSiteTests(unittest.TestCase):
         haste = next(item for item in buffs["buffs"] if item["label"] == "Haste")
         self.assertEqual(haste["targetingType"], "All summons")
         self.assertIn(haste["quality"], ("low", "average", "high"))
-        beneficiary = next(h for h in bb["heroes"] if h["name"] == "Berial")
+        beneficiary = next(h for h in bb["heroes"] if h["name"] == "Aneva")
         self.assertTrue(beneficiary["reasons"])
         # Cecia left this list after the batch-a audit corrected
-        # her summon/DoT profile; Berial carries the summon-Haste
-        # plus Damage-taken reasons in the regenerated render.
+        # her summon/DoT profile. Aneva replaced Berial in the capped
+        # list and carries the summon-Haste plus Damage-taken reasons
+        # in the regenerated render.
         self.assertTrue(
             any("Damage taken" in r for r in beneficiary["reasons"]),
         )

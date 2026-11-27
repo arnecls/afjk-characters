@@ -1,0 +1,951 @@
+{
+  "schema_version": 2,
+  "id": "sherlock-holmes",
+  "display_name": "Sherlock Holmes",
+  "local": {
+    "long_name": "Sherlock Holmes - Master of Deduction",
+    "faction": "dimensional",
+    "class": "support",
+    "role_category": "support",
+    "is_energy_provider": false,
+    "is_melee": false,
+    "is_dual_range": false,
+    "default_range": 8,
+    "release_date": "2026-11-26",
+    "season": "Veil of Memories",
+    "season_number": 8,
+    "skills": {
+      "Case Closed": {
+        "category": "ultimate",
+        "description": {
+          "raw": "Before battle, Sherlock Holmes summons a projection at his mirrored position that inherits 150% of his stats. He then simulates combat between the projection and enemies within 1 tile of it for up to 8s. This simulation does not count toward the battle duration. When it ends, the projection disappears, and enemies who attacked it are marked as Suspects. The Suspect who dealt the most damage to the projection is designated as the Culprit. In boss fights, if there is only one enemy in range, Sherlock Holmes skips the simulation and designates that enemy as the Culprit. Passive. Sherlock Holmes gathers 3 clues on each Suspect every second during battle. Once he has gathered 100 clues on a Suspect, he exposes them, reducing their Energy recovery efficiency by 60% and their basic stats by 24% + 3% (SP-based). He gathers 2 extra clues each second on the Culprit and on Suspects affected by control effects. If the Culprit is also under a control effect, the extra clue gains stack. Active. Sherlock Holmes exposes all enemies' weaknesses for 10s, reducing their damage dealt by 15% + 1.5% (SP-based) and increasing their damage taken by 12% + 1% (SP-based). These effects are 100% stronger against Suspects.",
+          "passive": [
+            "Sherlock Holmes gathers 3 clues on each Suspect every second during battle.",
+            "Once he has gathered 100 clues on a Suspect, he exposes them, reducing their Energy recovery efficiency by 60% and their basic stats by 24% + 3% (SP-based).",
+            "He gathers 2 extra clues each second on the Culprit and on Suspects affected by control effects.",
+            "If the Culprit is also under a control effect, the extra clue gains stack."
+          ],
+          "active": [
+            "Before battle, Sherlock Holmes summons a projection at his mirrored position that inherits 150% of his stats.",
+            "He then simulates combat between the projection and enemies within 1 tile of it for up to 8s.",
+            "This simulation does not count toward the battle duration.",
+            "When it ends, the projection disappears, and enemies who attacked it are marked as Suspects.",
+            "The Suspect who dealt the most damage to the projection is designated as the Culprit.",
+            "In boss fights, if there is only one enemy in range, Sherlock Holmes skips the simulation and designates that enemy as the Culprit.",
+            "Sherlock Holmes exposes all enemies' weaknesses for 10s, reducing their damage dealt by 15% + 1.5% (SP-based) and increasing their damage taken by 12% + 1% (SP-based).",
+            "These effects are 100% stronger against Suspects."
+          ],
+          "upgrades": [
+            {
+              "level": "2",
+              "unlock": "Unlocks at Level 51",
+              "text": [
+                "Increases the basic stat reduction inflicted on fully exposed Suspects to 26% + 3% (SP-based)."
+              ]
+            },
+            {
+              "level": "3",
+              "unlock": "Unlocks at Level 111",
+              "text": [
+                "Increases the basic stat reduction inflicted on fully exposed Suspects to 28% + 3% (SP-based)."
+              ]
+            },
+            {
+              "level": "4",
+              "unlock": "Unlocks at Level 171",
+              "text": [
+                "Increases the basic stat reduction inflicted on fully exposed Suspects to 30% + 3% (SP-based)."
+              ]
+            },
+            {
+              "level": "5",
+              "unlock": "Unlocks at Level 231",
+              "text": [
+                "Increases the basic stat reduction inflicted on fully exposed Suspects to 32% + 3% (SP-based)."
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "tier": "base",
+            "targeting_label": "Multiple targets",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "single",
+            "target_count": 3,
+            "conditions": [
+              {
+                "type": "stack_count",
+                "stacks": 100,
+                "stack_comparison": "at_max"
+              }
+            ],
+            "type": "debuff",
+            "name": "Energy",
+            "label": "debuff_stat",
+            "value": [
+              {
+                "type": "flat",
+                "value": 60.0
+              }
+            ]
+          },
+          {
+            "tier": "base",
+            "targeting_label": "Multiple targets",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "single",
+            "target_count": 3,
+            "conditions": [
+              {
+                "type": "stack_count",
+                "stacks": 100,
+                "stack_comparison": "at_max"
+              }
+            ],
+            "type": "debuff",
+            "name": "Basic stats",
+            "label": "debuff_stat",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 32.0
+              }
+            ]
+          },
+          {
+            "tier": "base",
+            "targeting_label": "All units",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "single",
+            "target_count": -1,
+            "area_count": -1,
+            "type": "debuff",
+            "name": "Damage dealt",
+            "label": "debuff_stat",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 15.0
+              }
+            ]
+          },
+          {
+            "tier": "base",
+            "targeting_label": "All units",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "single",
+            "target_count": -1,
+            "area_count": -1,
+            "type": "debuff",
+            "name": "Damage taken",
+            "label": "debuff_stat",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 12.0
+              }
+            ]
+          }
+        ],
+        "initial_energy": 400.0,
+        "skill_card_tags": [
+          {
+            "label": "Basic stats — Multiple targets",
+            "polarity": "debuff"
+          },
+          {
+            "label": "Damage dealt — All units",
+            "polarity": "debuff"
+          },
+          {
+            "label": "Damage taken — All units",
+            "polarity": "debuff"
+          },
+          {
+            "label": "Energy — Multiple targets",
+            "polarity": "debuff"
+          }
+        ]
+      },
+      "Process of Elimination": {
+        "category": "skill1",
+        "description": {
+          "raw": "Passive. The simulation area becomes the Crime Scene. Sherlock Holmes gathers 3 extra clues each second on Suspects within this area. Active. Sherlock Holmes throws his pipe at a chosen location, dealing 240% (ATK-based) + 30% (SP-based) damage to enemies within 1 tile. For the next 8s, their ATK is reduced by 30% + 3% (SP-based). Suspects hit are also blinded for 8s. This skill prioritizes the area with the most Suspects.",
+          "passive": [
+            "The simulation area becomes the Crime Scene.",
+            "Sherlock Holmes gathers 3 extra clues each second on Suspects within this area."
+          ],
+          "active": [
+            "Sherlock Holmes throws his pipe at a chosen location, dealing 240% (ATK-based) + 30% (SP-based) damage to enemies within 1 tile.",
+            "For the next 8s, their ATK is reduced by 30% + 3% (SP-based).",
+            "Suspects hit are also blinded for 8s.",
+            "This skill prioritizes the area with the most Suspects."
+          ],
+          "upgrades": [
+            {
+              "level": "2",
+              "unlock": "Unlocks at Level 71",
+              "text": [
+                "Increases the damage dealt to 260% (ATK-based) + 30% (SP-based)."
+              ]
+            },
+            {
+              "level": "3",
+              "unlock": "Unlocks at Level 131",
+              "text": [
+                "Increases the damage dealt to 280% (ATK-based) + 30% (SP-based)."
+              ]
+            },
+            {
+              "level": "4",
+              "unlock": "Unlocks at Level 191",
+              "text": [
+                "Increases the damage dealt to 300% (ATK-based) + 30% (SP-based)."
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "tier": "base",
+            "targeting_label": "Area",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "radius",
+            "target_count": -1,
+            "area_count": 1,
+            "type": "damage",
+            "damage_type": "physical",
+            "name": "Physical",
+            "label": "damage_normal",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 330.0
+              }
+            ]
+          },
+          {
+            "tier": "base",
+            "targeting_label": "Area",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "radius",
+            "target_count": -1,
+            "area_count": 1,
+            "type": "debuff",
+            "name": "ATK",
+            "label": "debuff_offensive",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 30.0
+              }
+            ]
+          },
+          {
+            "tier": "base",
+            "targeting_label": "Area",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "radius",
+            "target_count": -1,
+            "area_count": 1,
+            "conditions": [
+              {
+                "type": "status_condition",
+                "status": "active_state"
+              }
+            ],
+            "type": "crowd_control",
+            "cc-type": "blind",
+            "duration": 8.0
+          }
+        ],
+        "cooldown": 8.0,
+        "skill_range": 8,
+        "skill_card_tags": [
+          {
+            "label": "Physical"
+          },
+          {
+            "label": "ATK — Area",
+            "polarity": "debuff"
+          },
+          {
+            "label": "Blind — Area"
+          }
+        ]
+      },
+      "Contingency Plan": {
+        "category": "skill2",
+        "description": {
+          "raw": "Sherlock Holmes deploys mechanical devices to set up defensive countermeasures, granting the frontmost ally and the weakest ally shields equal to 380% (ATK-based) + 40% (SP-based). Each shield lasts 10s. While shielded, these allies take 30% + 3% (SP-based) less damage from Suspects.",
+          "active": [
+            "Sherlock Holmes deploys mechanical devices to set up defensive countermeasures, granting the frontmost ally and the weakest ally shields equal to 380% (ATK-based) + 40% (SP-based).",
+            "Each shield lasts 10s.",
+            "While shielded, these allies take 30% + 3% (SP-based) less damage from Suspects."
+          ],
+          "upgrades": [
+            {
+              "level": "2",
+              "unlock": "Unlocks at Level 91",
+              "text": [
+                "Increases the shield value to 400% (ATK-based) + 40% (SP-based)."
+              ]
+            },
+            {
+              "level": "3",
+              "unlock": "Unlocks at Level 151",
+              "text": [
+                "Increases the shield value to 420% (ATK-based) + 40% (SP-based)."
+              ]
+            },
+            {
+              "level": "4",
+              "unlock": "Unlocks at Level 211",
+              "text": [
+                "Increases the shield value to 440% (ATK-based) + 40% (SP-based)."
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "tier": "base",
+            "targeting_label": "Multiple targets",
+            "is_max_known": true,
+            "target": "ally",
+            "area": "single",
+            "target_count": 3,
+            "type": "shield",
+            "name": "Shield",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 440.0
+              }
+            ],
+            "duration": 10.0
+          },
+          {
+            "tier": "base",
+            "targeting_label": "Multiple targets",
+            "is_max_known": true,
+            "target": "ally",
+            "area": "single",
+            "target_count": 3,
+            "conditions": [
+              {
+                "type": "status_condition",
+                "status": "shielded"
+              }
+            ],
+            "type": "buff",
+            "name": "Damage taken",
+            "label": "buff_stat",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 30.0
+              }
+            ],
+            "duration": 10.0,
+            "persistence": "temporary"
+          }
+        ],
+        "cooldown": 10.0,
+        "skill_card_tags": [
+          {
+            "label": "Damage taken — Multiple targets",
+            "polarity": "buff"
+          },
+          {
+            "label": "Shield — Multiple targets",
+            "polarity": "buff"
+          }
+        ]
+      },
+      "Hero Focus": {
+        "category": "skill3",
+        "description": {
+          "raw": "Sherlock Holmes gains 9 Haste and an extra 6 Haste when a Suspect is exposed or defeated.",
+          "active": [
+            "Sherlock Holmes gains 9 Haste and an extra 6 Haste when a Suspect is exposed or defeated."
+          ],
+          "upgrades": [
+            {
+              "level": "2",
+              "unlock": null,
+              "text": [
+                "Sherlock Holmes gains 12 Haste and an extra 8 Haste when a Suspect is exposed or defeated."
+              ]
+            },
+            {
+              "level": "3",
+              "unlock": null,
+              "text": [
+                "Sherlock Holmes gains 15 Haste and an extra 10 Haste when a Suspect is exposed or defeated."
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "tier": "legendary+",
+            "targeting_label": "Self",
+            "is_max_known": true,
+            "target": "self",
+            "area": "single",
+            "target_count": 1,
+            "conditions": [
+              {
+                "type": "trigger_condition",
+                "trigger": "debuff",
+                "enemy": true
+              }
+            ],
+            "type": "buff",
+            "name": "Haste",
+            "label": "buff_offensive",
+            "value": [
+              {
+                "type": "flat",
+                "value": 15.0
+              }
+            ],
+            "persistence": "permanent"
+          }
+        ],
+        "skill_range": 1,
+        "skill_card_tags": [
+          {
+            "label": "Haste — Self",
+            "polarity": "buff"
+          }
+        ]
+      },
+      "Reichenbach Ruse": {
+        "category": "skill4",
+        "description": {
+          "raw": "After the simulation, Sherlock Holmes sends a projection into battle in his place. It inherits 100% of his stats and gains 200 extra initial Energy. Holmes stays behind the scenes, remaining invincible until the projection is defeated. While behind the scenes, he gathers clues 150% more efficiently.",
+          "active": [
+            "After the simulation, Sherlock Holmes sends a projection into battle in his place.",
+            "It inherits 100% of his stats and gains 200 extra initial Energy.",
+            "Holmes stays behind the scenes, remaining invincible until the projection is defeated.",
+            "While behind the scenes, he gathers clues 150% more efficiently."
+          ],
+          "upgrades": [
+            {
+              "level": "2",
+              "unlock": "Unlocks at EX. +5",
+              "text": [
+                "Increases the projection's initial Energy to 300."
+              ]
+            },
+            {
+              "level": "3",
+              "unlock": "Unlocks at EX. +10",
+              "text": [
+                "Exposed Suspects face harsher treatment: they receive 99% less healing and shielding from others and suffer 10% more HP loss."
+              ]
+            },
+            {
+              "level": "4",
+              "unlock": "Unlocks at EX. +15",
+              "text": [
+                "Increases the projection's initial Energy to 400."
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "tier": "ex+10",
+            "targeting_label": "Multiple targets",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "single",
+            "target_count": 3,
+            "conditions": [
+              {
+                "type": "stack_count",
+                "stacks": 100,
+                "stack_comparison": "at_max"
+              }
+            ],
+            "type": "debuff",
+            "name": "Healing",
+            "label": "debuff_healing",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 99.0
+              }
+            ]
+          },
+          {
+            "tier": "ex+10",
+            "targeting_label": "Multiple targets",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "single",
+            "target_count": 3,
+            "conditions": [
+              {
+                "type": "stack_count",
+                "stacks": 100,
+                "stack_comparison": "at_max"
+              }
+            ],
+            "type": "debuff",
+            "name": "Shield",
+            "label": "shield",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 99.0
+              }
+            ]
+          },
+          {
+            "tier": "ex+10",
+            "targeting_label": "Multiple targets",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "single",
+            "target_count": 3,
+            "conditions": [
+              {
+                "type": "stack_count",
+                "stacks": 100,
+                "stack_comparison": "at_max"
+              }
+            ],
+            "type": "debuff",
+            "name": "HP loss modifier",
+            "label": "debuff_hp_loss_modifier",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 10.0
+              }
+            ]
+          },
+          {
+            "tier": "mythic+",
+            "targeting_label": "Owned summons",
+            "is_max_known": true,
+            "target": "own_summons",
+            "area": "single",
+            "target_count": 1,
+            "type": "buff",
+            "name": "Energy",
+            "label": "buff_summon_stat",
+            "value": [
+              {
+                "type": "flat",
+                "value": 400.0
+              }
+            ],
+            "persistence": "permanent"
+          }
+        ],
+        "skill_card_tags": [
+          {
+            "label": "Energy — Owned",
+            "polarity": "buff"
+          },
+          {
+            "label": "Energy — Owned (EX+5)",
+            "polarity": "buff"
+          },
+          {
+            "label": "Energy — Owned (EX+15)",
+            "polarity": "buff"
+          },
+          {
+            "label": "HP loss modifier — Multiple targets (EX+10)",
+            "polarity": "debuff"
+          },
+          {
+            "label": "Healing — Multiple targets (EX+10)",
+            "polarity": "debuff"
+          },
+          {
+            "label": "Shield — Multiple targets (EX+10)",
+            "polarity": "debuff"
+          }
+        ]
+      },
+      "Enhance Force": {
+        "category": "skill5",
+        "description": {
+          "raw": "After the simulation, Suspects who cast their Ultimate during it are silenced for 7s. Those who didn't are disarmed for 7s. If a Suspect is a boss, it suffers 22.1% more HP loss for 13s.",
+          "active": [
+            "After the simulation, Suspects who cast their Ultimate during it are silenced for 7s.",
+            "Those who didn't are disarmed for 7s.",
+            "If a Suspect is a boss, it suffers 22.1% more HP loss for 13s."
+          ]
+        },
+        "effects": [
+          {
+            "tier": "supreme+",
+            "targeting_label": "Multiple targets",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "single",
+            "target_count": 3,
+            "conditions": [
+              {
+                "type": "battle_phase",
+                "phase": "start_of_battle"
+              }
+            ],
+            "type": "crowd_control",
+            "cc-type": "silence",
+            "duration": 7.0
+          },
+          {
+            "tier": "supreme+",
+            "targeting_label": "Multiple targets",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "single",
+            "target_count": 3,
+            "conditions": [
+              {
+                "type": "battle_phase",
+                "phase": "start_of_battle"
+              }
+            ],
+            "type": "crowd_control",
+            "cc-type": "disarm",
+            "duration": 7.0
+          },
+          {
+            "tier": "supreme+",
+            "targeting_label": "Single target",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "single",
+            "target_count": 1,
+            "conditions": [
+              {
+                "type": "unit_type",
+                "unit_type": "boss"
+              }
+            ],
+            "type": "debuff",
+            "name": "HP loss modifier",
+            "label": "debuff_hp_loss_modifier",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 22.1
+              }
+            ]
+          }
+        ],
+        "skill_card_tags": [
+          {
+            "label": "HP loss modifier",
+            "polarity": "debuff"
+          },
+          {
+            "label": "Disarm — Multiple targets"
+          },
+          {
+            "label": "Silence — Multiple targets"
+          }
+        ]
+      }
+    },
+    "synergy_profile": {
+      "provides": [
+        {
+          "label": "Summoning",
+          "tier": "base",
+          "targeting": "Single target",
+          "description": "Before battle, a projection of Sherlock Holmes fights nearby enemies in a simulation that does not count toward battle time."
+        },
+        {
+          "label": "Start-of-battle cast",
+          "tier": "base",
+          "targeting": "All units",
+          "description": "A pre-battle simulation marks the enemies that attacked the projection as Suspects and names the top damage dealer the Culprit."
+        },
+        {
+          "label": "Stacked resource",
+          "tier": "base",
+          "targeting": "Multiple targets",
+          "description": "Clues build on each Suspect every second, faster on the Culprit and on controlled Suspects, until they are exposed."
+        },
+        {
+          "label": "Debuff application",
+          "tier": "base",
+          "targeting": "All units",
+          "description": "The active damage-dealt and damage-taken debuffs are twice as strong against Suspects."
+        },
+        {
+          "label": "Invincibility",
+          "tier": "mythic+",
+          "targeting": "Self",
+          "description": "Sherlock Holmes stays behind the scenes and invincible until the projection is defeated."
+        }
+      ],
+      "requires": []
+    },
+    "damage_entries": [
+      [
+        "physical",
+        "Area"
+      ]
+    ],
+    "benefit_stats": [
+      "haste",
+      "energy"
+    ],
+    "scalar_stat_shares": {
+      "atk": 1.0
+    },
+    "id": "sherlock-holmes",
+    "display_name": "Sherlock Holmes",
+    "positional_tile_buff_labels": [],
+    "proximity_aura_buff_labels": [],
+    "proximity_aura_radius": null,
+    "primary_damage_type": "Physical",
+    "signature_calculated": "ultimate",
+    "skill_chunks": [
+      [
+        "base",
+        "Sherlock Holmes gathers 3 clues on each Suspect every second during battle.",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "Once he has gathered 100 clues on a Suspect, he exposes them, reducing their Energy recovery efficiency by 60% and their basic stats by 24% + 3% (SP-based).",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "He gathers 2 extra clues each second on the Culprit and on Suspects affected by control effects.",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "If the Culprit is also under a control effect, the extra clue gains stack.",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "Before battle, Sherlock Holmes summons a projection at his mirrored position that inherits 150% of his stats.",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "He then simulates combat between the projection and enemies within 1 tile of it for up to 8s.",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "This simulation does not count toward the battle duration.",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "When it ends, the projection disappears, and enemies who attacked it are marked as Suspects.",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "The Suspect who dealt the most damage to the projection is designated as the Culprit.",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "In boss fights, if there is only one enemy in range, Sherlock Holmes skips the simulation and designates that enemy as the Culprit.",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "Sherlock Holmes exposes all enemies' weaknesses for 10s, reducing their damage dealt by 15% + 1.5% (SP-based) and increasing their damage taken by 12% + 1% (SP-based).",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "These effects are 100% stronger against Suspects.",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "Increases the basic stat reduction inflicted on fully exposed Suspects to 26% + 3% (SP-based).",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "Increases the basic stat reduction inflicted on fully exposed Suspects to 28% + 3% (SP-based).",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "Increases the basic stat reduction inflicted on fully exposed Suspects to 30% + 3% (SP-based).",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "Increases the basic stat reduction inflicted on fully exposed Suspects to 32% + 3% (SP-based).",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "The simulation area becomes the Crime Scene.",
+        "Skill1"
+      ],
+      [
+        "base",
+        "Sherlock Holmes gathers 3 extra clues each second on Suspects within this area.",
+        "Skill1"
+      ],
+      [
+        "base",
+        "Sherlock Holmes throws his pipe at a chosen location, dealing 240% (ATK-based) + 30% (SP-based) damage to enemies within 1 tile.",
+        "Skill1"
+      ],
+      [
+        "base",
+        "For the next 8s, their ATK is reduced by 30% + 3% (SP-based).",
+        "Skill1"
+      ],
+      [
+        "base",
+        "Suspects hit are also blinded for 8s.",
+        "Skill1"
+      ],
+      [
+        "base",
+        "This skill prioritizes the area with the most Suspects.",
+        "Skill1"
+      ],
+      [
+        "base",
+        "Increases the damage dealt to 260% (ATK-based) + 30% (SP-based).",
+        "Skill1"
+      ],
+      [
+        "base",
+        "Increases the damage dealt to 280% (ATK-based) + 30% (SP-based).",
+        "Skill1"
+      ],
+      [
+        "base",
+        "Increases the damage dealt to 300% (ATK-based) + 30% (SP-based).",
+        "Skill1"
+      ],
+      [
+        "base",
+        "Sherlock Holmes deploys mechanical devices to set up defensive countermeasures, granting the frontmost ally and the weakest ally shields equal to 380% (ATK-based) + 40% (SP-based).",
+        "Skill2"
+      ],
+      [
+        "base",
+        "Each shield lasts 10s.",
+        "Skill2"
+      ],
+      [
+        "base",
+        "While shielded, these allies take 30% + 3% (SP-based) less damage from Suspects.",
+        "Skill2"
+      ],
+      [
+        "base",
+        "Increases the shield value to 400% (ATK-based) + 40% (SP-based).",
+        "Skill2"
+      ],
+      [
+        "base",
+        "Increases the shield value to 420% (ATK-based) + 40% (SP-based).",
+        "Skill2"
+      ],
+      [
+        "base",
+        "Increases the shield value to 440% (ATK-based) + 40% (SP-based).",
+        "Skill2"
+      ],
+      [
+        "Legendary+",
+        "Sherlock Holmes gains 9 Haste and an extra 6 Haste when a Suspect is exposed or defeated.",
+        "Unlocks at Legendary+"
+      ],
+      [
+        "Legendary+",
+        "Sherlock Holmes gains 12 Haste and an extra 8 Haste when a Suspect is exposed or defeated.",
+        "Unlocks at Legendary+"
+      ],
+      [
+        "Legendary+",
+        "Sherlock Holmes gains 15 Haste and an extra 10 Haste when a Suspect is exposed or defeated.",
+        "Unlocks at Legendary+"
+      ],
+      [
+        "Mythic+",
+        "After the simulation, Sherlock Holmes sends a projection into battle in his place.",
+        "Ex. Skill"
+      ],
+      [
+        "Mythic+",
+        "It inherits 100% of his stats and gains 200 extra initial Energy.",
+        "Ex. Skill"
+      ],
+      [
+        "Mythic+",
+        "Holmes stays behind the scenes, remaining invincible until the projection is defeated.",
+        "Ex. Skill"
+      ],
+      [
+        "Mythic+",
+        "While behind the scenes, he gathers clues 150% more efficiently.",
+        "Ex. Skill"
+      ],
+      [
+        "EX+5",
+        "Increases the projection's initial Energy to 300.",
+        "Ex. Skill"
+      ],
+      [
+        "EX+10",
+        "Exposed Suspects face harsher treatment: they receive 99% less healing and shielding from others and suffer 10% more HP loss.",
+        "Ex. Skill"
+      ],
+      [
+        "EX+15",
+        "Increases the projection's initial Energy to 400.",
+        "Ex. Skill"
+      ],
+      [
+        "Supreme+",
+        "After the simulation, Suspects who cast their Ultimate during it are silenced for 7s.",
+        "Unlocks at Supreme+"
+      ],
+      [
+        "Supreme+",
+        "Those who didn't are disarmed for 7s.",
+        "Unlocks at Supreme+"
+      ],
+      [
+        "Supreme+",
+        "If a Suspect is a boss, it suffers 22.1% more HP loss for 13s.",
+        "Unlocks at Supreme+"
+      ]
+    ]
+  },
+  "provenance": {
+    "inputs_hash": "90de9cf3ddb5a231a5c0cb2db66f28e016c3d3a4c3af8058bd6254c48b8a47d9",
+    "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
+  }
+}

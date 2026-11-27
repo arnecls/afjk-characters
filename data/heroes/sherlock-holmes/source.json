@@ -1,0 +1,276 @@
+{
+  "schema_version": 1,
+  "id": "sherlock-holmes",
+  "display_name": "Sherlock Holmes",
+  "source": {
+    "title": "Sherlock Holmes - Master of Deduction",
+    "name": "Sherlock Holmes",
+    "tags": "Dimensional · Support · Physical",
+    "faction": "Dimensional",
+    "class": "Support",
+    "damage_type": "Physical",
+    "description": "A brilliant detective who deduces his enemies' next moves and counters them before they can act.",
+    "skills": [
+      {
+        "section": "Ultimate",
+        "name": "Case Closed",
+        "unlock": "Unlocks at Level 1",
+        "meta": {
+          "Skill Range": "Global",
+          "Initial Energy": "400"
+        },
+        "description": {
+          "raw": "Before battle, Sherlock Holmes summons a projection at his mirrored position that inherits 150% of his stats. He then simulates combat between the projection and enemies within 1 tile of it for up to 8s. This simulation does not count toward the battle duration. When it ends, the projection disappears, and enemies who attacked it are marked as Suspects. The Suspect who dealt the most damage to the projection is designated as the Culprit. In boss fights, if there is only one enemy in range, Sherlock Holmes skips the simulation and designates that enemy as the Culprit. Passive. Sherlock Holmes gathers 3 clues on each Suspect every second during battle. Once he has gathered 100 clues on a Suspect, he exposes them, reducing their Energy recovery efficiency by 60% and their basic stats by 24% + 3% (SP-based). He gathers 2 extra clues each second on the Culprit and on Suspects affected by control effects. If the Culprit is also under a control effect, the extra clue gains stack. Active. Sherlock Holmes exposes all enemies' weaknesses for 10s, reducing their damage dealt by 15% + 1.5% (SP-based) and increasing their damage taken by 12% + 1% (SP-based). These effects are 100% stronger against Suspects.",
+          "passive": [
+            "Sherlock Holmes gathers 3 clues on each Suspect every second during battle.",
+            "Once he has gathered 100 clues on a Suspect, he exposes them, reducing their Energy recovery efficiency by 60% and their basic stats by 24% + 3% (SP-based).",
+            "He gathers 2 extra clues each second on the Culprit and on Suspects affected by control effects.",
+            "If the Culprit is also under a control effect, the extra clue gains stack."
+          ],
+          "active": [
+            "Before battle, Sherlock Holmes summons a projection at his mirrored position that inherits 150% of his stats.",
+            "He then simulates combat between the projection and enemies within 1 tile of it for up to 8s.",
+            "This simulation does not count toward the battle duration.",
+            "When it ends, the projection disappears, and enemies who attacked it are marked as Suspects.",
+            "The Suspect who dealt the most damage to the projection is designated as the Culprit.",
+            "In boss fights, if there is only one enemy in range, Sherlock Holmes skips the simulation and designates that enemy as the Culprit.",
+            "Sherlock Holmes exposes all enemies' weaknesses for 10s, reducing their damage dealt by 15% + 1.5% (SP-based) and increasing their damage taken by 12% + 1% (SP-based).",
+            "These effects are 100% stronger against Suspects."
+          ],
+          "upgrades": [
+            {
+              "level": "2",
+              "unlock": "Unlocks at Level 51",
+              "text": [
+                "Increases the basic stat reduction inflicted on fully exposed Suspects to 26% + 3% (SP-based)."
+              ]
+            },
+            {
+              "level": "3",
+              "unlock": "Unlocks at Level 111",
+              "text": [
+                "Increases the basic stat reduction inflicted on fully exposed Suspects to 28% + 3% (SP-based)."
+              ]
+            },
+            {
+              "level": "4",
+              "unlock": "Unlocks at Level 171",
+              "text": [
+                "Increases the basic stat reduction inflicted on fully exposed Suspects to 30% + 3% (SP-based)."
+              ]
+            },
+            {
+              "level": "5",
+              "unlock": "Unlocks at Level 231",
+              "text": [
+                "Increases the basic stat reduction inflicted on fully exposed Suspects to 32% + 3% (SP-based)."
+              ]
+            }
+          ]
+        },
+        "description_lite": "Sherlock Holmes runs a simulation when a battle starts, then gathers clues to expose Suspects. When actively used, this skill weakens enemies by exposing their vulnerabilities."
+      },
+      {
+        "section": "Skill1",
+        "name": "Process of Elimination",
+        "unlock": "Unlocks at Level 11",
+        "meta": {
+          "Cooldown": "8s",
+          "Skill Range": "8 tiles"
+        },
+        "description": {
+          "raw": "Passive. The simulation area becomes the Crime Scene. Sherlock Holmes gathers 3 extra clues each second on Suspects within this area. Active. Sherlock Holmes throws his pipe at a chosen location, dealing 240% (ATK-based) + 30% (SP-based) damage to enemies within 1 tile. For the next 8s, their ATK is reduced by 30% + 3% (SP-based). Suspects hit are also blinded for 8s. This skill prioritizes the area with the most Suspects.",
+          "passive": [
+            "The simulation area becomes the Crime Scene.",
+            "Sherlock Holmes gathers 3 extra clues each second on Suspects within this area."
+          ],
+          "active": [
+            "Sherlock Holmes throws his pipe at a chosen location, dealing 240% (ATK-based) + 30% (SP-based) damage to enemies within 1 tile.",
+            "For the next 8s, their ATK is reduced by 30% + 3% (SP-based).",
+            "Suspects hit are also blinded for 8s.",
+            "This skill prioritizes the area with the most Suspects."
+          ],
+          "upgrades": [
+            {
+              "level": "2",
+              "unlock": "Unlocks at Level 71",
+              "text": [
+                "Increases the damage dealt to 260% (ATK-based) + 30% (SP-based)."
+              ]
+            },
+            {
+              "level": "3",
+              "unlock": "Unlocks at Level 131",
+              "text": [
+                "Increases the damage dealt to 280% (ATK-based) + 30% (SP-based)."
+              ]
+            },
+            {
+              "level": "4",
+              "unlock": "Unlocks at Level 191",
+              "text": [
+                "Increases the damage dealt to 300% (ATK-based) + 30% (SP-based)."
+              ]
+            }
+          ]
+        },
+        "description_lite": "Sherlock Holmes throws his pipe to deal AoE damage, blinding the Suspects in range."
+      },
+      {
+        "section": "Skill2",
+        "name": "Contingency Plan",
+        "unlock": "Unlocks at Level 31",
+        "meta": {
+          "Cooldown": "10s",
+          "Skill Range": "Global"
+        },
+        "description": {
+          "raw": "Sherlock Holmes deploys mechanical devices to set up defensive countermeasures, granting the frontmost ally and the weakest ally shields equal to 380% (ATK-based) + 40% (SP-based). Each shield lasts 10s. While shielded, these allies take 30% + 3% (SP-based) less damage from Suspects.",
+          "active": [
+            "Sherlock Holmes deploys mechanical devices to set up defensive countermeasures, granting the frontmost ally and the weakest ally shields equal to 380% (ATK-based) + 40% (SP-based).",
+            "Each shield lasts 10s.",
+            "While shielded, these allies take 30% + 3% (SP-based) less damage from Suspects."
+          ],
+          "upgrades": [
+            {
+              "level": "2",
+              "unlock": "Unlocks at Level 91",
+              "text": [
+                "Increases the shield value to 400% (ATK-based) + 40% (SP-based)."
+              ]
+            },
+            {
+              "level": "3",
+              "unlock": "Unlocks at Level 151",
+              "text": [
+                "Increases the shield value to 420% (ATK-based) + 40% (SP-based)."
+              ]
+            },
+            {
+              "level": "4",
+              "unlock": "Unlocks at Level 211",
+              "text": [
+                "Increases the shield value to 440% (ATK-based) + 40% (SP-based)."
+              ]
+            }
+          ]
+        },
+        "description_lite": "Sherlock Holmes grants a shield to both the frontmost ally and the weakest ally."
+      },
+      {
+        "section": "Unlocks at Legendary+",
+        "name": "Hero Focus",
+        "unlock": "Unlocks at Legendary+",
+        "meta": {
+          "Skill Range": "1 tile"
+        },
+        "description": {
+          "raw": "Sherlock Holmes gains 9 Haste and an extra 6 Haste when a Suspect is exposed or defeated.",
+          "active": [
+            "Sherlock Holmes gains 9 Haste and an extra 6 Haste when a Suspect is exposed or defeated."
+          ],
+          "upgrades": [
+            {
+              "level": "2",
+              "unlock": null,
+              "text": [
+                "Sherlock Holmes gains 12 Haste and an extra 8 Haste when a Suspect is exposed or defeated."
+              ]
+            },
+            {
+              "level": "3",
+              "unlock": null,
+              "text": [
+                "Sherlock Holmes gains 15 Haste and an extra 10 Haste when a Suspect is exposed or defeated."
+              ]
+            }
+          ]
+        },
+        "description_lite": "Sherlock Holmes increases his Haste, with a further increase when a Suspect is exposed or defeated."
+      },
+      {
+        "section": "Ex. Skill",
+        "name": "Reichenbach Ruse",
+        "unlock": "Unlocks at Mythic+",
+        "meta": {
+          "Skill Range": "Global"
+        },
+        "description": {
+          "raw": "After the simulation, Sherlock Holmes sends a projection into battle in his place. It inherits 100% of his stats and gains 200 extra initial Energy. Holmes stays behind the scenes, remaining invincible until the projection is defeated. While behind the scenes, he gathers clues 150% more efficiently.",
+          "active": [
+            "After the simulation, Sherlock Holmes sends a projection into battle in his place.",
+            "It inherits 100% of his stats and gains 200 extra initial Energy.",
+            "Holmes stays behind the scenes, remaining invincible until the projection is defeated.",
+            "While behind the scenes, he gathers clues 150% more efficiently."
+          ],
+          "upgrades": [
+            {
+              "level": "2",
+              "unlock": "Unlocks at EX. +5",
+              "text": [
+                "Increases the projection's initial Energy to 300."
+              ]
+            },
+            {
+              "level": "3",
+              "unlock": "Unlocks at EX. +10",
+              "text": [
+                "Exposed Suspects face harsher treatment: they receive 99% less healing and shielding from others and suffer 10% more HP loss."
+              ]
+            },
+            {
+              "level": "4",
+              "unlock": "Unlocks at EX. +15",
+              "text": [
+                "Increases the projection's initial Energy to 400."
+              ]
+            }
+          ]
+        },
+        "description_lite": "Sherlock Holmes sends a projection into battle in his place and gathers clues faster from behind the scenes."
+      },
+      {
+        "section": "Unlocks at Supreme+",
+        "name": "Enhance Force",
+        "unlock": "Unlocks at Supreme+",
+        "meta": {},
+        "description": {
+          "raw": "After the simulation, Suspects who cast their Ultimate during it are silenced for 7s. Those who didn't are disarmed for 7s. If a Suspect is a boss, it suffers 22.1% more HP loss for 13s.",
+          "active": [
+            "After the simulation, Suspects who cast their Ultimate during it are silenced for 7s.",
+            "Those who didn't are disarmed for 7s.",
+            "If a Suspect is a boss, it suffers 22.1% more HP loss for 13s."
+          ]
+        },
+        "description_lite": "After the simulation, Sherlock Holmes applies different control effects to Suspects based on their actions during it."
+      }
+    ],
+    "range": 8,
+    "release_date": "2026-11-26",
+    "role_category": "support"
+  },
+  "external": {
+    "walk_speed": "normal",
+    "stat_ranks": {
+      "categories": {
+        "basic": "high",
+        "offensive": "high",
+        "defensive": "high",
+        "other": "high"
+      },
+      "stats": {
+        "HP": "high",
+        "ATK": "average",
+        "Phys DEF": "high",
+        "Magic DEF": "high",
+        "Haste": "high",
+        "ATK SPD": "high"
+      },
+      "roster_percentiles": {
+        "HP": 0.8284,
+        "Phys DEF": 0.6642,
+        "Magic DEF": 0.6866
+      }
+    }
+  }
+}

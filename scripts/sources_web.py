@@ -101,7 +101,7 @@ FANDOM_HEADER = (
 
 # Playable heroes from Category:Playable_Heroes (alphabetical).
 HERO_NAMES = [
-    "Aliceth", "Alna", "Alsa", "Antandra", "Arden", "Aster", "Atalanta",
+    "Aliceth", "Alna", "Alsa", "Aneva", "Antandra", "Arden", "Aster", "Atalanta",
     "Athalia",
     "Aurora", "Baden", "Baelran", "Berial", "Bonnie", "Brutus", "Bryon", "Callan",
     "Carolina", "Cassadee", "Cecia", "Chippy", "Contess", "Cryonaia", "Cyran",
@@ -117,7 +117,7 @@ HERO_NAMES = [
     "Perseus", "Peggy", "Phraesto", "Pippa", "Ravion", "Reinier", "Rhys", "Rowan",
     "Rolan", "Saida", "Salazer", "Satrana", "Scarlita", "Senea", "Seth", "Shadewing",
     "Shakir",
-    "Shemira", "Silven", "Silvina", "Sinbad", "Smokey & Meerky", "Solise",
+    "Shemira", "Sherlock Holmes", "Silven", "Silvina", "Sinbad", "Smokey & Meerky", "Solise",
     "Sonja", "Soren", "Sylphira", "Taichi & Agumon", "Talene", "Tasi", "Temesia", "Thador", "Thane",
     "Thoran", "Tilaya", "Ulmus", "Vala", "Valen", "Valka", "Velara",
     "Viperian", "Voracia", "Walker", "Yamato & Gabumon", "Zandrok", "Zanie", "Zorya",

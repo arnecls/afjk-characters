@@ -135,7 +135,7 @@ Aliceth provides Attack range to single targets `high` and Fatal blow immunity (
 
 - Physical — Area, Single target
 - DoT — Single target — conditional (on blind)
-- HP loss — Single target — `average` — conditional (on blind)
+- HP loss — Single target — `low` — conditional (on blind)
 - Lost HP-based damage — Single target — `average`
 
 #### Buffs provided by Aliceth
@@ -245,7 +245,7 @@ Common buffers are **Rowan**, **Rolan**, **Solise**, or **Twins**.
 
 Alna provides Max HP to single targets `high`.
 
-**18** units include this provider among their top 6 synergy partners. Why the match is common:
+**19** units include this provider among their top 6 synergy partners. Why the match is common:
 
 - ally buffs or enablers that match many receivers' benefit stats or Requires labels
 
@@ -342,7 +342,7 @@ How much crowd control your own team applies decides this matchup: every chained
 
 #### Skill overview
 
-- **Signature skill (ult)**: speed `slow`, buffs `average`, debuffs `average`, damage `high`
+- **Signature skill (ult)**: speed `slow`, buffs `average`, debuffs `average`, damage `average`
 - **Non-ultimate**: speed `fast`, buffs `average`, damage `high`
 
 ##### Ultimate
@@ -461,6 +461,158 @@ Alsa also requires units **applying crowd control** to enemies
 - Immune — Self — Conditional
 - Knock back — Single target — `low`
 - Stun — Single target — `average`
+
+## Aneva
+
+### Aneva's behavior
+
+- **Signature skill**: Execution Rush (ultimate)
+- **Movement**: moving (avg attack range 1.0 tiles); walk speed veryfast
+- **Behavior tags**: `aoe-damage` `battle-start-burst` `dot-specialist` `enemy-debuffer` `high-damage-ult` `high-initial-energy` `hp-loss` `invincibility` `mass-cc` `self-repositioner` `summoner` `taunt`
+- **Damage types**: Physical `high`, DoT `high`, HP loss `high`, True damage `high`
+
+#### Play overview
+
+[[Aneva]] fights by **chaining guillotines onto enemies**: each knock down or large max HP cut spawns one that taunts its target and ticks physical damage, and after a few uninterrupted seconds it **permanently slows and weakens** the victim. Her **fast ultimate** charges through the most crowded line, knocking enemies down and cutting max HP while she is invincible. Rending Hook pulls her onto a priority target behind a chainsaw shield that grows with surrounding enemies, and Shredstorm shreds Phys DEF with HP-loss ticks. Her damage reduction grows with every guillotine out. She shines against **clustered, low-burst teams** and struggles when enemies **break guillotines with normal attacks** or ignore knock downs.
+
+#### Counter proposal
+
+[[Aneva]] snowballs only while her guillotines survive a few seconds, so the fight turns on how quickly your normal attacks clear them. She cannot be hit during her opening charge, so do not plan an interrupt or burst into it. Both her DEFs are high, so pressure her with true damage like [[Himmel]] once the charge ends. [[filter:steadfast]] like [[Igor]] or [[Gunnar]] ignores the knock downs that spawn guillotines. She relocates constantly, so keep lasting coverage from [[Frieren]] or [[Shemira]] on her instead of single-target pins.
+
+#### Stats overview
+
+- **Categories**: Basic Stats `high`, Offensive Stats `average`, Defensive Stats `average`, Other Stats `high`
+- **Stats**: HP `high`, ATK `high`, Phys DEF `high`, Magic DEF `high`, Haste `high`, ATK SPD `high`
+
+
+#### Skill overview
+
+- **Signature skill (ult)**: speed `fast`, debuffs `average`, damage `high`
+- **Non-ultimate**: speed `fast`, buffs `average`, debuffs `average`, damage `high`
+
+##### Ultimate
+
+invincible line charge with damage, knock down, and max HP reduction; passive summons taunt, tick damage, then slow
+
+##### Skill 1
+
+chain pull with a growing shield and nearby damage ticks, then knock down, trample, and AoE stomp
+
+##### Skill 2
+
+AoE multi-hit slashes with Phys DEF reduction and HP-loss ticks
+
+##### Legendary+
+
+permanent damage reduction that grows with each summon
+
+##### Mythic+
+
+upgraded summons add true damage, Vitality cut, and buff disable; later steals stats and adds periodic summons
+
+##### Supreme+
+
+battle-start summon on the closest enemy hero; enhanced shield adds damage reduction and unaffected
+
+### Units improving Aneva
+
+Look for units providing: `ATK SPD / Haste` `Max HP` `Shield`  
+Common buffers are **Ravion**, **Rolan**, **Parisa**, or **Solise**.
+
+- **Peggy**
+  - Enables Buff zone (frontline) via Damage dealt (multiple targets, average)
+  - ATK (all summons, high)
+  - DEF via DEF (all summons, high)
+  - Damage dealt via Damage dealt (all summons, average)
+- **Aurora**
+  - Haste (all summons, high)
+  - Damage dealt via Damage dealt (all summons, low)
+  - Damage taken via Damage taken (all summons, low)
+- **Estrilda**
+  - ATK (area, high)
+  - Enables Buff zone (enemy backline) via Damage taken (area, average)
+- **Mikola**
+  - ATK SPD via Haste (multiple targets, low) `signature fuel`
+  - ATK (all units, high)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+- **Alna**
+  - Max HP (single target, high)
+  - Protection via DMG+CC immunity (single target, recurring)
+- **Kordan**
+  - ATK (area, average)
+  - Enables Buff zone (frontline) via DEF Penetration (area, high), Damage dealt (area, average), Lifedrain (area, average)
+
+### Units benefitting most from Aneva
+
+**9** units include this provider among their top 6 synergy partners. Why the match is common:
+
+- ally buffs or enablers that match many receivers' benefit stats or Requires labels
+
+These are the **4** strongest pairings: 
+
+- Indris (4.0 / 5)
+- Florabelle (2.9 / 5)
+- Harak (2.8 / 5)
+- Marilee (2.7 / 5)
+
+### Units that can act as a replacement for Aneva
+
+**Best overall replacement**
+
+- Faramor (52% `Damage`)
+
+**Similar Skills**
+
+- Aster (55% `aoe-damage` `dot-specialist` `enemy-debuffer` `invincibility` `mass-cc`)
+- Marene (51% `aoe-damage` `dot-specialist` `high-damage-ult` `high-initial-energy` `invincibility`)
+- Cecia (50% `dot-specialist` `enemy-debuffer` `high-initial-energy` `mass-cc` `summoner`)
+
+**Damage**
+
+- Faramor (100% `DoT` `True damage` `Physical`)
+- Frieren (88% `DoT` `True damage` `HP loss`)
+- Marene (85% `DoT` `True damage`)
+
+**Crowd Control**
+
+- Antandra (100% `Knock down` `Taunt`)
+- Phraesto (60% `Taunt`)
+- Sylphira (60% `Knock down`)
+
+### Summary for Aneva
+
+#### Aneva Provides
+
+- Invincibility — Self
+- Summoning — Single target
+- Enhanced form (Mythic+) — Single target
+- Stat steal (EX+15) — Self
+- Summoning (EX+15) — Area
+
+#### Damage types dealt by Aneva
+
+- Physical — Area, Single target
+- DoT — Area, Single target
+- HP loss — Area — `high`
+- True damage — Single target — `high`
+
+#### Debuffs provided by Aneva
+
+- ATK SPD — Area — `average`
+- Max HP — Area — `high`
+- Movement speed — Area — `average`
+- Phys DEF — Area — `average`
+- Stat buffs (Mythic+) — Single target — `low`
+- Vitality (Mythic+) — Single target — `average`
+- Max HP (EX+15) — Single target — `average`
+
+#### Crowd Control provided by Aneva
+
+- Unaffected (Supreme+) — Self — Conditional
+- Knock down — Area — `low`
+- Knock down — Single target — `low`
+- Taunt — Area — `low`
+- Taunt (Supreme+) — Single target — `low`
 
 ## Antandra
 
@@ -876,7 +1028,7 @@ Common buffers are **Smokey & Meerky**, **Gunnar**, **Twins**, or **Hugin**.
 #### Debuffs provided by Aster
 
 - Shield — Multiple targets — `average`
-- ATK (Mythic+) — Area — `high`
+- ATK (Mythic+) — Area — `average`
 - Haste (Mythic+) — Area — `low`
 
 #### Crowd Control provided by Aster
@@ -1268,14 +1420,14 @@ Common buffers are **Smokey & Meerky**, **Twins**, **Rolan**, or **Lorsan**.
 
 Aurora provides Haste to all summons `high`, Damage dealt (Mythic+) to all summons `low`, and Damage taken (Mythic+) to all summons `low`.
 
-**16** units include this provider among their top 6 synergy partners. Why the match is common:
+**17** units include this provider among their top 6 synergy partners. Why the match is common:
 
 - ally buffs or enablers that match many receivers' benefit stats or Requires labels
 
 These are the **4** strongest pairings: 
 
+- Aneva (3.4 / 5)
 - Baden (3.4 / 5)
-- Berial (3.4 / 5)
 - Carolina (3.2 / 5)
 - Nerion (3.0 / 5)
 
@@ -1565,8 +1717,8 @@ Common buffers are **Twins**, **Rolan**, **Lorsan**, or **Smokey & Meerky**.
   - ATK (area, average)
   - Enables Buff zone (frontline) via DEF Penetration (area, high), Damage dealt (area, average), Lifedrain (area, average)
 - **Shakir**
-  - Haste (area, average) `signature fuel`
-  - ATK SPD via Haste (area, average) `signature fuel`
+  - Haste (area, high) `signature fuel`
+  - ATK SPD via Haste (area, high) `signature fuel`
   - Enables Buff zone (frontline) via Damage taken (area, high)
 
 ### Units benefitting most from Baelran
@@ -1968,9 +2120,10 @@ Common buffers are **Ravion**, **Contess**, **Daimon**, or **Twins**.
 - **Perseus**
   - ATK (multiple targets, average)
   - Enables Buff zone (frontline) via Magic DEF (multiple targets, low), Phys DEF (multiple targets, low)
+- **Shakir**
+  - ATK SPD via Haste (area, high) `signature fuel`
+  - Enables Buff zone (frontline) via Damage taken (area, high)
 - **Pang**
-  - ATK (multiple targets, average)
-- **Sonja**
   - ATK (multiple targets, average)
 
 ### Units benefitting most from Brutus
@@ -2264,6 +2417,8 @@ Common buffers are **Contess**, **Daimon**, **Twins**, or **Evie**.
 Callan provides Shield (Supreme+ 2) in an area `high`.
 
 - Carolina (2.8 / 5)
+- Alsa (2.7 / 5)
+- Nerion (2.7 / 5)
 
 ### Units that can act as a replacement for Callan
 
@@ -2659,7 +2814,7 @@ reduce normal attacks needed to trigger enhanced attack
 ### Units improving Cecia
 
 Look for units providing: `ATK` `ATK SPD / Haste` `Max HP` `Energy` `DEF Penetration`  
-Common buffers are **Shadewing**, **Gunnar**, **Kordan**, or **Kruger**.
+Common buffers are **Shadewing**, **Kordan**, **Kruger**, or **Laios**.
 
 - **Peggy**
   - ATK (all summons, high)
@@ -2831,8 +2986,8 @@ rare chance for massive single normal attack damage
 **Damage**
 
 - Alna (100% `Physical`)
+- Aneva (100% `Physical`)
 - Antandra (100% `Physical`)
-- Athalia (100% `Physical`)
 
 ### Summary for Chippy
 
@@ -2925,16 +3080,16 @@ Common buffers are **Smokey & Meerky**, **Twins**, **Rolan**, or **Hugin**.
 
 Contess provides ATK to single targets `high`, Direct healing to multiple targets `high`, and Shield to single targets `average`.
 
-**54** units include this provider among their top 6 synergy partners. Why the match is common:
+**52** units include this provider among their top 6 synergy partners. Why the match is common:
 
 - ally buffs or enablers that match many receivers' benefit stats or Requires labels
 
 These are the **4** strongest pairings: 
 
-- Callan (4.3 / 5)
+- Callan (3.9 / 5)
 - Himmel (3.6 / 5)
-- Lumont (3.3 / 5)
-- Indris (3.2 / 5)
+- Daimon (2.7 / 5)
+- Lamentis (2.5 / 5)
 
 ### Units that can act as a replacement for Contess
 
@@ -3354,16 +3509,16 @@ Common buffers are **Rolan**, **Solise**, **Contess**, or **Gunnar**.
 
 Daimon provides ATK to single targets `high`, Lifedrain to single targets `low`, and Shield to multiple targets `low`.
 
-**30** units include this provider among their top 6 synergy partners. Why the match is common:
+**26** units include this provider among their top 6 synergy partners. Why the match is common:
 
 - ally buffs or enablers that match many receivers' benefit stats or Requires labels
 
 These are the **4** strongest pairings: 
 
 - Shadewing (4.3 / 5)
+- Brutus (3.9 / 5)
 - Himmel (3.6 / 5)
 - Callan (3.5 / 5)
-- Lucius (3.1 / 5)
 
 ### Units that can act as a replacement for Daimon
 
@@ -3932,6 +4087,9 @@ Common buffers are **Ravion**, **Rowan**, **Twins**, or **Rolan**.
 - **Kordan**
   - ATK (area, average)
   - Enables Buff zone (frontline) via DEF Penetration (area, high), Damage dealt (area, average), Lifedrain (area, average)
+- **Shakir**
+  - ATK SPD via Haste (area, high) `signature fuel`
+  - Enables Buff zone (frontline) via Damage taken (area, high)
 - **Sonja**
   - DEF (multiple targets, average)
   - ATK (multiple targets, average)
@@ -3942,9 +4100,6 @@ Common buffers are **Ravion**, **Rowan**, **Twins**, or **Rolan**.
 - **Estrilda**
   - ATK (area, high)
   - Enables Buff zone (enemy backline) via Damage taken (area, average)
-- **Shakir**
-  - ATK SPD via Haste (area, average) `signature fuel`
-  - Enables Buff zone (frontline) via Damage taken (area, high)
 
 ### Units benefitting most from Eironn
 
@@ -4079,9 +4234,9 @@ Eryndor also requires units **putting debuffs** on enemies
 - **Laios**
   - Enables Debuff on target via Phys DEF (area)
   - Enemy defense via Magic DEF debuff (area, average)
-- **Alna**
-  - Max HP (single target, high)
-  - Enables Debuff on target via Haste (all units)
+- **Sherlock Holmes**
+  - Enables Debuff on target via ATK (area)
+  - Enemy defense via Damage taken debuff (all units, low)
 
 ### Units benefitting most from Eryndor
 
@@ -4129,7 +4284,7 @@ Eryndor also requires units **putting debuffs** on enemies
 
 - ATK — All units — `average`
 - Max HP — All units — `low`
-- ATK (EX+10) — Single target — `average`
+- ATK (EX+10) — Single target — `low`
 - Stat buffs (EX+10) — Single target — `low`
 - Basic stats (Supreme+) — All units — `low`
 
@@ -4278,7 +4433,7 @@ These are the **4** strongest pairings:
 
 #### Debuffs provided by Estrilda
 
-- ATK — Single target — `high`
+- ATK — Single target — `average`
 - Damage taken (EX+10) — Single target — `high`
 
 #### Crowd Control provided by Estrilda
@@ -4376,7 +4531,7 @@ Common buffers are **Smokey & Meerky**, **Twins**, **Rolan**, or **Contess**.
 
 Evie provides ATK to single targets `average`, Direct healing to multiple targets `average`, and Healing over time to single targets `high`.
 
-**43** units include this provider among their top 6 synergy partners. Why the match is common:
+**40** units include this provider among their top 6 synergy partners. Why the match is common:
 
 - ally buffs or enablers that match many receivers' benefit stats or Requires labels
 
@@ -4826,12 +4981,10 @@ Common buffers are **Shadewing**, **Kordan**, **Kruger**, or **Laios**.
   - Protection via Fatal blow save (multiple targets, once)
 - **Atalanta**
   - Enemy defense via Phys DEF debuff (multiple targets, high)
+- **Aneva**
+  - Enemy defense via Phys DEF debuff (area, average)
 - **Brutus**
   - Enemy defense via Phys DEF debuff (area, average)
-- **Aurora**
-  - Haste (all summons, high)
-  - Damage dealt via Damage dealt (all summons, low)
-  - Damage taken via Damage taken (all summons, low)
 
 ### Units benefitting most from Florabelle
 
@@ -5163,7 +5316,7 @@ Galahad provides Shield to single targets `high`.
 - **Signature skill**: Spring Therapy (Skill 1)
 - **Movement**: high movement (repositioning skills); walk speed normal
 - **Behavior tags**: `ally-healer` `ally-shielder` `aoe-healing` `battle-start-burst` `mass-cc` `self-repositioner`
-- **Damage types**: Physical `high`
+- **Damage types**: Physical `average`
 
 #### Play overview
 
@@ -5221,15 +5374,15 @@ Common buffers are **Rolan**, **Ravion**, **Solise**, or **Twins**.
   - ATK (all units, high)
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
   - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+- **Shakir**
+  - ATK SPD via Haste (area, high) `signature fuel`
+  - Enables Buff zone (frontline) via Damage taken (area, high)
 - **Estrilda**
   - ATK (area, high)
   - Enables Buff zone (enemy backline) via Damage taken (area, average)
 - **Perseus**
   - ATK (multiple targets, average)
   - Enables Buff zone (frontline) via Magic DEF (multiple targets, low), Phys DEF (multiple targets, low)
-- **Shakir**
-  - ATK SPD via Haste (area, average) `signature fuel`
-  - Enables Buff zone (frontline) via Damage taken (area, high)
 - **Pang**
   - ATK (multiple targets, average)
 
@@ -5382,13 +5535,13 @@ Common buffers are **Twins**, **Rolan**, **Lorsan**, or **Solise**.
   - Energy (single target, low) `signature fuel`
   - ATK (single target, high)
   - Energy via Energy recovery (1000 at battle start, single target) `signature fuel`
+- **Shakir**
+  - Haste (area, high) `signature fuel`
+  - ATK SPD via Haste (area, high) `signature fuel`
+  - Enables Buff zone (frontline) via Damage taken (area, high)
 - **Kordan**
   - ATK (area, average)
   - Enables Buff zone (frontline) via DEF Penetration (area, high), Damage dealt (area, average), Lifedrain (area, average)
-- **Sonja**
-  - DEF (multiple targets, average)
-  - DEF (multiple targets, average)
-  - ATK (multiple targets, average)
 
 ### Units benefitting most from Granny Dahnie
 
@@ -5471,7 +5624,7 @@ Target priority decides this matchup: the carry parked on [[Gunnar]]'s **Doomfie
 #### Skill overview
 
 - **Signature skill (ult)**: speed `slow`, buffs `average`, debuffs `average`, damage `average`
-- **Non-ultimate**: speed `fast`, heal `average`, buffs `average`, damage `high`
+- **Non-ultimate**: speed `fast`, heal `average`, buffs `average`, damage `average`
 
 ##### Ultimate
 
@@ -5527,7 +5680,7 @@ Common buffers are **Mikola**, **Twins**, **Parisa**, or **Smokey & Meerky**.
 
 Gunnar provides ATK to single targets `high`, ATK SPD to single targets `average`, Range Increase to single targets `high`, Shield to multiple targets `average`, and Invincible (EX+15) to single targets `high`.
 
-**30** units include this provider among their top 6 synergy partners. Why the match is common:
+**28** units include this provider among their top 6 synergy partners. Why the match is common:
 
 - **Haste** / **ATK SPD** buffs on multiple allies fuel slow signature skills via the signature-fuel weight
 
@@ -5535,8 +5688,8 @@ These are the **4** strongest pairings:
 
 - Frieren (4.5 / 5)
 - Gwyneth (4.0 / 5)
-- Voracia (3.7 / 5)
-- Marcille (3.1 / 5)
+- Voracia (3.6 / 5)
+- Marcille (3.0 / 5)
 
 ### Units that can act as a replacement for Gunnar
 
@@ -5916,6 +6069,8 @@ Common buffers are **Thador**, **Shadewing**, **Kruger**, or **Laios**.
   - Enemy defense via DEF Penetration (area, high)
 - **Atalanta**
   - Enemy defense via Phys DEF debuff (multiple targets, high)
+- **Aneva**
+  - Enemy defense via Phys DEF debuff (area, average)
 - **Brutus**
   - Enemy defense via Phys DEF debuff (area, average)
 - **Lyca**
@@ -5925,9 +6080,6 @@ Common buffers are **Thador**, **Shadewing**, **Kruger**, or **Laios**.
 - **Estrilda**
   - ATK (area, high)
   - Enables Buff zone (enemy backline) via Damage taken (area, average)
-  - Enemy defense via Damage taken debuff (single target, high)
-- **Reinier**
-  - ATK (single target, low)
   - Enemy defense via Damage taken debuff (single target, high)
 
 ### Units benefitting most from Harak
@@ -6067,27 +6219,28 @@ Common buffers are **Rolan**, **Twins**, **Ravion**, or **Rowan**.
   - Max HP (area, average)
   - DEF (area, high)
   - DEF (area, high)
+- **Shakir**
+  - Haste (area, high) `signature fuel`
+  - ATK SPD via Haste (area, high) `signature fuel`
+  - Enables Buff zone (frontline) via Damage taken (area, high)
 - **Lucca**
   - ATK (multiple targets, low)
   - Phys DEF (single target, average)
   - Magic DEF (single target, average)
-- **Niru**
-  - Phys DEF (single target, high)
-  - Magic DEF (single target, high)
 
 ### Units benefitting most from Hepler
 
 Hepler provides Healing over time to multiple targets `high`, Shield to multiple targets `high`, Invincible (Mythic+) to single targets `high`, and Max HP (EX+10) to single targets `average`.
 
-**8** units include this provider among their top 6 synergy partners. Why the match is common:
+**7** units include this provider among their top 6 synergy partners. Why the match is common:
 
 - ally buffs or enablers that match many receivers' benefit stats or Requires labels
 
 These are the **4** strongest pairings: 
 
 - Nerion (3.4 / 5)
-- Alsa (3.3 / 5)
 - Carolina (3.2 / 5)
+- Athalia (2.8 / 5)
 - Frieren (2.5 / 5)
 
 ### Units that can act as a replacement for Hepler
@@ -6234,7 +6387,7 @@ Common buffers are **Smokey & Meerky**, **Hugin**, **Twins**, or **Rolan**.
 
 Hewynn provides Direct healing to single targets `high`, Healing over time to all units `high`, Damage taken (Mythic+) to all units `average`, and Haste (Supreme+) to single targets `average`.
 
-**8** units include this provider among their top 6 synergy partners. Why the match is common:
+**7** units include this provider among their top 6 synergy partners. Why the match is common:
 
 - **Haste** / **ATK SPD** buffs on all allies fuel slow signature skills via the signature-fuel weight
 
@@ -6572,7 +6725,7 @@ Common buffers are **Twins**, **Rolan**, **Contess**, or **Daimon**.
 
 #### Debuffs provided by Hodgkin
 
-- Energy — Arc — `low`
+- Energy — Arc — `average`
 - Energy (Mythic+) — Single target — `high`
 - Phys DEF (Supreme+) — Single target — `low`
 - Vitality (Supreme+ 2) — Area — `high`
@@ -6660,7 +6813,7 @@ Common buffers are **Smokey & Meerky**, **Twins**, **Rowan**, or **Rolan**.
 
 Hugin provides ATK to single targets `low`, Energy to single targets `low` — conditional (frequent), Haste to single targets `high`, Shield to multiple targets `high`, and Damage taken (Supreme+) to single targets `average`.
 
-**28** units include this provider among their top 6 synergy partners. Why the match is common:
+**29** units include this provider among their top 6 synergy partners. Why the match is common:
 
 - **Haste** / **ATK SPD** buffs on multiple allies fuel slow signature skills via the signature-fuel weight
 - **Energy recovery** helps slow-ultimate units reach their first Ultimate sooner
@@ -6756,14 +6909,14 @@ battle-start ultimate summons an extra marker
 
 ### Units improving Igor
 
+- **Pandora**
+  - ATK (single target, high)
+  - Energy via Energy recovery (1000 at battle start, single target) `signature fuel`
 - **Ravion**
   - ATK (multiple targets, high)
   - ATK SPD via Haste (multiple targets, average) `signature fuel`
   - Energy via Energy recovery (150 early objective, multiple targets) `signature fuel`
   - Protection via Fatal blow save (multiple targets, once)
-- **Pandora**
-  - ATK (single target, high)
-  - Energy via Energy recovery (1000 at battle start, single target) `signature fuel`
 - **Rowan**
   - ATK (single target, high)
   - Energy via Energy recovery (energy potion, start of battle) `signature fuel`
@@ -6887,6 +7040,8 @@ Indris also requires units **putting multiple debuffs** on enemies
   - Energy (single target, low) `signature fuel`
   - Energy via Energy recovery (1000 at battle start, single target) `signature fuel`
   - Enables Multiple debuffs on target via 4 debuff types
+- **Sherlock Holmes**
+  - Enables Multiple debuffs on target via 8 debuff types
 - **Dunlingr**
   - ATK (single target, low)
   - ATK SPD (all units, average) `signature fuel`
@@ -6894,14 +7049,12 @@ Indris also requires units **putting multiple debuffs** on enemies
 - **Evie**
   - ATK (single target, high)
   - Enables Multiple debuffs on target via 4 debuff types
+- **Aneva**
+  - Enables Multiple debuffs on target via 6 debuff types
 - **Thador**
   - Energy (single target, high) `signature fuel`
   - Energy via Energy recovery (350 at battle start, lieutenant) `signature fuel`
   - Enables Multiple debuffs on target via 3 debuff types
-- **Baden**
-  - Enables Multiple debuffs on target via 5 debuff types
-- **Cecia**
-  - Enables Multiple debuffs on target via 4 debuff types
 
 ### Units benefitting most from Indris
 
@@ -7804,16 +7957,15 @@ Common buffers are **Twins**, **Rolan**, **Parisa**, or **Contess**.
   - ATK (multiple targets, average)
   - DEF (multiple targets, average)
   - DEF (multiple targets, average)
-- **Lucca**
-  - ATK (multiple targets, low)
-  - Phys DEF (single target, average)
-  - Magic DEF (single target, average)
+- **Shakir**
+  - ATK SPD via Haste (area, high) `signature fuel`
+  - Enables Buff zone (frontline) via Damage taken (area, high)
 
 ### Units benefitting most from Kordan
 
 Kordan provides ATK in an area `high`, Damage dealt in an area `average`, Lifedrain in an area `average`, and DEF Penetration (Supreme+) in an area `high`.
 
-**68** units include this provider among their top 6 synergy partners. Why the match is common:
+**70** units include this provider among their top 6 synergy partners. Why the match is common:
 
 - ally buffs or enablers that match many receivers' benefit stats or Requires labels
 
@@ -7892,7 +8044,7 @@ These are the **4** strongest pairings:
 #### Skill overview
 
 - **Signature skill (ult)**: speed `average`, damage `low`
-- **Non-ultimate**: speed `fast`, buffs `average`, damage `average`
+- **Non-ultimate**: speed `fast`, buffs `average`, damage `low`
 
 ##### Ultimate
 
@@ -7943,10 +8095,9 @@ Common buffers are **Rolan**, **Solise**, **Twins**, or **Parisa**.
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
   - ATK (all units, high)
   - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
-- **Lyca**
-  - ATK SPD (all units, average) `signature fuel`
-  - Energy (all units, average) `signature fuel`
-  - Energy via Energy recovery (120 at battle start, all units) `signature fuel`
+- **Shakir**
+  - ATK SPD via Haste (area, high) `signature fuel`
+  - Enables Buff zone (frontline) via Damage taken (area, high)
 
 ### Units benefitting most from Korin
 
@@ -8063,15 +8214,15 @@ Common buffers are **Twins**, **Rolan**, **Contess**, or **Daimon**.
   - Phys DEF (multiple targets, average)
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
   - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
-- **Alna**
-  - Protection via DMG+CC immunity (single target, recurring)
 - **Kordan**
   - ATK (area, average)
   - Enables Buff zone (frontline) via DEF Penetration (area, high), Damage dealt (area, average), Lifedrain (area, average)
+- **Alna**
+  - Protection via DMG+CC immunity (single target, recurring)
 
 ### Units benefitting most from Kruger
 
-**27** units include this provider among their top 6 synergy partners. Why the match is common:
+**28** units include this provider among their top 6 synergy partners. Why the match is common:
 
 - ally buffs or enablers that match many receivers' benefit stats or Requires labels
 
@@ -8537,7 +8688,7 @@ Common buffers are **Ravion**, **Smokey & Meerky**, **Rowan**, or **Pandora**.
 
 #### Debuffs provided by Lamentis
 
-- Max HP — Multiple targets — `average`
+- Max HP — Multiple targets — `low`
 
 #### Crowd Control provided by Lamentis
 
@@ -8894,7 +9045,7 @@ Common buffers are **Gunnar**, **Smokey & Meerky**, **Hugin**, or **Twins**.
 
 Lorsan provides Dodge chance to single targets `high`, Haste to single targets `average`, Healing over time to single targets `high`, and Direct healing (Mythic+) to all units `high`.
 
-**31** units include this provider among their top 6 synergy partners. Why the match is common:
+**32** units include this provider among their top 6 synergy partners. Why the match is common:
 
 - **Haste** / **ATK SPD** buffs on all allies fuel slow signature skills via the signature-fuel weight
 
@@ -8952,7 +9103,7 @@ These are the **4** strongest pairings:
 #### Debuffs provided by Lorsan
 
 - Haste — Area — `low`
-- Max HP (Supreme+ 2) — Single target — `average`
+- Max HP (Supreme+ 2) — Single target — `low`
 
 #### Crowd Control provided by Lorsan
 
@@ -9027,7 +9178,7 @@ Common buffers are **Rolan**, **Solise**, **Twins**, or **Contess**.
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
   - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
 - **Shakir**
-  - ATK SPD via Haste (area, average) `signature fuel`
+  - ATK SPD via Haste (area, high) `signature fuel`
   - Enables Buff zone (frontline) via Damage taken (area, high)
 - **Estrilda**
   - ATK (area, high)
@@ -9154,7 +9305,7 @@ heal one extra ally per cast
 ### Units improving Lucius
 
 Look for units providing: `Shield`  
-Common buffers are **Contess**, **Twins**, **Rolan**, or **Daimon**.
+Common buffers are **Twins**, **Contess**, **Rolan**, or **Daimon**.
 
 - **Ravion**
   - ATK (multiple targets, high)
@@ -9587,6 +9738,10 @@ Common buffers are **Twins**, **Rolan**, **Lorsan**, or **Contess**.
   - Energy (multiple targets, average) `signature fuel`
   - ATK SPD via Haste (multiple targets, average) `signature fuel`
   - Energy via Energy recovery (150 early objective, multiple targets) `signature fuel`
+- **Shakir**
+  - Haste (area, high) `signature fuel`
+  - ATK SPD via Haste (area, high) `signature fuel`
+  - Enables Buff zone (frontline) via Damage taken (area, high)
 - **Pandora**
   - ATK (single target, high)
   - Energy (single target, low) `signature fuel`
@@ -9600,10 +9755,6 @@ Common buffers are **Twins**, **Rolan**, **Lorsan**, or **Contess**.
   - ATK (single target, high)
   - Energy (area, high) `signature fuel`
   - Energy via Energy recovery (energy potion, start of battle) `signature fuel`
-- **Shakir**
-  - Haste (area, average) `signature fuel`
-  - ATK SPD via Haste (area, average) `signature fuel`
-  - Enables Buff zone (frontline) via Damage taken (area, high)
 - **Damian**
   - Haste (multiple targets, high, conditional (frequent)) `signature fuel`
   - ATK SPD via Haste (multiple targets, high, conditional (frequent)) `signature fuel`
@@ -9759,7 +9910,7 @@ Common buffers are **Smokey & Meerky**, **Hugin**, **Twins**, or **Rolan**.
 
 Lyca provides ATK SPD to all units `average` and Energy to all units `average`.
 
-**19** units include this provider among their top 6 synergy partners. Why the match is common:
+**18** units include this provider among their top 6 synergy partners. Why the match is common:
 
 - **Haste** / **ATK SPD** buffs on all allies fuel slow signature skills via the signature-fuel weight
 - **Energy recovery** helps slow-ultimate units reach their first Ultimate sooner
@@ -10189,12 +10340,10 @@ Common buffers are **Shadewing**, **Kordan**, **Kruger**, or **Laios**.
   - Energy (all units, average) `signature fuel`
   - Energy via Energy recovery (120 at battle start, all units) `signature fuel`
   - Enemy defense via Phys DEF debuff (all units, low)
+- **Aneva**
+  - Enemy defense via Phys DEF debuff (area, average)
 - **Brutus**
   - Enemy defense via Phys DEF debuff (area, average)
-- **Pandora**
-  - ATK (single target, high)
-  - Energy (single target, low) `signature fuel`
-  - Energy via Energy recovery (1000 at battle start, single target) `signature fuel`
 
 ### Units benefitting most from Marilee
 
@@ -10308,6 +10457,10 @@ Common buffers are **Lorsan**, **Twins**, **Rolan**, or **Parisa**.
   - Energy (multiple targets, average) `signature fuel`
   - ATK SPD via Haste (multiple targets, average) `signature fuel`
   - Energy via Energy recovery (150 early objective, multiple targets) `signature fuel`
+- **Shakir**
+  - Haste (area, high) `signature fuel`
+  - ATK SPD via Haste (area, high) `signature fuel`
+  - Enables Buff zone (frontline) via Damage taken (area, high)
 - **Pandora**
   - ATK (single target, high)
   - Energy (single target, low) `signature fuel`
@@ -10317,10 +10470,6 @@ Common buffers are **Lorsan**, **Twins**, **Rolan**, or **Parisa**.
   - Haste (multiple targets, low) `signature fuel`
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
   - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
-- **Shakir**
-  - Haste (area, average) `signature fuel`
-  - ATK SPD via Haste (area, average) `signature fuel`
-  - Enables Buff zone (frontline) via Damage taken (area, high)
 - **Damian**
   - Haste (multiple targets, high, conditional (frequent)) `signature fuel`
   - ATK SPD via Haste (multiple targets, high, conditional (frequent)) `signature fuel`
@@ -10335,7 +10484,6 @@ Mehira provides HP loss modifier to multiple targets `high` and Haste to multipl
 
 - Alsa (3.4 / 5)
 - Carolina (3.0 / 5)
-- Nerion (2.9 / 5)
 
 ### Units that can act as a replacement for Mehira
 
@@ -10453,6 +10601,10 @@ Common buffers are **Twins**, **Lorsan**, **Rolan**, or **Parisa**.
   - Energy (multiple targets, average) `signature fuel`
   - ATK SPD via Haste (multiple targets, average) `signature fuel`
   - Energy via Energy recovery (150 early objective, multiple targets) `signature fuel`
+- **Shakir**
+  - Haste (area, high) `signature fuel`
+  - ATK SPD via Haste (area, high) `signature fuel`
+  - Enables Buff zone (frontline) via Damage taken (area, high)
 - **Rowan**
   - ATK (single target, high)
   - Phys DEF (single target, average)
@@ -10462,10 +10614,6 @@ Common buffers are **Twins**, **Lorsan**, **Rolan**, or **Parisa**.
   - ATK (single target, high)
   - Energy (single target, low) `signature fuel`
   - Energy via Energy recovery (1000 at battle start, single target) `signature fuel`
-- **Shakir**
-  - Haste (area, average) `signature fuel`
-  - ATK SPD via Haste (area, average) `signature fuel`
-  - Enables Buff zone (frontline) via Damage taken (area, high)
 - **Damian**
   - Haste (multiple targets, high, conditional (frequent)) `signature fuel`
   - ATK SPD via Haste (multiple targets, high, conditional (frequent)) `signature fuel`
@@ -10477,7 +10625,7 @@ Common buffers are **Twins**, **Lorsan**, **Rolan**, or **Parisa**.
 
 Mikola provides ATK to all units `average`, Direct healing to multiple targets `high`, Haste to multiple targets `average`, Healing over time to all units `low`, Magic DEF to multiple targets `average`, Phys DEF to multiple targets `average`, Ranged DEF to multiple targets `average`, and Vitality (EX+10) to multiple targets `high`.
 
-**64** units include this provider among their top 6 synergy partners. Why the match is common:
+**66** units include this provider among their top 6 synergy partners. Why the match is common:
 
 - **Haste** / **ATK SPD** buffs on all allies fuel slow signature skills via the signature-fuel weight
 
@@ -10761,7 +10909,7 @@ Nara provides Direct healing (Mythic+) in an area `low`.
 
 #### Debuffs provided by Nara
 
-- Max HP (Supreme+ 2) — Single target — `average`
+- Max HP (Supreme+ 2) — Single target — `low`
 - Vitality (Supreme+ 2) — Single target — `low`
 
 #### Crowd Control provided by Nara
@@ -10910,7 +11058,7 @@ Natsu also requires specific **named allies**
 #### Debuffs provided by Natsu
 
 - Haste — Single target — `high`
-- Max HP (Mythic+) — Single target — `high`
+- Max HP (Mythic+) — Single target — `average`
 
 #### Crowd Control provided by Natsu
 
@@ -11278,7 +11426,6 @@ Niru also requires enemies **to be defeated**
 Niru provides Direct healing to single targets `low`, Magic DEF (Supreme+ 2) to single targets `high`, and Phys DEF (Supreme+ 2) to single targets `high`.
 
 - Alna (3.2 / 5)
-- Granny Dahnie (2.8 / 5)
 
 ### Units that can act as a replacement for Niru
 
@@ -11409,12 +11556,12 @@ Common buffers are **Evie**, **Thador**, **Kordan**, or **Kruger**.
   - Enemy defense via Damage taken debuff (single target, high)
 - **Kulu**
   - Enemy defense via Damage taken debuff (all units, low)
+- **Sherlock Holmes**
+  - Enemy defense via Damage taken debuff (all units, low)
 - **Estrilda**
   - Enemy defense via Damage taken debuff (single target, high)
 - **Sinbad**
   - Enemy defense via Damage taken debuff (single target, high)
-- **Alsa**
-  - Enemy defense via Magic DEF debuff (area, low)
 
 ### Units benefitting most from Odie
 
@@ -11712,7 +11859,7 @@ Common buffers are **Ravion**, **Smokey & Meerky**, **Rowan**, or **Twins**.
 
 Pandora provides ATK to single targets `high`, Direct healing to single targets `high`, Energy to single targets `high`, and Invincible to single targets `high`.
 
-**90** units include this provider among their top 6 synergy partners. Why the match is common:
+**89** units include this provider among their top 6 synergy partners. Why the match is common:
 
 - **Energy recovery** helps slow-ultimate units reach their first Ultimate sooner
 - **Energy at battle start** (or right after) accelerates early Ultimate access for slow-ultimate units
@@ -11860,6 +12007,8 @@ Common buffers are **Thador**, **Shadewing**, **Kruger**, or **Laios**.
   - ATK (area, high)
   - Enables Buff zone (enemy backline) via Damage taken (area, average)
   - Enemy defense via Damage taken debuff (single target, high)
+- **Aneva**
+  - Enemy defense via Phys DEF debuff (area, average)
 - **Brutus**
   - Enemy defense via Phys DEF debuff (area, average)
 - **Mikola**
@@ -11867,9 +12016,6 @@ Common buffers are **Thador**, **Shadewing**, **Kruger**, or **Laios**.
   - Haste (multiple targets, low) `signature fuel`
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
   - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
-- **Lyca**
-  - Energy (all units, average) `signature fuel`
-  - Enemy defense via Phys DEF debuff (all units, low)
 
 ### Units benefitting most from Pang
 
@@ -12027,15 +12173,15 @@ Common buffers are **Gunnar**, **Smokey & Meerky**, **Twins**, or **Hugin**.
 
 Parisa provides ATK to multiple targets `high` and ATK SPD to multiple targets `low`.
 
-**33** units include this provider among their top 6 synergy partners. Why the match is common:
+**34** units include this provider among their top 6 synergy partners. Why the match is common:
 
 - **Haste** / **ATK SPD** buffs on multiple allies fuel slow signature skills via the signature-fuel weight
 
 These are the **4** strongest pairings: 
 
 - Niru (3.7 / 5)
-- Gunnar (3.6 / 5)
 - Dionel (2.7 / 5)
+- Aneva (2.7 / 5)
 - Lily May (2.3 / 5)
 
 ### Units that can act as a replacement for Parisa
@@ -12167,7 +12313,7 @@ Common buffers are **Smokey & Meerky**, **Ravion**, **Hugin**, or **Twins**.
 
 Peggy provides Healing over time to multiple targets `high`, Ranged damage to all summons `average`, Damage dealt (EX+10) to multiple targets `average`, Damage dealt (EX+10) to all summons `average`, ATK (Supreme+) to all summons `high`, and DEF (Supreme+) to all summons `high`.
 
-**16** units include this provider among their top 6 synergy partners. Why the match is common:
+**18** units include this provider among their top 6 synergy partners. Why the match is common:
 
 - ally buffs or enablers that match many receivers' benefit stats or Requires labels
 
@@ -12325,7 +12471,6 @@ Perseus also requires units **buffing them**
 
 Perseus provides ATK to multiple targets `average`, Magic DEF to multiple targets `low`, and Phys DEF to multiple targets `low`.
 
-- Eironn (3.1 / 5)
 - Orion (2.4 / 5)
 - Faramor (2.4 / 5)
 
@@ -12769,7 +12914,7 @@ Common buffers are **Smokey & Meerky**, **Twins**, **Rolan**, or **Lorsan**.
 
 Ravion provides ATK to multiple targets `high`, Energy to multiple targets `average`, Haste (Mythic+) to multiple targets `average`, Lifedrain (EX+10) to single targets `low` — conditional (rare), and Shield (EX+10) to single targets `low` — conditional (rare).
 
-**116** units include this provider among their top 6 synergy partners. Why the match is common:
+**118** units include this provider among their top 6 synergy partners. Why the match is common:
 
 - **Haste** / **ATK SPD** buffs on multiple allies fuel slow signature skills via the signature-fuel weight
 - **Energy recovery** helps slow-ultimate units reach their first Ultimate sooner
@@ -12840,7 +12985,7 @@ These are the **4** strongest pairings:
 
 #### Debuffs provided by Ravion
 
-- ATK — Single target — `high`
+- ATK — Single target — `average`
 - Phys DEF — Single target — `average`
 
 #### Crowd Control provided by Ravion
@@ -13073,12 +13218,10 @@ Common buffers are **Shadewing**, **Kordan**, **Kruger**, or **Laios**.
   - Enemy defense via Phys DEF debuff (all units, low)
 - **Atalanta**
   - Enemy defense via Phys DEF debuff (multiple targets, high)
+- **Aneva**
+  - Enemy defense via Phys DEF debuff (area, average)
 - **Brutus**
   - Enemy defense via Phys DEF debuff (area, average)
-- **Pandora**
-  - ATK (single target, high)
-  - Energy (single target, low) `signature fuel`
-  - Energy via Energy recovery (1000 at battle start, single target) `signature fuel`
 
 ### Units benefitting most from Rhys
 
@@ -13211,7 +13354,7 @@ Common buffers are **Smokey & Meerky**, **Hugin**, **Twins**, or **Lorsan**.
 
 Rolan provides ATK to multiple targets `average`, Cleanse to all units `high`, Damage taken in an area `average`, Direct healing to all units `high`, Haste to multiple targets `high`, Max HP to all units `high`, and Healing over time (EX+15) in an area `average`.
 
-**102** units include this provider among their top 6 synergy partners. Why the match is common:
+**103** units include this provider among their top 6 synergy partners. Why the match is common:
 
 - **Haste** / **ATK SPD** buffs on all allies fuel slow signature skills via the signature-fuel weight
 
@@ -13259,7 +13402,7 @@ These are the **4** strongest pairings:
 
 - Magic — Area
 - DoT — Area
-- HP loss — Area — `high`
+- HP loss — Area — `average`
 
 #### Buffs provided by Rolan
 
@@ -13362,7 +13505,7 @@ Common buffers are **Smokey & Meerky**, **Twins**, **Rolan**, or **Lorsan**.
 
 Rowan provides Direct healing in an area `average`, Energy in an area `high`, Magic DEF (Mythic+) to single targets `average`, Phys DEF (Mythic+) to single targets `average`, and ATK (Supreme+ 2) to single targets `high`.
 
-**89** units include this provider among their top 6 synergy partners. Why the match is common:
+**90** units include this provider among their top 6 synergy partners. Why the match is common:
 
 - **Energy recovery** helps slow-ultimate units reach their first Ultimate sooner
 - **Energy at battle start** (or right after) accelerates early Ultimate access for slow-ultimate units
@@ -13642,6 +13785,8 @@ Common buffers are **Shadewing**, **Thador**, **Kruger**, or **Laios**.
   - Enemy defense via DEF Penetration (area, high)
 - **Atalanta**
   - Enemy defense via Phys DEF debuff (multiple targets, high)
+- **Aneva**
+  - Enemy defense via Phys DEF debuff (area, average)
 - **Brutus**
   - Enemy defense via Phys DEF debuff (area, average)
 - **Estrilda**
@@ -13651,10 +13796,6 @@ Common buffers are **Shadewing**, **Thador**, **Kruger**, or **Laios**.
 - **Reinier**
   - ATK (single target, low)
   - Enemy defense via Damage taken debuff (single target, high)
-- **Mikola**
-  - ATK (all units, high)
-  - ATK SPD via Haste (multiple targets, low) `signature fuel`
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
 
 ### Units benefitting most from Salazer
 
@@ -13899,15 +14040,15 @@ Common buffers are **Ravion**, **Rowan**, **Twins**, or **Pandora**.
   - ATK (all units, high)
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
   - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+- **Shakir**
+  - ATK SPD via Haste (area, high) `signature fuel`
+  - Enables Buff zone (frontline) via Damage taken (area, high)
 - **Estrilda**
   - ATK (area, high)
   - Enables Buff zone (enemy backline) via Damage taken (area, average)
 - **Perseus**
   - ATK (multiple targets, average)
   - Enables Buff zone (frontline) via Magic DEF (multiple targets, low), Phys DEF (multiple targets, low)
-- **Shakir**
-  - ATK SPD via Haste (area, average) `signature fuel`
-  - Enables Buff zone (frontline) via Damage taken (area, high)
 - **Pang**
   - ATK (multiple targets, average)
 
@@ -14469,16 +14610,16 @@ Common buffers are **Rolan**, **Twins**, **Solise**, or **Lorsan**.
 
 Shakir provides Damage taken in an area `low` and Haste in an area `average`.
 
-**10** units include this provider among their top 6 synergy partners. Why the match is common:
+**21** units include this provider among their top 6 synergy partners. Why the match is common:
 
 - **Haste** / **ATK SPD** buffs on multiple allies fuel slow signature skills via the signature-fuel weight
 
 These are the **4** strongest pairings: 
 
-- Mikola (3.5 / 5)
-- Mehira (3.4 / 5)
-- Lumont (3.1 / 5)
-- Soren (3.1 / 5)
+- Mikola (4.5 / 5)
+- Mehira (4.4 / 5)
+- Lumont (4.0 / 5)
+- Soren (3.9 / 5)
 
 ### Units that can act as a replacement for Shakir
 
@@ -14668,6 +14809,166 @@ Common buffers are **Evie**, **Kordan**, **Kruger**, or **Shadewing**.
 #### Debuffs provided by Shemira
 
 - Max HP (EX+10) — Single target — `low`
+
+## Sherlock Holmes
+
+### Sherlock Holmes's behavior
+
+- **Signature skill**: Case Closed (ultimate)
+- **Movement**: stationary (avg attack range 8.0 tiles); walk speed normal
+- **Behavior tags**: `ally-shielder` `enemy-debuffer` `energy-inhibitor` `heal-inhibitor` `interrupt` `invincibility` `mark-target` `summoner`
+- **Damage types**: Physical `high`
+
+#### Play overview
+
+[[Sherlock Holmes]] settles the fight **before it starts**: a projection of himself brawls with nearby enemies, and everyone who hit it becomes a **Suspect**, with the top damage dealer named the **Culprit**. He then gathers clues every second, and a fully exposed Suspect loses **Energy recovery and basic stats**, faster for the Culprit and for controlled targets. His ultimate cuts all enemy damage and raises their damage taken, doubled on Suspects. Pipe throws blind and weaken Suspects, and Contingency Plan **shields the frontmost and weakest allies** against them. He works best against teams that fight near his mirrored tile and lean on ultimates, and he struggles when the simulation tags low-value units.
+
+#### Counter proposal
+
+[[Sherlock Holmes]] only has a target list because of who stands within one tile of his mirrored tile when the fight begins. Keep carries off that tile and park a sturdy frontliner there so a low-value unit becomes the Culprit. Once exposure lands, Energy recovery drops, so favor non-ult carries like [[Gwyneth]] or [[Ravion]] over slow ultimates. If a projection takes the field, Holmes is **invincible** behind the scenes, so hit the projection first and wait for it to fall before focusing him. Lasting coverage from [[Frieren]] or [[Shemira]] handles both.
+
+#### Stats overview
+
+- **Categories**: Basic Stats `high`, Offensive Stats `high`, Defensive Stats `high`, Other Stats `high`
+- **Stats**: HP `high`, ATK `average`, Phys DEF `high`, Magic DEF `high`, Haste `high`, ATK SPD `high`
+
+
+#### Skill overview
+
+- **Signature skill (ult)**: speed `slow`, debuffs `average`
+- **Non-ultimate**: speed `fast`, buffs `average`, debuffs `average`, damage `high`
+
+##### Ultimate
+
+pre-battle simulation marks enemies for clue-based Energy and stat cuts; active cuts damage dealt, raises damage taken
+
+##### Skill 1
+
+ranged AoE damage with ATK reduction, plus blind on marked enemies
+
+##### Skill 2
+
+shields the frontmost and weakest allies, reducing damage taken from marked enemies
+
+##### Legendary+
+
+permanent Haste, with extra Haste when a marked enemy is exposed or defeated
+
+##### Mythic+
+
+clone fights in place of the caster, who is invincible; later cuts healing, shields, and adds HP-loss vulnerability
+
+##### Supreme+
+
+marked enemies are silenced or disarmed after the simulation; marked bosses take extra HP loss
+
+### Units improving Sherlock Holmes
+
+Look for units providing: `Haste` `Energy`  
+Common buffers are **Smokey & Meerky**, **Hugin**, **Twins**, or **Lorsan**.
+
+- **Peggy**
+  - ATK (all summons, high)
+  - DEF via DEF (all summons, high)
+  - Damage dealt via Damage dealt (all summons, average)
+  - Ranged damage via Ranged damage (all summons, average)
+- **Ravion**
+  - Haste (multiple targets, average) `signature fuel`
+  - Energy (multiple targets, average) `signature fuel`
+  - ATK (multiple targets, high)
+  - ATK SPD via Haste (multiple targets, average) `signature fuel`
+  - Energy via Energy recovery (150 early objective, multiple targets) `signature fuel`
+- **Pandora**
+  - Energy (single target, low) `signature fuel`
+  - ATK (single target, high)
+  - Energy via Energy recovery (1000 at battle start, single target) `signature fuel`
+- **Aurora**
+  - Haste (all summons, high)
+  - Damage dealt via Damage dealt (all summons, low)
+  - Damage taken via Damage taken (all summons, low)
+- **Rowan**
+  - Energy (area, high) `signature fuel`
+  - ATK (single target, high)
+  - Energy via Energy recovery (energy potion, start of battle) `signature fuel`
+- **Hewynn**
+  - Haste (single target, average) `signature fuel`
+  - ATK SPD via Haste (single target, average) `signature fuel`
+
+### Units benefitting most from Sherlock Holmes
+
+Sherlock Holmes provides Damage taken to multiple targets `average` and Shield to multiple targets `average`.
+
+**5** units include this provider among their top 6 synergy partners. Why the match is common:
+
+- ally buffs or enablers that match many receivers' benefit stats or Requires labels
+
+These are the **4** strongest pairings: 
+
+- Indris (5.0 / 5)
+- Alsa (3.5 / 5)
+- Carolina (3.2 / 5)
+- Eryndor (2.8 / 5)
+
+### Units that can act as a replacement for Sherlock Holmes
+
+**Buffs on allies**
+
+- Himmel (100% `Shield`)
+- Hugin (100% `Shield` `Damage taken`)
+- Callan (93% `Shield`)
+
+**Similar Skills**
+
+- Aurora (45% `invincibility` `mark-target` `summoner`)
+- Sinbad (44% `enemy-debuffer` `energy-inhibitor` `heal-inhibitor` `mark-target`)
+- Baden (41% `enemy-debuffer` `energy-inhibitor` `heal-inhibitor` `invincibility` `summoner`)
+
+**Damage**
+
+- Alna (100% `Physical`)
+- Aneva (100% `Physical`)
+- Athalia (100% `Physical`)
+
+**Crowd Control**
+
+- Pandora (62% `Blind`)
+
+### Summary for Sherlock Holmes
+
+#### Sherlock Holmes Provides
+
+- Debuff application — All units
+- Stacked resource — Multiple targets
+- Start-of-battle cast — All units
+- Summoning — Single target
+- Invincibility (Mythic+) — Self
+
+#### Damage types dealt by Sherlock Holmes
+
+- Physical — Area
+
+#### Buffs provided by Sherlock Holmes
+
+- Damage taken — Multiple targets — `average`
+- Shield — Multiple targets — `average`
+
+#### Debuffs provided by Sherlock Holmes
+
+- ATK — Area — `average`
+- Basic stats — Multiple targets — `average`
+- Damage dealt — All units — `low`
+- Damage taken — All units — `average`
+- Energy — Multiple targets — `low`
+- HP loss modifier (EX+10) — Multiple targets — `low`
+- Healing (EX+10) — Multiple targets — `average`
+- Shield (EX+10) — Multiple targets — `average`
+- HP loss modifier (Supreme+) — Single target — `average`
+
+#### Crowd Control provided by Sherlock Holmes
+
+- Blind — Area — `high`
+- Disarm (Supreme+) — Multiple targets — `high`
+- Silence (Supreme+) — Multiple targets — `high`
 
 ## Silven
 
@@ -14873,14 +15174,13 @@ Common buffers are **Thador**, **Shadewing**, **Kruger**, or **Laios**.
   - Enemy defense via Damage taken debuff (single target, high)
 - **Atalanta**
   - Enemy defense via Phys DEF debuff (multiple targets, high)
+- **Aneva**
+  - Enemy defense via Phys DEF debuff (area, average)
 - **Brutus**
   - Enemy defense via Phys DEF debuff (area, average)
-- **Velara**
-  - Shield (single target, high)
-  - Enemy defense via Phys DEF debuff (single target, high)
-- **Lyca**
-  - ATK SPD (all units, average) `signature fuel`
-  - Enemy defense via Phys DEF debuff (all units, low)
+- **Sherlock Holmes**
+  - Shield (multiple targets, high)
+  - Enemy defense via Damage taken debuff (all units, low)
 
 ### Units benefitting most from Silvina
 
@@ -15159,7 +15459,7 @@ Common buffers are **Twins**, **Hugin**, **Rolan**, or **Contess**.
 
 Smokey & Meerky provides ATK in an area `average`, Direct healing in an area `high`, Energy in an area `low`, Haste in an area `average`, and Healing over time in an area `high`.
 
-**57** units include this provider among their top 6 synergy partners. Why the match is common:
+**56** units include this provider among their top 6 synergy partners. Why the match is common:
 
 - **Haste** / **ATK SPD** buffs on multiple allies fuel slow signature skills via the signature-fuel weight
 - **Energy recovery** helps slow-ultimate units reach their first Ultimate sooner
@@ -15298,7 +15598,7 @@ Common buffers are **Smokey & Meerky**, **Contess**, **Twins**, or **Gunnar**.
 
 Solise provides ATK to single targets `average`, Direct healing to all units `high`, Healing over time to single targets `average`, Shield to multiple targets `average`, DEF (Mythic+) to single targets `low`, and Max HP (Mythic+) to single targets `high`.
 
-**33** units include this provider among their top 6 synergy partners. Why the match is common:
+**34** units include this provider among their top 6 synergy partners. Why the match is common:
 
 - ally buffs or enablers that match many receivers' benefit stats or Requires labels
 
@@ -15423,6 +15723,10 @@ ultimate converts portion of damage dealt to self-healing
 Look for units providing: `ATK` `Haste` `Max HP`  
 Common buffers are **Rolan**, **Ravion**, **Twins**, or **Lorsan**.
 
+- **Shakir**
+  - Haste (area, high) `signature fuel`
+  - ATK SPD via Haste (area, high) `signature fuel`
+  - Enables Buff zone (frontline) via Damage taken (area, high)
 - **Mikola**
   - ATK (all units, high)
   - Haste (multiple targets, low) `signature fuel`
@@ -15431,10 +15735,6 @@ Common buffers are **Rolan**, **Ravion**, **Twins**, or **Lorsan**.
 - **Kordan**
   - ATK (area, average)
   - Enables Buff zone (frontline) via DEF Penetration (area, high), Damage dealt (area, average), Lifedrain (area, average)
-- **Shakir**
-  - Haste (area, average) `signature fuel`
-  - ATK SPD via Haste (area, average) `signature fuel`
-  - Enables Buff zone (frontline) via Damage taken (area, high)
 - **Damian**
   - Haste (multiple targets, high, conditional (frequent)) `signature fuel`
   - ATK SPD via Haste (multiple targets, high, conditional (frequent)) `signature fuel`
@@ -15572,6 +15872,10 @@ Common buffers are **Rolan**, **Twins**, **Lorsan**, or **Solise**.
   - ATK (multiple targets, high)
   - ATK SPD via Haste (multiple targets, average) `signature fuel`
   - Energy via Energy recovery (150 early objective, multiple targets) `signature fuel`
+- **Shakir**
+  - Haste (area, high) `signature fuel`
+  - ATK SPD via Haste (area, high) `signature fuel`
+  - Enables Buff zone (frontline) via Damage taken (area, high)
 - **Pandora**
   - Energy (single target, low) `signature fuel`
   - ATK (single target, high)
@@ -15585,10 +15889,6 @@ Common buffers are **Rolan**, **Twins**, **Lorsan**, or **Solise**.
   - ATK (all units, high)
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
   - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
-- **Shakir**
-  - Haste (area, average) `signature fuel`
-  - ATK SPD via Haste (area, average) `signature fuel`
-  - Enables Buff zone (frontline) via Damage taken (area, high)
 - **Damian**
   - Haste (multiple targets, high, conditional (frequent)) `signature fuel`
   - ATK SPD via Haste (multiple targets, high, conditional (frequent)) `signature fuel`
@@ -15699,12 +15999,12 @@ Common buffers are **Ravion**, **Twins**, **Rowan**, or **Rolan**.
 - **Kordan**
   - ATK (area, average)
   - Enables Buff zone (frontline) via DEF Penetration (area, high), Damage dealt (area, average), Lifedrain (area, average)
+- **Shakir**
+  - Haste (area, high) `signature fuel`
+  - ATK SPD via Haste (area, high) `signature fuel`
+  - Enables Buff zone (frontline) via Damage taken (area, high)
 - **Alna**
   - Protection via DMG+CC immunity (single target, recurring)
-- **Shakir**
-  - Haste (area, average) `signature fuel`
-  - ATK SPD via Haste (area, average) `signature fuel`
-  - Enables Buff zone (frontline) via Damage taken (area, high)
 - **Estrilda**
   - ATK (area, high)
   - Enables Buff zone (enemy backline) via Damage taken (area, average)
@@ -15818,24 +16118,28 @@ Temporarily increase allied ATK behind the caster and grant a named ally Energy.
 ### Units improving Taichi & Agumon
 
 Look for units providing: `ATK` `Max HP` `Shield` `Energy` `DEF Penetration`  
-Common buffers are **Ravion**, **Rowan**, **Rolan**, or **Smokey & Meerky**.
+Common buffers are **Ravion**, **Rowan**, **Rolan**, or **Twins**.
 
+- **Kordan**
+  - ATK (area, average)
+  - DEF Penetration (area, high)
+  - Enables Buff zone (frontline) via Damage dealt (area, average), Lifedrain (area, average)
+- **Mikola**
+  - ATK (all units, high)
+  - ATK SPD via Haste (multiple targets, low) `signature fuel`
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+- **Estrilda**
+  - ATK (area, high)
+  - Enables Buff zone (enemy backline) via Damage taken (area, average)
+- **Shakir**
+  - ATK SPD via Haste (area, high) `signature fuel`
+  - Enables Buff zone (frontline) via Damage taken (area, high)
+- **Perseus**
+  - ATK (multiple targets, average)
+  - Enables Buff zone (frontline) via Magic DEF (multiple targets, low), Phys DEF (multiple targets, low)
 - **Lyca**
   - Energy (all units, average) `signature fuel`
   - ATK SPD (all units, average) `signature fuel`
-- **Pang**
-  - ATK (multiple targets, average)
-- **Sonja**
-  - ATK (multiple targets, average)
-- **Alna**
-  - Max HP (single target, high)
-  - Protection via DMG+CC immunity (single target, recurring)
-- **Dunlingr**
-  - ATK (single target, low)
-  - ATK SPD via Haste (single target, low) `signature fuel`
-- **Isabella**
-  - ATK (single target, low, conditional (frequent))
-  - ATK SPD via Haste (single target, low) `signature fuel`
 
 ### Units benefitting most from Taichi & Agumon
 
@@ -15845,6 +16149,12 @@ Taichi & Agumon provides ATK (Supreme+) in an area `average`.
 - Carolina (2.8 / 5)
 
 ### Units that can act as a replacement for Taichi & Agumon
+
+**Best overall replacement**
+
+- Aneva (61% `Damage`)
+- Perseus (55% `Crowd Control` `Buffs on allies`)
+- Estrilda (51% `Crowd Control` `Buffs on allies`)
 
 **Buffs on allies**
 
@@ -15860,9 +16170,9 @@ Taichi & Agumon provides ATK (Supreme+) in an area `average`.
 
 **Damage**
 
+- Aneva (100% `Physical` `HP loss`)
 - Yamato & Gabumon (83% `HP loss`)
 - Frieren (69% `HP loss`)
-- Pandora (60% `HP loss`)
 
 **Crowd Control**
 
@@ -16085,7 +16395,7 @@ extra secondary form use gained per assist or kill
 ### Units improving Tasi
 
 Look for units providing: `ATK` `Haste` `Max HP`  
-Common buffers are **Rolan**, **Smokey & Meerky**, **Hugin**, or **Twins**.
+Common buffers are **Rolan**, **Twins**, **Hugin**, or **Lorsan**.
 
 - **Ravion**
   - ATK (multiple targets, high)
@@ -16098,16 +16408,17 @@ Common buffers are **Rolan**, **Smokey & Meerky**, **Hugin**, or **Twins**.
 - **Rowan**
   - ATK (single target, high)
   - Energy via Energy recovery (energy potion, start of battle) `signature fuel`
+- **Mikola**
+  - ATK (all units, high)
+  - Haste (multiple targets, low) `signature fuel`
+  - ATK SPD via Haste (multiple targets, low) `signature fuel`
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+- **Estrilda**
+  - ATK (area, high)
+  - Enables Buff zone (enemy backline) via Damage taken (area, average)
 - **Hewynn**
   - Haste (single target, average) `signature fuel`
   - ATK SPD via Haste (single target, average) `signature fuel`
-- **Kazim**
-  - Haste (all units, average) `signature fuel`
-  - ATK SPD via Haste (all units, average) `signature fuel`
-- **Dunlingr**
-  - ATK (single target, low)
-  - Haste (single target, low) `signature fuel`
-  - ATK SPD via Haste (single target, low) `signature fuel`
 
 ### Units benefitting most from Tasi
 
@@ -16126,8 +16437,8 @@ Common buffers are **Rolan**, **Smokey & Meerky**, **Hugin**, or **Twins**.
 **Damage**
 
 - Frieren (100% `DoT` `Magic`)
+- Thador (100% `DoT`)
 - Cyran (100% `DoT` `Magic`)
-- Nerion (96% `DoT` `Magic`)
 
 ### Summary for Tasi
 
@@ -16363,12 +16674,12 @@ Common buffers are **Rolan**, **Rowan**, **Solise**, or **Twins**.
 - **Estrilda**
   - ATK (area, high)
   - Enables Buff zone (enemy backline) via Damage taken (area, average)
+- **Shakir**
+  - ATK SPD via Haste (area, high) `signature fuel`
+  - Enables Buff zone (frontline) via Damage taken (area, high)
 - **Perseus**
   - ATK (multiple targets, average)
   - Enables Buff zone (frontline) via Magic DEF (multiple targets, low), Phys DEF (multiple targets, low)
-- **Shakir**
-  - ATK SPD via Haste (area, average) `signature fuel`
-  - Enables Buff zone (frontline) via Damage taken (area, high)
 - **Pang**
   - ATK (multiple targets, average)
 
@@ -16537,9 +16848,9 @@ Common buffers are **Rolan**, **Solise**, **Twins**, or **Parisa**.
 
 **Best overall replacement**
 
+- Aneva (69% `Damage`)
 - Faramor (55% `Damage`)
 - Baden (52% `Damage`)
-- Himmel (52% `Damage`)
 
 **Similar Skills**
 
@@ -16549,9 +16860,9 @@ Common buffers are **Rolan**, **Solise**, **Twins**, or **Parisa**.
 
 **Damage**
 
+- Aneva (100% `True damage` `Physical`)
 - Athalia (100% `True damage` `Physical`)
 - Baden (100% `True damage` `Physical`)
-- Faramor (100% `True damage` `Physical`)
 
 **Debuffs on enemies**
 
@@ -16596,7 +16907,7 @@ Common buffers are **Rolan**, **Solise**, **Twins**, or **Parisa**.
 - **Movement**: moving (avg attack range 1.0 tiles); walk speed normal
 - **Behavior tags**: `cheat-death` `counterattack` `hp-loss` `life-drain`
 - **Ally composition**: place ally 1 tile behind at battle prep (Soul Pact damage share and revive)
-- **Damage types**: Physical `average`, HP loss `low`
+- **Damage types**: Physical `low`, HP loss `low`
 
 #### Play overview
 
@@ -16654,23 +16965,23 @@ Common buffers are **Rolan**, **Rowan**, **Solise**, or **Twins**.
   - ATK (all units, high)
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
   - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+- **Shakir**
+  - ATK SPD via Haste (area, high) `signature fuel`
+  - Enables Buff zone (frontline) via Damage taken (area, high)
 - **Estrilda**
   - ATK (area, high)
   - Enables Buff zone (enemy backline) via Damage taken (area, average)
 - **Perseus**
   - ATK (multiple targets, average)
   - Enables Buff zone (frontline) via Magic DEF (multiple targets, low), Phys DEF (multiple targets, low)
-- **Shakir**
-  - ATK SPD via Haste (area, average) `signature fuel`
-  - Enables Buff zone (frontline) via Damage taken (area, high)
 - **Pang**
   - ATK (multiple targets, average)
 
 ### Units benefitting most from Thoran
 
-- Niru (2.4 / 5)
-- Vala (1.8 / 5)
-- Eryndor (1.3 / 5)
+- Eryndor (1.7 / 5)
+- Bryon (1.6 / 5)
+- Arden (1.6 / 5)
 
 ### Units that can act as a replacement for Thoran
 
@@ -16788,9 +17099,9 @@ Common buffers are **Rolan**, **Solise**, **Twins**, or **Contess**.
   - ATK (all units, high)
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
   - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
-- **Estrilda**
-  - ATK (area, high)
-  - Enables Buff zone (enemy backline) via Damage taken (area, average)
+- **Shakir**
+  - ATK SPD via Haste (area, high) `signature fuel`
+  - Enables Buff zone (frontline) via Damage taken (area, high)
 
 ### Units benefitting most from Tilaya
 
@@ -16935,7 +17246,7 @@ Common buffers are **Smokey & Meerky**, **Rolan**, **Hugin**, or **Lorsan**.
 
 Twins provides ATK to multiple targets `average`, Direct healing to multiple targets `average`, Energy to multiple targets `low`, Haste to all units `high`, Shield to multiple targets `low`, Vitality (Mythic+) to multiple targets `low`, Magic DEF (Supreme+) to single targets `low`, and Phys DEF (Supreme+) to single targets `low`.
 
-**98** units include this provider among their top 6 synergy partners. Why the match is common:
+**99** units include this provider among their top 6 synergy partners. Why the match is common:
 
 - **Haste** / **ATK SPD** buffs on all allies fuel slow signature skills via the signature-fuel weight
 - **Energy recovery** helps slow-ultimate units reach their first Ultimate sooner
@@ -17027,7 +17338,7 @@ These are the **4** strongest pairings:
 - **Movement**: moving (stationary when rooted); walk speed slow
 - **Behavior tags**: `ally-shielder` `aoe-damage` `cheat-death`
 - **Ally composition**: when rooted, shields frontmost ally instead of self
-- **Damage types**: Physical `high`, Max HP-based damage `low`
+- **Damage types**: Physical `average`, Max HP-based damage `low`
 
 #### Play overview
 
@@ -17085,12 +17396,12 @@ Common buffers are **Rolan**, **Ravion**, **Solise**, or **Rowan**.
   - ATK (all units, high)
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
   - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+- **Shakir**
+  - ATK SPD via Haste (area, high) `signature fuel`
+  - Enables Buff zone (frontline) via Damage taken (area, high)
 - **Estrilda**
   - ATK (area, high)
   - Enables Buff zone (enemy backline) via Damage taken (area, average)
-- **Shakir**
-  - ATK SPD via Haste (area, average) `signature fuel`
-  - Enables Buff zone (frontline) via Damage taken (area, high)
 - **Perseus**
   - ATK (multiple targets, average)
   - Enables Buff zone (frontline) via Magic DEF (multiple targets, low), Phys DEF (multiple targets, low)
@@ -17379,7 +17690,7 @@ Common buffers are **Shadewing**, **Kruger**, **Laios**, or **Twins**.
   - Enemy defense via Phys DEF debuff (all units, low)
 - **Atalanta**
   - Enemy defense via Phys DEF debuff (multiple targets, high)
-- **Brutus**
+- **Aneva**
   - Enemy defense via Phys DEF debuff (area, average)
 
 ### Units benefitting most from Valen
@@ -17498,7 +17809,7 @@ while shielded gain bonus energy from normal attacks
 ### Units improving Valka
 
 Look for units providing: `ATK SPD / Haste` `Shield` `Energy`  
-Common buffers are **Ravion**, **Contess**, **Rowan**, or **Twins**.
+Common buffers are **Ravion**, **Rowan**, **Twins**, or **Contess**.
 
 - **Kordan**
   - ATK (area, average)
@@ -17507,17 +17818,17 @@ Common buffers are **Ravion**, **Contess**, **Rowan**, or **Twins**.
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
   - ATK (all units, high)
   - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
-- **Alna**
-  - Protection via DMG+CC immunity (single target, recurring)
 - **Hepler**
   - Shield (multiple targets, high)
   - Protection via Invincibility (single target, once)
+- **Alna**
+  - Protection via DMG+CC immunity (single target, recurring)
+- **Shakir**
+  - ATK SPD via Haste (area, high) `signature fuel`
+  - Enables Buff zone (frontline) via Damage taken (area, high)
 - **Estrilda**
   - ATK (area, high)
   - Enables Buff zone (enemy backline) via Damage taken (area, average)
-- **Perseus**
-  - ATK (multiple targets, average)
-  - Enables Buff zone (frontline) via Magic DEF (multiple targets, low), Phys DEF (multiple targets, low)
 
 ### Units benefitting most from Valka
 
@@ -17670,8 +17981,6 @@ Common buffers are **Smokey & Meerky**, **Hugin**, **Twins**, or **Rolan**.
 Velara provides Basic stats to all units `average`, Direct healing to multiple targets `average`, Shield (Mythic+) to single targets `high`, and Damage dealt (Supreme+) to all units `low`.
 
 - Indris (3.5 / 5)
-- Silvina (2.5 / 5)
-- Eryndor (2.4 / 5)
 
 ### Units that can act as a replacement for Velara
 
@@ -17818,9 +18127,8 @@ Common buffers are **Evie**, **Thador**, **Kordan**, or **Kruger**.
   - Enemy defense via Magic DEF debuff (single target, low)
 - **Kulu**
   - Enemy defense via Damage taken debuff (all units, low)
-- **Hewynn**
-  - Haste (single target, average) `signature fuel`
-  - ATK SPD via Haste (single target, average) `signature fuel`
+- **Sherlock Holmes**
+  - Enemy defense via Damage taken debuff (all units, low)
 
 ### Units benefitting most from Viperian
 
@@ -17944,9 +18252,9 @@ Common buffers are **Evie**, **Thador**, **Gunnar**, or **Kordan**.
   - Max HP (area, average)
   - DEF (area, high)
   - DEF (area, high)
-- **Hepler**
-  - Max HP (single target, average)
-  - Protection via Invincibility (single target, once)
+- **Cassadee**
+  - DEF Penetration (single target, average)
+  - Enemy defense via Magic DEF debuff (area, low)
 
 ### Units benefitting most from Voracia
 
@@ -18078,9 +18386,9 @@ Common buffers are **Rolan**, **Solise**, **Twins**, or **Contess**.
   - ATK (all units, high)
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
   - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
-- **Thador**
-  - Crit (single target, low)
-  - Energy via Energy recovery (350 at battle start, lieutenant) `signature fuel`
+- **Shakir**
+  - ATK SPD via Haste (area, high) `signature fuel`
+  - Enables Buff zone (frontline) via Damage taken (area, high)
 
 ### Units benefitting most from Walker
 
@@ -18321,7 +18629,7 @@ Common buffers are **Rolan**, **Solise**, **Lorsan**, or **Twins**.
 - **Alna**
   - Max HP (single target, high)
 - **Shakir**
-  - ATK SPD via Haste (area, average) `signature fuel`
+  - ATK SPD via Haste (area, high) `signature fuel`
   - Enables Buff zone (frontline) via Damage taken (area, high)
 - **Hepler**
   - Max HP (single target, average)
@@ -18333,12 +18641,6 @@ Common buffers are **Rolan**, **Solise**, **Lorsan**, or **Twins**.
 ### Units benefitting most from Zandrok
 
 Zandrok provides Haste in an area `low` — conditional (frequent), Lifedrain in an area `average` — conditional (frequent), Max HP to multiple targets `low`, and Movement speed in an area `high` — conditional (frequent).
-
-**5** units include this provider among their top 6 synergy partners. Why the match is common:
-
-- **Haste** / **ATK SPD** buffs on multiple allies fuel slow signature skills via the signature-fuel weight
-
-These are the **4** strongest pairings: 
 
 - Kazim (3.0 / 5)
 - Dionel (2.7 / 5)
@@ -18540,7 +18842,7 @@ She cannot be hurt while dormant, so the fight is decided by the delayed window 
 #### Skill overview
 
 - **Signature skill (ult)**: speed `average`, heal `average`, buffs `average`, damage `high`
-- **Non-ultimate**: speed `fast`, heal `average`, buffs `average`, debuffs `average`, damage `high`
+- **Non-ultimate**: speed `fast`, heal `average`, buffs `average`, debuffs `average`, damage `average`
 
 ##### Ultimate
 
@@ -18600,10 +18902,10 @@ Zorya also requires allies **casting ultimates**
   - Energy (area, low) `signature fuel`
   - ATK SPD via Haste (area, high) `signature fuel`
   - Enables Ally Ultimate casts via Energy recovery (Ultimate pace)
-- **Pandora**
-  - ATK (single target, high)
-  - Energy (single target, low) `signature fuel`
-  - Enables Ally Ultimate casts via Energy recovery (Ultimate pace)
+- **Shakir**
+  - Haste (area, high) `signature fuel`
+  - ATK SPD via Haste (area, high) `signature fuel`
+  - Enables Buff zone (frontline) via Damage taken (area, high)
 
 ### Units benefitting most from Zorya
 

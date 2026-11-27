@@ -1195,6 +1195,24 @@
       "aliases": [
         "Thane"
       ]
+    },
+    {
+      "id": "aneva",
+      "display_name": "Aneva",
+      "title": "Aneva - Abyssal Slayer",
+      "order": 132,
+      "aliases": [
+        "Aneva"
+      ]
+    },
+    {
+      "id": "sherlock-holmes",
+      "display_name": "Sherlock Holmes",
+      "title": "Sherlock Holmes - Master of Deduction",
+      "order": 133,
+      "aliases": [
+        "Sherlock Holmes"
+      ]
     }
   ]
 }

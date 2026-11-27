@@ -1,0 +1,816 @@
+{
+  "schema_version": 1,
+  "skill_effects": {
+    "title": "Aneva - Abyssal Slayer",
+    "skills": {
+      "Ultimate": {
+        "source_hash": "c21e8ed1271949cd435809a12cc150150387b0fce8c3e0deec5593c187e4b17c",
+        "is_max_known": true,
+        "tiers": {
+          "base": {
+            "effects": [
+              {
+                "tier": "base",
+                "targeting_label": "Area",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "damage",
+                "area": "path",
+                "target_count": -1,
+                "damage_type": "physical",
+                "label": "damage_normal",
+                "name": "Physical",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 660.0
+                  }
+                ],
+                "area_direction": "selected_target",
+                "area_count": 3
+              },
+              {
+                "tier": "base",
+                "targeting_label": "Area",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "crowd_control",
+                "area": "path",
+                "target_count": -1,
+                "cc-type": "knock_down",
+                "label": "cc",
+                "area_direction": "selected_target",
+                "area_count": 3
+              },
+              {
+                "tier": "base",
+                "targeting_label": "Area",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "debuff",
+                "area": "path",
+                "target_count": -1,
+                "name": "Max HP",
+                "label": "debuff_stat",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 150.0
+                  }
+                ],
+                "area_direction": "selected_target",
+                "area_count": 3
+              },
+              {
+                "tier": "base",
+                "targeting_label": "Single target",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "dot",
+                "area": "single",
+                "target_count": 1,
+                "damage_type": "physical",
+                "label": "dot",
+                "name": "DoT",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 60.0
+                  }
+                ],
+                "duration": 5.0,
+                "tick": 1.0,
+                "conditions": [
+                  {
+                    "type": "trigger_condition",
+                    "trigger": "crowd_control",
+                    "enemy": true
+                  }
+                ]
+              },
+              {
+                "tier": "base",
+                "targeting_label": "Single target",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "crowd_control",
+                "area": "single",
+                "target_count": 1,
+                "cc-type": "taunt",
+                "label": "cc",
+                "conditions": [
+                  {
+                    "type": "trigger_condition",
+                    "trigger": "crowd_control",
+                    "enemy": true
+                  }
+                ]
+              },
+              {
+                "tier": "base",
+                "targeting_label": "Single target",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "debuff",
+                "area": "single",
+                "target_count": 1,
+                "name": "Movement speed",
+                "label": "debuff_stat",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 50.0
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "status_condition",
+                    "status": "active_state"
+                  }
+                ]
+              },
+              {
+                "tier": "base",
+                "targeting_label": "Single target",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "debuff",
+                "area": "single",
+                "target_count": 1,
+                "name": "ATK SPD",
+                "label": "debuff_offensive",
+                "value": [
+                  {
+                    "type": "flat",
+                    "value": 30.0
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "status_condition",
+                    "status": "active_state"
+                  }
+                ]
+              }
+            ],
+            "summon_effects": [],
+            "immunities": [],
+            "special_provides": [
+              {
+                "label": "Invincibility",
+                "tier": "base",
+                "targeting": "Self",
+                "description": "Aneva is invincible while casting her active charge."
+              },
+              {
+                "label": "Summoning",
+                "tier": "base",
+                "targeting": "Single target",
+                "description": "A guillotine is summoned beside an enemy that is knocked down or loses enough max HP near Aneva."
+              }
+            ],
+            "special_requires": []
+          }
+        }
+      },
+      "Skill1": {
+        "source_hash": "aa1873031e66ebca7db89080d4df76b6248c1ca9081977164a3a33c392287a8c",
+        "is_max_known": true,
+        "tiers": {
+          "base": {
+            "effects": [
+              {
+                "tier": "base",
+                "targeting_label": "Self",
+                "target": "self",
+                "is_max_known": true,
+                "type": "shield",
+                "area": "single",
+                "target_count": 1,
+                "name": "Shield",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 500.0
+                  }
+                ],
+                "duration": 8.0
+              },
+              {
+                "tier": "base",
+                "targeting_label": "Self",
+                "target": "self",
+                "is_max_known": true,
+                "type": "shield",
+                "area": "single",
+                "target_count": 1,
+                "name": "Shield",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 100.0
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "affects",
+                    "enemy": true
+                  }
+                ]
+              },
+              {
+                "tier": "base",
+                "targeting_label": "Area",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "dot",
+                "area": "radius",
+                "target_count": -1,
+                "damage_type": "physical",
+                "label": "dot",
+                "name": "DoT",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 50.0
+                  }
+                ],
+                "duration": 8.0,
+                "tick": 0.5,
+                "area_count": 1,
+                "anchor": "caster"
+              },
+              {
+                "tier": "base",
+                "targeting_label": "Single target",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "crowd_control",
+                "area": "single",
+                "target_count": 1,
+                "cc-type": "knock_down",
+                "label": "cc"
+              },
+              {
+                "tier": "base",
+                "targeting_label": "Single target",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "damage",
+                "area": "single",
+                "target_count": 1,
+                "damage_type": "physical",
+                "label": "damage_normal",
+                "name": "Physical",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 150.0
+                  }
+                ]
+              },
+              {
+                "tier": "base",
+                "targeting_label": "Area",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "damage",
+                "area": "radius",
+                "target_count": -1,
+                "damage_type": "physical",
+                "label": "damage_normal",
+                "name": "Physical",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 250.0
+                  }
+                ],
+                "area_count": 1,
+                "anchor": "target_unit"
+              }
+            ],
+            "summon_effects": [],
+            "immunities": [],
+            "special_provides": [],
+            "special_requires": []
+          }
+        }
+      },
+      "Skill2": {
+        "source_hash": "ebe6abb5c5f29fe47bb8e3102434c5300d64cbaa1242d0d25dd5519507109cfe",
+        "is_max_known": true,
+        "tiers": {
+          "base": {
+            "effects": [
+              {
+                "tier": "base",
+                "targeting_label": "Area",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "damage",
+                "area": "radius",
+                "target_count": -1,
+                "damage_type": "physical",
+                "label": "damage_normal",
+                "name": "Physical",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 300.0
+                  }
+                ],
+                "area_count": 1,
+                "anchor": "caster"
+              },
+              {
+                "tier": "base",
+                "targeting_label": "Area",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "debuff",
+                "area": "radius",
+                "target_count": -1,
+                "name": "Phys DEF",
+                "label": "debuff_defensive",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 20.0
+                  }
+                ],
+                "area_count": 1,
+                "anchor": "caster",
+                "duration": 10.0
+              },
+              {
+                "tier": "base",
+                "targeting_label": "Area",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "dot",
+                "area": "radius",
+                "target_count": -1,
+                "damage_type": "hp_loss",
+                "label": "damage_hp_loss",
+                "name": "HP loss",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 85.0
+                  }
+                ],
+                "duration": 10.0,
+                "tick": 1.0,
+                "area_count": 1,
+                "anchor": "caster"
+              }
+            ],
+            "summon_effects": [],
+            "immunities": [],
+            "special_provides": [],
+            "special_requires": []
+          }
+        }
+      },
+      "Unlocks at Legendary+": {
+        "source_hash": "4d0af096a291674820c2f9e676eedfcda1923cdb57e04de892cd08a032bd4ecb",
+        "is_max_known": true,
+        "tiers": {
+          "legendary+": {
+            "effects": [
+              {
+                "tier": "legendary+",
+                "targeting_label": "Self",
+                "target": "self",
+                "is_max_known": true,
+                "type": "buff",
+                "area": "single",
+                "target_count": 1,
+                "name": "Damage taken",
+                "label": "buff_defensive",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 20.0
+                  }
+                ],
+                "persistence": "permanent"
+              },
+              {
+                "tier": "legendary+",
+                "targeting_label": "Self",
+                "target": "self",
+                "is_max_known": true,
+                "type": "buff",
+                "area": "single",
+                "target_count": 1,
+                "name": "Damage taken",
+                "label": "buff_defensive",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 16.0
+                  }
+                ],
+                "persistence": "permanent",
+                "conditions": [
+                  {
+                    "type": "stack_count",
+                    "stacks": 8,
+                    "stack_comparison": "up_to"
+                  }
+                ]
+              }
+            ],
+            "summon_effects": [],
+            "immunities": [],
+            "special_provides": [],
+            "special_requires": []
+          }
+        }
+      },
+      "Ex. Skill": {
+        "source_hash": "166088791c276625f8675aa781f1f87d24fc8e63f77a89bf2ca3e83e86d9a846",
+        "is_max_known": true,
+        "tiers": {
+          "mythic+": {
+            "effects": [
+              {
+                "tier": "mythic+",
+                "targeting_label": "Single target",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "dot",
+                "area": "single",
+                "target_count": 1,
+                "damage_type": "true",
+                "label": "damage_true",
+                "name": "True damage",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 100.0
+                  }
+                ],
+                "duration": 10.0,
+                "tick": 1.0,
+                "conditions": [
+                  {
+                    "type": "trigger_condition",
+                    "trigger": "cast",
+                    "self": true,
+                    "skill_type": "ultimate"
+                  }
+                ]
+              },
+              {
+                "tier": "mythic+",
+                "targeting_label": "Single target",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "debuff",
+                "area": "single",
+                "target_count": 1,
+                "name": "Vitality",
+                "label": "debuff_defensive",
+                "value": [
+                  {
+                    "type": "flat",
+                    "value": 60.0
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "unit_type",
+                    "unit_type": "non_boss"
+                  }
+                ]
+              },
+              {
+                "tier": "mythic+",
+                "targeting_label": "Single target",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "debuff",
+                "area": "single",
+                "target_count": 1,
+                "name": "Stat buffs",
+                "label": "debuff_stat",
+                "conditions": [
+                  {
+                    "type": "unit_type",
+                    "unit_type": "non_boss"
+                  }
+                ]
+              }
+            ],
+            "summon_effects": [],
+            "immunities": [],
+            "special_provides": [
+              {
+                "label": "Enhanced form",
+                "tier": "mythic+",
+                "targeting": "Single target",
+                "description": "An upgraded guillotine gains more HP and a fixed HP cap when the ultimate's active effect hits its target."
+              }
+            ],
+            "special_requires": []
+          },
+          "ex+5": {
+            "effects": [
+              {
+                "tier": "ex+5",
+                "targeting_label": "Single target",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "dot",
+                "area": "single",
+                "target_count": 1,
+                "damage_type": "true",
+                "label": "damage_true",
+                "name": "True damage",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 110.0
+                  }
+                ],
+                "duration": 10.0,
+                "tick": 1.0
+              }
+            ],
+            "summon_effects": [],
+            "immunities": [],
+            "special_provides": [],
+            "special_requires": []
+          },
+          "ex+10": {
+            "effects": [
+              {
+                "tier": "ex+10",
+                "targeting_label": "Single target",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "dot",
+                "area": "single",
+                "target_count": 1,
+                "damage_type": "true",
+                "label": "damage_true",
+                "name": "True damage",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 120.0
+                  }
+                ],
+                "duration": 10.0,
+                "tick": 1.0
+              }
+            ],
+            "summon_effects": [],
+            "immunities": [],
+            "special_provides": [],
+            "special_requires": []
+          },
+          "ex+15": {
+            "effects": [
+              {
+                "tier": "ex+15",
+                "targeting_label": "Self",
+                "target": "self",
+                "is_max_known": true,
+                "type": "stat_steal",
+                "area": "single",
+                "target_count": 1,
+                "stat": "basic_stats",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 30.0
+                  }
+                ],
+                "persistence": "permanent",
+                "conditions": [
+                  {
+                    "type": "trigger_condition",
+                    "trigger": "defeat",
+                    "enemy": true
+                  }
+                ]
+              },
+              {
+                "tier": "ex+15",
+                "targeting_label": "Single target",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "debuff",
+                "area": "single",
+                "target_count": 1,
+                "name": "Max HP",
+                "label": "debuff_stat",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 60.0
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "trigger_condition",
+                    "trigger": "damage",
+                    "self": true
+                  }
+                ]
+              }
+            ],
+            "summon_effects": [
+              {
+                "tier": "ex+15",
+                "targeting_label": "Owned summons",
+                "target": "own_summons",
+                "is_max_known": true,
+                "type": "buff",
+                "area": "single",
+                "target_count": -1,
+                "name": "Damage dealt",
+                "label": "buff_summon_offensive",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 100.0
+                  }
+                ],
+                "persistence": "permanent",
+                "conditions": [
+                  {
+                    "type": "stack_count",
+                    "stacks": 2,
+                    "stack_comparison": "up_to"
+                  }
+                ]
+              }
+            ],
+            "immunities": [],
+            "special_provides": [
+              {
+                "label": "Summoning",
+                "tier": "ex+15",
+                "targeting": "Area",
+                "description": "When an enemy hero is defeated, an upgraded guillotine is summoned on their tile; after the first defeat, guillotines are summoned beside enemies near Aneva on a repeating interval."
+              },
+              {
+                "label": "Stat steal",
+                "tier": "ex+15",
+                "targeting": "Self",
+                "description": "Aneva gains part of a defeated enemy hero's basic stats, capped per stat."
+              }
+            ],
+            "special_requires": []
+          }
+        }
+      },
+      "Unlocks at Supreme+": {
+        "source_hash": "661f9436468f62ba0408a883f134fa6ad65885940306c8b83ebcefe7b326100f",
+        "is_max_known": true,
+        "tiers": {
+          "supreme+": {
+            "effects": [
+              {
+                "tier": "supreme+",
+                "targeting_label": "Single target",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "dot",
+                "area": "single",
+                "target_count": 1,
+                "damage_type": "physical",
+                "label": "dot",
+                "name": "DoT",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 60.0
+                  }
+                ],
+                "duration": 5.0,
+                "tick": 1.0,
+                "conditions": [
+                  {
+                    "type": "battle_phase",
+                    "phase": "start_of_battle"
+                  }
+                ]
+              },
+              {
+                "tier": "supreme+",
+                "targeting_label": "Single target",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "crowd_control",
+                "area": "single",
+                "target_count": 1,
+                "cc-type": "taunt",
+                "label": "cc",
+                "conditions": [
+                  {
+                    "type": "battle_phase",
+                    "phase": "start_of_battle"
+                  }
+                ]
+              },
+              {
+                "tier": "supreme+",
+                "targeting_label": "Self",
+                "target": "self",
+                "is_max_known": true,
+                "type": "buff",
+                "area": "single",
+                "target_count": 1,
+                "name": "Damage taken",
+                "label": "buff_defensive",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 30.0
+                  }
+                ],
+                "persistence": "temporary",
+                "duration": 8.0,
+                "conditions": [
+                  {
+                    "type": "trigger_condition",
+                    "trigger": "skill_cast"
+                  }
+                ]
+              }
+            ],
+            "summon_effects": [],
+            "immunities": [
+              {
+                "type": "immunity",
+                "tier": "supreme+",
+                "immunity_type": "unaffected",
+                "timing": "conditional",
+                "targeting_label": "Self",
+                "target": "self",
+                "area": "single",
+                "target_count": 1
+              }
+            ],
+            "special_provides": [
+              {
+                "label": "Summoning",
+                "tier": "supreme+",
+                "targeting": "Single target",
+                "description": "When a battle starts, a guillotine is summoned to execute the enemy hero closest to Aneva's mirrored position."
+              }
+            ],
+            "special_requires": []
+          }
+        }
+      }
+    }
+  },
+  "behavior_tags": [
+    "aoe-damage",
+    "battle-start-burst",
+    "dot-specialist",
+    "enemy-debuffer",
+    "high-damage-ult",
+    "high-initial-energy",
+    "hp-loss",
+    "invincibility",
+    "mass-cc",
+    "self-repositioner",
+    "summoner",
+    "taunt"
+  ],
+  "summon_profile": {
+    "has_ranged_summons": false,
+    "sources": [
+      {
+        "section": "Ultimate",
+        "tier": "base"
+      },
+      {
+        "section": "Ex. Skill",
+        "tier": "ex+15"
+      },
+      {
+        "section": "Unlocks at Supreme+",
+        "tier": "supreme+"
+      }
+    ]
+  },
+  "skill_summaries": {
+    "ultimate": "invincible line charge with damage, knock down, and max HP reduction; passive summons taunt, tick damage, then slow",
+    "skill1": "chain pull with a growing shield and nearby damage ticks, then knock down, trample, and AoE stomp",
+    "skill2": "AoE multi-hit slashes with Phys DEF reduction and HP-loss ticks",
+    "skill3": "permanent damage reduction that grows with each summon",
+    "skill4": "upgraded summons add true damage, Vitality cut, and buff disable; later steals stats and adds periodic summons",
+    "skill5": "battle-start summon on the closest enemy hero; enhanced shield adds damage reduction and unaffected"
+  },
+  "play_overview": "[[Aneva]] fights by **chaining guillotines onto enemies**: each knock down or large max HP cut spawns one that taunts its target and ticks physical damage, and after a few uninterrupted seconds it **permanently slows and weakens** the victim. Her **fast ultimate** charges through the most crowded line, knocking enemies down and cutting max HP while she is invincible. Rending Hook pulls her onto a priority target behind a chainsaw shield that grows with surrounding enemies, and Shredstorm shreds Phys DEF with HP-loss ticks. Her damage reduction grows with every guillotine out. She shines against **clustered, low-burst teams** and struggles when enemies **break guillotines with normal attacks** or ignore knock downs.",
+  "counter_overview": "[[Aneva]] snowballs only while her guillotines survive a few seconds, so the fight turns on how quickly your normal attacks clear them. She cannot be hit during her opening charge, so do not plan an interrupt or burst into it. Both her DEFs are high, so pressure her with true damage like [[Himmel]] once the charge ends. [[filter:steadfast]] like [[Igor]] or [[Gunnar]] ignores the knock downs that spawn guillotines. She relocates constantly, so keep lasting coverage from [[Frieren]] or [[Shemira]] on her instead of single-target pins."
+}

@@ -10838,3 +10838,166 @@ Thane takes 50% less damage from enemies' non-normal attacks. Whenever he is abo
 *Unlocks at Supreme+*
 
 Thane identifies the weaknesses of enemies he attacks. For 15s, he deals 20% more damage to these enemies and takes 20% less damage from them; they also take 12% more damage from normal attacks.
+
+## Aneva - Abyssal Slayer
+
+*Hypogean · Warrior · Physical*
+
+A ruthless killing machine who tears through enemies with a chainsaw.
+
+### Ultimate
+
+**Execution Rush**
+*Unlocks at Level 1*
+
+- Skill Range: Global
+- Initial Energy: 500
+
+Passive. Whenever an enemy within 3 tiles of Aneva is knocked down or suffers max HP reduction equal to 20% of their initial max HP, she summons a guillotine beside them. The guillotine taunts the target and deals 60% (ATK-based) + 6% (SP-based) physical damage to them every 1s. It starts with 5 HP and loses 1 HP every 1s and each time it is hit by a normal attack. After executing the same target for 3s without interruption, it permanently reduces their movement speed by 50% and their ATK SPD by 30. If the target is knocked down again during execution, the guillotine recovers 2 HP and its max HP increases by the same amount. It can gain up to 2 max HP in total. Active. Aneva charges from the edge of the battlefield along a 3-tile-wide line that passes through the most enemies. She deals 620% (ATK-based) + 60% (SP-based) damage to enemies in her path, knocks them down, and applies max HP reduction equal to 150% (ATK-based) + 10% (SP-based). She then returns to her original position. Aneva is invincible while casting this skill.
+
+- Level 2 — Unlocks at Level 51: Increases damage dealt to 630% (ATK-based) + 60% (SP-based) when this skill is used actively.
+- Level 3 — Unlocks at Level 111: Increases damage dealt to 640% (ATK-based) + 60% (SP-based) when this skill is used actively.
+- Level 4 — Unlocks at Level 171: Increases damage dealt to 650% (ATK-based) + 60% (SP-based) when this skill is used actively.
+- Level 5 — Unlocks at Level 231: Increases damage dealt to 660% (ATK-based) + 60% (SP-based) when this skill is used actively.
+
+### Skill1
+
+**Rending Hook**
+*Unlocks at Level 11*
+
+- Cooldown: 10s
+- Skill Range: Global
+
+Aneva throws a chain at the target and gains a 500% (ATK-based) chainsaw shield for 8s. While the shield lasts, she deals 50% (ATK-based) damage to enemies within 1 tile every 0.5s. She then pulls herself to the target, knocks them down, and runs them over repeatedly, dealing 120% (ATK-based) total damage. She finishes with a stomp that deals 220% (ATK-based) + 20% (SP-based) damage to the target and surrounding enemies within 1 tile. Each enemy within 1 tile of her landing spot increases the shield by 100% (ATK-based) + 10% (SP-based). This skill prioritizes the enemy hero surrounded by the most other enemy units. On its first cast, it targets the enemy hero closest to Aneva's mirrored position instead.
+
+- Level 2 — Unlocks at Level 71: Increases crushing damage to 130% (ATK-based) and stomp damage to 230% (ATK-based) + 20% (SP-based).
+- Level 3 — Unlocks at Level 131: Increases crushing damage to 140% (ATK-based) and stomp damage to 240% (ATK-based) + 20% (SP-based).
+- Level 4 — Unlocks at Level 191: Increases crushing damage to 150% (ATK-based) and stomp damage to 250% (ATK-based) + 20% (SP-based).
+
+### Skill2
+
+**Shredstorm**
+*Unlocks at Level 31*
+
+- Cooldown: 6s
+- Initial Cooldown: 3s
+- Skill Range: 1 tile
+
+Aneva spins, slashing several times with her saw blade. The attack deals 270% (ATK-based) + 30% (SP-based) damage to enemies within 1 tile and reduces their Phys DEF by 20% for 10s. During this time, they also lose 85% (ATK-based) HP per second.
+
+- Level 2 — Unlocks at Level 91: Increases the damage of each slash to 280% (ATK-based) + 30% (SP-based).
+- Level 3 — Unlocks at Level 151: Increases the damage of each slash to 290% (ATK-based) + 30% (SP-based).
+- Level 4 — Unlocks at Level 211: Increases the damage of each slash to 300% (ATK-based) + 30% (SP-based).
+
+### Unlocks at Legendary+
+
+**Hero Focus**
+*Unlocks at Legendary+*
+
+- Skill Range: 1 tile
+
+Aneva takes 16% less damage during battle. Each guillotine she summons reduces her damage taken by a further 2%, up to a total reduction of 24%.
+
+- Level 2: Aneva takes 18% less damage during battle. Each guillotine she summons reduces her damage taken by a further 3%, up to a total reduction of 30%.
+- Level 3: Aneva takes 20% less damage during battle. Each guillotine she summons reduces her damage taken by a further 4%, up to a total reduction of 36%.
+
+### Ex. Skill
+
+**Death Sentence**
+*Unlocks at Mythic+*
+
+- Skill Range: Global
+
+When Aneva's Ultimate applies its active effect to an enemy, she upgrades that enemy's current guillotine and any she summons for them afterward. An upgraded guillotine's current and max HP are both set to 10. If the target is knocked down again during execution, the guillotine can still recover HP, but its max HP no longer increases. It also deals an extra 100% (ATK-based) true damage to the target every 1s. While it executes a non-boss target, their Vitality is reduced by 60 and all their stat buffs are temporarily disabled.
+
+- Level 2 — Unlocks at EX. +5: Increases the true damage an upgraded guillotine deals every 1s to 110% (ATK-based).
+- Level 3 — Unlocks at EX. +10: Increases the true damage an upgraded quillotine deals every 1s to 120% (ATK-based).
+- Level 4 — Unlocks at EX. +15: When an enemy hero is defeated, Aneva immediately summons an upgraded guillotine on their tile to destroy their body. She gains 30% of their basic stats. The total gained for each stat is capped at 90% of her own initial value for that stat. Rending Hook and Shredstorm also apply max HP reduction equal to 20% of the actual damage they deal. Each enemy hero defeated increases this ratio by 20%, up to a maximum max HP reduction of 60% of the actual damage dealt. When the first enemy hero is defeated, Aneva immediately summons guillotines beside enemies within 3 tiles of her, and does so again every 10s. Each enemy hero defeated after that reduces this interval by 3s and increases the guillotines' damage by 50%. These effects can trigger up to 2 times.
+
+### Unlocks at Supreme+
+
+**Enhance Force**
+*Unlocks at Supreme+*
+
+When a battle starts, Aneva summons a guillotine to execute the enemy hero closest to her mirrored position. When she casts Rending Hook, she gains an enhanced chainsaw shield. While it lasts, she takes 30% less damage and is unaffected.
+
+## Sherlock Holmes - Master of Deduction
+
+*Dimensional · Support · Physical*
+
+A brilliant detective who deduces his enemies' next moves and counters them before they can act.
+
+### Ultimate
+
+**Case Closed**
+*Unlocks at Level 1*
+
+- Skill Range: Global
+- Initial Energy: 400
+
+Before battle, Sherlock Holmes summons a projection at his mirrored position that inherits 150% of his stats. He then simulates combat between the projection and enemies within 1 tile of it for up to 8s. This simulation does not count toward the battle duration. When it ends, the projection disappears, and enemies who attacked it are marked as Suspects. The Suspect who dealt the most damage to the projection is designated as the Culprit. In boss fights, if there is only one enemy in range, Sherlock Holmes skips the simulation and designates that enemy as the Culprit. Passive. Sherlock Holmes gathers 3 clues on each Suspect every second during battle. Once he has gathered 100 clues on a Suspect, he exposes them, reducing their Energy recovery efficiency by 60% and their basic stats by 24% + 3% (SP-based). He gathers 2 extra clues each second on the Culprit and on Suspects affected by control effects. If the Culprit is also under a control effect, the extra clue gains stack. Active. Sherlock Holmes exposes all enemies' weaknesses for 10s, reducing their damage dealt by 15% + 1.5% (SP-based) and increasing their damage taken by 12% + 1% (SP-based). These effects are 100% stronger against Suspects.
+
+- Level 2 — Unlocks at Level 51: Increases the basic stat reduction inflicted on fully exposed Suspects to 26% + 3% (SP-based).
+- Level 3 — Unlocks at Level 111: Increases the basic stat reduction inflicted on fully exposed Suspects to 28% + 3% (SP-based).
+- Level 4 — Unlocks at Level 171: Increases the basic stat reduction inflicted on fully exposed Suspects to 30% + 3% (SP-based).
+- Level 5 — Unlocks at Level 231: Increases the basic stat reduction inflicted on fully exposed Suspects to 32% + 3% (SP-based).
+
+### Skill1
+
+**Process of Elimination**
+*Unlocks at Level 11*
+
+- Cooldown: 8s
+- Skill Range: 8 tiles
+
+Passive. The simulation area becomes the Crime Scene. Sherlock Holmes gathers 3 extra clues each second on Suspects within this area. Active. Sherlock Holmes throws his pipe at a chosen location, dealing 240% (ATK-based) + 30% (SP-based) damage to enemies within 1 tile. For the next 8s, their ATK is reduced by 30% + 3% (SP-based). Suspects hit are also blinded for 8s. This skill prioritizes the area with the most Suspects.
+
+- Level 2 — Unlocks at Level 71: Increases the damage dealt to 260% (ATK-based) + 30% (SP-based).
+- Level 3 — Unlocks at Level 131: Increases the damage dealt to 280% (ATK-based) + 30% (SP-based).
+- Level 4 — Unlocks at Level 191: Increases the damage dealt to 300% (ATK-based) + 30% (SP-based).
+
+### Skill2
+
+**Contingency Plan**
+*Unlocks at Level 31*
+
+- Cooldown: 10s
+- Skill Range: Global
+
+Sherlock Holmes deploys mechanical devices to set up defensive countermeasures, granting the frontmost ally and the weakest ally shields equal to 380% (ATK-based) + 40% (SP-based). Each shield lasts 10s. While shielded, these allies take 30% + 3% (SP-based) less damage from Suspects.
+
+- Level 2 — Unlocks at Level 91: Increases the shield value to 400% (ATK-based) + 40% (SP-based).
+- Level 3 — Unlocks at Level 151: Increases the shield value to 420% (ATK-based) + 40% (SP-based).
+- Level 4 — Unlocks at Level 211: Increases the shield value to 440% (ATK-based) + 40% (SP-based).
+
+### Unlocks at Legendary+
+
+**Hero Focus**
+*Unlocks at Legendary+*
+
+- Skill Range: 1 tile
+
+Sherlock Holmes gains 9 Haste and an extra 6 Haste when a Suspect is exposed or defeated.
+
+- Level 2: Sherlock Holmes gains 12 Haste and an extra 8 Haste when a Suspect is exposed or defeated.
+- Level 3: Sherlock Holmes gains 15 Haste and an extra 10 Haste when a Suspect is exposed or defeated.
+
+### Ex. Skill
+
+**Reichenbach Ruse**
+*Unlocks at Mythic+*
+
+- Skill Range: Global
+
+After the simulation, Sherlock Holmes sends a projection into battle in his place. It inherits 100% of his stats and gains 200 extra initial Energy. Holmes stays behind the scenes, remaining invincible until the projection is defeated. While behind the scenes, he gathers clues 150% more efficiently.
+
+- Level 2 — Unlocks at EX. +5: Increases the projection's initial Energy to 300.
+- Level 3 — Unlocks at EX. +10: Exposed Suspects face harsher treatment: they receive 99% less healing and shielding from others and suffer 10% more HP loss.
+- Level 4 — Unlocks at EX. +15: Increases the projection's initial Energy to 400.
+
+### Unlocks at Supreme+
+
+**Enhance Force**
+*Unlocks at Supreme+*
+
+After the simulation, Suspects who cast their Ultimate during it are silenced for 7s. Those who didn't are disarmed for 7s. If a Suspect is a boss, it suffers 22.1% more HP loss for 13s.
