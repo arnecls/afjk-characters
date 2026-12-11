@@ -194,9 +194,9 @@
           "upgrades": [
             {
               "level": "2",
-              "unlock": null,
+              "unlock": "Unlocks at EX. +5",
               "text": [
-                "<!--"
+                "If the \"hitter\" deals more normal attack damage, Sinbad will reduce their ATK SPD by 80; if they deal more skill damage, he will reduce their Energy Recovery efficiency by 80% If the \"guard\" relies more on healing from allies or themselves, Sinbad will reduce their Vitality by 80; if they rely more on damage mitigations, he will reduce their Phys DEF and Magic DEF by 40%."
               ]
             },
             {

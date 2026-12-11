@@ -162,7 +162,7 @@
         }
       },
       "Skill2": {
-        "source_hash": "8ac104f2c198260473f28ed6c9bac2594a0d313ebe0e96831cd91d7a1c8e1690",
+        "source_hash": "0354deeb714ca26cd41b3b86f284a62fef344b4907f9aae660afd2137bb55a79",
         "is_max_known": true,
         "tiers": {
           "base": {

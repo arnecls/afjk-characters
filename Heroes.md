@@ -1979,7 +1979,7 @@ A formidable tank who can impose an order that everyone on the battlefield must 
 - Skill Range: 10 tiles
 - Initial Energy: 0
 
-Dunlingr designates the Bell of Order as either {{Icon
+Dunlingr designates the Bell of Order as either Spellbind or Curelock before a battle starts, setting the stage for the battle's order. Spellbind: Unable to cast Ultimate. Curelock: Unable to recover HP for others. Active. Dunlingr summons the Bell of Order, declaring an order that all non-boss units on both sides must obey unconditionally for 6 + 0.25 (SP-based)s. Passive Dunlingr summons the Bell of Order when a battle starts and keeps it on the battlefield for 12 + 0.5 (SP-based)s. The Bell of Order deals 200% (ATK-based) + 20% (SP-based) damage to all enemies each time it is summoned. After Dunlingr is defeated, the order's effect duration is reduced to 30% of the remaining time.
 
 - Level 2: Unlocks at level 51: Increases damage to 210% (ATK-based) + 20% (SP-based).
 - Level 3: Unlocks at level 111: Increases damage to 220% (ATK-based) + 20% (SP-based).
@@ -1999,7 +1999,7 @@ Dunlingr releases a shockwave covering the frontal area (3-tile wide and 3-tile 
 
 - Level 2: Unlocks at level 51: Increases damage to 45% (ATK-based) + 5% (SP-based).
 - Level 3: Unlocks at level 111: Increases damage to 50% (ATK-based) + 5% (SP-based).
-- Level 4: Unlocks at level 171: Increases damage to 55% (ATK-based) + {5% (SP-based).
+- Level 4: Unlocks at level 171: Increases damage to 55% (ATK-based) + 5% (SP-based).
 
 ### Skill2
 
@@ -4017,7 +4017,7 @@ A sworn Marksman who excels at hunting enemies knocked into the air.
 
 Passive. When an enemy hero is knocked into the air, Kazim manipulates the air currents to keep them airborne for 1s longer, 100% (ATK-based) + then fires 2 tracking feathers at the target, dealing 10% (SP-based) damage each. Active. Kazim fires a powerful volley of arrows at the arc-shaped area with the most enemies, dealing 320% (ATK-based) + 140% (SP-based) damage and knocking all prey within range into the air for 0.5s. After that. he keeps firing arrows in succession for 3s, dealing 200% (ATK-based) + 20% (SP-based) damage per volley. The number of volleys fired scales with ATK SPD.
 
-- Level 2 — Unlocks at Level 51: {Increases the powerful arrow damage to 340% (ATK-based) + 40% (SP-based).
+- Level 2 — Unlocks at Level 51: Increases the powerful arrow damage to 340% (ATK-based) + 40% (SP-based).
 - Level 3 — Unlocks at Level 111: Increases the powerful arrow damage to 360% (ATK-based) + 40% (SP-based).
 - Level 4 — Unlocks at Level 171: Increases the powerful arrow damage to 380% (ATK-based) + 40% (SP-based).
 - Level 5 — Unlocks at Level 231: Increases the powerful arrow damage to 400% (ATK-based) + 40% (SP-based).
@@ -4537,7 +4537,7 @@ Laios spreads his limbs to appear larger and lets out an intimidating roar. Enem
 - Initial Cooldown: 3s
 - Skill Range: 1 tile
 
-Passive. Whenever an enemy monster is defeated, Laios collects an ingredient from it and instantly recovers 250 Energy and 500% (ATK-based) HP. Laios uses the collected ingredients and cooks on the spot, recovering 500% (ATK-based) HP for allies within 2 tiles and increasing their ATK by 20%| + 5% (SP-based) for 8 + 0.5 (SP-based)s. When activly used, for each ingredient Laios has collected, the cooked meal randomly grants one of the following extra buffs: Increases Phys DEF and Magic DEF by 40%, increases Haste by 30, or recovers 100% (ATK-based) HP per second. Extra buffs can only be triggered up to 3 times. If Marcille recives the buff, she recovers an extra 300 Energy.
+Passive. Whenever an enemy monster is defeated, Laios collects an ingredient from it and instantly recovers 250 Energy and 500% (ATK-based) HP. Laios uses the collected ingredients and cooks on the spot, recovering 500% (ATK-based) HP for allies within 2 tiles and increasing their ATK by 20% + 5% (SP-based) for 8 + 0.5 (SP-based)s. When activly used, for each ingredient Laios has collected, the cooked meal randomly grants one of the following extra buffs: Increases Phys DEF and Magic DEF by 40%, increases Haste by 30, or recovers 100% (ATK-based) HP per second. Extra buffs can only be triggered up to 3 times. If Marcille recives the buff, she recovers an extra 300 Energy.
 
 - Level 2 — Unlocks at Level 91: Increases HP recovery amount from cooking to 520% (ATK-based).
 - Level 3 — Unlocks at Level 151: Increases HP recovery amount from cooking to 540% (ATK-based).
@@ -5859,7 +5859,7 @@ Nara gains 750 Energy when a battle starts. After charging up briefly, she deals
 - Cooldown: 4s
 - Skill Range: Global
 
-Nara pulls a distant enemy hero toward her when there are no enemy heroes within her normal attack range. The target loses 3.5% + 0.5% (SP-based) HP for every tile they are pulled, up to 250% of Nara's ATK. This skill won't defeat the enemy and prioritizes attacking the closest enemy in a {{e|symmetrical
+Nara pulls a distant enemy hero toward her when there are no enemy heroes within her normal attack range. The target loses 3.5% + 0.5% (SP-based) HP for every tile they are pulled, up to 250% of Nara's ATK. This skill won't defeat the enemy and prioritizes attacking the closest enemy in a symmetrical position.
 
 - Level 2 — Unlocks at Level 71: Increases the HP lost per tile pulled to 4% + 0.5% (SP-based).
 - Level 3 — Unlocks at Level 131: Increases the HP lost per tile pulled to 4,5% + 0.5% (SP-based).
@@ -6175,8 +6175,8 @@ Niru prioritizes the weakest ally and cast a spell to protect them for a fatal b
 
 - Level 2: Unlocks at level 51: For every (up to 5) non-summoned enemy defeated, the blessed ally restores an extra 10% of max HP when entering the Spirit form.
 - Level 3: Unlocks at level 111: For every non-summoned enemy defeated, they ally in Spirit form restores 10% of max HP (up to 5 times for each character).
-- Level 4: Unlocks at level 171: Ally in Spirit form deals 55% + 5% (SP-based)} of the original damage.
-- Level 5: Unlocks at level 231: Ally in Spirit form deals 65% + 5% (SP-based)} of the original damage.
+- Level 4: Unlocks at level 171: Ally in Spirit form deals 55% + 5% (SP-based) of the original damage.
+- Level 5: Unlocks at level 231: Ally in Spirit form deals 65% + 5% (SP-based) of the original damage.
 
 ### Skill1
 
@@ -8276,7 +8276,7 @@ Increases ATK SPD by 21 during battle.
 
 Sinbad studies the fighting styles of the "hitter" and the "guard" to strengthen the debuffs he applies. If the "hitter" deals more normal attack damage, Sinbad's debuff will reduce their ATK SPD by 60; if they deal more skill damage, the debuff will reduce their Energy Recovery efficiency by 60%. For the "guard", if they depend more on healing from allies or themselves, Sinbad's debuff will reduce their Vitality by 60; if they rely more on damage mitigations, the debuff will reduce their Phys DEF and Magic DEF by 30%.
 
-- Level 2: <!--
+- Level 2 — Unlocks at EX. +5: If the "hitter" deals more normal attack damage, Sinbad will reduce their ATK SPD by 80; if they deal more skill damage, he will reduce their Energy Recovery efficiency by 80% If the "guard" relies more on healing from allies or themselves, Sinbad will reduce their Vitality by 80; if they rely more on damage mitigations, he will reduce their Phys DEF and Magic DEF by 40%.
 - Level 3 — Unlocks at EX. +10: If an enemy is marked as "hitter" or "guard" in two consecutive assessments, their ATK is further reduced by 20% if marked as "hitter", and they take 10% more damage if marked as "guard".
 - Level 4 — Unlocks at EX. +15: Reduces the "hitter's" ATK by an extra 30%. Increases the "guard's" damage taken by an extra 15%.
 
@@ -9290,10 +9290,10 @@ A resilient Tank who can withstand attacks and become more offensive in battle.
 
 Passive. When Ulmus' HP ratio drops below 30% for the first time, he retreats to the backline and takes root to recover 30% (HP-based) + 2% (SP-based) HP. When rooted, Ulmus is Unaffected and unable to move. His normal attacks become ranged and deal an additional 50% damage to enemies surrounding the primary target. Active. Ulmus attacks an enemy, knocking the target and adjacent enemies into the air, dealing 200% (ATK-based) + 20% (SP-based) damage plus an extra 4% (HP-based) damage. This skill prioritizes the area with the most enemies within his attack range.
 
-- Level 2 — Unlocks at Level 51: Increases the damage dealt to 210%|ult (ATK-based) + 20% (SP-based).
-- Level 3 — Unlocks at Level 111: Increases the damage dealt to 220%|ult (ATK-based) + 20% (SP-based).
-- Level 4 — Unlocks at Level 171: Increases the damage dealt to 230%|ult (ATK-based) + 20% (SP-based).
-- Level 5 — Unlocks at Level 231: Increases the damage dealt to 240%|ult (ATK-based) + 20% (SP-based).
+- Level 2 — Unlocks at Level 51: Increases the damage dealt to 210% (ATK-based) + 20% (SP-based).
+- Level 3 — Unlocks at Level 111: Increases the damage dealt to 220% (ATK-based) + 20% (SP-based).
+- Level 4 — Unlocks at Level 171: Increases the damage dealt to 230% (ATK-based) + 20% (SP-based).
+- Level 5 — Unlocks at Level 231: Increases the damage dealt to 240% (ATK-based) + 20% (SP-based).
 
 ### Skill1
 
@@ -9555,7 +9555,8 @@ Passive. Valka applies a stack of panic to an enemy with her normal attacks, las
 Valka refines her combat skills and masters new sword techniques as she levels up. Each sword technique is considered a normal attack with its own cooldown. Masters "Soul Slicer": When there is more than one adjacent enemy, Valka consumes 300 Energy to deliver 2 slashes, each dealing 140% (ATK-based) + 20% (SP-based) damage.
 
 - Level 2 — Unlocks at Level 71: Masters "Wrecking Blade": When there is only one adjacent enemy, Valka consumes 300 Energy to perform a slash, dealing 190% (ATK-based) + 25% (SP-based) damage and knocking the enemy down for 1s.
-- Level 3 — Unlocks at Level 131: Masters "Restless Chase": When there are no adjacent {{Sic|enemy
+- Level 3 — Unlocks at Level 131: Masters "Restless Chase": When there are no adjacent enemy, Valka consumes 150 Energy to roll toward the nearest enemy within 3 tiles, dodging high-arcing projectiles from normal attacks and gaining a shield that blocks 220% (ATK-based) damage. She then executes a powerful slash, dealing 150% (ATK-based) + 15% (SP-based) damage.
+- Level 4 — Unlocks at Level 191: Increases the damage of each Soul Slicer slash to 180% (ATK-based) + 15% (SP-based) damage. Increases the damage of the first Wrecking Blade slash to 170% (ATK-based) + 20% (SP-based) damage and the second slash to 230% (ATK-based) + 25% (SP-based) damage. Increases the damage of each Restless Chase to 180% (ATK-based) + 15% (SP-based) damage.
 
 ### Skill2
 
@@ -9623,7 +9624,7 @@ Passive. When a battle starts, Velara summons 4 dormant magic circles on the bat
 - Level 2 — Unlocks at Level 51: Awakened magic circle restores 50% (ATK-based) + 80% (SP-based) HP to allies and reduces enemies' Haste by 35 + 5 (SP-based).
 - Level 3 — Unlocks at Level 111: Awakened magic circle restores 60% (ATK-based) + 80% (SP-based) HP to allies and reduces enemies' Haste by 40 + 5 (SP-based).
 - Level 4 — Unlocks at Level 171: Awakened magic circle restores 70% (ATK-based) + 80% (SP-based) HP to allies and reduces enemies' Haste by 45 + 5 (SP-based).
-- Level 5 — Unlocks at Level 231: Awakened magic circle restores 80% (ATK-based) + 80% (SP-based)|ult
+- Level 5 — Unlocks at Level 231: Awakened magic circle restores 80% (ATK-based) + 80% (SP-based) HP to allies and reduces enemies' Haste by 50 + 5 (SP-based).
 
 ### Skill1
 
@@ -10142,7 +10143,7 @@ Passive. When a battle starts, Zanie builds a gun turret in front of her. The tu
 - Initial Cooldown: 6s
 - Skill Range: Global
 
-Passive. When her gun turret is destroyed, Zanie moves to its remains to fully repair it and grant it a shield that can block 500% (ATK-based) damage. She then returns to her original position. This effect can only be triggered once per battle. Active. Zaniemoves to the weakest|weakest laser turret to repair it, restoring 300% (ATK-based) + 45% (SP-based) HP and granting it a shield that blocks 500% (ATK-based) + 50% (SP-based) damage. Zanie then returns to her original position.
+Passive. When her gun turret is destroyed, Zanie moves to its remains to fully repair it and grant it a shield that can block 500% (ATK-based) damage. She then returns to her original position. This effect can only be triggered once per battle. Active. Zanie moves to the weakest laser turret to repair it, restoring 300% (ATK-based) + 45% (SP-based) HP and granting it a shield that blocks 500% (ATK-based) + 50% (SP-based) damage. Zanie then returns to her original position.
 
 - Level 2 — Unlocks at Level 91: When actively used, increases HP restored to a turret to 350% (ATK-based) + 45% (SP-based).
 - Level 3 — Unlocks at Level 151: When actively used, increases HP restored to a turret to 400% (ATK-based) + 45% (SP-based).
@@ -10529,7 +10530,7 @@ Estrilda targets a tile and charges across the battlefield toward it three times
 
 - Level 2 — Unlocks at Level 51: Increases the damage of each of the first two charges to 240% (ATK-based) + 30% (SP-based) and the final charge to 360% (ATK-based) + 45% (SP-based).
 - Level 3 — Unlocks at Level 111: Increases the damage of each of the first two charges to 260% (ATK-based) + 30% (SP-based) and the final charge to 390% (ATK-based) + 45% (SP-based).
-- Level 4 — Unlocks at Level 171: {Increases the damage of each of the first two charges to 280% (ATK-based) + 30% (SP-based) and the final charge to 420% (ATK-based) + 45% (SP-based).
+- Level 4 — Unlocks at Level 171: Increases the damage of each of the first two charges to 280% (ATK-based) + 30% (SP-based) and the final charge to 420% (ATK-based) + 45% (SP-based).
 - Level 5 — Unlocks at Level 231: Increases the damage of each of the first two charges to 300% (ATK-based) + 30% (SP-based) and the final charge to 450% (ATK-based) + 45% (SP-based).
 
 ### Skill1

@@ -1,5 +1,38 @@
 # Changelog
 
+## 2026-12-11
+
+### Fixed
+
+- Restored truncated skill descriptions for Dunlingr, Kulu, Nara, Valka,
+  Sinbad, and Velara.
+- Removed leftover wiki braces and pipes from skill descriptions across 7
+  heroes.
+
+### Character changes
+
+| Character | What changed |
+|---|---|
+| dunlingr | - Restored full Ultimate description (Echo of Silence)<br>- Removed stray brace from Skill 1 Level 4 |
+| kulu | - Restored full Skill 2 active description (Boomboom Bash!) |
+| nara | - Restored truncated ending of Skill 1 description (Phantom Chains) |
+| valka | - Restored full Skill 1 Level 131 text and missing Level 191 upgrade |
+| sinbad | - Restored Ex. Skill Level 2 (EX. +5) upgrade description |
+| velara | - Restored truncated Ultimate Level 231 upgrade description |
+| estrilda, kazim, niru | - Removed stray braces from Ultimate upgrade descriptions |
+| laios, zanie | - Removed stray pipe markup from Skill 2 descriptions |
+| ulmus | - Removed stray pipe markup from Ultimate upgrade descriptions |
+
+### Implementation changes
+
+- `sources_web.py`: `_convert_stat_templates` now strips extra pipe
+  parameters from `b`, `ATK`, `HP`, `e`, and `Sic` wiki templates.
+- `test_sources_web.py`: added regression tests for nested `Icon` templates
+  in skill text and extra pipe parameters in stat and emphasis templates.
+- Refreshed `source_hash` values in `ai.json` and regenerated `analysis.json`,
+  `Heroes.md`, `heroes-overview.md`, `site/data/heroes.json`, and
+  `site/data/mix-synergy-index.json` for all 12 updated heroes.
+
 ## 2026-11-27
 
 ### New Features

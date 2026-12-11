@@ -143,11 +143,11 @@
       "Phantom Chains": {
         "category": "skill1",
         "description": {
-          "raw": "Nara pulls a distant enemy hero toward her when there are no enemy heroes within her normal attack range. The target loses 3.5% + 0.5% (SP-based) HP for every tile they are pulled, up to 250% of Nara's ATK. This skill won't defeat the enemy and prioritizes attacking the closest enemy in a {{e|symmetrical",
+          "raw": "Nara pulls a distant enemy hero toward her when there are no enemy heroes within her normal attack range. The target loses 3.5% + 0.5% (SP-based) HP for every tile they are pulled, up to 250% of Nara's ATK. This skill won't defeat the enemy and prioritizes attacking the closest enemy in a symmetrical position.",
           "active": [
             "Nara pulls a distant enemy hero toward her when there are no enemy heroes within her normal attack range.",
             "The target loses 3.5% + 0.5% (SP-based) HP for every tile they are pulled, up to 250% of Nara's ATK.",
-            "This skill won't defeat the enemy and prioritizes attacking the closest enemy in a {{e|symmetrical"
+            "This skill won't defeat the enemy and prioritizes attacking the closest enemy in a symmetrical position."
           ],
           "upgrades": [
             {
@@ -660,7 +660,7 @@
       ],
       [
         "base",
-        "This skill won't defeat the enemy and prioritizes attacking the closest enemy in a {{e|symmetrical",
+        "This skill won't defeat the enemy and prioritizes attacking the closest enemy in a symmetrical position.",
         "Skill1"
       ],
       [
@@ -786,7 +786,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "829f3e265ad888e4a63d99db2f46d3032d83b10f820b408085a5951a35042c90",
+    "inputs_hash": "371ea606fa59589d21ab79cb9f83068c9a088b59a02ee9d29950c0968f86dafb",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

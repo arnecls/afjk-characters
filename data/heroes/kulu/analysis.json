@@ -203,7 +203,10 @@
           "active": [
             "Kulu summons Boomboom, which bounces 3 times between enemies.",
             "The first 2 bounces will target the 2 frontmost enemies, devouring them.",
-            "For the final bounce, Boomboom will target 1 {{e|rearmost"
+            "For the final bounce, Boomboom will target 1 rearmost enemy on the enemy side of the battlefield and releases all devoured enemies upon impact.",
+            "Each bounce deals 110% (ATK-based) + 10% (SP-based) damage to its target and adjacent units, reducing their movement speed by 60% for 3s.",
+            "Devoured enemies cannot act or attack and will only take damage from Boomboom.",
+            "If Boomboom could not find a valid target for the final bounce, it will instead travel 3 tiles deeper into the enemy side, unless blocked by terrain or the battlefield edges."
           ],
           "upgrades": [
             {
@@ -665,11 +668,6 @@
       ],
       [
         "base",
-        "For the final bounce, Boomboom will target 1 {{e|rearmost",
-        "Skill2"
-      ],
-      [
-        "base",
         "Each bounce deals 120% (ATK-based) + 10% (SP-based) damage.",
         "Skill2"
       ],
@@ -781,7 +779,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "9ddddf0145d9173c5c1275d3a38e2368017bb4c2688e4dac0e6028a21b49ed6f",
+    "inputs_hash": "463148ff64745811fae43ffbdd2c634c3edd0ffaa7a0e9049f3f65eae9c72f9d",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

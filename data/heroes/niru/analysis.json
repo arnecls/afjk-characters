@@ -43,14 +43,14 @@
               "level": "4",
               "unlock": null,
               "text": [
-                "Unlocks at level 171: Ally in Spirit form deals 55% + 5% (SP-based)} of the original damage."
+                "Unlocks at level 171: Ally in Spirit form deals 55% + 5% (SP-based) of the original damage."
               ]
             },
             {
               "level": "5",
               "unlock": null,
               "text": [
-                "Unlocks at level 231: Ally in Spirit form deals 65% + 5% (SP-based)} of the original damage."
+                "Unlocks at level 231: Ally in Spirit form deals 65% + 5% (SP-based) of the original damage."
               ]
             }
           ]
@@ -516,12 +516,12 @@
       ],
       [
         "base",
-        "Unlocks at level 171: Ally in Spirit form deals 55% + 5% (SP-based)} of the original damage.",
+        "Unlocks at level 171: Ally in Spirit form deals 55% + 5% (SP-based) of the original damage.",
         "Ultimate"
       ],
       [
         "base",
-        "Unlocks at level 231: Ally in Spirit form deals 65% + 5% (SP-based)} of the original damage.",
+        "Unlocks at level 231: Ally in Spirit form deals 65% + 5% (SP-based) of the original damage.",
         "Ultimate"
       ],
       [
@@ -627,7 +627,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "bcb5f9f1e235bce416786669758a184b300ae7486eb6b2a84b85b48a87474344",
+    "inputs_hash": "d8db12df41c3fbd65a57ee4394d23d50a2bdc5d48847ddaded1e6a1775ac49b9",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

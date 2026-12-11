@@ -35,28 +35,28 @@
               "level": "2",
               "unlock": "Unlocks at Level 51",
               "text": [
-                "Increases the damage dealt to 210%|ult (ATK-based) + 20% (SP-based)."
+                "Increases the damage dealt to 210% (ATK-based) + 20% (SP-based)."
               ]
             },
             {
               "level": "3",
               "unlock": "Unlocks at Level 111",
               "text": [
-                "Increases the damage dealt to 220%|ult (ATK-based) + 20% (SP-based)."
+                "Increases the damage dealt to 220% (ATK-based) + 20% (SP-based)."
               ]
             },
             {
               "level": "4",
               "unlock": "Unlocks at Level 171",
               "text": [
-                "Increases the damage dealt to 230%|ult (ATK-based) + 20% (SP-based)."
+                "Increases the damage dealt to 230% (ATK-based) + 20% (SP-based)."
               ]
             },
             {
               "level": "5",
               "unlock": "Unlocks at Level 231",
               "text": [
-                "Increases the damage dealt to 240%|ult (ATK-based) + 20% (SP-based)."
+                "Increases the damage dealt to 240% (ATK-based) + 20% (SP-based)."
               ]
             }
           ]

@@ -183,7 +183,7 @@
         }
       },
       "Ex. Skill": {
-        "source_hash": "a2f2e099f038d694b82859f809f8a2210b3181784d21402897be8a3aed9a1e5b",
+        "source_hash": "1a39ddaf111efd013bf36617f41f15c32c8e3f16a2229f56d00a6081cb980d8d",
         "is_max_known": true,
         "tiers": {
           "mythic+": {

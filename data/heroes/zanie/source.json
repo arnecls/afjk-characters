@@ -118,14 +118,14 @@
           "Skill Range": "Global"
         },
         "description": {
-          "raw": "Passive. When her gun turret is destroyed, Zanie moves to its remains to fully repair it and grant it a shield that can block 500% (ATK-based) damage. She then returns to her original position. This effect can only be triggered once per battle. Active. Zaniemoves to the weakest|weakest laser turret to repair it, restoring 300% (ATK-based) + 45% (SP-based) HP and granting it a shield that blocks 500% (ATK-based) + 50% (SP-based) damage. Zanie then returns to her original position.",
+          "raw": "Passive. When her gun turret is destroyed, Zanie moves to its remains to fully repair it and grant it a shield that can block 500% (ATK-based) damage. She then returns to her original position. This effect can only be triggered once per battle. Active. Zanie moves to the weakest laser turret to repair it, restoring 300% (ATK-based) + 45% (SP-based) HP and granting it a shield that blocks 500% (ATK-based) + 50% (SP-based) damage. Zanie then returns to her original position.",
           "passive": [
             "When her gun turret is destroyed, Zanie moves to its remains to fully repair it and grant it a shield that can block 500% (ATK-based) damage.",
             "She then returns to her original position.",
             "This effect can only be triggered once per battle."
           ],
           "active": [
-            "Zaniemoves to the weakest|weakest laser turret to repair it, restoring 300% (ATK-based) + 45% (SP-based) HP and granting it a shield that blocks 500% (ATK-based) + 50% (SP-based) damage.",
+            "Zanie moves to the weakest laser turret to repair it, restoring 300% (ATK-based) + 45% (SP-based) HP and granting it a shield that blocks 500% (ATK-based) + 50% (SP-based) damage.",
             "Zanie then returns to her original position."
           ],
           "upgrades": [

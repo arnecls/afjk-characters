@@ -4,7 +4,7 @@
     "title": "Dunlingr - Eternal Voice",
     "skills": {
       "Ultimate": {
-        "source_hash": "67f5174cba524f2ed84bc02623d9f58d602fdcf98a673d165aa02e81cb1f0ade",
+        "source_hash": "2efb02366a1b1e9a6b7df50eac8e87f80dcdef134a0f46e6596c72e3cd54ecef",
         "is_max_known": true,
         "tiers": {
           "base": {
@@ -60,7 +60,7 @@
         }
       },
       "Skill1": {
-        "source_hash": "23e26b802b0e895b06f540d3dd8e59884956c20cbc7b1c3cf1fe3fb424e941d6",
+        "source_hash": "83439e070d026ae09486c749aca827cf4fca26a3a9f81f80fa80323ee9dbb6a7",
         "is_max_known": true,
         "tiers": {
           "base": {

@@ -265,18 +265,19 @@ def _convert_skill_desc_file_links(
 
 def _convert_stat_templates(text: str) -> str:
     """Convert wiki stat/highlight templates before generic stripping."""
-    text = re.sub(r"\{\{b\|([^}]+)\}\}", r"\1", text)
+    text = re.sub(r"\{\{b\|([^|}]+)(?:\|[^}]*)?\}\}", r"\1", text)
     text = re.sub(
         r"\{\{[Cc]olor\|[^|}]+\|([^}]+)\}\}", r"\1", text
     )
-    text = re.sub(r"\{\{ATK\|([^}]+)\}\}", r"\1 (ATK-based)", text)
-    text = re.sub(r"\{\{HP\|([^}]+)\}\}", r"\1 (HP-based)", text)
+    text = re.sub(r"\{\{ATK\|([^|}]+)(?:\|[^}]*)?\}\}", r"\1 (ATK-based)", text)
+    text = re.sub(r"\{\{HP\|([^|}]+)(?:\|[^}]*)?\}\}", r"\1 (HP-based)", text)
     text = re.sub(
         r"\{\{PWR\|([^|}]+)(?:\|([^}]+))?\}\}",
         _convert_pwr_template,
         text,
     )
-    text = re.sub(r"\{\{e\|([^}]+)\}\}", r"\1", text)
+    text = re.sub(r"\{\{e\|([^|}]+)(?:\|[^}]*)?\}\}", r"\1", text)
+    text = re.sub(r"\{\{[Ss]ic\|([^|}]+)(?:\|[^}]*)?\}\}", r"\1", text)
     text = re.sub(r"\{\{([A-Z][A-Za-z0-9-]+)\}\}", r"\1", text)
     return text
 

@@ -56,7 +56,7 @@
               "level": "5",
               "unlock": "Unlocks at Level 231",
               "text": [
-                "Awakened magic circle restores 80% (ATK-based) + 80% (SP-based)|ult"
+                "Awakened magic circle restores 80% (ATK-based) + 80% (SP-based) HP to allies and reduces enemies' Haste by 50 + 5 (SP-based)."
               ]
             }
           ]
@@ -583,7 +583,7 @@
       ],
       [
         "base",
-        "Awakened magic circle restores 80% (ATK-based) + 80% (SP-based)|ult",
+        "Awakened magic circle restores 80% (ATK-based) + 80% (SP-based) HP to allies and reduces enemies' Haste by 50 + 5 (SP-based).",
         "Ultimate"
       ],
       [
@@ -719,7 +719,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "eedf0bbf23066ebef0cd00a6bd359e0929870eefc791d217382a08c8312d6f55",
+    "inputs_hash": "ea6a4b25f0e3ab85e2d5ac3dadb135e490fe3b1cf475bc40264005b144ec01c4",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

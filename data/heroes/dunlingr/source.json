@@ -20,9 +20,15 @@
           "Initial Energy": "0"
         },
         "description": {
-          "raw": "Dunlingr designates the Bell of Order as either {{Icon",
+          "raw": "Dunlingr designates the Bell of Order as either Spellbind or Curelock before a battle starts, setting the stage for the battle's order. Spellbind: Unable to cast Ultimate. Curelock: Unable to recover HP for others. Active. Dunlingr summons the Bell of Order, declaring an order that all non-boss units on both sides must obey unconditionally for 6 + 0.25 (SP-based)s. Passive Dunlingr summons the Bell of Order when a battle starts and keeps it on the battlefield for 12 + 0.5 (SP-based)s. The Bell of Order deals 200% (ATK-based) + 20% (SP-based) damage to all enemies each time it is summoned. After Dunlingr is defeated, the order's effect duration is reduced to 30% of the remaining time.",
           "active": [
-            "Dunlingr designates the Bell of Order as either {{Icon"
+            "Dunlingr designates the Bell of Order as either Spellbind or Curelock before a battle starts, setting the stage for the battle's order.",
+            "Spellbind: Unable to cast Ultimate.",
+            "Curelock: Unable to recover HP for others.",
+            "Dunlingr summons the Bell of Order, declaring an order that all non-boss units on both sides must obey unconditionally for 6 + 0.25 (SP-based)s.",
+            "Passive Dunlingr summons the Bell of Order when a battle starts and keeps it on the battlefield for 12 + 0.5 (SP-based)s.",
+            "The Bell of Order deals 200% (ATK-based) + 20% (SP-based) damage to all enemies each time it is summoned.",
+            "After Dunlingr is defeated, the order's effect duration is reduced to 30% of the remaining time."
           ],
           "upgrades": [
             {
@@ -91,7 +97,7 @@
               "level": "4",
               "unlock": null,
               "text": [
-                "Unlocks at level 171: Increases damage to 55% (ATK-based) + {5% (SP-based)."
+                "Unlocks at level 171: Increases damage to 55% (ATK-based) + 5% (SP-based)."
               ]
             }
           ]

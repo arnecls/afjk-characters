@@ -18,9 +18,15 @@
       "Echo of Silence": {
         "category": "ultimate",
         "description": {
-          "raw": "Dunlingr designates the Bell of Order as either {{Icon",
+          "raw": "Dunlingr designates the Bell of Order as either Spellbind or Curelock before a battle starts, setting the stage for the battle's order. Spellbind: Unable to cast Ultimate. Curelock: Unable to recover HP for others. Active. Dunlingr summons the Bell of Order, declaring an order that all non-boss units on both sides must obey unconditionally for 6 + 0.25 (SP-based)s. Passive Dunlingr summons the Bell of Order when a battle starts and keeps it on the battlefield for 12 + 0.5 (SP-based)s. The Bell of Order deals 200% (ATK-based) + 20% (SP-based) damage to all enemies each time it is summoned. After Dunlingr is defeated, the order's effect duration is reduced to 30% of the remaining time.",
           "active": [
-            "Dunlingr designates the Bell of Order as either {{Icon"
+            "Dunlingr designates the Bell of Order as either Spellbind or Curelock before a battle starts, setting the stage for the battle's order.",
+            "Spellbind: Unable to cast Ultimate.",
+            "Curelock: Unable to recover HP for others.",
+            "Dunlingr summons the Bell of Order, declaring an order that all non-boss units on both sides must obey unconditionally for 6 + 0.25 (SP-based)s.",
+            "Passive Dunlingr summons the Bell of Order when a battle starts and keeps it on the battlefield for 12 + 0.5 (SP-based)s.",
+            "The Bell of Order deals 200% (ATK-based) + 20% (SP-based) damage to all enemies each time it is summoned.",
+            "After Dunlingr is defeated, the order's effect duration is reduced to 30% of the remaining time."
           ],
           "upgrades": [
             {
@@ -122,7 +128,7 @@
               "level": "4",
               "unlock": null,
               "text": [
-                "Unlocks at level 171: Increases damage to 55% (ATK-based) + {5% (SP-based)."
+                "Unlocks at level 171: Increases damage to 55% (ATK-based) + 5% (SP-based)."
               ]
             }
           ]
@@ -144,7 +150,7 @@
             "value": [
               {
                 "type": "percentage",
-                "value": 55.0
+                "value": 60.0
               }
             ]
           },
@@ -611,7 +617,37 @@
     "skill_chunks": [
       [
         "base",
-        "Dunlingr designates the Bell of Order as either {{Icon",
+        "Dunlingr designates the Bell of Order as either Spellbind or Curelock before a battle starts, setting the stage for the battle's order.",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "Spellbind: Unable to cast Ultimate.",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "Curelock: Unable to recover HP for others.",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "Dunlingr summons the Bell of Order, declaring an order that all non-boss units on both sides must obey unconditionally for 6 + 0.25 (SP-based)s.",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "Passive Dunlingr summons the Bell of Order when a battle starts and keeps it on the battlefield for 12 + 0.5 (SP-based)s.",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "The Bell of Order deals 200% (ATK-based) + 20% (SP-based) damage to all enemies each time it is summoned.",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "After Dunlingr is defeated, the order's effect duration is reduced to 30% of the remaining time.",
         "Ultimate"
       ],
       [
@@ -656,7 +692,7 @@
       ],
       [
         "base",
-        "Unlocks at level 171: Increases damage to 55% (ATK-based) + {5% (SP-based).",
+        "Unlocks at level 171: Increases damage to 55% (ATK-based) + 5% (SP-based).",
         "Skill1"
       ],
       [
@@ -742,7 +778,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "1bf88a6ccd7a6058376b15ec2f9152ab13626bbad8c0d36ae712f15652366ab5",
+    "inputs_hash": "04f61ac4317c360a41fdf5630c2c298631599d6ad583ebb18e4d8060a7b9db84",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

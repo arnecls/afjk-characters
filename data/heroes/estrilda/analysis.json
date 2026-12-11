@@ -45,7 +45,7 @@
               "level": "4",
               "unlock": "Unlocks at Level 171",
               "text": [
-                "{Increases the damage of each of the first two charges to 280% (ATK-based) + 30% (SP-based) and the final charge to 420% (ATK-based) + 45% (SP-based)."
+                "Increases the damage of each of the first two charges to 280% (ATK-based) + 30% (SP-based) and the final charge to 420% (ATK-based) + 45% (SP-based)."
               ]
             },
             {
@@ -716,7 +716,7 @@
       ],
       [
         "base",
-        "{Increases the damage of each of the first two charges to 280% (ATK-based) + 30% (SP-based) and the final charge to 420% (ATK-based) + 45% (SP-based).",
+        "Increases the damage of each of the first two charges to 280% (ATK-based) + 30% (SP-based) and the final charge to 420% (ATK-based) + 45% (SP-based).",
         "Ultimate"
       ],
       [
@@ -862,7 +862,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "af79663cd859a4c0b4e2afb600fb5faabcae470f614356156b4bba54dda0371f",
+    "inputs_hash": "aa3646cb5d9dfd75140b0b12e8648672243823e92143bafd82a867175a619ca7",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

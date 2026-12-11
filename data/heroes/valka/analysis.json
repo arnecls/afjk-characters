@@ -215,7 +215,17 @@
               "level": "3",
               "unlock": "Unlocks at Level 131",
               "text": [
-                "Masters \"Restless Chase\": When there are no adjacent {{Sic|enemy"
+                "Masters \"Restless Chase\": When there are no adjacent enemy, Valka consumes 150 Energy to roll toward the nearest enemy within 3 tiles, dodging high-arcing projectiles from normal attacks and gaining a shield that blocks 220% (ATK-based) damage.",
+                "She then executes a powerful slash, dealing 150% (ATK-based) + 15% (SP-based) damage."
+              ]
+            },
+            {
+              "level": "4",
+              "unlock": "Unlocks at Level 191",
+              "text": [
+                "Increases the damage of each Soul Slicer slash to 180% (ATK-based) + 15% (SP-based) damage.",
+                "Increases the damage of the first Wrecking Blade slash to 170% (ATK-based) + 20% (SP-based) damage and the second slash to 230% (ATK-based) + 25% (SP-based) damage.",
+                "Increases the damage of each Restless Chase to 180% (ATK-based) + 15% (SP-based) damage."
               ]
             }
           ]
@@ -630,8 +640,8 @@
       "energy"
     ],
     "scalar_stat_shares": {
-      "atk": 0.47058823529411764,
-      "max_hp": 0.5294117647058824
+      "atk": 0.6086956521739131,
+      "max_hp": 0.391304347826087
     },
     "id": "valka",
     "display_name": "Valka",
@@ -743,7 +753,27 @@
       ],
       [
         "base",
-        "Masters \"Restless Chase\": When there are no adjacent {{Sic|enemy",
+        "Masters \"Restless Chase\": When there are no adjacent enemy, Valka consumes 150 Energy to roll toward the nearest enemy within 3 tiles, dodging high-arcing projectiles from normal attacks and gaining a shield that blocks 220% (ATK-based) damage.",
+        "Skill1"
+      ],
+      [
+        "base",
+        "She then executes a powerful slash, dealing 150% (ATK-based) + 15% (SP-based) damage.",
+        "Skill1"
+      ],
+      [
+        "base",
+        "Increases the damage of each Soul Slicer slash to 180% (ATK-based) + 15% (SP-based) damage.",
+        "Skill1"
+      ],
+      [
+        "base",
+        "Increases the damage of the first Wrecking Blade slash to 170% (ATK-based) + 20% (SP-based) damage and the second slash to 230% (ATK-based) + 25% (SP-based) damage.",
+        "Skill1"
+      ],
+      [
+        "base",
+        "Increases the damage of each Restless Chase to 180% (ATK-based) + 15% (SP-based) damage.",
         "Skill1"
       ],
       [
@@ -839,7 +869,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "40f558f70519f20d6df23f4866c96234907f7c3c53aa591ec32e834ac74687e0",
+    "inputs_hash": "d08b8b9776c5a3351b9e12257111dba401d41235fd5c0114decda73e8121dc53",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

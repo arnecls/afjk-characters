@@ -343,7 +343,7 @@ How much crowd control your own team applies decides this matchup: every chained
 #### Skill overview
 
 - **Signature skill (ult)**: speed `slow`, buffs `average`, debuffs `average`, damage `average`
-- **Non-ultimate**: speed `fast`, buffs `average`, damage `high`
+- **Non-ultimate**: speed `fast`, buffs `average`, damage `average`
 
 ##### Ultimate
 
@@ -1871,6 +1871,7 @@ extend stealth duration after own defeat
 **Best overall replacement**
 
 - Cryonaia (55% `Damage`)
+- Dunlingr (53% `Damage` `Debuffs on enemies`)
 
 **Similar Skills**
 
@@ -3877,7 +3878,7 @@ Dionel also requires units **buffing them**
 `AFK Stages [A]`, `Dream Realm [C]`, `Dream Realm (Endless) [C]`, `PVP [S+]`
 
 - **Signature skill**: Echo of Silence (ultimate)
-- **Movement**: moving (avg attack range 2.9 tiles); walk speed normal
+- **Movement**: moving (melee class); walk speed normal
 - **Behavior tags**: `ally-buffer` `aoe-damage` `battle-start-burst` `energy-inhibitor` `heal-inhibitor` `interrupt` `temporary-stat-buffer`
 - **Damage types**: Magic `average`, HP loss `low`, Lost HP-based damage `low`
 
@@ -3897,7 +3898,7 @@ Whichever rule he brings, your own roster is what it targets, so ask whether you
 
 #### Skill overview
 
-- **Signature skill (ult)**: speed `fast`, damage `average`
+- **Signature skill (ult)**: speed `fast`, damage `high`
 - **Non-ultimate**: speed `fast`, buffs `average`, debuffs `average`, damage `average`
 
 ##### Ultimate
@@ -3967,10 +3968,6 @@ Dunlingr provides ATK (EX+5) to single targets `low`, Haste (EX+15) to single ta
 
 ### Units that can act as a replacement for Dunlingr
 
-**Best overall replacement**
-
-- Sylphira (58% `Crowd Control` `Damage`)
-
 **Similar Skills**
 
 - Faramor (50% `ally-buffer` `aoe-damage` `heal-inhibitor` `temporary-stat-buffer`)
@@ -3979,9 +3976,9 @@ Dunlingr provides ATK (EX+5) to single targets `low`, Haste (EX+15) to single ta
 
 **Damage**
 
-- Senea (100% `Magic`)
-- Frieren (100% `Magic`)
-- Saida (100% `Magic`)
+- Frieren (100% `DoT` `Magic`)
+- Marene (100% `DoT` `Magic`)
+- Thador (100% `DoT`)
 
 **Crowd Control**
 
@@ -6947,8 +6944,8 @@ battle-start ultimate summons an extra marker
 **Damage**
 
 - Kulu (100% `Physical`)
+- Valka (100% `Physical`)
 - Nara (100% `Physical`)
-- Valka (99% `Physical`)
 
 **Debuffs on enemies**
 
@@ -7661,8 +7658,8 @@ These are the **4** strongest pairings:
 
 **Damage**
 
+- Valka (100% `Physical` `True damage`)
 - Nara (100% `Physical` `True damage`)
-- Valka (99% `Physical` `True damage`)
 - Athalia (88% `Physical` `True damage`)
 
 **Debuffs on enemies**
@@ -10791,6 +10788,7 @@ Common buffers are **Evie**, **Kordan**, **Kruger**, or **Shadewing**.
 - **Signature skill**: Phantom Chains (Skill 1)
 - **Movement**: mostly stationary (pulls enemies; moves on failed pull); walk speed fast
 - **Behavior tags**: `ally-healer` `assassin` `enemy-debuffer` `execute` `heal-inhibitor` `high-initial-energy` `hp-loss`
+- **Self placement**: nearest symmetrical enemy at battle start (Falling Blossom / First Strike openers)
 - **Damage types**: Physical `high`, HP loss `low`, Max HP-based damage `average`, True damage `high`
 
 #### Play overview
@@ -17857,9 +17855,9 @@ Valka provides ATK SPD to multiple targets `average`.
 
 **Damage**
 
-- Himmel (100% `True damage` `Physical`)
 - Faramor (100% `True damage` `Physical`)
 - Nara (100% `True damage` `Physical`)
+- Himmel (99% `True damage` `Physical`)
 
 **Debuffs on enemies**
 

@@ -252,14 +252,14 @@
       "Field Repairs": {
         "category": "skill2",
         "description": {
-          "raw": "Passive. When her gun turret is destroyed, Zanie moves to its remains to fully repair it and grant it a shield that can block 500% (ATK-based) damage. She then returns to her original position. This effect can only be triggered once per battle. Active. Zaniemoves to the weakest|weakest laser turret to repair it, restoring 300% (ATK-based) + 45% (SP-based) HP and granting it a shield that blocks 500% (ATK-based) + 50% (SP-based) damage. Zanie then returns to her original position.",
+          "raw": "Passive. When her gun turret is destroyed, Zanie moves to its remains to fully repair it and grant it a shield that can block 500% (ATK-based) damage. She then returns to her original position. This effect can only be triggered once per battle. Active. Zanie moves to the weakest laser turret to repair it, restoring 300% (ATK-based) + 45% (SP-based) HP and granting it a shield that blocks 500% (ATK-based) + 50% (SP-based) damage. Zanie then returns to her original position.",
           "passive": [
             "When her gun turret is destroyed, Zanie moves to its remains to fully repair it and grant it a shield that can block 500% (ATK-based) damage.",
             "She then returns to her original position.",
             "This effect can only be triggered once per battle."
           ],
           "active": [
-            "Zaniemoves to the weakest|weakest laser turret to repair it, restoring 300% (ATK-based) + 45% (SP-based) HP and granting it a shield that blocks 500% (ATK-based) + 50% (SP-based) damage.",
+            "Zanie moves to the weakest laser turret to repair it, restoring 300% (ATK-based) + 45% (SP-based) HP and granting it a shield that blocks 500% (ATK-based) + 50% (SP-based) damage.",
             "Zanie then returns to her original position."
           ],
           "upgrades": [
@@ -711,7 +711,7 @@
       ],
       [
         "base",
-        "Zaniemoves to the weakest|weakest laser turret to repair it, restoring 300% (ATK-based) + 45% (SP-based) HP and granting it a shield that blocks 500% (ATK-based) + 50% (SP-based) damage.",
+        "Zanie moves to the weakest laser turret to repair it, restoring 300% (ATK-based) + 45% (SP-based) HP and granting it a shield that blocks 500% (ATK-based) + 50% (SP-based) damage.",
         "Skill2"
       ],
       [
@@ -797,7 +797,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "6c8d44ebb4b62b00d7e59df5097e130f56a92bdf904727e317e1b77aa01a7110",
+    "inputs_hash": "74e49a0d7333b8904d85cc14a88e1bf832462a6e883da0accf6bc4c657358cee",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

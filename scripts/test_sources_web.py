@@ -173,12 +173,50 @@ class FandomParseTests(unittest.TestCase):
         inner = "|buffs =\n* A {{Item|X|x=1|size=2}} b"
         self.assertEqual(sources_web._normalize_infobox_inner(inner), inner)
 
+    def test_skill_full_with_nested_icon_template_keeps_text(self) -> None:
+        wikitext = (
+            "{{Character Infobox\n|name = Dunlingr\n}}\n"
+            "{{Skill\n|type = Ultimate\n|name = Echo of Silence\n"
+            "|range = 10\n|energy = 0\n"
+            "|full = Dunlingr designates the Bell of Order as either "
+            "{{Icon|customfile=Icon Spellbind.png|size=20}} Spellbind or "
+            "{{Icon|customfile=Icon Curelock.png|size=20}} Curelock.\n"
+            "|buffs =\n}}\n"
+        )
+        hero = sources_web._parse_fandom_hero(wikitext, "Dunlingr")
+        self.assertEqual(
+            hero["skills"][0]["description"]["raw"],
+            "Dunlingr designates the Bell of Order as either Spellbind or Curelock.",
+        )
+
 
 class ProcessWikitextTests(unittest.TestCase):
     def test_color_buzz_highlight_becomes_plain_value(self) -> None:
         self.assertEqual(
             sources_web.process_wikitext("after {{Color|buzz|8}}s into a battle"),
             "after 8s into a battle",
+        )
+
+    def test_emphasis_and_sic_templates_drop_extra_params(self) -> None:
+        self.assertEqual(
+            sources_web.process_wikitext(
+                "closest enemy in a {{e|symmetrical|align=right}} position"
+            ),
+            "closest enemy in a symmetrical position",
+        )
+        self.assertEqual(
+            sources_web.process_wikitext(
+                "no adjacent {{Sic|enemy|expected=enemies}}, rolls"
+            ),
+            "no adjacent enemy, rolls",
+        )
+
+    def test_stat_templates_drop_extra_pipe_params(self) -> None:
+        self.assertEqual(
+            sources_web.process_wikitext(
+                "ATK by {{b|20%|}} and deals {{ATK|210%|ult}} damage"
+            ),
+            "ATK by 20% and deals 210% (ATK-based) damage",
         )
 
     def test_pwr_skill_context_becomes_sp_based(self) -> None:

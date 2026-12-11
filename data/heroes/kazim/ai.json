@@ -4,7 +4,7 @@
     "title": "Kazim - Falcon's Vow",
     "skills": {
       "Ultimate": {
-        "source_hash": "93a42e5a3b9eb1e1ed2b193997c84e4468b7ed2d243731a14e49825842aa5508",
+        "source_hash": "b32621df45c511ec097ce207316fe14f181b880fdc53c2e88485d6483da0e9a6",
         "is_max_known": true,
         "tiers": {
           "base": {
@@ -451,5 +451,5 @@
     "skill5": "knock up stationary rearmost enemy after aerial start; ATK SPD and Energy on prey marks or defeats"
   },
   "play_overview": "[[Kazim]] opens **invincible in Soaring**, diving at airborne enemies to **mark prey** and stunning them after he lands. His ultimate chains **arc knock-ups** into sustained volleys that scale with attack speed. Marked prey takes **bonus normal-attack damage** and periodic max-HP true damage with knock-up. Allies in his zone gain **Haste stacks from prey marks**, which he can absorb doubled after his aerial phase. He shines when **enemies can be kept airborne or marked** for follow-up focus. Fights with **grounded, spread, or knock-up-immune targets** deny his mark loop and aerial payoff.",
-  "counter_overview": "[[Kazim]] opens **invincible and untargetable in Soaring** for about 10s \u2014 do not dump burst into that window. He marks airborne prey, then lands into stun volleys and team Haste from marks; after Soaring ends, punish with mid-fight [[Gwyneth]] or lasting [[Shemira]] coverage \u2014 not opener assassins into the air. Blunt knock-up with [[filter:steadfast]] like [[Igor]] or [[Gunnar]], and [[filter:unaffected]] like [[Shakir]] or [[Sylphira]] during his volley windows."
+  "counter_overview": "[[Kazim]] opens **invincible and untargetable in Soaring** for about 10s — do not dump burst into that window. He marks airborne prey, then lands into stun volleys and team Haste from marks; after Soaring ends, punish with mid-fight [[Gwyneth]] or lasting [[Shemira]] coverage — not opener assassins into the air. Blunt knock-up with [[filter:steadfast]] like [[Igor]] or [[Gunnar]], and [[filter:unaffected]] like [[Shakir]] or [[Sylphira]] during his volley windows."
 }

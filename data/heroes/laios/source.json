@@ -114,10 +114,10 @@
           "Skill Range": "1 tile"
         },
         "description": {
-          "raw": "Passive. Whenever an enemy monster is defeated, Laios collects an ingredient from it and instantly recovers 250 Energy and 500% (ATK-based) HP. Laios uses the collected ingredients and cooks on the spot, recovering 500% (ATK-based) HP for allies within 2 tiles and increasing their ATK by 20%| + 5% (SP-based) for 8 + 0.5 (SP-based)s. When activly used, for each ingredient Laios has collected, the cooked meal randomly grants one of the following extra buffs: Increases Phys DEF and Magic DEF by 40%, increases Haste by 30, or recovers 100% (ATK-based) HP per second. Extra buffs can only be triggered up to 3 times. If Marcille recives the buff, she recovers an extra 300 Energy.",
+          "raw": "Passive. Whenever an enemy monster is defeated, Laios collects an ingredient from it and instantly recovers 250 Energy and 500% (ATK-based) HP. Laios uses the collected ingredients and cooks on the spot, recovering 500% (ATK-based) HP for allies within 2 tiles and increasing their ATK by 20% + 5% (SP-based) for 8 + 0.5 (SP-based)s. When activly used, for each ingredient Laios has collected, the cooked meal randomly grants one of the following extra buffs: Increases Phys DEF and Magic DEF by 40%, increases Haste by 30, or recovers 100% (ATK-based) HP per second. Extra buffs can only be triggered up to 3 times. If Marcille recives the buff, she recovers an extra 300 Energy.",
           "passive": [
             "Whenever an enemy monster is defeated, Laios collects an ingredient from it and instantly recovers 250 Energy and 500% (ATK-based) HP.",
-            "Laios uses the collected ingredients and cooks on the spot, recovering 500% (ATK-based) HP for allies within 2 tiles and increasing their ATK by 20%| + 5% (SP-based) for 8 + 0.5 (SP-based)s.",
+            "Laios uses the collected ingredients and cooks on the spot, recovering 500% (ATK-based) HP for allies within 2 tiles and increasing their ATK by 20% + 5% (SP-based) for 8 + 0.5 (SP-based)s.",
             "When activly used, for each ingredient Laios has collected, the cooked meal randomly grants one of the following extra buffs: Increases Phys DEF and Magic DEF by 40%, increases Haste by 30, or recovers 100% (ATK-based) HP per second.",
             "Extra buffs can only be triggered up to 3 times.",
             "If Marcille recives the buff, she recovers an extra 300 Energy."

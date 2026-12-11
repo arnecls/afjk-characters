@@ -69,11 +69,11 @@
           "Skill Range": "Global"
         },
         "description": {
-          "raw": "Nara pulls a distant enemy hero toward her when there are no enemy heroes within her normal attack range. The target loses 3.5% + 0.5% (SP-based) HP for every tile they are pulled, up to 250% of Nara's ATK. This skill won't defeat the enemy and prioritizes attacking the closest enemy in a {{e|symmetrical",
+          "raw": "Nara pulls a distant enemy hero toward her when there are no enemy heroes within her normal attack range. The target loses 3.5% + 0.5% (SP-based) HP for every tile they are pulled, up to 250% of Nara's ATK. This skill won't defeat the enemy and prioritizes attacking the closest enemy in a symmetrical position.",
           "active": [
             "Nara pulls a distant enemy hero toward her when there are no enemy heroes within her normal attack range.",
             "The target loses 3.5% + 0.5% (SP-based) HP for every tile they are pulled, up to 250% of Nara's ATK.",
-            "This skill won't defeat the enemy and prioritizes attacking the closest enemy in a {{e|symmetrical"
+            "This skill won't defeat the enemy and prioritizes attacking the closest enemy in a symmetrical position."
           ],
           "upgrades": [
             {
