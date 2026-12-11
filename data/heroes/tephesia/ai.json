@@ -1,0 +1,672 @@
+{
+  "schema_version": 1,
+  "skill_effects": {
+    "title": "Tephesia - Lady Languor",
+    "skills": {
+      "Ultimate": {
+        "source_hash": "6508e9f2f4cf4aa97656115782f957965a114ff9d56fc9277ff16a1012c81afc",
+        "is_max_known": true,
+        "tiers": {
+          "base": {
+            "effects": [
+              {
+                "tier": "base",
+                "targeting_label": "Single target",
+                "target": "ally",
+                "is_max_known": true,
+                "type": "buff",
+                "area": "single",
+                "target_count": 1,
+                "name": "ATK",
+                "label": "buff_stat",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 50.0
+                  }
+                ],
+                "persistence": "permanent",
+                "conditions": [
+                  {
+                    "type": "battle_phase",
+                    "phase": "start_of_battle"
+                  }
+                ]
+              },
+              {
+                "tier": "base",
+                "targeting_label": "Single target",
+                "target": "ally",
+                "is_max_known": true,
+                "type": "buff",
+                "area": "single",
+                "target_count": 1,
+                "name": "Max HP",
+                "label": "buff_stat",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 35.0
+                  }
+                ],
+                "persistence": "permanent",
+                "conditions": [
+                  {
+                    "type": "battle_phase",
+                    "phase": "start_of_battle"
+                  }
+                ]
+              },
+              {
+                "tier": "base",
+                "targeting_label": "Single target",
+                "target": "ally",
+                "is_max_known": true,
+                "type": "buff",
+                "area": "single",
+                "target_count": 1,
+                "name": "Damage taken",
+                "label": "buff_defensive",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 25.0
+                  }
+                ],
+                "persistence": "permanent",
+                "conditions": [
+                  {
+                    "type": "battle_phase",
+                    "phase": "start_of_battle"
+                  }
+                ]
+              },
+              {
+                "tier": "base",
+                "targeting_label": "Self",
+                "target": "self",
+                "is_max_known": true,
+                "type": "heal",
+                "area": "single",
+                "target_count": 1,
+                "healing_type": "over_time",
+                "name": "Healing over time",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 3.0
+                  }
+                ],
+                "tick": 1.0
+              },
+              {
+                "tier": "base",
+                "targeting_label": "Single target",
+                "target": "ally",
+                "is_max_known": true,
+                "type": "heal",
+                "area": "single",
+                "target_count": 1,
+                "healing_type": "direct",
+                "name": "Direct healing",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 30.0
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "trigger_condition",
+                    "trigger": "damage",
+                    "self": true
+                  }
+                ]
+              },
+              {
+                "tier": "base",
+                "targeting_label": "Single target",
+                "target": "ally",
+                "is_max_known": true,
+                "type": "buff",
+                "area": "single",
+                "target_count": 1,
+                "name": "Haste",
+                "label": "buff_offensive",
+                "value": [
+                  {
+                    "type": "flat",
+                    "value": 65.0
+                  }
+                ],
+                "duration": 6.0,
+                "persistence": "temporary"
+              },
+              {
+                "tier": "base",
+                "targeting_label": "Single target",
+                "target": "ally",
+                "is_max_known": true,
+                "type": "buff",
+                "area": "single",
+                "target_count": 1,
+                "name": "Life Drain",
+                "label": "buff_defensive",
+                "value": [
+                  {
+                    "type": "flat",
+                    "value": 60.0
+                  }
+                ],
+                "duration": 6.0,
+                "persistence": "temporary"
+              },
+              {
+                "tier": "base",
+                "targeting_label": "Area",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "dot",
+                "area": "radius",
+                "target_count": -1,
+                "damage_type": "magic",
+                "label": "dot",
+                "name": "DoT",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 80.0
+                  }
+                ],
+                "duration": 6.0,
+                "tick": 1.0,
+                "area_count": 2,
+                "anchor": "target_unit"
+              },
+              {
+                "tier": "base",
+                "targeting_label": "Area",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "damage",
+                "area": "radius",
+                "target_count": -1,
+                "damage_type": "true",
+                "label": "damage_true",
+                "name": "True damage",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 400.0
+                  }
+                ],
+                "area_count": 2,
+                "anchor": "target_unit"
+              }
+            ],
+            "summon_effects": [],
+            "immunities": [],
+            "special_provides": [
+              {
+                "label": "Ally empower",
+                "tier": "base",
+                "targeting": "Single target",
+                "description": "At battle start, turns the ally 1 tile in front into a vampire thrall with 1-tile range, bonus ATK, HP, and DMG Reduction, and shared healing from Tephesia's damage."
+              }
+            ],
+            "special_requires": []
+          }
+        }
+      },
+      "Skill1": {
+        "source_hash": "a3ccaf086483a4ea8ae66883217970553ed72603238030182b0f56978c5cba27",
+        "is_max_known": true,
+        "tiers": {
+          "base": {
+            "effects": [
+              {
+                "tier": "base",
+                "targeting_label": "Area",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "damage",
+                "area": "radius",
+                "target_count": -1,
+                "damage_type": "magic",
+                "label": "damage_normal",
+                "name": "Magic",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 300.0
+                  }
+                ],
+                "area_count": 2,
+                "anchor": "target_unit"
+              },
+              {
+                "tier": "base",
+                "targeting_label": "Area",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "dot",
+                "area": "radius",
+                "target_count": -1,
+                "damage_type": "magic",
+                "label": "dot",
+                "name": "DoT",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 60.0
+                  }
+                ],
+                "duration": 5.0,
+                "tick": 1.0,
+                "area_count": 2,
+                "anchor": "target_unit"
+              }
+            ],
+            "summon_effects": [],
+            "immunities": [],
+            "special_provides": [],
+            "special_requires": []
+          }
+        }
+      },
+      "Skill2": {
+        "source_hash": "a5787afbf1a9158dc0b5f169e124ae9d6c68b0868ad057b1e8ea65b5fd73a99a",
+        "is_max_known": true,
+        "tiers": {
+          "base": {
+            "effects": [
+              {
+                "tier": "base",
+                "targeting_label": "Single target",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "damage",
+                "area": "single",
+                "target_count": 1,
+                "damage_type": "magic",
+                "label": "damage_normal",
+                "name": "Magic",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 390.0
+                  }
+                ]
+              },
+              {
+                "tier": "base",
+                "targeting_label": "Single target",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "debuff",
+                "area": "single",
+                "target_count": 1,
+                "name": "Haste",
+                "label": "debuff_offensive",
+                "value": [
+                  {
+                    "type": "flat",
+                    "value": 90.0
+                  }
+                ],
+                "duration": 6.0
+              },
+              {
+                "tier": "base",
+                "targeting_label": "Single target",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "debuff",
+                "area": "single",
+                "target_count": 1,
+                "name": "ATK",
+                "label": "debuff_stat",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 50.0
+                  }
+                ],
+                "duration": 6.0
+              },
+              {
+                "tier": "base",
+                "targeting_label": "Single target",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "debuff",
+                "area": "single",
+                "target_count": 1,
+                "name": "Movement speed",
+                "label": "debuff_stat",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 50.0
+                  }
+                ],
+                "duration": 6.0
+              }
+            ],
+            "summon_effects": [],
+            "immunities": [],
+            "special_provides": [],
+            "special_requires": []
+          }
+        }
+      },
+      "Unlocks at Legendary+": {
+        "source_hash": "15d6fcc7a4a4c14679fc0f9bf28451f6dc463bae7ff8c0bf5b8174c58dca707a",
+        "is_max_known": true,
+        "tiers": {
+          "legendary+": {
+            "effects": [
+              {
+                "tier": "legendary+",
+                "targeting_label": "Self",
+                "target": "self",
+                "is_max_known": true,
+                "type": "energy",
+                "area": "single",
+                "target_count": 1,
+                "value": [
+                  {
+                    "type": "flat",
+                    "value": 30.0
+                  }
+                ]
+              },
+              {
+                "tier": "legendary+",
+                "targeting_label": "Self",
+                "target": "self",
+                "is_max_known": true,
+                "type": "energy",
+                "area": "single",
+                "target_count": 1,
+                "value": [
+                  {
+                    "type": "flat",
+                    "value": 20.0
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "hp_threshold",
+                    "hp_ratio": 0.6,
+                    "comparison": "above"
+                  }
+                ]
+              }
+            ],
+            "summon_effects": [],
+            "immunities": [],
+            "special_provides": [],
+            "special_requires": []
+          }
+        }
+      },
+      "Ex. Skill": {
+        "source_hash": "9096b0992a728b39dffc21bd1a1aa317b5c64eb2530fe1159e8bf6476e4dc425",
+        "is_max_known": true,
+        "tiers": {
+          "mythic+": {
+            "effects": [
+              {
+                "tier": "mythic+",
+                "targeting_label": "Area",
+                "target": "ally",
+                "is_max_known": true,
+                "type": "buff",
+                "area": "radius",
+                "target_count": -1,
+                "area_count": 2,
+                "anchor": "target_unit",
+                "name": "Haste",
+                "label": "buff_offensive",
+                "value": [
+                  {
+                    "type": "flat",
+                    "value": 65.0
+                  }
+                ],
+                "persistence": "temporary"
+              },
+              {
+                "tier": "mythic+",
+                "targeting_label": "Area",
+                "target": "ally",
+                "is_max_known": true,
+                "type": "buff",
+                "area": "radius",
+                "target_count": -1,
+                "area_count": 2,
+                "anchor": "target_unit",
+                "name": "Life Drain",
+                "label": "buff_defensive",
+                "value": [
+                  {
+                    "type": "flat",
+                    "value": 60.0
+                  }
+                ],
+                "persistence": "temporary"
+              },
+              {
+                "tier": "mythic+",
+                "targeting_label": "Single target",
+                "target": "ally",
+                "is_max_known": true,
+                "type": "heal",
+                "area": "single",
+                "target_count": 1,
+                "healing_type": "direct",
+                "name": "Direct healing",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 300.0
+                  }
+                ]
+              }
+            ],
+            "summon_effects": [],
+            "immunities": [],
+            "special_provides": [],
+            "special_requires": []
+          },
+          "ex+5": {
+            "effects": [
+              {
+                "tier": "ex+5",
+                "targeting_label": "Single target",
+                "target": "ally",
+                "is_max_known": true,
+                "type": "heal",
+                "area": "single",
+                "target_count": 1,
+                "healing_type": "direct",
+                "name": "Direct healing",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 360.0
+                  }
+                ]
+              }
+            ],
+            "summon_effects": [],
+            "immunities": [],
+            "special_provides": [],
+            "special_requires": []
+          },
+          "ex+10": {
+            "effects": [
+              {
+                "tier": "ex+10",
+                "targeting_label": "Single target",
+                "target": "ally",
+                "is_max_known": true,
+                "type": "heal",
+                "area": "single",
+                "target_count": 1,
+                "healing_type": "direct",
+                "name": "Direct healing",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 30.0
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "trigger_condition",
+                    "trigger": "defeat",
+                    "enemy": true
+                  }
+                ]
+              },
+              {
+                "tier": "ex+10",
+                "targeting_label": "Self",
+                "target": "self",
+                "is_max_known": true,
+                "type": "buff",
+                "area": "single",
+                "target_count": 1,
+                "name": "Damage taken",
+                "label": "buff_defensive",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 25.0
+                  }
+                ],
+                "duration": 10.0,
+                "persistence": "temporary",
+                "conditions": [
+                  {
+                    "type": "battle_phase",
+                    "phase": "start_of_battle"
+                  }
+                ]
+              }
+            ],
+            "summon_effects": [],
+            "immunities": [
+              {
+                "type": "immunity",
+                "tier": "ex+10",
+                "immunity_type": "unaffected",
+                "timing": "permanent",
+                "targeting_label": "Single target",
+                "target": "ally",
+                "area": "single",
+                "target_count": 1
+              },
+              {
+                "type": "immunity",
+                "tier": "ex+10",
+                "immunity_type": "untargetable",
+                "timing": "start_of_battle",
+                "targeting_label": "Self",
+                "target": "self",
+                "area": "single",
+                "target_count": 1,
+                "duration": 10.0
+              }
+            ],
+            "special_provides": [],
+            "special_requires": []
+          },
+          "ex+15": {
+            "effects": [
+              {
+                "tier": "ex+15",
+                "targeting_label": "Single target",
+                "target": "ally",
+                "is_max_known": true,
+                "type": "heal",
+                "area": "single",
+                "target_count": 1,
+                "healing_type": "direct",
+                "name": "Direct healing",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 420.0
+                  }
+                ]
+              }
+            ],
+            "summon_effects": [],
+            "immunities": [],
+            "special_provides": [],
+            "special_requires": []
+          }
+        }
+      },
+      "Unlocks at Supreme+": {
+        "source_hash": "0e150f8b7cb7c257d3ab95783fcced044b4f4c4f9fd18f5df6678efe8d2c02c2",
+        "is_max_known": true,
+        "tiers": {
+          "supreme+": {
+            "effects": [
+              {
+                "tier": "supreme+",
+                "targeting_label": "Area",
+                "target": "ally",
+                "is_max_known": true,
+                "type": "buff",
+                "area": "radius",
+                "target_count": -1,
+                "area_count": 2,
+                "anchor": "target_unit",
+                "name": "HP loss modifier",
+                "label": "buff_hp_loss_modifier",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 20.0
+                  }
+                ],
+                "persistence": "temporary"
+              }
+            ],
+            "summon_effects": [],
+            "immunities": [],
+            "special_provides": [],
+            "special_requires": []
+          }
+        }
+      }
+    }
+  },
+  "behavior_tags": [
+    "ally-buffer",
+    "ally-healer",
+    "aoe-damage",
+    "cc-immunity",
+    "dot-specialist",
+    "enemy-debuffer",
+    "life-drain",
+    "temporary-stat-buffer",
+    "untargetable"
+  ],
+  "summon_profile": null,
+  "skill_summaries": {
+    "ultimate": "Passive: empowers ally ahead with stats and shared heal; Active: AoE DoT zone, true-damage burst, Haste, and Life Drain",
+    "skill1": "sacrifices HP to deal AoE magic damage and attach lingering DoT around the empowered ally",
+    "skill2": "marks the top attacker against the empowered ally for magic damage plus Haste, ATK, and movement speed debuffs",
+    "skill3": "gains extra Energy while attacking, increased while the empowered ally has high HP",
+    "skill4": "makes haste buff a permanent aura with orb healing, grants partner permanent unaffected, and opens untargetable",
+    "skill5": "boosts melee HP-loss dealt by allies inside the haste aura"
+  },
+  "play_overview": "[[Tephesia]] turns the **ally directly in front of her** into a **melee-range vampire thrall**, granting bonus ATK, max HP, damage reduction, and permanent **Unaffected** status while sharing healing from her damage. Because the thrall's range locks to one tile and it receives minimal healing from outside her faction, she pairs best with a **frontline melee carry** who already wants to stay in the thick of combat. Her ultimate deploys a blood circle around the thrall that ticks magic damage, detonates for **scaling true damage** fueled by enemy HP loss, and radiates a permanent **Haste and Life Drain aura** to nearby allies while boosting their melee HP loss. She opens untargetable while the thrall lives, pressures clusters with latched bat DoT, and cripples whoever damages her thrall most with heavy **Haste, ATK, and slow debuffs**. She struggles if the **thrall falls early** or if her team spreads too far from the front line to benefit from the aura.",
+  "counter_overview": "Matchups against [[Tephesia]] turn on breaking her **frontline sustain loop** before enemy HP loss stacks her circle burst. Skip opener burst on her while she is untargetable and avoid wasting CC on her Unaffected partner; instead bring **[[filter:heal-inhibitor]] like [[Frieren]] or [[Gwyneth]]** to cut their Life Drain and orb recovery. Burn down the melee partner with high-damage melee like [[Himmel]] or [[Sylphira]], or shove nearby allies out of the aura with [[Lumont]] or [[Pippa]]. Once her opening untargetable window ends, both of her DEFs are high, so finish her with sustained true-damage pressure from [[Frieren]] or [[Shemira]]."
+}

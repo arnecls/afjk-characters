@@ -118,7 +118,7 @@ HERO_NAMES = [
     "Rolan", "Saida", "Salazer", "Satrana", "Scarlita", "Senea", "Seth", "Shadewing",
     "Shakir",
     "Shemira", "Sherlock Holmes", "Silven", "Silvina", "Sinbad", "Smokey & Meerky", "Solise",
-    "Sonja", "Soren", "Sylphira", "Taichi & Agumon", "Talene", "Tasi", "Temesia", "Thador", "Thane",
+    "Sonja", "Soren", "Sylphira", "Taichi & Agumon", "Talene", "Tasi", "Temesia", "Tephesia", "Thador", "Thane",
     "Thoran", "Tilaya", "Ulmus", "Vala", "Valen", "Valka", "Velara",
     "Viperian", "Voracia", "Walker", "Yamato & Gabumon", "Zandrok", "Zanie", "Zorya",
 ]

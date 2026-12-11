@@ -256,7 +256,13 @@
     ],
     "range": 1,
     "release_date": "2026-11-26",
-    "role_category": "damage_dealer"
+    "prydwen_tiers": {
+      "afk_stages": "A+",
+      "pvp": "S",
+      "dream_realm": "B",
+      "dream_realm_endless": "S"
+    },
+    "role_category": "specialist"
   },
   "external": {
     "walk_speed": "veryfast",

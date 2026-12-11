@@ -11002,3 +11002,86 @@ After the simulation, Sherlock Holmes sends a projection into battle in his plac
 *Unlocks at Supreme+*
 
 After the simulation, Suspects who cast their Ultimate during it are silenced for 7s. Those who didn't are disarmed for 7s. If a Suspect is a boss, it suffers 22.1% more HP loss for 13s.
+
+## Tephesia - Lady Languor
+
+*Graveborn · Support · Magic*
+
+An indolent vampire who commands her thralls through blood pacts to aid her in battle.
+
+### Ultimate
+
+**Crimson Blessing**
+*Unlocks at Level 1*
+
+- Skill Range: Global
+- Initial Energy: 400
+
+When a battle starts, Tephesia sacrifices 10% of her HP to turn the ally positioned 1 tile in front of her into a vampire thrall. The thrall's attack range is set to 1 tile, and it receives 90% less healing from non-Graveborn allies. It gains 50% + 5% (SP-based) of Tephesia's initial ATK, 35% + 3% (SP-based) of her initial HP, and 25% + 2% (SP-based) DMG Reduction. Each second, the thrall loses 3% of its HP and heals Tephesia for the same amount. While the thrall is alive, 30% + 3% (SP-based) of the damage Tephesia deals is converted into healing for both of them. Active. Tephesia sacrifices 10% of her current HP to deploy a blood circle around her thrall for 6s and sends the thrall into Bloodlust state for 6s. granting it 65 Haste and 60 + 6 (SP-based) Life Drain. Each second, enemies within 2 tiles take 64% (ATK-based) + 8% (SP-based) damage. When the circle expires, they take an extra 320% (ATK-based) + 40% (SP-based) true damage. Each time an enemy within the circle loses 10% of their HP, 1 blood orb is generated, up to a maximum of 12. Each blood orb increases the damage dealt when the circle expires by 10%. If there is no thrall on the battlefield, Tephesia treats herself as a thrall.
+
+- Level 2 — Unlocks at Level 51: Increases the blood circle's damage per second to 68% (ATK-based) + 8% (SP-based) and the true damage it deals when it expires to 340% (ATK-based) + 40% (SP-based).
+- Level 3 — Unlocks at Level 111: Increases the blood circle's damage per second to 72% (ATK-based) + 8% (SP-based) and the true damage it deals when it expires to 360% (ATK-based) + 40% (SP-based).
+- Level 4 — Unlocks at Level 171: Increases the blood circle's damage per second to 76% (ATK-based) + 8% (SP-based) and the true damage it deals when it expires to 380% (ATK-based) + 40% (SP-based).
+- Level 5 — Unlocks at Level 231: Increases the blood circle's damage per second to 80% (ATK-based) + 8% (SP-based) and the true damage it deals when it expires to 400% (ATK-based) + 40% (SP-based).
+
+### Skill1
+
+**Bloodbat Swarm**
+*Unlocks at Level 11*
+
+- Cooldown: 10s
+- Initial Cooldown: 3s
+- Skill Range: 10 tiles
+
+Tephesia sacrifices 8% of her current HP to summon a swarm of bats around her thrall, dealing 240% (ATK-based) + 30% (SP-based) damage to enemies within 2 tiles. The bats then latch on to those enemies for 5s, dealing 48% (ATK-based) + 6% (SP-based) damage per second.
+
+- Level 2 — Unlocks at Level 71: Increases the bat swarm's initial damage to 260% (ATK-based) + 30% (SP-based). Once the bats latch on, they deal 52% (ATK-based) + 6% (SP-based) damage per second.
+- Level 3 — Unlocks at Level 131: Increases the bat swarm's initial damage to 280% (ATK-based) + 30% (SP-based). Once the bats latch on, they deal 56% (ATK-based) + 6% (SP-based) damage per second.
+- Level 4 — Unlocks at Level 191: Increases the bat swarm's initial damage to 300% (ATK-based) + 30% (SP-based). Once the bats latch on, they deal 60% (ATK-based) + 6% (SP-based) damage per second.
+
+### Skill2
+
+**Dilapidating Languor**
+*Unlocks at Level 31*
+
+- Cooldown: 10s
+- Initial Cooldown: 8s
+- Skill Range: 10 tiles
+
+Tephesia places the Mark of Languor on the enemy hero who has dealt the most damage to her thrall, dealing 300% (ATK-based) + 40% (SP-based) damage. For 6s, the target loses 90 Haste, 50% ATK, and 50% movement speed.
+
+- Level 2 — Unlocks at Level 91: Increases damage to 330% (ATK-based) + 40% (SP-based).
+- Level 3 — Unlocks at Level 151: Increases damage to 360% (ATK-based) + 40% (SP-based).
+- Level 4 — Unlocks at Level 211: Increases damage to 390% (ATK-based) + 40% (SP-based).
+
+### Unlocks at Legendary+
+
+**Hero Focus**
+*Unlocks at Legendary+*
+
+- Skill Range: 1 tile
+
+Tephesia gains 18 Energy while attacking during battle. When her thrall's HP ratio is at or above 60%, she gains an extra 12 Energy while attacking.
+
+- Level 2: Tephesia gains 24 Energy while attacking during battle. When her thrall's HP ratio is at or above 60%, she gains an extra 16 Energy while attacking.
+- Level 3: Tephesia gains 30 Energy while attacking during battle. When her thrall's HP ratio is at or above 60%, she gains an extra 20 Energy while attacking.
+
+### Ex. Skill
+
+**Blood Tribute**
+*Unlocks at Mythic+*
+
+- Skill Range: 1 tile
+
+The thrall's Bloodlust state becomes a permanent aura that also grants Bloodlust to allies within 2 tiles. Whenever an orb is generated, Tephesia and her thrall each recover HP equal to 300% (ATK-based) of Tephesia's ATK.
+
+- Level 2 — Unlocks at EX. +5: Increases the healing each time a blood orb is generated to 360% (ATK-based).
+- Level 3 — Unlocks at EX. +10: Tephesia makes her thrall permanently unaffected. Whenever the thrall assists or defeats a non-summoned enemy, it immediately recovers 30% (HP-based) HP. For the first 10s of battle, Tephesia can't be targeted and takes 25% less damage while her thrall is alive.
+- Level 4 — Unlocks at EX. +15: Increases the healing each time a blood orb is generated to 420% (ATK-based).
+
+### Unlocks at Supreme+
+
+**Enhance Force**
+*Unlocks at Supreme+*
+
+Allies in Bloodlust state cause 20% more melee HP loss.

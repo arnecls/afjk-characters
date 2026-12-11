@@ -2,12 +2,19 @@
 
 ## 2026-12-11
 
+### New Features
+
+- Added Tephesia (Graveborn · Support · Magic), Lady Languor. Prydwen has no
+  tiers for her yet.
+
 ### Fixed
 
 - Restored truncated skill descriptions for Dunlingr, Kulu, Nara, Valka,
   Sinbad, and Velara.
 - Removed leftover wiki braces and pipes from skill descriptions across 7
   heroes.
+- Aneva and Sherlock Holmes now show their Prydwen tiers. Aneva now uses the
+  Specialist role category.
 
 ### Character changes
 
@@ -22,6 +29,9 @@
 | estrilda, kazim, niru | - Removed stray braces from Ultimate upgrade descriptions |
 | laios, zanie | - Removed stray pipe markup from Skill 2 descriptions |
 | ulmus | - Removed stray pipe markup from Ultimate upgrade descriptions |
+| tephesia | - Added as new hero<br>- Walk speed is slow |
+| aneva | - Added the Prydwen tiers: AFK Stages A+, PVP S, Dream Realm B, Dream Realm Endless S<br>- Role category changed to Specialist |
+| sherlock-holmes | - Added the Prydwen tiers: AFK Stages B, PVP A, Dream Realm B, Dream Realm Endless A |
 
 ### Implementation changes
 
@@ -32,6 +42,9 @@
 - Refreshed `source_hash` values in `ai.json` and regenerated `analysis.json`,
   `Heroes.md`, `heroes-overview.md`, `site/data/heroes.json`, and
   `site/data/mix-synergy-index.json` for all 12 updated heroes.
+- `sources_web.py`: added Tephesia to `HERO_NAMES`.
+- `test_per_hero_storage.py`: the roster size is now 135 heroes.
+- Tephesia has no Prydwen page yet. Her role defaults to Support.
 
 ## 2026-11-27
 

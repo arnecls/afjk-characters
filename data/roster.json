@@ -1213,6 +1213,15 @@
       "aliases": [
         "Sherlock Holmes"
       ]
+    },
+    {
+      "id": "tephesia",
+      "display_name": "Tephesia",
+      "title": "Tephesia - Lady Languor",
+      "order": 134,
+      "aliases": [
+        "Tephesia"
+      ]
     }
   ]
 }

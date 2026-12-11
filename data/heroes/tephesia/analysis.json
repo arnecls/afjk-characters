@@ -1,0 +1,1078 @@
+{
+  "schema_version": 2,
+  "id": "tephesia",
+  "display_name": "Tephesia",
+  "local": {
+    "long_name": "Tephesia - Lady Languor",
+    "faction": "graveborn",
+    "class": "support",
+    "role_category": "support",
+    "is_energy_provider": false,
+    "is_melee": false,
+    "is_dual_range": false,
+    "default_range": 7,
+    "release_date": "2026-12-10",
+    "season": "Veil of Memories",
+    "season_number": 8,
+    "skills": {
+      "Crimson Blessing": {
+        "category": "ultimate",
+        "description": {
+          "raw": "When a battle starts, Tephesia sacrifices 10% of her HP to turn the ally positioned 1 tile in front of her into a vampire thrall. The thrall's attack range is set to 1 tile, and it receives 90% less healing from non-Graveborn allies. It gains 50% + 5% (SP-based) of Tephesia's initial ATK, 35% + 3% (SP-based) of her initial HP, and 25% + 2% (SP-based) DMG Reduction. Each second, the thrall loses 3% of its HP and heals Tephesia for the same amount. While the thrall is alive, 30% + 3% (SP-based) of the damage Tephesia deals is converted into healing for both of them. Active. Tephesia sacrifices 10% of her current HP to deploy a blood circle around her thrall for 6s and sends the thrall into Bloodlust state for 6s. granting it 65 Haste and 60 + 6 (SP-based) Life Drain. Each second, enemies within 2 tiles take 64% (ATK-based) + 8% (SP-based) damage. When the circle expires, they take an extra 320% (ATK-based) + 40% (SP-based) true damage. Each time an enemy within the circle loses 10% of their HP, 1 blood orb is generated, up to a maximum of 12. Each blood orb increases the damage dealt when the circle expires by 10%. If there is no thrall on the battlefield, Tephesia treats herself as a thrall.",
+          "active": [
+            "When a battle starts, Tephesia sacrifices 10% of her HP to turn the ally positioned 1 tile in front of her into a vampire thrall.",
+            "The thrall's attack range is set to 1 tile, and it receives 90% less healing from non-Graveborn allies.",
+            "It gains 50% + 5% (SP-based) of Tephesia's initial ATK, 35% + 3% (SP-based) of her initial HP, and 25% + 2% (SP-based) DMG Reduction.",
+            "Each second, the thrall loses 3% of its HP and heals Tephesia for the same amount.",
+            "While the thrall is alive, 30% + 3% (SP-based) of the damage Tephesia deals is converted into healing for both of them.",
+            "Tephesia sacrifices 10% of her current HP to deploy a blood circle around her thrall for 6s and sends the thrall into Bloodlust state for 6s.",
+            "granting it 65 Haste and 60 + 6 (SP-based) Life Drain.",
+            "Each second, enemies within 2 tiles take 64% (ATK-based) + 8% (SP-based) damage.",
+            "When the circle expires, they take an extra 320% (ATK-based) + 40% (SP-based) true damage.",
+            "Each time an enemy within the circle loses 10% of their HP, 1 blood orb is generated, up to a maximum of 12.",
+            "Each blood orb increases the damage dealt when the circle expires by 10%.",
+            "If there is no thrall on the battlefield, Tephesia treats herself as a thrall."
+          ],
+          "upgrades": [
+            {
+              "level": "2",
+              "unlock": "Unlocks at Level 51",
+              "text": [
+                "Increases the blood circle's damage per second to 68% (ATK-based) + 8% (SP-based) and the true damage it deals when it expires to 340% (ATK-based) + 40% (SP-based)."
+              ]
+            },
+            {
+              "level": "3",
+              "unlock": "Unlocks at Level 111",
+              "text": [
+                "Increases the blood circle's damage per second to 72% (ATK-based) + 8% (SP-based) and the true damage it deals when it expires to 360% (ATK-based) + 40% (SP-based)."
+              ]
+            },
+            {
+              "level": "4",
+              "unlock": "Unlocks at Level 171",
+              "text": [
+                "Increases the blood circle's damage per second to 76% (ATK-based) + 8% (SP-based) and the true damage it deals when it expires to 380% (ATK-based) + 40% (SP-based)."
+              ]
+            },
+            {
+              "level": "5",
+              "unlock": "Unlocks at Level 231",
+              "text": [
+                "Increases the blood circle's damage per second to 80% (ATK-based) + 8% (SP-based) and the true damage it deals when it expires to 400% (ATK-based) + 40% (SP-based)."
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "tier": "base",
+            "targeting_label": "Single target",
+            "is_max_known": true,
+            "target": "ally",
+            "area": "single",
+            "target_count": 1,
+            "conditions": [
+              {
+                "type": "battle_phase",
+                "phase": "start_of_battle"
+              }
+            ],
+            "type": "buff",
+            "name": "ATK",
+            "label": "buff_offensive",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 50.0
+              }
+            ],
+            "persistence": "permanent"
+          },
+          {
+            "tier": "base",
+            "targeting_label": "Single target",
+            "is_max_known": true,
+            "target": "ally",
+            "area": "single",
+            "target_count": 1,
+            "conditions": [
+              {
+                "type": "battle_phase",
+                "phase": "start_of_battle"
+              }
+            ],
+            "type": "buff",
+            "name": "Max HP",
+            "label": "buff_stat",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 320.0
+              }
+            ],
+            "persistence": "permanent"
+          },
+          {
+            "tier": "base",
+            "targeting_label": "Single target",
+            "is_max_known": true,
+            "target": "ally",
+            "area": "single",
+            "target_count": 1,
+            "conditions": [
+              {
+                "type": "battle_phase",
+                "phase": "start_of_battle"
+              }
+            ],
+            "type": "buff",
+            "name": "Damage taken",
+            "label": "buff_stat",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 25.0
+              }
+            ],
+            "persistence": "permanent"
+          },
+          {
+            "tier": "base",
+            "targeting_label": "Self",
+            "is_max_known": true,
+            "target": "self",
+            "area": "single",
+            "target_count": 1,
+            "type": "dot",
+            "healing_type": "over_time",
+            "name": "Healing over time",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 3.0
+              }
+            ],
+            "duration": 6.0,
+            "tick": 1.0
+          },
+          {
+            "tier": "base",
+            "targeting_label": "Single target",
+            "is_max_known": true,
+            "target": "ally",
+            "area": "single",
+            "target_count": 1,
+            "conditions": [
+              {
+                "type": "trigger_condition",
+                "trigger": "damage",
+                "self": true
+              }
+            ],
+            "type": "heal",
+            "healing_type": "direct",
+            "name": "Direct healing",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 30.0
+              }
+            ]
+          },
+          {
+            "tier": "base",
+            "targeting_label": "Single target",
+            "is_max_known": true,
+            "target": "ally",
+            "area": "single",
+            "target_count": 1,
+            "type": "buff",
+            "name": "Haste",
+            "label": "buff_offensive",
+            "value": [
+              {
+                "type": "flat",
+                "value": 65.0
+              }
+            ],
+            "duration": 6.0,
+            "persistence": "temporary"
+          },
+          {
+            "tier": "base",
+            "targeting_label": "Single target",
+            "is_max_known": true,
+            "target": "ally",
+            "area": "single",
+            "target_count": 1,
+            "type": "buff",
+            "name": "Life Drain",
+            "label": "buff_stat",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 320.0
+              }
+            ],
+            "duration": 6.0,
+            "persistence": "temporary"
+          },
+          {
+            "tier": "base",
+            "targeting_label": "Area",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "radius",
+            "target_count": -1,
+            "area_count": 2,
+            "type": "dot",
+            "damage_type": "dot",
+            "name": "DoT",
+            "label": "dot",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 80.0
+              }
+            ],
+            "duration": 6.0,
+            "tick": 1.0
+          },
+          {
+            "tier": "base",
+            "targeting_label": "Area",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "radius",
+            "target_count": -1,
+            "area_count": 2,
+            "type": "damage",
+            "damage_type": "magic",
+            "name": "Magic",
+            "label": "damage_normal",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 440.0
+              }
+            ]
+          },
+          {
+            "tier": "base",
+            "targeting_label": "Area",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "radius",
+            "target_count": -1,
+            "area_count": 2,
+            "type": "damage",
+            "damage_type": "true",
+            "name": "True damage",
+            "label": "damage_true",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 400.0
+              }
+            ]
+          }
+        ],
+        "initial_energy": 400.0,
+        "skill_card_tags": [
+          {
+            "label": "DoT"
+          },
+          {
+            "label": "Magic"
+          },
+          {
+            "label": "True damage"
+          },
+          {
+            "label": "Direct healing",
+            "polarity": "buff"
+          },
+          {
+            "label": "HoT — Self",
+            "polarity": "buff"
+          },
+          {
+            "label": "ATK",
+            "polarity": "buff"
+          },
+          {
+            "label": "Damage taken",
+            "polarity": "buff"
+          },
+          {
+            "label": "Haste",
+            "polarity": "buff"
+          },
+          {
+            "label": "Life Drain",
+            "polarity": "buff"
+          },
+          {
+            "label": "Max HP",
+            "polarity": "buff"
+          }
+        ]
+      },
+      "Bloodbat Swarm": {
+        "category": "skill1",
+        "description": {
+          "raw": "Tephesia sacrifices 8% of her current HP to summon a swarm of bats around her thrall, dealing 240% (ATK-based) + 30% (SP-based) damage to enemies within 2 tiles. The bats then latch on to those enemies for 5s, dealing 48% (ATK-based) + 6% (SP-based) damage per second.",
+          "active": [
+            "Tephesia sacrifices 8% of her current HP to summon a swarm of bats around her thrall, dealing 240% (ATK-based) + 30% (SP-based) damage to enemies within 2 tiles.",
+            "The bats then latch on to those enemies for 5s, dealing 48% (ATK-based) + 6% (SP-based) damage per second."
+          ],
+          "upgrades": [
+            {
+              "level": "2",
+              "unlock": "Unlocks at Level 71",
+              "text": [
+                "Increases the bat swarm's initial damage to 260% (ATK-based) + 30% (SP-based).",
+                "Once the bats latch on, they deal 52% (ATK-based) + 6% (SP-based) damage per second."
+              ]
+            },
+            {
+              "level": "3",
+              "unlock": "Unlocks at Level 131",
+              "text": [
+                "Increases the bat swarm's initial damage to 280% (ATK-based) + 30% (SP-based).",
+                "Once the bats latch on, they deal 56% (ATK-based) + 6% (SP-based) damage per second."
+              ]
+            },
+            {
+              "level": "4",
+              "unlock": "Unlocks at Level 191",
+              "text": [
+                "Increases the bat swarm's initial damage to 300% (ATK-based) + 30% (SP-based).",
+                "Once the bats latch on, they deal 60% (ATK-based) + 6% (SP-based) damage per second."
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "tier": "base",
+            "targeting_label": "Area",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "radius",
+            "target_count": -1,
+            "area_count": 2,
+            "type": "damage",
+            "damage_type": "magic",
+            "name": "Magic",
+            "label": "damage_normal",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 330.0
+              }
+            ]
+          },
+          {
+            "tier": "base",
+            "targeting_label": "Area",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "radius",
+            "target_count": -1,
+            "area_count": 2,
+            "type": "dot",
+            "damage_type": "dot",
+            "name": "DoT",
+            "label": "dot",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 66.0
+              }
+            ],
+            "duration": 5.0,
+            "tick": 1.0
+          }
+        ],
+        "cooldown": 10.0,
+        "initial_cooldown": 3.0,
+        "skill_range": 10,
+        "skill_card_tags": [
+          {
+            "label": "Magic"
+          },
+          {
+            "label": "DoT"
+          }
+        ]
+      },
+      "Dilapidating Languor": {
+        "category": "skill2",
+        "description": {
+          "raw": "Tephesia places the Mark of Languor on the enemy hero who has dealt the most damage to her thrall, dealing 300% (ATK-based) + 40% (SP-based) damage. For 6s, the target loses 90 Haste, 50% ATK, and 50% movement speed.",
+          "active": [
+            "Tephesia places the Mark of Languor on the enemy hero who has dealt the most damage to her thrall, dealing 300% (ATK-based) + 40% (SP-based) damage.",
+            "For 6s, the target loses 90 Haste, 50% ATK, and 50% movement speed."
+          ],
+          "upgrades": [
+            {
+              "level": "2",
+              "unlock": "Unlocks at Level 91",
+              "text": [
+                "Increases damage to 330% (ATK-based) + 40% (SP-based)."
+              ]
+            },
+            {
+              "level": "3",
+              "unlock": "Unlocks at Level 151",
+              "text": [
+                "Increases damage to 360% (ATK-based) + 40% (SP-based)."
+              ]
+            },
+            {
+              "level": "4",
+              "unlock": "Unlocks at Level 211",
+              "text": [
+                "Increases damage to 390% (ATK-based) + 40% (SP-based)."
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "tier": "base",
+            "targeting_label": "Single target",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "single",
+            "target_count": 1,
+            "type": "damage",
+            "damage_type": "magic",
+            "name": "Magic",
+            "label": "damage_normal",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 430.0
+              }
+            ]
+          },
+          {
+            "tier": "base",
+            "targeting_label": "Single target",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "single",
+            "target_count": 1,
+            "type": "debuff",
+            "name": "Haste",
+            "label": "debuff_offensive",
+            "value": [
+              {
+                "type": "flat",
+                "value": 90.0
+              }
+            ]
+          },
+          {
+            "tier": "base",
+            "targeting_label": "Single target",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "single",
+            "target_count": 1,
+            "type": "debuff",
+            "name": "ATK",
+            "label": "debuff_offensive",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 50.0
+              }
+            ]
+          },
+          {
+            "tier": "base",
+            "targeting_label": "Single target",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "single",
+            "target_count": 1,
+            "type": "debuff",
+            "name": "Movement speed",
+            "label": "debuff_stat",
+            "value": [
+              {
+                "type": "flat",
+                "value": 50.0
+              }
+            ]
+          }
+        ],
+        "cooldown": 10.0,
+        "initial_cooldown": 8.0,
+        "skill_range": 10,
+        "skill_card_tags": [
+          {
+            "label": "Magic"
+          },
+          {
+            "label": "ATK",
+            "polarity": "debuff"
+          },
+          {
+            "label": "Haste",
+            "polarity": "debuff"
+          },
+          {
+            "label": "Movement speed",
+            "polarity": "debuff"
+          }
+        ]
+      },
+      "Hero Focus": {
+        "category": "skill3",
+        "description": {
+          "raw": "Tephesia gains 18 Energy while attacking during battle. When her thrall's HP ratio is at or above 60%, she gains an extra 12 Energy while attacking.",
+          "active": [
+            "Tephesia gains 18 Energy while attacking during battle.",
+            "When her thrall's HP ratio is at or above 60%, she gains an extra 12 Energy while attacking."
+          ],
+          "upgrades": [
+            {
+              "level": "2",
+              "unlock": null,
+              "text": [
+                "Tephesia gains 24 Energy while attacking during battle.",
+                "When her thrall's HP ratio is at or above 60%, she gains an extra 16 Energy while attacking."
+              ]
+            },
+            {
+              "level": "3",
+              "unlock": null,
+              "text": [
+                "Tephesia gains 30 Energy while attacking during battle.",
+                "When her thrall's HP ratio is at or above 60%, she gains an extra 20 Energy while attacking."
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "tier": "legendary+",
+            "targeting_label": "Self",
+            "is_max_known": true,
+            "target": "self",
+            "area": "single",
+            "target_count": 1,
+            "conditions": [
+              {
+                "type": "hp_threshold",
+                "hp_ratio": 0.6,
+                "comparison": "above"
+              }
+            ],
+            "type": "buff",
+            "name": "Energy",
+            "label": "buff_stat",
+            "value": [
+              {
+                "type": "flat",
+                "value": 30.0
+              }
+            ],
+            "persistence": "temporary"
+          }
+        ],
+        "skill_range": 1,
+        "skill_card_tags": [
+          {
+            "label": "Energy — Self",
+            "polarity": "buff"
+          }
+        ]
+      },
+      "Blood Tribute": {
+        "category": "skill4",
+        "description": {
+          "raw": "The thrall's Bloodlust state becomes a permanent aura that also grants Bloodlust to allies within 2 tiles. Whenever an orb is generated, Tephesia and her thrall each recover HP equal to 300% (ATK-based) of Tephesia's ATK.",
+          "active": [
+            "The thrall's Bloodlust state becomes a permanent aura that also grants Bloodlust to allies within 2 tiles.",
+            "Whenever an orb is generated, Tephesia and her thrall each recover HP equal to 300% (ATK-based) of Tephesia's ATK."
+          ],
+          "upgrades": [
+            {
+              "level": "2",
+              "unlock": "Unlocks at EX. +5",
+              "text": [
+                "Increases the healing each time a blood orb is generated to 360% (ATK-based)."
+              ]
+            },
+            {
+              "level": "3",
+              "unlock": "Unlocks at EX. +10",
+              "text": [
+                "Tephesia makes her thrall permanently unaffected.",
+                "Whenever the thrall assists or defeats a non-summoned enemy, it immediately recovers 30% (HP-based) HP.",
+                "For the first 10s of battle, Tephesia can't be targeted and takes 25% less damage while her thrall is alive."
+              ]
+            },
+            {
+              "level": "4",
+              "unlock": "Unlocks at EX. +15",
+              "text": [
+                "Increases the healing each time a blood orb is generated to 420% (ATK-based)."
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "tier": "mythic+",
+            "targeting_label": "Area",
+            "is_max_known": true,
+            "target": "ally",
+            "area": "radius",
+            "target_count": -1,
+            "area_count": 2,
+            "type": "buff",
+            "name": "Haste",
+            "label": "buff_offensive",
+            "value": [
+              {
+                "type": "flat",
+                "value": 65.0
+              }
+            ],
+            "persistence": "temporary"
+          },
+          {
+            "tier": "mythic+",
+            "targeting_label": "Area",
+            "is_max_known": true,
+            "target": "ally",
+            "area": "radius",
+            "target_count": -1,
+            "area_count": 2,
+            "type": "buff",
+            "name": "Life Drain",
+            "label": "buff_stat",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 420.0
+              }
+            ],
+            "persistence": "temporary"
+          },
+          {
+            "tier": "mythic+",
+            "targeting_label": "Single target",
+            "is_max_known": true,
+            "target": "ally",
+            "area": "single",
+            "target_count": 1,
+            "conditions": [
+              {
+                "type": "trigger_condition",
+                "trigger": "defeat",
+                "enemy": true
+              }
+            ],
+            "type": "heal",
+            "healing_type": "direct",
+            "name": "Direct healing",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 420.0
+              }
+            ]
+          },
+          {
+            "tier": "ex+10",
+            "targeting_label": "Self",
+            "is_max_known": true,
+            "target": "self",
+            "area": "single",
+            "target_count": 1,
+            "conditions": [
+              {
+                "type": "battle_phase",
+                "phase": "start_of_battle"
+              }
+            ],
+            "type": "buff",
+            "name": "Damage taken",
+            "label": "buff_stat",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 25.0
+              }
+            ],
+            "duration": 10.0,
+            "persistence": "temporary"
+          },
+          {
+            "type": "immunity",
+            "tier": "ex+10",
+            "immunity_type": "unaffected",
+            "timing": "permanent",
+            "targeting_label": "Single target",
+            "target": "ally",
+            "area": "single",
+            "target_count": 1
+          },
+          {
+            "type": "immunity",
+            "tier": "ex+10",
+            "immunity_type": "untargetable",
+            "timing": "start_of_battle",
+            "targeting_label": "Self",
+            "target": "self",
+            "area": "single",
+            "target_count": 1
+          }
+        ],
+        "skill_range": 1,
+        "skill_card_tags": [
+          {
+            "label": "Direct healing",
+            "polarity": "buff"
+          },
+          {
+            "label": "Direct healing (EX+5)",
+            "polarity": "buff"
+          },
+          {
+            "label": "Direct healing (EX+10)",
+            "polarity": "buff"
+          },
+          {
+            "label": "Direct healing (EX+15)",
+            "polarity": "buff"
+          },
+          {
+            "label": "Haste — Area",
+            "polarity": "buff"
+          },
+          {
+            "label": "Life Drain — Area",
+            "polarity": "buff"
+          },
+          {
+            "label": "Damage taken — Self (EX+10)",
+            "polarity": "buff"
+          },
+          {
+            "label": "Unaffected (EX+10)"
+          },
+          {
+            "label": "Untargetable — Self (EX+10)"
+          }
+        ]
+      },
+      "Enhance Force": {
+        "category": "skill5",
+        "description": {
+          "raw": "Allies in Bloodlust state cause 20% more melee HP loss.",
+          "active": [
+            "Allies in Bloodlust state cause 20% more melee HP loss."
+          ]
+        },
+        "effects": [
+          {
+            "tier": "supreme+",
+            "targeting_label": "Area",
+            "is_max_known": true,
+            "target": "ally",
+            "area": "radius",
+            "target_count": -1,
+            "area_count": 2,
+            "type": "buff",
+            "name": "HP loss modifier",
+            "label": "buff_hp_loss_modifier",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 20.0
+              }
+            ],
+            "persistence": "temporary"
+          }
+        ],
+        "skill_card_tags": [
+          {
+            "label": "HP loss modifier — Area",
+            "polarity": "buff"
+          }
+        ]
+      }
+    },
+    "synergy_profile": {
+      "provides": [
+        {
+          "label": "Ally empower",
+          "tier": "base",
+          "targeting": "Single target",
+          "description": "At battle start, turns the ally 1 tile in front into a vampire thrall with 1-tile range, bonus ATK, HP, and DMG Reduction, and shared healing from Tephesia's damage."
+        }
+      ],
+      "requires": []
+    },
+    "damage_entries": [
+      [
+        "magic",
+        "Area, Single target"
+      ],
+      [
+        "dot",
+        "Area"
+      ],
+      [
+        "true",
+        "Area"
+      ]
+    ],
+    "benefit_stats": [
+      "max_hp",
+      "healing",
+      "energy"
+    ],
+    "scalar_stat_shares": {
+      "atk": 0.9615384615384616,
+      "max_hp": 0.038461538461538464
+    },
+    "id": "tephesia",
+    "display_name": "Tephesia",
+    "positional_tile_buff_labels": [],
+    "proximity_aura_buff_labels": [],
+    "proximity_aura_radius": null,
+    "primary_damage_type": "Magic",
+    "signature_calculated": "ultimate",
+    "skill_chunks": [
+      [
+        "base",
+        "When a battle starts, Tephesia sacrifices 10% of her HP to turn the ally positioned 1 tile in front of her into a vampire thrall.",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "The thrall's attack range is set to 1 tile, and it receives 90% less healing from non-Graveborn allies.",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "It gains 50% + 5% (SP-based) of Tephesia's initial ATK, 35% + 3% (SP-based) of her initial HP, and 25% + 2% (SP-based) DMG Reduction.",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "Each second, the thrall loses 3% of its HP and heals Tephesia for the same amount.",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "While the thrall is alive, 30% + 3% (SP-based) of the damage Tephesia deals is converted into healing for both of them.",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "Tephesia sacrifices 10% of her current HP to deploy a blood circle around her thrall for 6s and sends the thrall into Bloodlust state for 6s.",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "granting it 65 Haste and 60 + 6 (SP-based) Life Drain.",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "Each second, enemies within 2 tiles take 64% (ATK-based) + 8% (SP-based) damage.",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "When the circle expires, they take an extra 320% (ATK-based) + 40% (SP-based) true damage.",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "Each time an enemy within the circle loses 10% of their HP, 1 blood orb is generated, up to a maximum of 12.",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "Each blood orb increases the damage dealt when the circle expires by 10%.",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "If there is no thrall on the battlefield, Tephesia treats herself as a thrall.",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "Increases the blood circle's damage per second to 68% (ATK-based) + 8% (SP-based) and the true damage it deals when it expires to 340% (ATK-based) + 40% (SP-based).",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "Increases the blood circle's damage per second to 72% (ATK-based) + 8% (SP-based) and the true damage it deals when it expires to 360% (ATK-based) + 40% (SP-based).",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "Increases the blood circle's damage per second to 76% (ATK-based) + 8% (SP-based) and the true damage it deals when it expires to 380% (ATK-based) + 40% (SP-based).",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "Increases the blood circle's damage per second to 80% (ATK-based) + 8% (SP-based) and the true damage it deals when it expires to 400% (ATK-based) + 40% (SP-based).",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "Tephesia sacrifices 8% of her current HP to summon a swarm of bats around her thrall, dealing 240% (ATK-based) + 30% (SP-based) damage to enemies within 2 tiles.",
+        "Skill1"
+      ],
+      [
+        "base",
+        "The bats then latch on to those enemies for 5s, dealing 48% (ATK-based) + 6% (SP-based) damage per second.",
+        "Skill1"
+      ],
+      [
+        "base",
+        "Increases the bat swarm's initial damage to 260% (ATK-based) + 30% (SP-based).",
+        "Skill1"
+      ],
+      [
+        "base",
+        "Once the bats latch on, they deal 52% (ATK-based) + 6% (SP-based) damage per second.",
+        "Skill1"
+      ],
+      [
+        "base",
+        "Increases the bat swarm's initial damage to 280% (ATK-based) + 30% (SP-based).",
+        "Skill1"
+      ],
+      [
+        "base",
+        "Once the bats latch on, they deal 56% (ATK-based) + 6% (SP-based) damage per second.",
+        "Skill1"
+      ],
+      [
+        "base",
+        "Increases the bat swarm's initial damage to 300% (ATK-based) + 30% (SP-based).",
+        "Skill1"
+      ],
+      [
+        "base",
+        "Once the bats latch on, they deal 60% (ATK-based) + 6% (SP-based) damage per second.",
+        "Skill1"
+      ],
+      [
+        "base",
+        "Tephesia places the Mark of Languor on the enemy hero who has dealt the most damage to her thrall, dealing 300% (ATK-based) + 40% (SP-based) damage.",
+        "Skill2"
+      ],
+      [
+        "base",
+        "For 6s, the target loses 90 Haste, 50% ATK, and 50% movement speed.",
+        "Skill2"
+      ],
+      [
+        "base",
+        "Increases damage to 330% (ATK-based) + 40% (SP-based).",
+        "Skill2"
+      ],
+      [
+        "base",
+        "Increases damage to 360% (ATK-based) + 40% (SP-based).",
+        "Skill2"
+      ],
+      [
+        "base",
+        "Increases damage to 390% (ATK-based) + 40% (SP-based).",
+        "Skill2"
+      ],
+      [
+        "Legendary+",
+        "Tephesia gains 18 Energy while attacking during battle.",
+        "Unlocks at Legendary+"
+      ],
+      [
+        "Legendary+",
+        "When her thrall's HP ratio is at or above 60%, she gains an extra 12 Energy while attacking.",
+        "Unlocks at Legendary+"
+      ],
+      [
+        "Legendary+",
+        "Tephesia gains 24 Energy while attacking during battle.",
+        "Unlocks at Legendary+"
+      ],
+      [
+        "Legendary+",
+        "When her thrall's HP ratio is at or above 60%, she gains an extra 16 Energy while attacking.",
+        "Unlocks at Legendary+"
+      ],
+      [
+        "Legendary+",
+        "Tephesia gains 30 Energy while attacking during battle.",
+        "Unlocks at Legendary+"
+      ],
+      [
+        "Legendary+",
+        "When her thrall's HP ratio is at or above 60%, she gains an extra 20 Energy while attacking.",
+        "Unlocks at Legendary+"
+      ],
+      [
+        "Mythic+",
+        "The thrall's Bloodlust state becomes a permanent aura that also grants Bloodlust to allies within 2 tiles.",
+        "Ex. Skill"
+      ],
+      [
+        "Mythic+",
+        "Whenever an orb is generated, Tephesia and her thrall each recover HP equal to 300% (ATK-based) of Tephesia's ATK.",
+        "Ex. Skill"
+      ],
+      [
+        "EX+5",
+        "Increases the healing each time a blood orb is generated to 360% (ATK-based).",
+        "Ex. Skill"
+      ],
+      [
+        "EX+10",
+        "Tephesia makes her thrall permanently unaffected.",
+        "Ex. Skill"
+      ],
+      [
+        "EX+10",
+        "Whenever the thrall assists or defeats a non-summoned enemy, it immediately recovers 30% (HP-based) HP.",
+        "Ex. Skill"
+      ],
+      [
+        "EX+10",
+        "For the first 10s of battle, Tephesia can't be targeted and takes 25% less damage while her thrall is alive.",
+        "Ex. Skill"
+      ],
+      [
+        "EX+15",
+        "Increases the healing each time a blood orb is generated to 420% (ATK-based).",
+        "Ex. Skill"
+      ],
+      [
+        "Supreme+",
+        "Allies in Bloodlust state cause 20% more melee HP loss.",
+        "Unlocks at Supreme+"
+      ]
+    ]
+  },
+  "provenance": {
+    "inputs_hash": "103f755157777825b3069b20e6d7602699dcc2cd133960e2a5a429c4afb66bbb",
+    "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
+  }
+}

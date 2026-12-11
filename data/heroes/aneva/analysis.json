@@ -6,7 +6,7 @@
     "long_name": "Aneva - Abyssal Slayer",
     "faction": "hypogean",
     "class": "warrior",
-    "role_category": "damage_dealer",
+    "role_category": "specialist",
     "is_energy_provider": false,
     "is_melee": true,
     "is_dual_range": false,
@@ -1310,7 +1310,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "f8ab3b21e195d6b78687bfd0f1de52e15bd4eae440f68b8504d8e37089821ba5",
+    "inputs_hash": "27dabaddc12eb79646755f7938fe1c7334d757eb989c04452cd39fa26e8cdb2f",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }
