@@ -261,13 +261,13 @@
     "walk_speed": "fast",
     "stat_ranks": {
       "categories": {
-        "basic": "high",
+        "basic": "average",
         "offensive": "average",
         "defensive": "average",
         "other": "low"
       },
       "stats": {
-        "HP": "average",
+        "HP": "low",
         "ATK": "low",
         "Phys DEF": "high",
         "Magic DEF": "high",
@@ -275,9 +275,9 @@
         "ATK SPD": "high"
       },
       "roster_percentiles": {
-        "HP": 0.687,
-        "Phys DEF": 0.8397,
-        "Magic DEF": 0.8473
+        "HP": 0.6618,
+        "Phys DEF": 0.8235,
+        "Magic DEF": 0.8309
       }
     }
   }

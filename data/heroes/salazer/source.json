@@ -267,9 +267,9 @@
         "ATK SPD": "low"
       },
       "roster_percentiles": {
-        "HP": 0.8168,
-        "Phys DEF": 0.8168,
-        "Magic DEF": 0.8015
+        "HP": 0.7868,
+        "Phys DEF": 0.8015,
+        "Magic DEF": 0.7868
       }
     }
   }

@@ -244,16 +244,16 @@
       },
       "stats": {
         "HP": "average",
-        "ATK": "average",
+        "ATK": "low",
         "Phys DEF": "average",
         "Magic DEF": "low",
         "Haste": "high",
         "ATK SPD": "low"
       },
       "roster_percentiles": {
-        "HP": 0.7328,
-        "Phys DEF": 0.8015,
-        "Magic DEF": 0.6489
+        "HP": 0.7059,
+        "Phys DEF": 0.7868,
+        "Magic DEF": 0.625
       }
     }
   }

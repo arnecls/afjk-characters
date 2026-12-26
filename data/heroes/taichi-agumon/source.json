@@ -254,7 +254,7 @@
       "categories": {
         "basic": "high",
         "offensive": "high",
-        "defensive": "average",
+        "defensive": "low",
         "other": "high"
       },
       "stats": {
@@ -266,9 +266,9 @@
         "ATK SPD": "high"
       },
       "roster_percentiles": {
-        "HP": 0.8397,
-        "Phys DEF": 0.855,
-        "Magic DEF": 0.8626
+        "HP": 0.8235,
+        "Phys DEF": 0.8382,
+        "Magic DEF": 0.8456
       }
     }
   }

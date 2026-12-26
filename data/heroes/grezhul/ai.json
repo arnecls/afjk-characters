@@ -1,0 +1,596 @@
+{
+  "schema_version": 1,
+  "skill_effects": {
+    "title": "Grezhul - The Corrupted",
+    "skills": {
+      "Ultimate": {
+        "source_hash": "c58b9a1dd0344ecaf197e468fc2124c223a6957bac64d23dc4331656e6957fb4",
+        "is_max_known": true,
+        "tiers": {
+          "base": {
+            "effects": [
+              {
+                "tier": "base",
+                "targeting_label": "Self",
+                "target": "self",
+                "is_max_known": true,
+                "type": "shield",
+                "area": "single",
+                "target_count": 1,
+                "name": "Shield",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 60.0
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "battle_phase",
+                    "phase": "start_of_battle"
+                  }
+                ]
+              },
+              {
+                "tier": "base",
+                "targeting_label": "Self",
+                "target": "self",
+                "is_max_known": true,
+                "type": "buff",
+                "area": "single",
+                "target_count": 1,
+                "name": "Movement speed",
+                "label": "buff_stat",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 40.0
+                  }
+                ],
+                "persistence": "temporary",
+                "conditions": [
+                  {
+                    "type": "battle_phase",
+                    "phase": "start_of_battle"
+                  }
+                ]
+              },
+              {
+                "tier": "base",
+                "targeting_label": "Area",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "damage",
+                "area": "radius",
+                "target_count": -1,
+                "area_count": 1,
+                "anchor": "target_unit",
+                "damage_type": "magic",
+                "label": "damage_normal",
+                "name": "Magic",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 280.0
+                  }
+                ]
+              },
+              {
+                "tier": "base",
+                "targeting_label": "Self",
+                "target": "self",
+                "is_max_known": true,
+                "type": "shield",
+                "area": "single",
+                "target_count": 1,
+                "name": "Shield",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 60.0
+                  }
+                ]
+              }
+            ],
+            "summon_effects": [],
+            "immunities": [],
+            "special_provides": [],
+            "special_requires": []
+          }
+        }
+      },
+      "Skill1": {
+        "source_hash": "8c8fc79319209a9232ca796647be4159c0456bc29edc59ab3b27030556948dd6",
+        "is_max_known": true,
+        "tiers": {
+          "base": {
+            "effects": [
+              {
+                "tier": "base",
+                "targeting_label": "Arc",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "damage",
+                "area": "arc",
+                "area_count": 1,
+                "area_direction": "front",
+                "target_count": -1,
+                "damage_type": "magic",
+                "label": "damage_normal",
+                "name": "Magic",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 180.0
+                  }
+                ]
+              },
+              {
+                "tier": "base",
+                "targeting_label": "Arc",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "damage",
+                "area": "arc",
+                "area_count": 1,
+                "area_direction": "front",
+                "target_count": -1,
+                "damage_type": "lost_hp",
+                "label": "damage_lost_hp",
+                "name": "Lost HP-based damage",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 5.0
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "status_condition",
+                    "status": "active_state"
+                  }
+                ]
+              }
+            ],
+            "summon_effects": [],
+            "immunities": [],
+            "special_provides": [],
+            "special_requires": []
+          }
+        }
+      },
+      "Skill2": {
+        "source_hash": "72b4dba1c39f7ee5c94579b6f462ca88a3b42ac7c87b23315d5bb1991d2afcd4",
+        "is_max_known": true,
+        "tiers": {
+          "base": {
+            "effects": [
+              {
+                "tier": "base",
+                "targeting_label": "Area",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "damage",
+                "area": "radius",
+                "area_count": 1,
+                "anchor": "caster",
+                "target_count": -1,
+                "damage_type": "magic",
+                "label": "damage_normal",
+                "name": "Magic",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 330.0
+                  }
+                ]
+              },
+              {
+                "tier": "base",
+                "targeting_label": "Area",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "crowd_control",
+                "area": "radius",
+                "area_count": 1,
+                "anchor": "caster",
+                "target_count": -1,
+                "cc-type": "knock_down",
+                "name": "Knock down",
+                "duration": 1.0
+              }
+            ],
+            "summon_effects": [],
+            "immunities": [
+              {
+                "type": "immunity",
+                "tier": "base",
+                "immunity_type": "unaffected",
+                "timing": "on_skill",
+                "targeting_label": "Self",
+                "target": "self",
+                "area": "single",
+                "target_count": 1
+              }
+            ],
+            "special_provides": [],
+            "special_requires": []
+          }
+        }
+      },
+      "Unlocks at Legendary+": {
+        "source_hash": "7f87ce0640ace4f477137ccb82915acbf682919bee835a27804d966423722de9",
+        "is_max_known": true,
+        "tiers": {
+          "legendary+": {
+            "effects": [
+              {
+                "tier": "legendary+",
+                "targeting_label": "Self",
+                "target": "self",
+                "is_max_known": true,
+                "type": "buff",
+                "area": "single",
+                "target_count": 1,
+                "name": "ATK",
+                "label": "buff_stat",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 15.0
+                  }
+                ],
+                "persistence": "permanent"
+              }
+            ],
+            "summon_effects": [],
+            "immunities": [],
+            "special_provides": [],
+            "special_requires": []
+          }
+        }
+      },
+      "Ex. Skill": {
+        "source_hash": "0d6b155847d95db12ab75fa46875e24988086ce03c1847fc51e1730106fe2668",
+        "is_max_known": true,
+        "tiers": {
+          "mythic+": {
+            "effects": [
+              {
+                "tier": "mythic+",
+                "targeting_label": "Area",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "dot",
+                "area": "radius",
+                "area_count": 1,
+                "anchor": "caster",
+                "target_count": -1,
+                "damage_type": "hp_loss",
+                "label": "damage_hp_loss",
+                "name": "HP loss",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 60.0
+                  }
+                ],
+                "duration": -1,
+                "tick": 1.0,
+                "conditions": [
+                  {
+                    "type": "status_condition",
+                    "status": "shielded"
+                  }
+                ]
+              },
+              {
+                "tier": "mythic+",
+                "targeting_label": "Self",
+                "target": "self",
+                "is_max_known": true,
+                "type": "buff",
+                "area": "single",
+                "target_count": 1,
+                "name": "HP loss modifier",
+                "label": "buff_hp_loss_modifier",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 50.0
+                  }
+                ],
+                "persistence": "permanent",
+                "conditions": [
+                  {
+                    "type": "trigger_condition",
+                    "trigger": "defeat",
+                    "enemy": true
+                  }
+                ]
+              },
+              {
+                "tier": "mythic+",
+                "targeting_label": "Area",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "debuff",
+                "area": "radius",
+                "area_count": 1,
+                "anchor": "caster",
+                "target_count": -1,
+                "name": "Haste",
+                "label": "debuff_offensive",
+                "value": [
+                  {
+                    "type": "flat",
+                    "value": 30.0
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "trigger_condition",
+                    "trigger": "defeat",
+                    "enemy": true
+                  }
+                ]
+              }
+            ],
+            "summon_effects": [],
+            "immunities": [],
+            "special_provides": [
+              {
+                "label": "Instant defeat",
+                "tier": "mythic+",
+                "targeting": "Area",
+                "description": "While Dread Shield is active, enemies within 1 tile whose HP falls below both 160% ATK and 20% of their max HP are instantly defeated."
+              }
+            ],
+            "special_requires": []
+          },
+          "ex+5": {
+            "effects": [
+              {
+                "tier": "ex+5",
+                "targeting_label": "Area",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "dot",
+                "area": "radius",
+                "area_count": 1,
+                "anchor": "caster",
+                "target_count": -1,
+                "damage_type": "hp_loss",
+                "label": "damage_hp_loss",
+                "name": "HP loss",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 70.0
+                  }
+                ],
+                "duration": -1,
+                "tick": 1.0,
+                "conditions": [
+                  {
+                    "type": "status_condition",
+                    "status": "shielded"
+                  }
+                ]
+              }
+            ],
+            "summon_effects": [],
+            "immunities": [],
+            "special_provides": [],
+            "special_requires": []
+          },
+          "ex+10": {
+            "effects": [
+              {
+                "tier": "ex+10",
+                "targeting_label": "Area",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "debuff",
+                "area": "radius",
+                "area_count": 1,
+                "anchor": "caster",
+                "target_count": -1,
+                "name": "Phys DEF",
+                "label": "debuff_stat",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 15.0
+                  }
+                ]
+              },
+              {
+                "tier": "ex+10",
+                "targeting_label": "Area",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "debuff",
+                "area": "radius",
+                "area_count": 1,
+                "anchor": "caster",
+                "target_count": -1,
+                "name": "Magic DEF",
+                "label": "debuff_stat",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 15.0
+                  }
+                ]
+              },
+              {
+                "tier": "ex+10",
+                "targeting_label": "Self",
+                "target": "self",
+                "is_max_known": true,
+                "type": "buff",
+                "area": "single",
+                "target_count": 1,
+                "name": "Phys DEF",
+                "label": "buff_stat",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 45.0
+                  }
+                ],
+                "persistence": "temporary"
+              },
+              {
+                "tier": "ex+10",
+                "targeting_label": "Self",
+                "target": "self",
+                "is_max_known": true,
+                "type": "buff",
+                "area": "single",
+                "target_count": 1,
+                "name": "Magic DEF",
+                "label": "buff_stat",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 45.0
+                  }
+                ],
+                "persistence": "temporary"
+              }
+            ],
+            "summon_effects": [],
+            "immunities": [],
+            "special_provides": [
+              {
+                "label": "Stat steal",
+                "tier": "ex+10",
+                "targeting": "Area",
+                "description": "Steals 15% of the Phys DEF and Magic DEF of enemies within aura range, capped at 45% of initial Phys and Magic DEF."
+              }
+            ],
+            "special_requires": []
+          },
+          "ex+15": {
+            "effects": [
+              {
+                "tier": "ex+15",
+                "targeting_label": "Area",
+                "target": "enemy",
+                "is_max_known": true,
+                "type": "dot",
+                "area": "radius",
+                "area_count": 1,
+                "anchor": "caster",
+                "target_count": -1,
+                "damage_type": "hp_loss",
+                "label": "damage_hp_loss",
+                "name": "HP loss",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 80.0
+                  }
+                ],
+                "duration": -1,
+                "tick": 1.0,
+                "conditions": [
+                  {
+                    "type": "status_condition",
+                    "status": "shielded"
+                  }
+                ]
+              }
+            ],
+            "summon_effects": [],
+            "immunities": [],
+            "special_provides": [],
+            "special_requires": []
+          }
+        }
+      },
+      "Unlocks at Supreme+": {
+        "source_hash": "1a764ad514312155327c0f007f24f025745fb9e3c0833a64e943ce4218c795e0",
+        "is_max_known": true,
+        "tiers": {
+          "supreme+": {
+            "effects": [
+              {
+                "tier": "supreme+",
+                "targeting_label": "Single target",
+                "target": "ally",
+                "is_max_known": true,
+                "type": "shield",
+                "area": "single",
+                "target_count": 1,
+                "name": "Shield",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 60.0
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "battle_phase",
+                    "phase": "start_of_battle"
+                  }
+                ]
+              },
+              {
+                "tier": "supreme+",
+                "targeting_label": "Single target",
+                "target": "ally",
+                "is_max_known": true,
+                "type": "buff",
+                "area": "single",
+                "target_count": 1,
+                "name": "Damage taken",
+                "label": "buff_defensive",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 80.0
+                  }
+                ],
+                "persistence": "temporary",
+                "conditions": [
+                  {
+                    "type": "status_condition",
+                    "status": "shielded"
+                  }
+                ]
+              }
+            ],
+            "summon_effects": [],
+            "immunities": [],
+            "special_provides": [],
+            "special_requires": []
+          }
+        }
+      }
+    }
+  },
+  "behavior_tags": [
+    "ally-shielder",
+    "aoe-damage",
+    "dot-specialist",
+    "enemy-debuffer",
+    "execute",
+    "hp-loss",
+    "self-repositioner"
+  ],
+  "summon_profile": null,
+  "skill_summaries": {
+    "ultimate": "Passive: starts mounted with HP-based shield and movement speed, converting excess healing into shield; Active: AoE magic burst and remounts with shield",
+    "skill1": "slashes enemies repeatedly; while mounted, strikes a frontal arc with bonus lost-HP-based damage",
+    "skill2": "while mounted, leaps onto an enemy while unaffected for AoE magic damage and knock down, resetting cooldown on takedown",
+    "skill3": "gains permanent ATK, with extra ATK while mounted",
+    "skill4": "burns nearby enemies with HP-loss aura while shielded, executing low-HP targets, stealing Phys and Magic DEF, and cutting Haste after takedowns",
+    "skill5": "shields an adjacent frontline melee ally at battle start, reducing incoming hit damage on shielded units by ATK"
+  },
+  "play_overview": "[[Grezhul]] is a **mounted frontline bruiser** whose kit revolves around keeping his **HP-based shield** intact. While mounted, he leaps across the fight with **Unaffected** AoE knock downs that reset on assists or defeats, cleaves a frontal arc with **lost-HP-based damage**, and projects a nearby **HP-loss burn aura** that steals **Phys and Magic DEF**, cuts **Haste** after takedowns, and **instantly executes** low-HP targets. Excess healing overflows into his shield up to a large cap, and at battle start he also shields the frontmost adjacent melee ally while cutting incoming hit damage on shielded units by their ATK. He loses his mount, leap, arc cleave, and burn aura whenever his shield breaks, forcing him to cycle his ultimate to remount and recover momentum.",
+  "counter_overview": "Winning into [[Grezhul]] comes down to **cracking his shield quickly** so he loses his mount and aura before his takedown resets snowball. Because both his Phys DEF and Magic DEF are high and his shield absorbs normal hits, bring **defense-ignoring pressure**—pair high-damage melee like [[Himmel]] or [[Zorya]] with **[[filter:heal-inhibitor]] like [[Frieren]] or [[Gwyneth]]** so enemy healers cannot overflow his shield back up. Avoid clumping frontline units within one tile of him, since his aura melts grouped melee and feeds his DEF steal. Once dismounted, control and finish him before he reaches full Energy to remount, using [[Lily May]] to interrupt his ultimate window."
+}

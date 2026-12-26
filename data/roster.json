@@ -1222,6 +1222,15 @@
       "aliases": [
         "Tephesia"
       ]
+    },
+    {
+      "id": "grezhul",
+      "display_name": "Grezhul",
+      "title": "Grezhul - The Corrupted",
+      "order": 135,
+      "aliases": [
+        "Grezhul"
+      ]
     }
   ]
 }

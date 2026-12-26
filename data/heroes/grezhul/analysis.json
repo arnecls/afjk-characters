@@ -1,0 +1,964 @@
+{
+  "schema_version": 2,
+  "id": "grezhul",
+  "display_name": "Grezhul",
+  "local": {
+    "long_name": "Grezhul - The Corrupted",
+    "faction": "graveborn",
+    "class": "warrior",
+    "role_category": "damage_dealer",
+    "is_energy_provider": false,
+    "is_melee": true,
+    "is_dual_range": false,
+    "default_range": 1,
+    "release_date": "2026-12-24",
+    "season": "Veil of Memories",
+    "season_number": 8,
+    "skills": {
+      "Dread Rider": {
+        "category": "ultimate",
+        "description": {
+          "raw": "Passive. Grezhul starts battle on a warhorse, gaining a 60% (HP-based) Dread Shield and 40% movement speed. While mounted, his normal attacks deal 140% (ATK-based) damage. Any excess healing he receives restores his Dread Shield by the same amount, up to 180% (HP-based). When his Dread Shield breaks, Grezhul is knocked off his mount. Active. When casting his Ultimate, Grezhul uses his sword to detonate the target enemy's soul, dealing 200% (ATK-based) + 28% (SP-based) AoE damage 3 times to enemies within 1 tile of the target. If mounted, he restores Dread Shield by 60% (HP-based). If he's been knocked off, he immediately remounts and gains a 60% (HP-based) Dread Shield.",
+          "passive": [
+            "Grezhul starts battle on a warhorse, gaining a 60% (HP-based) Dread Shield and 40% movement speed.",
+            "While mounted, his normal attacks deal 140% (ATK-based) damage.",
+            "Any excess healing he receives restores his Dread Shield by the same amount, up to 180% (HP-based).",
+            "When his Dread Shield breaks, Grezhul is knocked off his mount."
+          ],
+          "active": [
+            "When casting his Ultimate, Grezhul uses his sword to detonate the target enemy's soul, dealing 200% (ATK-based) + 28% (SP-based) AoE damage 3 times to enemies within 1 tile of the target.",
+            "If mounted, he restores Dread Shield by 60% (HP-based).",
+            "If he's been knocked off, he immediately remounts and gains a 60% (HP-based) Dread Shield."
+          ],
+          "upgrades": [
+            {
+              "level": "2",
+              "unlock": "Unlocks at Level 51",
+              "text": [
+                "Increases the damage dealt by each soul detonation to 220% (ATK-based) + 28% (SP-based)."
+              ]
+            },
+            {
+              "level": "3",
+              "unlock": "Unlocks at Level 111",
+              "text": [
+                "Increases the damage dealt by each soul detonation to 240% (ATK-based) + 28% (SP-based)."
+              ]
+            },
+            {
+              "level": "4",
+              "unlock": "Unlocks at Level 171",
+              "text": [
+                "Increases the damage dealt by each soul detonation to 260% (ATK-based) + 28% (SP-based)."
+              ]
+            },
+            {
+              "level": "5",
+              "unlock": "Unlocks at Level 231",
+              "text": [
+                "Increases the damage dealt by each soul detonation to 280% (ATK-based) + 28% (SP-based)."
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "tier": "base",
+            "targeting_label": "Self",
+            "is_max_known": true,
+            "target": "self",
+            "area": "single",
+            "target_count": 1,
+            "conditions": [
+              {
+                "type": "battle_phase",
+                "phase": "start_of_battle"
+              }
+            ],
+            "type": "shield",
+            "name": "Shield",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 60.0
+              }
+            ]
+          },
+          {
+            "tier": "base",
+            "targeting_label": "Self",
+            "is_max_known": true,
+            "target": "self",
+            "area": "single",
+            "target_count": 1,
+            "conditions": [
+              {
+                "type": "battle_phase",
+                "phase": "start_of_battle"
+              }
+            ],
+            "type": "buff",
+            "name": "Movement speed",
+            "label": "buff_stat",
+            "value": [
+              {
+                "type": "flat",
+                "value": 40.0
+              }
+            ],
+            "persistence": "temporary"
+          },
+          {
+            "tier": "base",
+            "targeting_label": "Area",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "radius",
+            "target_count": -1,
+            "area_count": 1,
+            "type": "damage",
+            "damage_type": "magic",
+            "name": "Magic",
+            "label": "damage_normal",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 308.0
+              }
+            ]
+          }
+        ],
+        "initial_cooldown": 1.0,
+        "initial_energy": 0.0,
+        "skill_card_tags": [
+          {
+            "label": "Magic"
+          },
+          {
+            "label": "Movement speed — Self",
+            "polarity": "buff"
+          },
+          {
+            "label": "Shield — Self",
+            "polarity": "buff"
+          }
+        ]
+      },
+      "Soulreaver Flurry": {
+        "category": "skill1",
+        "description": {
+          "raw": "Grezhul slashes enemies 3 times, dealing 120% (ATK-based) + 18% (SP-based) damage with each slash. While mounted on his warhorse, his slashes cover a 1-tile arc in front of him, and each slash deals extra damage equal to 5% + 0.5% (SP-based) of the enemy's lost HP, capped at 100% (ATK-based) + 10% (SP-based).",
+          "active": [
+            "Grezhul slashes enemies 3 times, dealing 120% (ATK-based) + 18% (SP-based) damage with each slash.",
+            "While mounted on his warhorse, his slashes cover a 1-tile arc in front of him, and each slash deals extra damage equal to 5% + 0.5% (SP-based) of the enemy's lost HP, capped at 100% (ATK-based) + 10% (SP-based)."
+          ],
+          "upgrades": [
+            {
+              "level": "2",
+              "unlock": "Unlocks at Level 71",
+              "text": [
+                "Increases the damage dealt by each slash to 140% (ATK-based) + 18% (SP-based)."
+              ]
+            },
+            {
+              "level": "3",
+              "unlock": "Unlocks at Level 131",
+              "text": [
+                "Increases the damage dealt by each slash to 160% (ATK-based) + 18% (SP-based)."
+              ]
+            },
+            {
+              "level": "4",
+              "unlock": "Unlocks at Level 191",
+              "text": [
+                "Increases the damage dealt by each slash to 180% (ATK-based) + 18% (SP-based)."
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "tier": "base",
+            "targeting_label": "Arc",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "arc",
+            "target_count": -1,
+            "area_direction": "front",
+            "area_count": 1,
+            "type": "damage",
+            "damage_type": "magic",
+            "name": "Magic",
+            "label": "damage_normal",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 198.0
+              }
+            ]
+          },
+          {
+            "tier": "base",
+            "targeting_label": "Arc",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "arc",
+            "target_count": -1,
+            "area_direction": "front",
+            "area_count": 1,
+            "conditions": [
+              {
+                "type": "status_condition",
+                "status": "active_state"
+              }
+            ],
+            "type": "damage",
+            "damage_type": "lost_hp",
+            "name": "Lost HP-based damage",
+            "label": "damage_lost_hp",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 5.0
+              }
+            ]
+          }
+        ],
+        "cooldown": 6.0,
+        "skill_range": 1,
+        "skill_card_tags": [
+          {
+            "label": "Magic"
+          },
+          {
+            "label": "Lost HP-based damage"
+          }
+        ]
+      },
+      "Dreadhoof Stomp": {
+        "category": "skill2",
+        "description": {
+          "raw": "Grezhul leaps in front of an enemy, dealing 240% (ATK-based) + 33% (SP-based) damage to enemies within 1 tile of his landing point and knocking them down for 1s. This skill's cooldown resets whenever Grezhul assists or defeats an enemy. He can leap up to 4 tiles and cast this skill while moving. He is unaffected while casting it. This skill can only be cast while Grezhul is mounted on his warhorse.",
+          "active": [
+            "Grezhul leaps in front of an enemy, dealing 240% (ATK-based) + 33% (SP-based) damage to enemies within 1 tile of his landing point and knocking them down for 1s.",
+            "This skill's cooldown resets whenever Grezhul assists or defeats an enemy.",
+            "He can leap up to 4 tiles and cast this skill while moving.",
+            "He is unaffected while casting it.",
+            "This skill can only be cast while Grezhul is mounted on his warhorse."
+          ],
+          "upgrades": [
+            {
+              "level": "2",
+              "unlock": "Unlocks at Level 91",
+              "text": [
+                "Increases landing damage to 270% (ATK-based) + 33% (SP-based)."
+              ]
+            },
+            {
+              "level": "3",
+              "unlock": "Unlocks at Level 151",
+              "text": [
+                "Increases landing damage to 300% (ATK-based) + 33% (SP-based)."
+              ]
+            },
+            {
+              "level": "4",
+              "unlock": "Unlocks at Level 211",
+              "text": [
+                "Increases landing damage to 330% (ATK-based) + 33% (SP-based)."
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "tier": "base",
+            "targeting_label": "Area",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "radius",
+            "target_count": -1,
+            "area_count": 1,
+            "type": "damage",
+            "damage_type": "magic",
+            "name": "Magic",
+            "label": "damage_normal",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 363.0
+              }
+            ]
+          },
+          {
+            "tier": "base",
+            "targeting_label": "Area",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "radius",
+            "target_count": -1,
+            "area_count": 1,
+            "type": "crowd_control",
+            "cc-type": "knock_down",
+            "duration": 1.0
+          },
+          {
+            "type": "immunity",
+            "tier": "base",
+            "immunity_type": "unaffected",
+            "timing": "on_skill",
+            "targeting_label": "Self",
+            "target": "self",
+            "area": "single",
+            "target_count": 1
+          }
+        ],
+        "cooldown": 8.0,
+        "skill_range": 5,
+        "skill_card_tags": [
+          {
+            "label": "Magic"
+          },
+          {
+            "label": "Knock down — Area"
+          },
+          {
+            "label": "Unaffected — Self"
+          }
+        ]
+      },
+      "Hero Focus": {
+        "category": "skill3",
+        "description": {
+          "raw": "Increases ATK by 9% during battle. Gains an extra 6% ATK while mounted on his warhorse.",
+          "active": [
+            "Increases ATK by 9% during battle.",
+            "Gains an extra 6% ATK while mounted on his warhorse."
+          ],
+          "upgrades": [
+            {
+              "level": "2",
+              "unlock": null,
+              "text": [
+                "Increases ATK by 12% during battle.",
+                "Gains an extra 8% ATK while mounted on his warhorse."
+              ]
+            },
+            {
+              "level": "3",
+              "unlock": null,
+              "text": [
+                "Increases ATK by 15% during battle.",
+                "Gains an extra 10% ATK while mounted on his warhorse."
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "tier": "legendary+",
+            "targeting_label": "Self",
+            "is_max_known": true,
+            "target": "self",
+            "area": "single",
+            "target_count": 1,
+            "type": "buff",
+            "name": "ATK",
+            "label": "buff_offensive",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 15.0
+              }
+            ],
+            "persistence": "permanent"
+          }
+        ],
+        "skill_range": 1,
+        "skill_card_tags": [
+          {
+            "label": "ATK — Self",
+            "polarity": "buff"
+          }
+        ]
+      },
+      "Withering Flames": {
+        "category": "skill4",
+        "description": {
+          "raw": "Passive. While Dread Shield is active, doomfire burns within 1 tile of Grezhul, causing enemies in range to lose a total of 60% (ATK-based) HP every second. Enemies are instantly defeated if their HP falls below both 120% (ATK-based) and 20% of their max HP. When Grezhul assists or defeats an enemy, or after his doomfire has burned boss enemies for a total of 20s, the HP loss caused by doomfire increases by 50%, and enemies in range lose 30 Haste.",
+          "passive": [
+            "While Dread Shield is active, doomfire burns within 1 tile of Grezhul, causing enemies in range to lose a total of 60% (ATK-based) HP every second.",
+            "Enemies are instantly defeated if their HP falls below both 120% (ATK-based) and 20% of their max HP.",
+            "When Grezhul assists or defeats an enemy, or after his doomfire has burned boss enemies for a total of 20s, the HP loss caused by doomfire increases by 50%, and enemies in range lose 30 Haste."
+          ],
+          "upgrades": [
+            {
+              "level": "2",
+              "unlock": "Unlocks at EX. +5",
+              "text": [
+                "Increases the HP loss caused by doomfire each second to 70% (ATK-based) and its execution HP threshold to 140% (ATK-based)."
+              ]
+            },
+            {
+              "level": "3",
+              "unlock": "Unlocks at EX. +10",
+              "text": [
+                "Additionally, Grezhul steals 15% of the Phys & Magic DEF of enemies within the doomfire's range.",
+                "The amount gained this way is capped at 45% of his initial Phys & Magic DEF."
+              ]
+            },
+            {
+              "level": "4",
+              "unlock": "Unlocks at EX. +15",
+              "text": [
+                "Increases the HP loss caused by doomfire each second to 80% (ATK-based) and its execution HP threshold to 160% (ATK-based)."
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "tier": "mythic+",
+            "targeting_label": "Area",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "radius",
+            "target_count": -1,
+            "area_count": 1,
+            "conditions": [
+              {
+                "type": "status_condition",
+                "status": "shielded"
+              }
+            ],
+            "type": "dot",
+            "damage_type": "dot",
+            "name": "DoT",
+            "label": "dot",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 80.0
+              }
+            ],
+            "duration": -1.0,
+            "tick": 1.0
+          },
+          {
+            "tier": "mythic+",
+            "targeting_label": "Area",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "radius",
+            "target_count": -1,
+            "area_count": 1,
+            "conditions": [
+              {
+                "type": "status_condition",
+                "status": "shielded"
+              }
+            ],
+            "type": "damage",
+            "damage_type": "hp_loss",
+            "name": "HP loss",
+            "label": "damage_hp_loss",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 80.0
+              }
+            ]
+          },
+          {
+            "tier": "mythic+",
+            "targeting_label": "Self",
+            "is_max_known": true,
+            "target": "self",
+            "area": "single",
+            "target_count": 1,
+            "conditions": [
+              {
+                "type": "trigger_condition",
+                "trigger": "defeat",
+                "enemy": true
+              }
+            ],
+            "type": "buff",
+            "name": "HP loss modifier",
+            "label": "buff_hp_loss_modifier",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 50.0
+              }
+            ],
+            "persistence": "permanent"
+          },
+          {
+            "tier": "mythic+",
+            "targeting_label": "Area",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "radius",
+            "target_count": -1,
+            "area_count": 1,
+            "conditions": [
+              {
+                "type": "trigger_condition",
+                "trigger": "defeat",
+                "enemy": true
+              }
+            ],
+            "type": "debuff",
+            "name": "Haste",
+            "label": "debuff_offensive",
+            "value": [
+              {
+                "type": "flat",
+                "value": 30.0
+              }
+            ]
+          },
+          {
+            "tier": "ex+10",
+            "targeting_label": "Area",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "radius",
+            "target_count": -1,
+            "area_count": 1,
+            "type": "debuff",
+            "name": "Phys DEF",
+            "label": "debuff_defensive",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 15.0
+              }
+            ]
+          },
+          {
+            "tier": "ex+10",
+            "targeting_label": "Area",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "radius",
+            "target_count": -1,
+            "area_count": 1,
+            "type": "debuff",
+            "name": "Magic DEF",
+            "label": "debuff_defensive",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 15.0
+              }
+            ]
+          },
+          {
+            "tier": "ex+10",
+            "targeting_label": "Self",
+            "is_max_known": true,
+            "target": "self",
+            "area": "single",
+            "target_count": 1,
+            "type": "buff",
+            "name": "Phys DEF",
+            "label": "buff_defensive",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 45.0
+              }
+            ],
+            "persistence": "temporary"
+          },
+          {
+            "tier": "ex+10",
+            "targeting_label": "Self",
+            "is_max_known": true,
+            "target": "self",
+            "area": "single",
+            "target_count": 1,
+            "type": "buff",
+            "name": "Magic DEF",
+            "label": "buff_defensive",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 45.0
+              }
+            ],
+            "persistence": "temporary"
+          }
+        ],
+        "skill_range": 1,
+        "skill_card_tags": [
+          {
+            "label": "DoT"
+          },
+          {
+            "label": "HP loss"
+          },
+          {
+            "label": "DoT (EX+5)"
+          },
+          {
+            "label": "HP loss (EX+5)"
+          },
+          {
+            "label": "DoT (EX+15)"
+          },
+          {
+            "label": "HP loss (EX+15)"
+          },
+          {
+            "label": "HP loss modifier — Self",
+            "polarity": "buff"
+          },
+          {
+            "label": "Magic DEF — Self (EX+10)",
+            "polarity": "buff"
+          },
+          {
+            "label": "Phys DEF — Self (EX+10)",
+            "polarity": "buff"
+          },
+          {
+            "label": "Haste — Area",
+            "polarity": "debuff"
+          },
+          {
+            "label": "Magic DEF — Area (EX+10)",
+            "polarity": "debuff"
+          },
+          {
+            "label": "Phys DEF — Area (EX+10)",
+            "polarity": "debuff"
+          }
+        ]
+      },
+      "Enhance Force": {
+        "category": "skill5",
+        "description": {
+          "raw": "When a battle starts, Grezhul grants a 60% (HP-based) Dread Shield to the frontmost melee ally deployed within 1 tile of him. Each instance of damage taken by a unit protected by Dread Shield is reduced by an amount equal to 80% of that unit's ATK, up to 80% of the original damage.",
+          "active": [
+            "When a battle starts, Grezhul grants a 60% (HP-based) Dread Shield to the frontmost melee ally deployed within 1 tile of him.",
+            "Each instance of damage taken by a unit protected by Dread Shield is reduced by an amount equal to 80% of that unit's ATK, up to 80% of the original damage."
+          ]
+        },
+        "effects": [
+          {
+            "tier": "supreme+",
+            "targeting_label": "Single target",
+            "is_max_known": true,
+            "target": "ally",
+            "area": "single",
+            "target_count": 1,
+            "conditions": [
+              {
+                "type": "battle_phase",
+                "phase": "start_of_battle"
+              }
+            ],
+            "type": "shield",
+            "name": "Shield",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 60.0
+              }
+            ]
+          },
+          {
+            "tier": "supreme+",
+            "targeting_label": "Single target",
+            "is_max_known": true,
+            "target": "ally",
+            "area": "single",
+            "target_count": 1,
+            "conditions": [
+              {
+                "type": "status_condition",
+                "status": "shielded"
+              }
+            ],
+            "type": "buff",
+            "name": "Damage taken",
+            "label": "buff_stat",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 80.0
+              }
+            ],
+            "persistence": "temporary"
+          }
+        ],
+        "skill_card_tags": [
+          {
+            "label": "Damage taken",
+            "polarity": "buff"
+          },
+          {
+            "label": "Shield",
+            "polarity": "buff"
+          }
+        ]
+      }
+    },
+    "synergy_profile": {
+      "provides": [
+        {
+          "label": "Instant defeat",
+          "tier": "mythic+",
+          "targeting": "Area",
+          "description": "While Dread Shield is active, enemies within 1 tile whose HP falls below both 160% ATK and 20% of their max HP are instantly defeated."
+        },
+        {
+          "label": "Stat steal",
+          "tier": "ex+10",
+          "targeting": "Area",
+          "description": "Steals 15% of the Phys DEF and Magic DEF of enemies within aura range, capped at 45% of initial Phys and Magic DEF."
+        }
+      ],
+      "requires": []
+    },
+    "damage_entries": [
+      [
+        "magic",
+        "Arc, Area"
+      ],
+      [
+        "dot",
+        "Area"
+      ],
+      [
+        "hp_loss",
+        "Area"
+      ],
+      [
+        "lost_hp",
+        "Arc"
+      ]
+    ],
+    "benefit_stats": [
+      "atk",
+      "shield",
+      "physical_def",
+      "magic_def"
+    ],
+    "scalar_stat_shares": {
+      "atk": 0.8076923076923077,
+      "max_hp": 0.19230769230769232
+    },
+    "id": "grezhul",
+    "display_name": "Grezhul",
+    "positional_tile_buff_labels": [],
+    "proximity_aura_buff_labels": [],
+    "proximity_aura_radius": null,
+    "primary_damage_type": "Magic",
+    "signature_calculated": "ultimate",
+    "skill_chunks": [
+      [
+        "base",
+        "Grezhul starts battle on a warhorse, gaining a 60% (HP-based) Dread Shield and 40% movement speed.",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "While mounted, his normal attacks deal 140% (ATK-based) damage.",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "Any excess healing he receives restores his Dread Shield by the same amount, up to 180% (HP-based).",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "When his Dread Shield breaks, Grezhul is knocked off his mount.",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "When casting his Ultimate, Grezhul uses his sword to detonate the target enemy's soul, dealing 200% (ATK-based) + 28% (SP-based) AoE damage 3 times to enemies within 1 tile of the target.",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "If mounted, he restores Dread Shield by 60% (HP-based).",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "If he's been knocked off, he immediately remounts and gains a 60% (HP-based) Dread Shield.",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "Increases the damage dealt by each soul detonation to 220% (ATK-based) + 28% (SP-based).",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "Increases the damage dealt by each soul detonation to 240% (ATK-based) + 28% (SP-based).",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "Increases the damage dealt by each soul detonation to 260% (ATK-based) + 28% (SP-based).",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "Increases the damage dealt by each soul detonation to 280% (ATK-based) + 28% (SP-based).",
+        "Ultimate"
+      ],
+      [
+        "base",
+        "Grezhul slashes enemies 3 times, dealing 120% (ATK-based) + 18% (SP-based) damage with each slash.",
+        "Skill1"
+      ],
+      [
+        "base",
+        "While mounted on his warhorse, his slashes cover a 1-tile arc in front of him, and each slash deals extra damage equal to 5% + 0.5% (SP-based) of the enemy's lost HP, capped at 100% (ATK-based) + 10% (SP-based).",
+        "Skill1"
+      ],
+      [
+        "base",
+        "Increases the damage dealt by each slash to 140% (ATK-based) + 18% (SP-based).",
+        "Skill1"
+      ],
+      [
+        "base",
+        "Increases the damage dealt by each slash to 160% (ATK-based) + 18% (SP-based).",
+        "Skill1"
+      ],
+      [
+        "base",
+        "Increases the damage dealt by each slash to 180% (ATK-based) + 18% (SP-based).",
+        "Skill1"
+      ],
+      [
+        "base",
+        "Grezhul leaps in front of an enemy, dealing 240% (ATK-based) + 33% (SP-based) damage to enemies within 1 tile of his landing point and knocking them down for 1s.",
+        "Skill2"
+      ],
+      [
+        "base",
+        "This skill's cooldown resets whenever Grezhul assists or defeats an enemy.",
+        "Skill2"
+      ],
+      [
+        "base",
+        "He can leap up to 4 tiles and cast this skill while moving.",
+        "Skill2"
+      ],
+      [
+        "base",
+        "He is unaffected while casting it.",
+        "Skill2"
+      ],
+      [
+        "base",
+        "This skill can only be cast while Grezhul is mounted on his warhorse.",
+        "Skill2"
+      ],
+      [
+        "base",
+        "Increases landing damage to 270% (ATK-based) + 33% (SP-based).",
+        "Skill2"
+      ],
+      [
+        "base",
+        "Increases landing damage to 300% (ATK-based) + 33% (SP-based).",
+        "Skill2"
+      ],
+      [
+        "base",
+        "Increases landing damage to 330% (ATK-based) + 33% (SP-based).",
+        "Skill2"
+      ],
+      [
+        "Legendary+",
+        "Increases ATK by 9% during battle.",
+        "Unlocks at Legendary+"
+      ],
+      [
+        "Legendary+",
+        "Gains an extra 6% ATK while mounted on his warhorse.",
+        "Unlocks at Legendary+"
+      ],
+      [
+        "Legendary+",
+        "Increases ATK by 12% during battle.",
+        "Unlocks at Legendary+"
+      ],
+      [
+        "Legendary+",
+        "Gains an extra 8% ATK while mounted on his warhorse.",
+        "Unlocks at Legendary+"
+      ],
+      [
+        "Legendary+",
+        "Increases ATK by 15% during battle.",
+        "Unlocks at Legendary+"
+      ],
+      [
+        "Legendary+",
+        "Gains an extra 10% ATK while mounted on his warhorse.",
+        "Unlocks at Legendary+"
+      ],
+      [
+        "Mythic+",
+        "While Dread Shield is active, doomfire burns within 1 tile of Grezhul, causing enemies in range to lose a total of 60% (ATK-based) HP every second.",
+        "Ex. Skill"
+      ],
+      [
+        "Mythic+",
+        "Enemies are instantly defeated if their HP falls below both 120% (ATK-based) and 20% of their max HP.",
+        "Ex. Skill"
+      ],
+      [
+        "Mythic+",
+        "When Grezhul assists or defeats an enemy, or after his doomfire has burned boss enemies for a total of 20s, the HP loss caused by doomfire increases by 50%, and enemies in range lose 30 Haste.",
+        "Ex. Skill"
+      ],
+      [
+        "EX+5",
+        "Increases the HP loss caused by doomfire each second to 70% (ATK-based) and its execution HP threshold to 140% (ATK-based).",
+        "Ex. Skill"
+      ],
+      [
+        "EX+10",
+        "Additionally, Grezhul steals 15% of the Phys & Magic DEF of enemies within the doomfire's range.",
+        "Ex. Skill"
+      ],
+      [
+        "EX+10",
+        "The amount gained this way is capped at 45% of his initial Phys & Magic DEF.",
+        "Ex. Skill"
+      ],
+      [
+        "EX+15",
+        "Increases the HP loss caused by doomfire each second to 80% (ATK-based) and its execution HP threshold to 160% (ATK-based).",
+        "Ex. Skill"
+      ],
+      [
+        "Supreme+",
+        "When a battle starts, Grezhul grants a 60% (HP-based) Dread Shield to the frontmost melee ally deployed within 1 tile of him.",
+        "Unlocks at Supreme+"
+      ],
+      [
+        "Supreme+",
+        "Each instance of damage taken by a unit protected by Dread Shield is reduced by an amount equal to 80% of that unit's ATK, up to 80% of the original damage.",
+        "Unlocks at Supreme+"
+      ]
+    ]
+  },
+  "provenance": {
+    "inputs_hash": "956496b9b2dd4ce053f2fe794679b9447fe3f33ee53bfbe22928ce754c90ae37",
+    "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
+  }
+}

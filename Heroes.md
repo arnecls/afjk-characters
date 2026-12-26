@@ -11085,3 +11085,85 @@ The thrall's Bloodlust state becomes a permanent aura that also grants Bloodlust
 *Unlocks at Supreme+*
 
 Allies in Bloodlust state cause 20% more melee HP loss.
+
+## Grezhul - The Corrupted
+
+*Graveborn · Warrior · Magic*
+
+An imperial guard who rides a skeletal horse, leaving deadly flames in his wake. Unstoppable when breaching enemy defenses, he crushes all who stand before him.
+
+### Ultimate
+
+**Dread Rider**
+*Unlocks at Level 1*
+
+- Initial Cooldown: 1s
+- Skill Range: Global
+- Initial Energy: 0
+
+Passive. Grezhul starts battle on a warhorse, gaining a 60% (HP-based) Dread Shield and 40% movement speed. While mounted, his normal attacks deal 140% (ATK-based) damage. Any excess healing he receives restores his Dread Shield by the same amount, up to 180% (HP-based). When his Dread Shield breaks, Grezhul is knocked off his mount. Active. When casting his Ultimate, Grezhul uses his sword to detonate the target enemy's soul, dealing 200% (ATK-based) + 28% (SP-based) AoE damage 3 times to enemies within 1 tile of the target. If mounted, he restores Dread Shield by 60% (HP-based). If he's been knocked off, he immediately remounts and gains a 60% (HP-based) Dread Shield.
+
+- Level 2 — Unlocks at Level 51: Increases the damage dealt by each soul detonation to 220% (ATK-based) + 28% (SP-based).
+- Level 3 — Unlocks at Level 111: Increases the damage dealt by each soul detonation to 240% (ATK-based) + 28% (SP-based).
+- Level 4 — Unlocks at Level 171: Increases the damage dealt by each soul detonation to 260% (ATK-based) + 28% (SP-based).
+- Level 5 — Unlocks at Level 231: Increases the damage dealt by each soul detonation to 280% (ATK-based) + 28% (SP-based).
+
+### Skill1
+
+**Soulreaver Flurry**
+*Unlocks at Level 11*
+
+- Cooldown: 6s
+- Skill Range: 1 tile
+
+Grezhul slashes enemies 3 times, dealing 120% (ATK-based) + 18% (SP-based) damage with each slash. While mounted on his warhorse, his slashes cover a 1-tile arc in front of him, and each slash deals extra damage equal to 5% + 0.5% (SP-based) of the enemy's lost HP, capped at 100% (ATK-based) + 10% (SP-based).
+
+- Level 2 — Unlocks at Level 71: Increases the damage dealt by each slash to 140% (ATK-based) + 18% (SP-based).
+- Level 3 — Unlocks at Level 131: Increases the damage dealt by each slash to 160% (ATK-based) + 18% (SP-based).
+- Level 4 — Unlocks at Level 191: Increases the damage dealt by each slash to 180% (ATK-based) + 18% (SP-based).
+
+### Skill2
+
+**Dreadhoof Stomp**
+*Unlocks at Level 31*
+
+- Cooldown: 8s
+- Skill Range: 5 tiles
+
+Grezhul leaps in front of an enemy, dealing 240% (ATK-based) + 33% (SP-based) damage to enemies within 1 tile of his landing point and knocking them down for 1s. This skill's cooldown resets whenever Grezhul assists or defeats an enemy. He can leap up to 4 tiles and cast this skill while moving. He is unaffected while casting it. This skill can only be cast while Grezhul is mounted on his warhorse.
+
+- Level 2 — Unlocks at Level 91: Increases landing damage to 270% (ATK-based) + 33% (SP-based).
+- Level 3 — Unlocks at Level 151: Increases landing damage to 300% (ATK-based) + 33% (SP-based).
+- Level 4 — Unlocks at Level 211: Increases landing damage to 330% (ATK-based) + 33% (SP-based).
+
+### Unlocks at Legendary+
+
+**Hero Focus**
+*Unlocks at Legendary+*
+
+- Skill Range: 1 tile
+
+Increases ATK by 9% during battle. Gains an extra 6% ATK while mounted on his warhorse.
+
+- Level 2: Increases ATK by 12% during battle. Gains an extra 8% ATK while mounted on his warhorse.
+- Level 3: Increases ATK by 15% during battle. Gains an extra 10% ATK while mounted on his warhorse.
+
+### Ex. Skill
+
+**Withering Flames**
+*Unlocks at Mythic+*
+
+- Skill Range: 1 tile
+
+Passive. While Dread Shield is active, doomfire burns within 1 tile of Grezhul, causing enemies in range to lose a total of 60% (ATK-based) HP every second. Enemies are instantly defeated if their HP falls below both 120% (ATK-based) and 20% of their max HP. When Grezhul assists or defeats an enemy, or after his doomfire has burned boss enemies for a total of 20s, the HP loss caused by doomfire increases by 50%, and enemies in range lose 30 Haste.
+
+- Level 2 — Unlocks at EX. +5: Increases the HP loss caused by doomfire each second to 70% (ATK-based) and its execution HP threshold to 140% (ATK-based).
+- Level 3 — Unlocks at EX. +10: Additionally, Grezhul steals 15% of the Phys & Magic DEF of enemies within the doomfire's range. The amount gained this way is capped at 45% of his initial Phys & Magic DEF.
+- Level 4 — Unlocks at EX. +15: Increases the HP loss caused by doomfire each second to 80% (ATK-based) and its execution HP threshold to 160% (ATK-based).
+
+### Unlocks at Supreme+
+
+**Enhance Force**
+*Unlocks at Supreme+*
+
+When a battle starts, Grezhul grants a 60% (HP-based) Dread Shield to the frontmost melee ally deployed within 1 tile of him. Each instance of damage taken by a unit protected by Dread Shield is reduced by an amount equal to 80% of that unit's ATK, up to 80% of the original damage.
