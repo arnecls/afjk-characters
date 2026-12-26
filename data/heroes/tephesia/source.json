@@ -243,6 +243,12 @@
     ],
     "range": 7,
     "release_date": "2026-12-10",
+    "prydwen_tiers": {
+      "afk_stages": "A",
+      "pvp": "A+",
+      "dream_realm": "S",
+      "dream_realm_endless": "S+"
+    },
     "role_category": "support"
   },
   "external": {

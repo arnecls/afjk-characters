@@ -488,7 +488,7 @@ These are the **4** strongest pairings:
 
 #### Counter proposal
 
-[[Aneva]] snowballs only while her guillotines survive a few seconds, so the fight turns on how quickly your normal attacks clear them. She cannot be hit during her opening charge, so do not plan an interrupt or burst into it. Both her DEFs are high, so pressure her with true damage like [[Himmel]] once the charge ends. [[filter:steadfast]] like [[Igor]] or [[Gunnar]] ignores the knock downs that spawn guillotines. She relocates constantly, so keep lasting coverage from [[Frieren]] or [[Shemira]] on her instead of single-target pins.
+Denying [[Aneva]] an **early kill on your mirrored carry** stops her stat snowball before it starts. Protect that backline slot with **[[filter:unaffected]] like [[Callan]]** on the opening beat or [[Alna]] (also negates guillotine taunts), and pair **[[filter:steadfast]] like [[Igor]] or [[Gunnar]]** to ignore the knock downs that spawn guillotines. Delay her ultimate upgrades with [[Lily May]] or [[Dunlingr]] so her guillotines never gain Vitality cuts or buff disables. Do not burst into her invincible charge; once it ends, her high DEFs and constant dives favor lasting coverage from [[Frieren]] or [[Shemira]] over single-target pins.
 
 #### Stats overview
 
@@ -741,8 +741,8 @@ Antandra provides Damage taken (Mythic+) to single targets `high` — conditiona
 **Debuffs on enemies**
 
 - Aster (100% `ATK`)
+- Tephesia (100% `ATK`)
 - Eryndor (100% `ATK`)
-- Bonnie (100% `ATK`)
 
 **Crowd Control**
 
@@ -915,7 +915,7 @@ Common buffers are **Evie**, **Shadewing**, **Kordan**, or **Kruger**.
 
 #### Counter proposal
 
-[[Aster]] needs **three ultimate casts** to convert his zones, and at Supreme+ he then becomes **untargetable** until he is the last hero alive, so the window to act is **before the third cast**, often about 2 seconds in with an energy partner. Lock his ultimates with [[Lily May]] on the first cast or [[Dunlingr]] Spellbind, and bring early burst such as [[filter:magic-backline-assassin]] like [[Pippa]] or [[Lucy]], since his Magic DEF is lower than his Phys DEF. Answer his zone pulls with [[filter:steadfast]] like [[Igor]] or [[Gunnar]], and [[filter:unaffected]] like [[Sylphira]] or [[Shakir]] for the mid-fight pulls. Once he is untargetable, pressure his surviving allies instead.
+[[Aster]] needs **three ultimate casts** to convert his zones, and at Supreme+ he then becomes **untargetable** until he is the last hero alive, so the window to act is **before the third cast**, often about 2 seconds in with an energy partner. Lock his ultimates with [[Lily May]] on the first cast, [[Dunlingr]] Spellbind, or a mirrored [[Sherlock Holmes]] (unless backup Unaffected cleanses it), and bring early burst such as [[filter:magic-backline-assassin]] like [[Pippa]] or [[Lucy]], since his Magic DEF is lower than his Phys DEF. Answer his zone pulls with [[filter:steadfast]] like [[Igor]] or [[Gunnar]], and [[filter:unaffected]] like [[Sylphira]] or [[Shakir]] for the mid-fight pulls. Once he is untargetable, pressure his surviving allies instead.
 
 #### Stats overview
 
@@ -1442,8 +1442,8 @@ These are the **4** strongest pairings:
 **Debuffs on enemies**
 
 - Aster (100% `Haste`)
+- Tephesia (100% `Haste`)
 - Velara (100% `Haste`)
-- Alna (100% `Haste`)
 
 **Crowd Control**
 
@@ -3107,9 +3107,9 @@ These are the **4** strongest pairings:
 
 **Similar Skills**
 
+- Tephesia (34% `ally-healer` `enemy-debuffer` `temporary-stat-buffer` `untargetable`)
 - Twins (32% `ally-healer` `ally-shielder` `temporary-stat-buffer`)
 - Saida (32% `ally-shielder` `energy-inhibitor` `hp-loss`)
-- Velara (32% `ally-healer` `ally-shielder` `temporary-stat-buffer`)
 
 **Damage**
 
@@ -3659,8 +3659,8 @@ Damian provides Direct healing to single targets `high` and Haste (Mythic+) to m
 **Buffs on allies**
 
 - Twins (100% `Haste`)
+- Tephesia (100% `Haste`)
 - Shakir (100% `Haste`)
-- Smokey & Meerky (100% `Haste`)
 
 **Healing**
 
@@ -4014,7 +4014,7 @@ Dunlingr provides ATK (EX+5) to single targets `low`, Haste (EX+15) to single ta
 
 #### Counter proposal
 
-The first beat is the whole matchup: his pull lands before slow answers can act, so the counter must be ready at battle start. Answer on the same opening beat with [[Lily May]]; [[Pandora]] is too slow for this window. Blunt the displacement with [[filter:steadfast]] like [[Igor]] or [[Gunnar]], and separately use [[filter:unaffected]] like [[Callan]] on the opening beat. If the pull connects, punish the clustered follow-up with lasting coverage like [[Shemira]] or [[Gwyneth]].
+The first beat is the whole matchup: his pull lands before slow answers can act, so the counter must be ready at battle start. Answer on the same opening beat with [[Lily May]] or a mirrored [[Sherlock Holmes]] (if no Unaffected cleanses the silence); [[Pandora]] is too slow for this window. Blunt the displacement with [[filter:steadfast]] like [[Igor]] or [[Gunnar]], and separately use [[filter:unaffected]] like [[Callan]] on the opening beat. If the pull connects, punish the clustered follow-up with lasting coverage like [[Shemira]] or [[Gwyneth]].
 
 #### Stats overview
 
@@ -5586,7 +5586,7 @@ Common buffers are **Tephesia**, **Twins**, **Rolan**, or **Lorsan**.
 
 #### Counter proposal
 
-Winning into [[Grezhul]] comes down to **cracking his shield quickly** so he loses his mount and aura before his takedown resets snowball. Because both his Phys DEF and Magic DEF are high and his shield absorbs normal hits, bring **defense-ignoring pressure**—pair high-damage melee like [[Himmel]] or [[Zorya]] with **[[filter:heal-inhibitor]] like [[Frieren]] or [[Gwyneth]]** so enemy healers cannot overflow his shield back up. Avoid clumping frontline units within one tile of him, since his aura melts grouped melee and feeds his DEF steal. Once dismounted, control and finish him before he reaches full Energy to remount, using [[Lily May]] to interrupt his ultimate window.
+Winning into [[Grezhul]] comes down to **cracking his shield quickly** so he loses his mount and aura before his takedown resets snowball. Because he starts with zero Energy and both DEFs are high, punish him with **defense-ignoring pressure**—pair high-damage melee like [[Himmel]] or [[Thane]] (or [[Zorya]]) with **[[filter:heal-inhibitor]] like [[Frieren]] or [[Gwyneth]]** so enemy healers cannot overflow his shield back up. Avoid clumping frontline units within one tile of him, since his aura melts grouped melee and feeds his DEF steal. Once dismounted, finish him before he reaches full Energy to remount, using [[Lily May]] to interrupt his ultimate window.
 
 #### Stats overview
 
@@ -5908,7 +5908,7 @@ These are the **4** strongest pairings:
 
 #### Counter proposal
 
-The window to beat [[Gwyneth]] is before her burn and control stacks have time to build, since she has no single burst moment to answer. Melee that reaches her breaks the attack-speed bonus from empty nearby tiles and stalls the burn chain. Delete her before that chain matures with [[filter:backline-assassin]] like [[Himmel]] or [[Ravion]], or stall her with [[filter:backline-inhibit]] like [[Bonnie]], and cancel her arrow rain with [[Lily May]]. Race a sped-up carry ([[filter:energy-provider]] like [[Thador]] or [[Rowan]]) so her sustained pressure never outlasts yours.
+The window to beat [[Gwyneth]] is before her burn and control stacks have time to build, since she has no single burst moment to answer. Melee that reaches her breaks the attack-speed bonus from empty nearby tiles and stalls the burn chain. Opening disarm, blind, or taunt shuts down her slow fixed attacks—pair [[Sherlock Holmes]] or [[Aneva]] on her mirrored column—or delete her with [[filter:backline-assassin]] like [[Himmel]] or [[Ravion]] and cancel her arrow rain with [[Lily May]]. Race a sped-up carry ([[filter:energy-provider]] like [[Thador]] or [[Rowan]]) so her sustained pressure never outlasts yours.
 
 #### Stats overview
 
@@ -7355,7 +7355,7 @@ These are the **4** strongest pairings:
 
 - Fay (75% `Healing` `Buffs on allies`)
 - Mikola (72% `Healing` `Buffs on allies`)
-- Rolan (57% `Healing`)
+- Tephesia (61% `Healing`)
 
 **Buffs on allies**
 
@@ -7787,8 +7787,8 @@ These are the **4** strongest pairings:
 **Buffs on allies**
 
 - Twins (100% `Haste`)
+- Tephesia (100% `Haste`)
 - Shakir (100% `Haste`)
-- Smokey & Meerky (100% `Haste`)
 
 **Similar Skills**
 
@@ -9512,7 +9512,7 @@ Lucius provides Direct healing to multiple targets `average` and Shield in an ar
 
 - Contess (100% `ATK`)
 - Aster (100% `ATK`)
-- Eryndor (100% `ATK`)
+- Tephesia (100% `ATK`)
 
 **Crowd Control**
 
@@ -10618,6 +10618,10 @@ Mehira provides HP loss modifier to multiple targets `high` and Haste to multipl
 
 ### Units that can act as a replacement for Mehira
 
+**Buffs on allies**
+
+- Tephesia (50% `HP loss modifier` `Haste`)
+
 **Similar Skills**
 
 - Eironn (40% `aoe-damage` `enemy-grouping` `mass-cc`)
@@ -11437,8 +11441,8 @@ Nerion also requires units **applying crowd control** to enemies
 **Debuffs on enemies**
 
 - Aster (100% `Haste` `ATK`)
+- Tephesia (100% `Haste` `ATK`)
 - Bonnie (100% `Haste` `ATK`)
-- Granny Dahnie (100% `Haste` `ATK`)
 
 **Crowd Control**
 
@@ -13201,13 +13205,13 @@ Reinier provides ATK to single targets `low`, Direct healing to single targets `
 
 - Koko (75% `Buffs on allies` `Healing`)
 - Rolan (73% `Buffs on allies` `Healing`)
-- Contess (64% `Healing`)
+- Tephesia (72% `Healing` `Buffs on allies`)
 
 **Buffs on allies**
 
 - Rolan (100% `Damage taken` `ATK`)
 - Hugin (100% `Damage taken` `ATK`)
-- Koko (100% `Damage taken` `ATK`)
+- Tephesia (100% `Damage taken` `ATK`)
 
 **Healing**
 
@@ -13496,7 +13500,7 @@ These are the **4** strongest pairings:
 
 - Twins (54% `ally-buffer` `ally-healer` `temporary-stat-buffer`)
 - Alna (45% `ally-buffer` `cc-immunity` `temporary-stat-buffer`)
-- Aliceth (32% `ally-buffer` `non-ult-utility` `temporary-stat-buffer`)
+- Tephesia (43% `ally-buffer` `ally-healer` `cc-immunity` `temporary-stat-buffer`)
 
 **Damage**
 
@@ -14946,7 +14950,7 @@ Common buffers are **Evie**, **Shadewing**, **Kordan**, or **Kruger**.
 
 #### Counter proposal
 
-[[Sherlock Holmes]] only has a target list because of who stands within one tile of his mirrored tile when the fight begins. Keep carries off that tile and park a sturdy frontliner there so a low-value unit becomes the Culprit. Once exposure lands, Energy recovery drops, so favor non-ult carries like [[Gwyneth]] or [[Ravion]] over slow ultimates. If a projection takes the field, Holmes is **invincible** behind the scenes, so hit the projection first and wait for it to fall before focusing him. Lasting coverage from [[Frieren]] or [[Shemira]] handles both.
+Fast PvP fights rarely last long enough for [[Sherlock Holmes]] to finish gathering clues, so the real threat is his **opening silence or disarm** from the pre-battle simulation. Keep carries off his mirrored tile and park a sturdy frontliner there so low-value units become Suspects. Answer his battle-start lockout with **[[filter:unaffected]] like [[Callan]] or [[Ravion]]** on the opening beat (or [[Alna]] on your carry), which cleanses or bypasses silence. While a projection is on the field, Holmes is **invincible** behind the scenes—clear it first with lasting coverage from [[Frieren]] or [[Shemira]], and favor skill-based pressure like [[Ravion]] over normal-attack carries shut down by blind and disarm.
 
 #### Stats overview
 
@@ -15600,6 +15604,7 @@ These are the **4** strongest pairings:
 **Buffs on allies**
 
 - Twins (63% `Haste` `ATK` `Energy`)
+- Tephesia (61% `Haste` `ATK`)
 
 **Healing**
 
@@ -16725,6 +16730,8 @@ Common buffers are **Tephesia**, **Rolan**, **Solise**, or **Twins**.
 
 ### Tephesia's behavior
 
+`AFK Stages [A]`, `Dream Realm [S]`, `Dream Realm (Endless) [S+]`, `PVP [A+]`
+
 - **Signature skill**: Crimson Blessing (ultimate)
 - **Movement**: stationary (avg attack range 10.0 tiles); walk speed slow
 - **Behavior tags**: `ally-buffer` `ally-healer` `aoe-damage` `cc-immunity` `dot-specialist` `enemy-debuffer` `life-drain` `temporary-stat-buffer` `untargetable`
@@ -16736,7 +16743,7 @@ Common buffers are **Tephesia**, **Rolan**, **Solise**, or **Twins**.
 
 #### Counter proposal
 
-Matchups against [[Tephesia]] turn on breaking her **frontline sustain loop** before enemy HP loss stacks her circle burst. Skip opener burst on her while she is untargetable and avoid wasting CC on her Unaffected partner; instead bring **[[filter:heal-inhibitor]] like [[Frieren]] or [[Gwyneth]]** to cut their Life Drain and orb recovery. Burn down the melee partner with high-damage melee like [[Himmel]] or [[Sylphira]], or shove nearby allies out of the aura with [[Lumont]] or [[Pippa]]. Once her opening untargetable window ends, both of her DEFs are high, so finish her with sustained true-damage pressure from [[Frieren]] or [[Shemira]].
+Matchups against [[Tephesia]] turn on denying her **first ultimate**, because losing her before one cast stops the permanent aura entirely. Her opening untargetable window does **not** block AoE or splash damage, so punish her early with wide pressure like [[Eryndor]] or [[Frieren]], or shut down the cast with [[Dunlingr]] (non-C/H: [[Lily May]]). Skip wasting CC on her Unaffected thrall—[[Contess]]'s expel is the main exception—and cut its self-sustain with **[[filter:heal-inhibitor]] like [[Frieren]] or [[Gwyneth]]**. Burn down the melee partner with [[Himmel]] or [[Sylphira]], or shove nearby allies out of her aura with [[Lumont]] or [[Pippa]].
 
 #### Stats overview
 
@@ -16824,26 +16831,25 @@ These are the **4** strongest pairings:
 
 **Best overall replacement**
 
-- Isabella (55% `Healing`)
 - Rolan (52% `Healing`)
 
 **Healing**
 
 - Contess (100% `Direct healing` `Healing`)
-- Damian (100% `Direct healing` `Healing`)
-- Evie (100% `Direct healing` `Healing`)
+- Rolan (100% `Direct healing` `Healing`)
+- Solise (100% `Direct healing` `Healing`)
 
 **Similar Skills**
 
 - Rolan (43% `ally-buffer` `ally-healer` `cc-immunity` `temporary-stat-buffer`)
-- Isabella (43% `ally-buffer` `ally-healer` `temporary-stat-buffer`)
 - Alna (40% `ally-buffer` `aoe-damage` `cc-immunity` `temporary-stat-buffer`)
+- Faramor (40% `ally-buffer` `aoe-damage` `dot-specialist` `temporary-stat-buffer`)
 
 **Damage**
 
+- Frieren (100% `Magic` `DoT` `True damage`)
 - Aster (100% `Magic` `DoT` `True damage`)
 - Cyran (100% `Magic` `DoT` `True damage`)
-- Frieren (100% `Magic` `DoT` `True damage`)
 
 **Debuffs on enemies**
 
@@ -18004,9 +18010,9 @@ Common buffers are **Shadewing**, **Kruger**, **Tephesia**, or **Twins**.
 
 **Debuffs on enemies**
 
+- Tephesia (100% `Movement speed` `Haste`)
 - Galahad (100% `Movement speed` `Haste`)
 - Zorya (100% `Movement speed` `Haste`)
-- Alsa (64% `Movement speed`)
 
 **Crowd Control**
 
@@ -18144,8 +18150,8 @@ Valka provides ATK SPD to multiple targets `average`.
 **Debuffs on enemies**
 
 - Aster (100% `Haste`)
+- Tephesia (100% `Haste`)
 - Velara (100% `Haste`)
-- Alna (100% `Haste`)
 
 **Crowd Control**
 
