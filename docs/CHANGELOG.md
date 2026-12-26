@@ -1,5 +1,43 @@
 # Changelog
 
+## 2026-12-26
+
+### New Features
+
+- Added Grezhul (Graveborn · Warrior · Magic), The Corrupted. Prydwen has no
+  tiers for him yet.
+
+### Fixed
+
+- Tephesia now shows her Prydwen tiers.
+- Updated PVP counter advice for Aneva, Aster, Eironn, Grezhul, Gwyneth,
+  Sherlock Holmes, and Tephesia.
+- Updated stat rank buckets for 36 heroes and roster stat percentiles for all
+  135 existing heroes.
+
+### Character changes
+
+| Character | What changed |
+|---|---|
+| grezhul | - Added as new hero<br>- Walk speed is fast<br>- Updated PVP counter advice with Thane and zero-Energy timing |
+| tephesia | - Added the Prydwen tiers: AFK Stages A, PVP A+, Dream Realm S, Dream Realm Endless S+<br>- Updated PVP counter advice to stop her first ultimate with AoE or interrupt |
+| aneva | - Updated PVP counter advice to protect the mirrored carry and delay ultimate upgrades |
+| aster | - Updated PVP counter advice to include mirrored Sherlock Holmes |
+| eironn | - Updated PVP counter advice to include mirrored Sherlock Holmes on the opening beat |
+| gwyneth | - Updated PVP counter advice to include opening disarm, blind, or taunt from Sherlock Holmes or Aneva |
+| sherlock-holmes | - Updated PVP counter advice to focus on his opening silence and disarm |
+| brutus, contess, evie, fay, gerda, granny-dahnie, gunnar, harak, hewynn, hodgkin, hugin, isabella, kafra, koko, kruger, laios, lumont, mikola, natsu, pandora, pang, reinier, rolan, scarlita, smokey-meerky, solise, taichi-agumon, temesia, thane, thoran, tilaya, twins, valen, valka, velara, zorya | - Updated stat rank buckets and roster percentiles |
+
+### Implementation changes
+
+- `sources_web.py`: added Grezhul to `HERO_NAMES`.
+- `test_per_hero_storage.py`: the roster size is now 136 heroes.
+- Grezhul has no Prydwen page yet. His role defaults to Damage Dealer.
+- Refreshed `analysis.json`, `Heroes.md`, `heroes-overview.md`,
+  `heroes-overview.csv`, `site/data/heroes.json`,
+  `site/data/heroes-overview.csv`, `site/data/mix-role-prominence.json`, and
+  `site/data/mix-synergy-index.json` for all 136 heroes.
+
 ## 2026-12-11
 
 ### New Features
