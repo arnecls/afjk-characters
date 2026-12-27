@@ -8,7 +8,7 @@ tags:
   - metadata
 status: stable
 generated:
-  by: agent/implementer
+  by: process:wi-02
   at: "2026-12-27"
 x-use-when: Creating, updating, or auditing work stream profiles, workflow boundaries, or other repository-level agent metadata under .agents/.
 x-owner: afkj-maintainers

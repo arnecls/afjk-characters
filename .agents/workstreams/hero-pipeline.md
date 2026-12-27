@@ -9,14 +9,18 @@ tags:
   - python
 status: stable
 generated:
-  by: agent/implementer
+  by: process:wi-02
   at: "2026-12-27"
 x-use-when: Adding or updating heroes, editing per-hero data or AI sidecars, changing Python analysis/relationship/render pipeline code, regenerating site/data artifacts, or updating docs and ADRs.
 x-owner: afkj-maintainers
 x-paths:
   - "data/**"
   - "scripts/*.py"
+  - "!scripts/bundle_js.py"
   - "scripts/hero_pipeline/**"
+  - "Heroes.md"
+  - "heroes-overview.md"
+  - "heroes-overview.csv"
   - "site/data/**"
   - "docs/**"
 ---
@@ -28,14 +32,15 @@ x-paths:
 This work stream covers the Python data pipeline, per-hero data bundles, generated overview/site payloads, and documentation:
 
 - Per-hero data and AI sidecars under `data/**`
-- Top-level pipeline scripts and Python tests under `scripts/*.py`
+- Top-level pipeline scripts and Python tests under `scripts/*.py` (excluding `scripts/bundle_js.py`, owned by `web-ui.md`)
 - Modular pipeline package under `scripts/hero_pipeline/**`
+- Generated root views (`Heroes.md`, `heroes-overview.md`, `heroes-overview.csv`) produced by `hero_pipeline_cli.py views`
 - Generated browser data payloads under `site/data/**`
 - Architecture docs, algorithms, ADRs, validations, and changelog under `docs/**`
 
 ## Out of scope
 
-- Browser UI files (`site/index.html`, `site/404.html`, `site/css/**`, `site/js/**`) and JS tests (`scripts/test_*.js`), owned by `web-ui.md`
+- Browser UI files (`site/index.html`, `site/404.html`, `site/css/**`, `site/js/**`), the JS bundler (`scripts/bundle_js.py`), and JS tests (`scripts/test_*.js`), owned by `web-ui.md`
 - Work stream profiles and workflow metadata (`.agents/**`), owned by `repo-workflow.md`
 
 ## Relevant skills
