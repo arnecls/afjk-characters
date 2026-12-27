@@ -43,6 +43,10 @@ class Repository:
         return self.data / "seasons.json"
 
     @property
+    def maps_path(self) -> Path:
+        return self.data / "maps.json"
+
+    @property
     def tmp_dir(self) -> Path:
         return self.root / "tmp"
 

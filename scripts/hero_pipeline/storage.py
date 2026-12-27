@@ -811,6 +811,105 @@ def validate_bundle_documents(
     return errors
 
 
+def validate_maps_document(
+    document: dict[str, Any] | None = None,
+) -> list[str]:
+    """Validate data/maps.json against maps.schema.json and map invariants."""
+    maps_path = _repo().maps_path
+    schema_path = _schema_dir() / "maps.schema.json"
+    if document is None:
+        if not maps_path.is_file():
+            return []
+        try:
+            loaded = load_json(maps_path)
+        except json.JSONDecodeError as exc:
+            return [f"maps JSON parse error: {exc}"]
+        if not isinstance(loaded, dict):
+            return ["maps: root must be a JSON object"]
+        document = loaded
+    if not schema_path.is_file():
+        return [f"missing maps schema: {schema_path}"]
+    try:
+        import jsonschema
+    except ImportError:
+        return ["jsonschema is required for maps schema validation"]
+
+    schema = load_json(schema_path)
+    validator = jsonschema.Draft202012Validator(schema)
+    errors: list[str] = []
+    for error in validator.iter_errors(document):
+        location = ".".join(str(part) for part in error.absolute_path)
+        suffix = f" at {location}" if location else ""
+        errors.append(f"maps{suffix}: {error.message}")
+    if errors:
+        return errors
+
+    seen_ids: set[str] = set()
+    for preset in document.get("maps", []):
+        map_id = preset["id"]
+        if map_id in seen_ids:
+            errors.append(f"maps: duplicate map id '{map_id}'")
+            continue
+        seen_ids.add(map_id)
+
+        tile_map: dict[tuple[int, int], dict[str, Any]] = {}
+        counts = {"attacker": 0, "defender": 0, "walkable": 0, "wall": 0}
+        for tile in preset["tiles"]:
+            coord = (tile["q"], tile["r"])
+            if coord in tile_map:
+                errors.append(f"maps/{map_id}: duplicate coordinate {coord}")
+                continue
+            tile_map[coord] = tile
+            counts[tile["type"]] += 1
+
+        if counts["attacker"] < 5:
+            errors.append(
+                f"maps/{map_id}: expected >= 5 attacker tiles, got {counts['attacker']}"
+            )
+        if counts["defender"] < 5:
+            errors.append(
+                f"maps/{map_id}: expected >= 5 defender tiles, got {counts['defender']}"
+            )
+
+        mirror = preset.get("mirror_axis")
+        if mirror and mirror.get("type") == "axial_point":
+            qc = mirror["q_center"]
+            rc = mirror["r_center"]
+            expected_pair = {"attacker": "defender", "defender": "attacker"}
+            for (q, r), tile in tile_map.items():
+                mq = 2 * qc - q
+                mr = 2 * rc - r
+                if mq != int(mq) or mr != int(mr):
+                    errors.append(
+                        f"maps/{map_id}: non-integer mirror for {(q, r)} -> {(mq, mr)}"
+                    )
+                    continue
+                mcoord = (int(mq), int(mr))
+                other = tile_map.get(mcoord)
+                if other is None:
+                    errors.append(
+                        f"maps/{map_id}: missing mirrored tile for {(q, r)} -> {mcoord}"
+                    )
+                    continue
+                expected_type = expected_pair.get(tile["type"], tile["type"])
+                if other["type"] != expected_type:
+                    errors.append(
+                        f"maps/{map_id}: mirror mismatch at {(q, r)} ({tile['type']}) "
+                        f"-> {mcoord} ({other['type']}, expected {expected_type})"
+                    )
+                if tile["type"] == "wall" and bool(tile.get("blocks_los", False)) != bool(
+                    other.get("blocks_los", False)
+                ):
+                    errors.append(
+                        f"maps/{map_id}: mirror blocks_los mismatch at {(q, r)} -> {mcoord}"
+                    )
+                if tile.get("special") != other.get("special"):
+                    errors.append(
+                        f"maps/{map_id}: mirror special mismatch at {(q, r)} -> {mcoord}"
+                    )
+    return errors
+
+
 def validate_schema_documents(
     manifest: dict[str, Any] | None = None,
     bundles: dict[str, dict[str, Any]] | None = None,
@@ -869,4 +968,5 @@ def validate_schema_documents(
             suffix = f" at {location}" if location else ""
             errors.append(f"{label}{suffix}: {error.message}")
     errors.extend(validate_bundle_documents(manifest, bundles))
+    errors.extend(validate_maps_document())
     return errors

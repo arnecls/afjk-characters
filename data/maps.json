@@ -1,0 +1,2383 @@
+{
+  "schema_version": 1,
+  "format": "maps:v1",
+  "orientation": "pointy-top",
+  "maps": [
+    {
+      "id": "arena-1",
+      "name": "Arena I",
+      "category": "arena",
+      "description": "Open standard PVP arena with symmetric flanking side barriers.",
+      "mirror_axis": {
+        "type": "axial_point",
+        "q_center": 0,
+        "r_center": 0
+      },
+      "tiles": [
+        {
+          "q": -1,
+          "r": -3,
+          "type": "walkable"
+        },
+        {
+          "q": 0,
+          "r": -3,
+          "type": "defender"
+        },
+        {
+          "q": 1,
+          "r": -3,
+          "type": "defender"
+        },
+        {
+          "q": 2,
+          "r": -3,
+          "type": "defender"
+        },
+        {
+          "q": 3,
+          "r": -3,
+          "type": "defender"
+        },
+        {
+          "q": 4,
+          "r": -3,
+          "type": "defender"
+        },
+        {
+          "q": -2,
+          "r": -2,
+          "type": "walkable"
+        },
+        {
+          "q": -1,
+          "r": -2,
+          "type": "defender"
+        },
+        {
+          "q": 0,
+          "r": -2,
+          "type": "defender"
+        },
+        {
+          "q": 1,
+          "r": -2,
+          "type": "defender"
+        },
+        {
+          "q": 2,
+          "r": -2,
+          "type": "defender"
+        },
+        {
+          "q": 3,
+          "r": -2,
+          "type": "defender"
+        },
+        {
+          "q": 4,
+          "r": -2,
+          "type": "walkable"
+        },
+        {
+          "q": -2,
+          "r": -1,
+          "type": "walkable"
+        },
+        {
+          "q": -1,
+          "r": -1,
+          "type": "walkable"
+        },
+        {
+          "q": 0,
+          "r": -1,
+          "type": "walkable"
+        },
+        {
+          "q": 1,
+          "r": -1,
+          "type": "walkable"
+        },
+        {
+          "q": 2,
+          "r": -1,
+          "type": "walkable"
+        },
+        {
+          "q": 3,
+          "r": -1,
+          "type": "walkable"
+        },
+        {
+          "q": -3,
+          "r": 0,
+          "type": "walkable"
+        },
+        {
+          "q": -2,
+          "r": 0,
+          "type": "wall",
+          "blocks_los": false
+        },
+        {
+          "q": -1,
+          "r": 0,
+          "type": "walkable"
+        },
+        {
+          "q": 0,
+          "r": 0,
+          "type": "walkable"
+        },
+        {
+          "q": 1,
+          "r": 0,
+          "type": "walkable"
+        },
+        {
+          "q": 2,
+          "r": 0,
+          "type": "wall",
+          "blocks_los": false
+        },
+        {
+          "q": 3,
+          "r": 0,
+          "type": "walkable"
+        },
+        {
+          "q": -3,
+          "r": 1,
+          "type": "walkable"
+        },
+        {
+          "q": -2,
+          "r": 1,
+          "type": "walkable"
+        },
+        {
+          "q": -1,
+          "r": 1,
+          "type": "walkable"
+        },
+        {
+          "q": 0,
+          "r": 1,
+          "type": "walkable"
+        },
+        {
+          "q": 1,
+          "r": 1,
+          "type": "walkable"
+        },
+        {
+          "q": 2,
+          "r": 1,
+          "type": "walkable"
+        },
+        {
+          "q": -4,
+          "r": 2,
+          "type": "walkable"
+        },
+        {
+          "q": -3,
+          "r": 2,
+          "type": "attacker"
+        },
+        {
+          "q": -2,
+          "r": 2,
+          "type": "attacker"
+        },
+        {
+          "q": -1,
+          "r": 2,
+          "type": "attacker"
+        },
+        {
+          "q": 0,
+          "r": 2,
+          "type": "attacker"
+        },
+        {
+          "q": 1,
+          "r": 2,
+          "type": "attacker"
+        },
+        {
+          "q": 2,
+          "r": 2,
+          "type": "walkable"
+        },
+        {
+          "q": -4,
+          "r": 3,
+          "type": "attacker"
+        },
+        {
+          "q": -3,
+          "r": 3,
+          "type": "attacker"
+        },
+        {
+          "q": -2,
+          "r": 3,
+          "type": "attacker"
+        },
+        {
+          "q": -1,
+          "r": 3,
+          "type": "attacker"
+        },
+        {
+          "q": 0,
+          "r": 3,
+          "type": "attacker"
+        },
+        {
+          "q": 1,
+          "r": 3,
+          "type": "walkable"
+        }
+      ]
+    },
+    {
+      "id": "arena-2",
+      "name": "Arena II",
+      "category": "arena",
+      "description": "Split-lane arena with a central line-of-sight pillar and outer barriers.",
+      "mirror_axis": {
+        "type": "axial_point",
+        "q_center": 0,
+        "r_center": 0
+      },
+      "tiles": [
+        {
+          "q": -1,
+          "r": -3,
+          "type": "walkable"
+        },
+        {
+          "q": 0,
+          "r": -3,
+          "type": "defender"
+        },
+        {
+          "q": 1,
+          "r": -3,
+          "type": "defender"
+        },
+        {
+          "q": 2,
+          "r": -3,
+          "type": "defender"
+        },
+        {
+          "q": 3,
+          "r": -3,
+          "type": "defender"
+        },
+        {
+          "q": 4,
+          "r": -3,
+          "type": "walkable"
+        },
+        {
+          "q": -2,
+          "r": -2,
+          "type": "walkable"
+        },
+        {
+          "q": -1,
+          "r": -2,
+          "type": "defender"
+        },
+        {
+          "q": 0,
+          "r": -2,
+          "type": "defender"
+        },
+        {
+          "q": 1,
+          "r": -2,
+          "type": "defender"
+        },
+        {
+          "q": 2,
+          "r": -2,
+          "type": "defender"
+        },
+        {
+          "q": 3,
+          "r": -2,
+          "type": "defender"
+        },
+        {
+          "q": 4,
+          "r": -2,
+          "type": "walkable"
+        },
+        {
+          "q": -2,
+          "r": -1,
+          "type": "walkable"
+        },
+        {
+          "q": -1,
+          "r": -1,
+          "type": "walkable"
+        },
+        {
+          "q": 0,
+          "r": -1,
+          "type": "walkable"
+        },
+        {
+          "q": 1,
+          "r": -1,
+          "type": "walkable"
+        },
+        {
+          "q": 2,
+          "r": -1,
+          "type": "walkable"
+        },
+        {
+          "q": 3,
+          "r": -1,
+          "type": "wall",
+          "blocks_los": false
+        },
+        {
+          "q": -3,
+          "r": 0,
+          "type": "walkable"
+        },
+        {
+          "q": -2,
+          "r": 0,
+          "type": "walkable"
+        },
+        {
+          "q": -1,
+          "r": 0,
+          "type": "walkable"
+        },
+        {
+          "q": 0,
+          "r": 0,
+          "type": "wall",
+          "blocks_los": true
+        },
+        {
+          "q": 1,
+          "r": 0,
+          "type": "walkable"
+        },
+        {
+          "q": 2,
+          "r": 0,
+          "type": "walkable"
+        },
+        {
+          "q": 3,
+          "r": 0,
+          "type": "walkable"
+        },
+        {
+          "q": -3,
+          "r": 1,
+          "type": "wall",
+          "blocks_los": false
+        },
+        {
+          "q": -2,
+          "r": 1,
+          "type": "walkable"
+        },
+        {
+          "q": -1,
+          "r": 1,
+          "type": "walkable"
+        },
+        {
+          "q": 0,
+          "r": 1,
+          "type": "walkable"
+        },
+        {
+          "q": 1,
+          "r": 1,
+          "type": "walkable"
+        },
+        {
+          "q": 2,
+          "r": 1,
+          "type": "walkable"
+        },
+        {
+          "q": -4,
+          "r": 2,
+          "type": "walkable"
+        },
+        {
+          "q": -3,
+          "r": 2,
+          "type": "attacker"
+        },
+        {
+          "q": -2,
+          "r": 2,
+          "type": "attacker"
+        },
+        {
+          "q": -1,
+          "r": 2,
+          "type": "attacker"
+        },
+        {
+          "q": 0,
+          "r": 2,
+          "type": "attacker"
+        },
+        {
+          "q": 1,
+          "r": 2,
+          "type": "attacker"
+        },
+        {
+          "q": 2,
+          "r": 2,
+          "type": "walkable"
+        },
+        {
+          "q": -4,
+          "r": 3,
+          "type": "walkable"
+        },
+        {
+          "q": -3,
+          "r": 3,
+          "type": "attacker"
+        },
+        {
+          "q": -2,
+          "r": 3,
+          "type": "attacker"
+        },
+        {
+          "q": -1,
+          "r": 3,
+          "type": "attacker"
+        },
+        {
+          "q": 0,
+          "r": 3,
+          "type": "attacker"
+        },
+        {
+          "q": 1,
+          "r": 3,
+          "type": "walkable"
+        }
+      ]
+    },
+    {
+      "id": "arena-3",
+      "name": "Arena III",
+      "category": "arena",
+      "description": "Twin-gate arena with two central LOS-blocking pillars forming a choke point.",
+      "mirror_axis": {
+        "type": "axial_point",
+        "q_center": 0,
+        "r_center": 0
+      },
+      "tiles": [
+        {
+          "q": -1,
+          "r": -3,
+          "type": "walkable"
+        },
+        {
+          "q": 0,
+          "r": -3,
+          "type": "defender"
+        },
+        {
+          "q": 1,
+          "r": -3,
+          "type": "defender"
+        },
+        {
+          "q": 2,
+          "r": -3,
+          "type": "defender"
+        },
+        {
+          "q": 3,
+          "r": -3,
+          "type": "defender"
+        },
+        {
+          "q": 4,
+          "r": -3,
+          "type": "defender"
+        },
+        {
+          "q": -2,
+          "r": -2,
+          "type": "walkable"
+        },
+        {
+          "q": -1,
+          "r": -2,
+          "type": "defender"
+        },
+        {
+          "q": 0,
+          "r": -2,
+          "type": "defender"
+        },
+        {
+          "q": 1,
+          "r": -2,
+          "type": "defender"
+        },
+        {
+          "q": 2,
+          "r": -2,
+          "type": "defender"
+        },
+        {
+          "q": 3,
+          "r": -2,
+          "type": "defender"
+        },
+        {
+          "q": 4,
+          "r": -2,
+          "type": "walkable"
+        },
+        {
+          "q": -2,
+          "r": -1,
+          "type": "walkable"
+        },
+        {
+          "q": -1,
+          "r": -1,
+          "type": "walkable"
+        },
+        {
+          "q": 0,
+          "r": -1,
+          "type": "walkable"
+        },
+        {
+          "q": 1,
+          "r": -1,
+          "type": "walkable"
+        },
+        {
+          "q": 2,
+          "r": -1,
+          "type": "walkable"
+        },
+        {
+          "q": 3,
+          "r": -1,
+          "type": "walkable"
+        },
+        {
+          "q": -3,
+          "r": 0,
+          "type": "walkable"
+        },
+        {
+          "q": -2,
+          "r": 0,
+          "type": "walkable"
+        },
+        {
+          "q": -1,
+          "r": 0,
+          "type": "wall",
+          "blocks_los": true
+        },
+        {
+          "q": 0,
+          "r": 0,
+          "type": "walkable"
+        },
+        {
+          "q": 1,
+          "r": 0,
+          "type": "wall",
+          "blocks_los": true
+        },
+        {
+          "q": 2,
+          "r": 0,
+          "type": "walkable"
+        },
+        {
+          "q": 3,
+          "r": 0,
+          "type": "walkable"
+        },
+        {
+          "q": -3,
+          "r": 1,
+          "type": "walkable"
+        },
+        {
+          "q": -2,
+          "r": 1,
+          "type": "walkable"
+        },
+        {
+          "q": -1,
+          "r": 1,
+          "type": "walkable"
+        },
+        {
+          "q": 0,
+          "r": 1,
+          "type": "walkable"
+        },
+        {
+          "q": 1,
+          "r": 1,
+          "type": "walkable"
+        },
+        {
+          "q": 2,
+          "r": 1,
+          "type": "walkable"
+        },
+        {
+          "q": -4,
+          "r": 2,
+          "type": "walkable"
+        },
+        {
+          "q": -3,
+          "r": 2,
+          "type": "attacker"
+        },
+        {
+          "q": -2,
+          "r": 2,
+          "type": "attacker"
+        },
+        {
+          "q": -1,
+          "r": 2,
+          "type": "attacker"
+        },
+        {
+          "q": 0,
+          "r": 2,
+          "type": "attacker"
+        },
+        {
+          "q": 1,
+          "r": 2,
+          "type": "attacker"
+        },
+        {
+          "q": 2,
+          "r": 2,
+          "type": "walkable"
+        },
+        {
+          "q": -4,
+          "r": 3,
+          "type": "attacker"
+        },
+        {
+          "q": -3,
+          "r": 3,
+          "type": "attacker"
+        },
+        {
+          "q": -2,
+          "r": 3,
+          "type": "attacker"
+        },
+        {
+          "q": -1,
+          "r": 3,
+          "type": "attacker"
+        },
+        {
+          "q": 0,
+          "r": 3,
+          "type": "attacker"
+        },
+        {
+          "q": 1,
+          "r": 3,
+          "type": "walkable"
+        }
+      ]
+    },
+    {
+      "id": "arena-4",
+      "name": "Arena IV",
+      "category": "arena",
+      "description": "Diagonal stronghold arena with staggered cover walls across the mid-field.",
+      "mirror_axis": {
+        "type": "axial_point",
+        "q_center": 0,
+        "r_center": 0
+      },
+      "tiles": [
+        {
+          "q": -1,
+          "r": -3,
+          "type": "walkable"
+        },
+        {
+          "q": 0,
+          "r": -3,
+          "type": "defender"
+        },
+        {
+          "q": 1,
+          "r": -3,
+          "type": "defender"
+        },
+        {
+          "q": 2,
+          "r": -3,
+          "type": "defender"
+        },
+        {
+          "q": 3,
+          "r": -3,
+          "type": "defender"
+        },
+        {
+          "q": 4,
+          "r": -3,
+          "type": "walkable"
+        },
+        {
+          "q": -2,
+          "r": -2,
+          "type": "walkable"
+        },
+        {
+          "q": -1,
+          "r": -2,
+          "type": "defender"
+        },
+        {
+          "q": 0,
+          "r": -2,
+          "type": "defender"
+        },
+        {
+          "q": 1,
+          "r": -2,
+          "type": "defender"
+        },
+        {
+          "q": 2,
+          "r": -2,
+          "type": "defender"
+        },
+        {
+          "q": 3,
+          "r": -2,
+          "type": "walkable"
+        },
+        {
+          "q": 4,
+          "r": -2,
+          "type": "walkable"
+        },
+        {
+          "q": -2,
+          "r": -1,
+          "type": "walkable"
+        },
+        {
+          "q": -1,
+          "r": -1,
+          "type": "walkable"
+        },
+        {
+          "q": 0,
+          "r": -1,
+          "type": "walkable"
+        },
+        {
+          "q": 1,
+          "r": -1,
+          "type": "walkable"
+        },
+        {
+          "q": 2,
+          "r": -1,
+          "type": "wall",
+          "blocks_los": false
+        },
+        {
+          "q": 3,
+          "r": -1,
+          "type": "walkable"
+        },
+        {
+          "q": -3,
+          "r": 0,
+          "type": "walkable"
+        },
+        {
+          "q": -2,
+          "r": 0,
+          "type": "walkable"
+        },
+        {
+          "q": -1,
+          "r": 0,
+          "type": "wall",
+          "blocks_los": true
+        },
+        {
+          "q": 0,
+          "r": 0,
+          "type": "walkable"
+        },
+        {
+          "q": 1,
+          "r": 0,
+          "type": "wall",
+          "blocks_los": true
+        },
+        {
+          "q": 2,
+          "r": 0,
+          "type": "walkable"
+        },
+        {
+          "q": 3,
+          "r": 0,
+          "type": "walkable"
+        },
+        {
+          "q": -3,
+          "r": 1,
+          "type": "walkable"
+        },
+        {
+          "q": -2,
+          "r": 1,
+          "type": "wall",
+          "blocks_los": false
+        },
+        {
+          "q": -1,
+          "r": 1,
+          "type": "walkable"
+        },
+        {
+          "q": 0,
+          "r": 1,
+          "type": "walkable"
+        },
+        {
+          "q": 1,
+          "r": 1,
+          "type": "walkable"
+        },
+        {
+          "q": 2,
+          "r": 1,
+          "type": "walkable"
+        },
+        {
+          "q": -4,
+          "r": 2,
+          "type": "walkable"
+        },
+        {
+          "q": -3,
+          "r": 2,
+          "type": "walkable"
+        },
+        {
+          "q": -2,
+          "r": 2,
+          "type": "attacker"
+        },
+        {
+          "q": -1,
+          "r": 2,
+          "type": "attacker"
+        },
+        {
+          "q": 0,
+          "r": 2,
+          "type": "attacker"
+        },
+        {
+          "q": 1,
+          "r": 2,
+          "type": "attacker"
+        },
+        {
+          "q": 2,
+          "r": 2,
+          "type": "walkable"
+        },
+        {
+          "q": -4,
+          "r": 3,
+          "type": "walkable"
+        },
+        {
+          "q": -3,
+          "r": 3,
+          "type": "attacker"
+        },
+        {
+          "q": -2,
+          "r": 3,
+          "type": "attacker"
+        },
+        {
+          "q": -1,
+          "r": 3,
+          "type": "attacker"
+        },
+        {
+          "q": 0,
+          "r": 3,
+          "type": "attacker"
+        },
+        {
+          "q": 1,
+          "r": 3,
+          "type": "walkable"
+        }
+      ]
+    },
+    {
+      "id": "arena-5",
+      "name": "Arena V",
+      "category": "arena",
+      "description": "Compact fortress arena with inner walls flanking the centerline.",
+      "mirror_axis": {
+        "type": "axial_point",
+        "q_center": 0,
+        "r_center": 0
+      },
+      "tiles": [
+        {
+          "q": -1,
+          "r": -3,
+          "type": "walkable"
+        },
+        {
+          "q": 0,
+          "r": -3,
+          "type": "defender"
+        },
+        {
+          "q": 1,
+          "r": -3,
+          "type": "defender"
+        },
+        {
+          "q": 2,
+          "r": -3,
+          "type": "defender"
+        },
+        {
+          "q": 3,
+          "r": -3,
+          "type": "defender"
+        },
+        {
+          "q": 4,
+          "r": -3,
+          "type": "walkable"
+        },
+        {
+          "q": -2,
+          "r": -2,
+          "type": "walkable"
+        },
+        {
+          "q": -1,
+          "r": -2,
+          "type": "defender"
+        },
+        {
+          "q": 0,
+          "r": -2,
+          "type": "defender"
+        },
+        {
+          "q": 1,
+          "r": -2,
+          "type": "defender"
+        },
+        {
+          "q": 2,
+          "r": -2,
+          "type": "defender"
+        },
+        {
+          "q": 3,
+          "r": -2,
+          "type": "defender"
+        },
+        {
+          "q": 4,
+          "r": -2,
+          "type": "walkable"
+        },
+        {
+          "q": -2,
+          "r": -1,
+          "type": "walkable"
+        },
+        {
+          "q": -1,
+          "r": -1,
+          "type": "walkable"
+        },
+        {
+          "q": 0,
+          "r": -1,
+          "type": "walkable"
+        },
+        {
+          "q": 1,
+          "r": -1,
+          "type": "wall",
+          "blocks_los": false
+        },
+        {
+          "q": 2,
+          "r": -1,
+          "type": "walkable"
+        },
+        {
+          "q": 3,
+          "r": -1,
+          "type": "walkable"
+        },
+        {
+          "q": -3,
+          "r": 0,
+          "type": "wall",
+          "blocks_los": false
+        },
+        {
+          "q": -2,
+          "r": 0,
+          "type": "walkable"
+        },
+        {
+          "q": -1,
+          "r": 0,
+          "type": "walkable"
+        },
+        {
+          "q": 0,
+          "r": 0,
+          "type": "walkable"
+        },
+        {
+          "q": 1,
+          "r": 0,
+          "type": "walkable"
+        },
+        {
+          "q": 2,
+          "r": 0,
+          "type": "walkable"
+        },
+        {
+          "q": 3,
+          "r": 0,
+          "type": "wall",
+          "blocks_los": false
+        },
+        {
+          "q": -3,
+          "r": 1,
+          "type": "walkable"
+        },
+        {
+          "q": -2,
+          "r": 1,
+          "type": "walkable"
+        },
+        {
+          "q": -1,
+          "r": 1,
+          "type": "wall",
+          "blocks_los": false
+        },
+        {
+          "q": 0,
+          "r": 1,
+          "type": "walkable"
+        },
+        {
+          "q": 1,
+          "r": 1,
+          "type": "walkable"
+        },
+        {
+          "q": 2,
+          "r": 1,
+          "type": "walkable"
+        },
+        {
+          "q": -4,
+          "r": 2,
+          "type": "walkable"
+        },
+        {
+          "q": -3,
+          "r": 2,
+          "type": "attacker"
+        },
+        {
+          "q": -2,
+          "r": 2,
+          "type": "attacker"
+        },
+        {
+          "q": -1,
+          "r": 2,
+          "type": "attacker"
+        },
+        {
+          "q": 0,
+          "r": 2,
+          "type": "attacker"
+        },
+        {
+          "q": 1,
+          "r": 2,
+          "type": "attacker"
+        },
+        {
+          "q": 2,
+          "r": 2,
+          "type": "walkable"
+        },
+        {
+          "q": -4,
+          "r": 3,
+          "type": "walkable"
+        },
+        {
+          "q": -3,
+          "r": 3,
+          "type": "attacker"
+        },
+        {
+          "q": -2,
+          "r": 3,
+          "type": "attacker"
+        },
+        {
+          "q": -1,
+          "r": 3,
+          "type": "attacker"
+        },
+        {
+          "q": 0,
+          "r": 3,
+          "type": "attacker"
+        },
+        {
+          "q": 1,
+          "r": 3,
+          "type": "walkable"
+        }
+      ]
+    },
+    {
+      "id": "special-arena",
+      "name": "Special Arena",
+      "category": "special_arena",
+      "description": "Special Arena featuring symmetric Energy Boost and ATK Boost tiles with light side cover.",
+      "mirror_axis": {
+        "type": "axial_point",
+        "q_center": 0,
+        "r_center": 0
+      },
+      "tiles": [
+        {
+          "q": -1,
+          "r": -3,
+          "type": "walkable"
+        },
+        {
+          "q": 0,
+          "r": -3,
+          "type": "defender"
+        },
+        {
+          "q": 1,
+          "r": -3,
+          "type": "defender",
+          "special": {
+            "type": "energy_boost",
+            "label": "Energy +200",
+            "effects": [
+              {
+                "stat": "energy",
+                "value": 200,
+                "unit": "flat",
+                "trigger": "battle_start",
+                "description": "Grants 200 starting Energy at battle start."
+              }
+            ]
+          }
+        },
+        {
+          "q": 2,
+          "r": -3,
+          "type": "defender"
+        },
+        {
+          "q": 3,
+          "r": -3,
+          "type": "defender"
+        },
+        {
+          "q": 4,
+          "r": -3,
+          "type": "walkable"
+        },
+        {
+          "q": -2,
+          "r": -2,
+          "type": "walkable"
+        },
+        {
+          "q": -1,
+          "r": -2,
+          "type": "defender"
+        },
+        {
+          "q": 0,
+          "r": -2,
+          "type": "defender"
+        },
+        {
+          "q": 1,
+          "r": -2,
+          "type": "defender"
+        },
+        {
+          "q": 2,
+          "r": -2,
+          "type": "defender"
+        },
+        {
+          "q": 3,
+          "r": -2,
+          "type": "defender",
+          "special": {
+            "type": "atk_boost",
+            "label": "ATK +15%",
+            "effects": [
+              {
+                "stat": "atk",
+                "value": 15,
+                "unit": "percent",
+                "trigger": "standing",
+                "description": "Increases ATK by 15% while standing on the tile."
+              }
+            ]
+          }
+        },
+        {
+          "q": 4,
+          "r": -2,
+          "type": "walkable"
+        },
+        {
+          "q": -2,
+          "r": -1,
+          "type": "walkable"
+        },
+        {
+          "q": -1,
+          "r": -1,
+          "type": "walkable"
+        },
+        {
+          "q": 0,
+          "r": -1,
+          "type": "walkable"
+        },
+        {
+          "q": 1,
+          "r": -1,
+          "type": "walkable"
+        },
+        {
+          "q": 2,
+          "r": -1,
+          "type": "walkable"
+        },
+        {
+          "q": 3,
+          "r": -1,
+          "type": "walkable"
+        },
+        {
+          "q": -3,
+          "r": 0,
+          "type": "wall",
+          "blocks_los": false
+        },
+        {
+          "q": -2,
+          "r": 0,
+          "type": "walkable"
+        },
+        {
+          "q": -1,
+          "r": 0,
+          "type": "walkable"
+        },
+        {
+          "q": 0,
+          "r": 0,
+          "type": "walkable"
+        },
+        {
+          "q": 1,
+          "r": 0,
+          "type": "walkable"
+        },
+        {
+          "q": 2,
+          "r": 0,
+          "type": "walkable"
+        },
+        {
+          "q": 3,
+          "r": 0,
+          "type": "wall",
+          "blocks_los": false
+        },
+        {
+          "q": -3,
+          "r": 1,
+          "type": "walkable"
+        },
+        {
+          "q": -2,
+          "r": 1,
+          "type": "walkable"
+        },
+        {
+          "q": -1,
+          "r": 1,
+          "type": "walkable"
+        },
+        {
+          "q": 0,
+          "r": 1,
+          "type": "walkable"
+        },
+        {
+          "q": 1,
+          "r": 1,
+          "type": "walkable"
+        },
+        {
+          "q": 2,
+          "r": 1,
+          "type": "walkable"
+        },
+        {
+          "q": -4,
+          "r": 2,
+          "type": "walkable"
+        },
+        {
+          "q": -3,
+          "r": 2,
+          "type": "attacker",
+          "special": {
+            "type": "atk_boost",
+            "label": "ATK +15%",
+            "effects": [
+              {
+                "stat": "atk",
+                "value": 15,
+                "unit": "percent",
+                "trigger": "standing",
+                "description": "Increases ATK by 15% while standing on the tile."
+              }
+            ]
+          }
+        },
+        {
+          "q": -2,
+          "r": 2,
+          "type": "attacker"
+        },
+        {
+          "q": -1,
+          "r": 2,
+          "type": "attacker"
+        },
+        {
+          "q": 0,
+          "r": 2,
+          "type": "attacker"
+        },
+        {
+          "q": 1,
+          "r": 2,
+          "type": "attacker"
+        },
+        {
+          "q": 2,
+          "r": 2,
+          "type": "walkable"
+        },
+        {
+          "q": -4,
+          "r": 3,
+          "type": "walkable"
+        },
+        {
+          "q": -3,
+          "r": 3,
+          "type": "attacker"
+        },
+        {
+          "q": -2,
+          "r": 3,
+          "type": "attacker"
+        },
+        {
+          "q": -1,
+          "r": 3,
+          "type": "attacker",
+          "special": {
+            "type": "energy_boost",
+            "label": "Energy +200",
+            "effects": [
+              {
+                "stat": "energy",
+                "value": 200,
+                "unit": "flat",
+                "trigger": "battle_start",
+                "description": "Grants 200 starting Energy at battle start."
+              }
+            ]
+          }
+        },
+        {
+          "q": 0,
+          "r": 3,
+          "type": "attacker"
+        },
+        {
+          "q": 1,
+          "r": 3,
+          "type": "walkable"
+        }
+      ]
+    },
+    {
+      "id": "supreme-arena-1",
+      "name": "Supreme Arena I",
+      "category": "supreme_arena",
+      "description": "Supreme Arena layout with frontline Haste Boost tiles, flank Energy tiles, and twin pillars.",
+      "mirror_axis": {
+        "type": "axial_point",
+        "q_center": 0,
+        "r_center": 0
+      },
+      "tiles": [
+        {
+          "q": -1,
+          "r": -3,
+          "type": "walkable"
+        },
+        {
+          "q": 0,
+          "r": -3,
+          "type": "defender"
+        },
+        {
+          "q": 1,
+          "r": -3,
+          "type": "defender"
+        },
+        {
+          "q": 2,
+          "r": -3,
+          "type": "defender"
+        },
+        {
+          "q": 3,
+          "r": -3,
+          "type": "defender"
+        },
+        {
+          "q": 4,
+          "r": -3,
+          "type": "walkable"
+        },
+        {
+          "q": -2,
+          "r": -2,
+          "type": "walkable"
+        },
+        {
+          "q": -1,
+          "r": -2,
+          "type": "defender"
+        },
+        {
+          "q": 0,
+          "r": -2,
+          "type": "defender"
+        },
+        {
+          "q": 1,
+          "r": -2,
+          "type": "defender",
+          "special": {
+            "type": "haste_boost",
+            "label": "Haste +20",
+            "effects": [
+              {
+                "stat": "haste",
+                "value": 20,
+                "unit": "flat",
+                "trigger": "standing",
+                "description": "Grants +20 Haste while standing on the tile."
+              }
+            ]
+          }
+        },
+        {
+          "q": 2,
+          "r": -2,
+          "type": "defender"
+        },
+        {
+          "q": 3,
+          "r": -2,
+          "type": "defender"
+        },
+        {
+          "q": 4,
+          "r": -2,
+          "type": "walkable"
+        },
+        {
+          "q": -2,
+          "r": -1,
+          "type": "walkable"
+        },
+        {
+          "q": -1,
+          "r": -1,
+          "type": "walkable"
+        },
+        {
+          "q": 0,
+          "r": -1,
+          "type": "walkable"
+        },
+        {
+          "q": 1,
+          "r": -1,
+          "type": "walkable"
+        },
+        {
+          "q": 2,
+          "r": -1,
+          "type": "walkable",
+          "special": {
+            "type": "energy_boost",
+            "label": "Energy +200",
+            "effects": [
+              {
+                "stat": "energy",
+                "value": 200,
+                "unit": "flat",
+                "trigger": "battle_start",
+                "description": "Grants 200 starting Energy at battle start."
+              }
+            ]
+          }
+        },
+        {
+          "q": 3,
+          "r": -1,
+          "type": "walkable"
+        },
+        {
+          "q": -3,
+          "r": 0,
+          "type": "walkable"
+        },
+        {
+          "q": -2,
+          "r": 0,
+          "type": "walkable"
+        },
+        {
+          "q": -1,
+          "r": 0,
+          "type": "wall",
+          "blocks_los": true
+        },
+        {
+          "q": 0,
+          "r": 0,
+          "type": "walkable"
+        },
+        {
+          "q": 1,
+          "r": 0,
+          "type": "wall",
+          "blocks_los": true
+        },
+        {
+          "q": 2,
+          "r": 0,
+          "type": "walkable"
+        },
+        {
+          "q": 3,
+          "r": 0,
+          "type": "walkable"
+        },
+        {
+          "q": -3,
+          "r": 1,
+          "type": "walkable"
+        },
+        {
+          "q": -2,
+          "r": 1,
+          "type": "walkable",
+          "special": {
+            "type": "energy_boost",
+            "label": "Energy +200",
+            "effects": [
+              {
+                "stat": "energy",
+                "value": 200,
+                "unit": "flat",
+                "trigger": "battle_start",
+                "description": "Grants 200 starting Energy at battle start."
+              }
+            ]
+          }
+        },
+        {
+          "q": -1,
+          "r": 1,
+          "type": "walkable"
+        },
+        {
+          "q": 0,
+          "r": 1,
+          "type": "walkable"
+        },
+        {
+          "q": 1,
+          "r": 1,
+          "type": "walkable"
+        },
+        {
+          "q": 2,
+          "r": 1,
+          "type": "walkable"
+        },
+        {
+          "q": -4,
+          "r": 2,
+          "type": "walkable"
+        },
+        {
+          "q": -3,
+          "r": 2,
+          "type": "attacker"
+        },
+        {
+          "q": -2,
+          "r": 2,
+          "type": "attacker"
+        },
+        {
+          "q": -1,
+          "r": 2,
+          "type": "attacker",
+          "special": {
+            "type": "haste_boost",
+            "label": "Haste +20",
+            "effects": [
+              {
+                "stat": "haste",
+                "value": 20,
+                "unit": "flat",
+                "trigger": "standing",
+                "description": "Grants +20 Haste while standing on the tile."
+              }
+            ]
+          }
+        },
+        {
+          "q": 0,
+          "r": 2,
+          "type": "attacker"
+        },
+        {
+          "q": 1,
+          "r": 2,
+          "type": "attacker"
+        },
+        {
+          "q": 2,
+          "r": 2,
+          "type": "walkable"
+        },
+        {
+          "q": -4,
+          "r": 3,
+          "type": "walkable"
+        },
+        {
+          "q": -3,
+          "r": 3,
+          "type": "attacker"
+        },
+        {
+          "q": -2,
+          "r": 3,
+          "type": "attacker"
+        },
+        {
+          "q": -1,
+          "r": 3,
+          "type": "attacker"
+        },
+        {
+          "q": 0,
+          "r": 3,
+          "type": "attacker"
+        },
+        {
+          "q": 1,
+          "r": 3,
+          "type": "walkable"
+        }
+      ]
+    },
+    {
+      "id": "supreme-arena-2",
+      "name": "Supreme Arena II",
+      "category": "supreme_arena",
+      "description": "Supreme Arena layout anchored by a central shield sanctuary and ATK Boost wings.",
+      "mirror_axis": {
+        "type": "axial_point",
+        "q_center": 0,
+        "r_center": 0
+      },
+      "tiles": [
+        {
+          "q": -1,
+          "r": -3,
+          "type": "walkable"
+        },
+        {
+          "q": 0,
+          "r": -3,
+          "type": "defender"
+        },
+        {
+          "q": 1,
+          "r": -3,
+          "type": "defender"
+        },
+        {
+          "q": 2,
+          "r": -3,
+          "type": "defender"
+        },
+        {
+          "q": 3,
+          "r": -3,
+          "type": "defender"
+        },
+        {
+          "q": 4,
+          "r": -3,
+          "type": "defender"
+        },
+        {
+          "q": -2,
+          "r": -2,
+          "type": "walkable"
+        },
+        {
+          "q": -1,
+          "r": -2,
+          "type": "defender"
+        },
+        {
+          "q": 0,
+          "r": -2,
+          "type": "defender"
+        },
+        {
+          "q": 1,
+          "r": -2,
+          "type": "defender"
+        },
+        {
+          "q": 2,
+          "r": -2,
+          "type": "defender"
+        },
+        {
+          "q": 3,
+          "r": -2,
+          "type": "defender",
+          "special": {
+            "type": "atk_boost",
+            "label": "ATK +15%",
+            "effects": [
+              {
+                "stat": "atk",
+                "value": 15,
+                "unit": "percent",
+                "trigger": "standing",
+                "description": "Increases ATK by 15% while standing on the tile."
+              }
+            ]
+          }
+        },
+        {
+          "q": 4,
+          "r": -2,
+          "type": "walkable"
+        },
+        {
+          "q": -2,
+          "r": -1,
+          "type": "walkable"
+        },
+        {
+          "q": -1,
+          "r": -1,
+          "type": "walkable"
+        },
+        {
+          "q": 0,
+          "r": -1,
+          "type": "walkable"
+        },
+        {
+          "q": 1,
+          "r": -1,
+          "type": "walkable"
+        },
+        {
+          "q": 2,
+          "r": -1,
+          "type": "walkable"
+        },
+        {
+          "q": 3,
+          "r": -1,
+          "type": "walkable"
+        },
+        {
+          "q": -3,
+          "r": 0,
+          "type": "wall",
+          "blocks_los": false
+        },
+        {
+          "q": -2,
+          "r": 0,
+          "type": "walkable"
+        },
+        {
+          "q": -1,
+          "r": 0,
+          "type": "walkable"
+        },
+        {
+          "q": 0,
+          "r": 0,
+          "type": "walkable",
+          "special": {
+            "type": "sanctuary",
+            "label": "Shield +15%",
+            "effects": [
+              {
+                "stat": "shield_max_hp",
+                "value": 15,
+                "unit": "percent",
+                "trigger": "battle_start",
+                "description": "Grants a shield equal to 15% of max HP at battle start."
+              }
+            ]
+          }
+        },
+        {
+          "q": 1,
+          "r": 0,
+          "type": "walkable"
+        },
+        {
+          "q": 2,
+          "r": 0,
+          "type": "walkable"
+        },
+        {
+          "q": 3,
+          "r": 0,
+          "type": "wall",
+          "blocks_los": false
+        },
+        {
+          "q": -3,
+          "r": 1,
+          "type": "walkable"
+        },
+        {
+          "q": -2,
+          "r": 1,
+          "type": "walkable"
+        },
+        {
+          "q": -1,
+          "r": 1,
+          "type": "walkable"
+        },
+        {
+          "q": 0,
+          "r": 1,
+          "type": "walkable"
+        },
+        {
+          "q": 1,
+          "r": 1,
+          "type": "walkable"
+        },
+        {
+          "q": 2,
+          "r": 1,
+          "type": "walkable"
+        },
+        {
+          "q": -4,
+          "r": 2,
+          "type": "walkable"
+        },
+        {
+          "q": -3,
+          "r": 2,
+          "type": "attacker",
+          "special": {
+            "type": "atk_boost",
+            "label": "ATK +15%",
+            "effects": [
+              {
+                "stat": "atk",
+                "value": 15,
+                "unit": "percent",
+                "trigger": "standing",
+                "description": "Increases ATK by 15% while standing on the tile."
+              }
+            ]
+          }
+        },
+        {
+          "q": -2,
+          "r": 2,
+          "type": "attacker"
+        },
+        {
+          "q": -1,
+          "r": 2,
+          "type": "attacker"
+        },
+        {
+          "q": 0,
+          "r": 2,
+          "type": "attacker"
+        },
+        {
+          "q": 1,
+          "r": 2,
+          "type": "attacker"
+        },
+        {
+          "q": 2,
+          "r": 2,
+          "type": "walkable"
+        },
+        {
+          "q": -4,
+          "r": 3,
+          "type": "attacker"
+        },
+        {
+          "q": -3,
+          "r": 3,
+          "type": "attacker"
+        },
+        {
+          "q": -2,
+          "r": 3,
+          "type": "attacker"
+        },
+        {
+          "q": -1,
+          "r": 3,
+          "type": "attacker"
+        },
+        {
+          "q": 0,
+          "r": 3,
+          "type": "attacker"
+        },
+        {
+          "q": 1,
+          "r": 3,
+          "type": "walkable"
+        }
+      ]
+    },
+    {
+      "id": "supreme-arena-3",
+      "name": "Supreme Arena III",
+      "category": "supreme_arena",
+      "description": "Supreme Arena chokepoint layout with DEF Boost frontline tiles and Energy Boost backline slots.",
+      "mirror_axis": {
+        "type": "axial_point",
+        "q_center": 0,
+        "r_center": 0
+      },
+      "tiles": [
+        {
+          "q": -1,
+          "r": -3,
+          "type": "walkable"
+        },
+        {
+          "q": 0,
+          "r": -3,
+          "type": "defender"
+        },
+        {
+          "q": 1,
+          "r": -3,
+          "type": "defender"
+        },
+        {
+          "q": 2,
+          "r": -3,
+          "type": "defender",
+          "special": {
+            "type": "energy_boost",
+            "label": "Energy +200",
+            "effects": [
+              {
+                "stat": "energy",
+                "value": 200,
+                "unit": "flat",
+                "trigger": "battle_start",
+                "description": "Grants 200 starting Energy at battle start."
+              }
+            ]
+          }
+        },
+        {
+          "q": 3,
+          "r": -3,
+          "type": "defender"
+        },
+        {
+          "q": 4,
+          "r": -3,
+          "type": "walkable"
+        },
+        {
+          "q": -2,
+          "r": -2,
+          "type": "walkable"
+        },
+        {
+          "q": -1,
+          "r": -2,
+          "type": "defender"
+        },
+        {
+          "q": 0,
+          "r": -2,
+          "type": "defender"
+        },
+        {
+          "q": 1,
+          "r": -2,
+          "type": "defender",
+          "special": {
+            "type": "defense_boost",
+            "label": "DEF +20%",
+            "effects": [
+              {
+                "stat": "def",
+                "value": 20,
+                "unit": "percent",
+                "trigger": "standing",
+                "description": "Increases DEF and MDEF by 20% while standing on the tile."
+              },
+              {
+                "stat": "mdef",
+                "value": 20,
+                "unit": "percent",
+                "trigger": "standing",
+                "description": "Increases DEF and MDEF by 20% while standing on the tile."
+              }
+            ]
+          }
+        },
+        {
+          "q": 2,
+          "r": -2,
+          "type": "defender"
+        },
+        {
+          "q": 3,
+          "r": -2,
+          "type": "walkable"
+        },
+        {
+          "q": 4,
+          "r": -2,
+          "type": "walkable"
+        },
+        {
+          "q": -2,
+          "r": -1,
+          "type": "walkable"
+        },
+        {
+          "q": -1,
+          "r": -1,
+          "type": "walkable"
+        },
+        {
+          "q": 0,
+          "r": -1,
+          "type": "walkable"
+        },
+        {
+          "q": 1,
+          "r": -1,
+          "type": "walkable"
+        },
+        {
+          "q": 2,
+          "r": -1,
+          "type": "wall",
+          "blocks_los": true
+        },
+        {
+          "q": 3,
+          "r": -1,
+          "type": "walkable"
+        },
+        {
+          "q": -3,
+          "r": 0,
+          "type": "walkable"
+        },
+        {
+          "q": -2,
+          "r": 0,
+          "type": "walkable"
+        },
+        {
+          "q": -1,
+          "r": 0,
+          "type": "wall",
+          "blocks_los": false
+        },
+        {
+          "q": 0,
+          "r": 0,
+          "type": "walkable"
+        },
+        {
+          "q": 1,
+          "r": 0,
+          "type": "wall",
+          "blocks_los": false
+        },
+        {
+          "q": 2,
+          "r": 0,
+          "type": "walkable"
+        },
+        {
+          "q": 3,
+          "r": 0,
+          "type": "walkable"
+        },
+        {
+          "q": -3,
+          "r": 1,
+          "type": "walkable"
+        },
+        {
+          "q": -2,
+          "r": 1,
+          "type": "wall",
+          "blocks_los": true
+        },
+        {
+          "q": -1,
+          "r": 1,
+          "type": "walkable"
+        },
+        {
+          "q": 0,
+          "r": 1,
+          "type": "walkable"
+        },
+        {
+          "q": 1,
+          "r": 1,
+          "type": "walkable"
+        },
+        {
+          "q": 2,
+          "r": 1,
+          "type": "walkable"
+        },
+        {
+          "q": -4,
+          "r": 2,
+          "type": "walkable"
+        },
+        {
+          "q": -3,
+          "r": 2,
+          "type": "walkable"
+        },
+        {
+          "q": -2,
+          "r": 2,
+          "type": "attacker"
+        },
+        {
+          "q": -1,
+          "r": 2,
+          "type": "attacker",
+          "special": {
+            "type": "defense_boost",
+            "label": "DEF +20%",
+            "effects": [
+              {
+                "stat": "def",
+                "value": 20,
+                "unit": "percent",
+                "trigger": "standing",
+                "description": "Increases DEF and MDEF by 20% while standing on the tile."
+              },
+              {
+                "stat": "mdef",
+                "value": 20,
+                "unit": "percent",
+                "trigger": "standing",
+                "description": "Increases DEF and MDEF by 20% while standing on the tile."
+              }
+            ]
+          }
+        },
+        {
+          "q": 0,
+          "r": 2,
+          "type": "attacker"
+        },
+        {
+          "q": 1,
+          "r": 2,
+          "type": "attacker"
+        },
+        {
+          "q": 2,
+          "r": 2,
+          "type": "walkable"
+        },
+        {
+          "q": -4,
+          "r": 3,
+          "type": "walkable"
+        },
+        {
+          "q": -3,
+          "r": 3,
+          "type": "attacker"
+        },
+        {
+          "q": -2,
+          "r": 3,
+          "type": "attacker",
+          "special": {
+            "type": "energy_boost",
+            "label": "Energy +200",
+            "effects": [
+              {
+                "stat": "energy",
+                "value": 200,
+                "unit": "flat",
+                "trigger": "battle_start",
+                "description": "Grants 200 starting Energy at battle start."
+              }
+            ]
+          }
+        },
+        {
+          "q": -1,
+          "r": 3,
+          "type": "attacker"
+        },
+        {
+          "q": 0,
+          "r": 3,
+          "type": "attacker"
+        },
+        {
+          "q": 1,
+          "r": 3,
+          "type": "walkable"
+        }
+      ]
+    }
+  ]
+}
