@@ -348,11 +348,10 @@
   "start_of_battle": [
     {
       "skill_name": "Howling Hurricane",
-      "selector": "all_enemies",
+      "selector": "enemy_cluster",
       "effect_badge": "cc",
-      "effect_summary": "Casts Verdant Cyclone without Energy at battle start, pulling in and immobilizing enemies within 2 tiles.",
-      "tone": "enemy",
-      "tile_zone": "adjacent_ring"
+      "effect_summary": "Casts Verdant Cyclone without Energy at battle start, pulling in and immobilizing enemies within 2 tiles of the densest enemy cluster.",
+      "tone": "enemy"
     }
   ]
 }

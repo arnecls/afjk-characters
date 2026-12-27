@@ -458,7 +458,7 @@
     },
     {
       "skill_name": "Clemency Chime",
-      "selector": "rearmost_ally",
+      "selector": "farthest_ally",
       "effect_badge": "immunity",
       "effect_summary": "Protects the farthest non-summoned ally from the Bell of Order.",
       "tone": "ally"

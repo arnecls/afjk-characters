@@ -30,10 +30,12 @@ VALID_SELECTORS = {
     "self",
     "frontmost_ally",
     "rearmost_ally",
+    "farthest_ally",
     "adjacent_allies",
     "ally_behind",
     "ally_in_front",
     "linked_ally",
+    "enemy_cluster",
 }
 VALID_BADGES = {
     "swap",
@@ -114,6 +116,31 @@ class SobTargetingTests(unittest.TestCase):
         self.assertEqual(errors, [], f"mix-targeting.json schema errors: {errors}")
         self.assertEqual(self.mix_data["version"], "hero-sob-targeting:v1")
 
+    def test_mix_targeting_matches_live_hero_ai_projection(self) -> None:
+        expected_by_slug: dict[str, dict] = {}
+        for ai_path in sorted(HEROES_DIR.glob("*/ai.json"), key=lambda p: p.parent.name):
+            doc = json.loads(ai_path.read_text(encoding="utf-8"))
+            modes = doc.get("modes") or []
+            sob = doc.get("start_of_battle") or []
+            if not modes and not sob:
+                continue
+            entry: dict[str, object] = {}
+            if modes:
+                entry["modes"] = modes
+            if sob:
+                entry["start_of_battle"] = sob
+            expected_by_slug[ai_path.parent.name] = entry
+
+        expected = {
+            "version": "hero-sob-targeting:v1",
+            "bySlug": expected_by_slug,
+        }
+        self.assertEqual(
+            self.mix_data,
+            expected,
+            "site/data/mix-targeting.json is out of sync with data/heroes/*/ai.json; run `just render-heroes`",
+        )
+
     def test_all_hero_ai_files_validate_and_modes_match(self) -> None:
         for ai_path in sorted(HEROES_DIR.glob("*/ai.json")):
             doc = json.loads(ai_path.read_text(encoding="utf-8"))
@@ -122,7 +149,13 @@ class SobTargetingTests(unittest.TestCase):
             self.assertEqual(errors, [], f"{hero_id}/ai.json errors: {errors}")
 
             modes = doc.get("modes") or []
-            mode_ids = {m["id"] for m in modes}
+            mode_id_list = [m["id"] for m in modes]
+            mode_ids = set(mode_id_list)
+            self.assertEqual(
+                len(mode_id_list),
+                len(mode_ids),
+                f"{hero_id} has duplicate mode ids: {mode_id_list}",
+            )
             if modes:
                 defaults = [m for m in modes if m["default"]]
                 self.assertEqual(

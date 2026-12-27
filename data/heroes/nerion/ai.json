@@ -316,32 +316,32 @@
                     "type": "percentage",
                     "value": 600.0
                   }
-                ],
-                "persistence": "temporary"
-              },
+            ],
+            "persistence": "temporary"
+          },
+          {
+            "tier": "ex+10",
+            "targeting_label": "Self",
+            "is_max_known": true,
+            "target": "self",
+            "area": "single",
+            "target_count": 1,
+            "conditions": [
               {
-                "tier": "ex+10",
-                "targeting_label": "Self",
-                "is_max_known": true,
-                "target": "self",
-                "area": "single",
-                "target_count": 1,
-                "conditions": [
-                  {
-                    "type": "status_condition",
-                    "status": "active_shield"
-                  }
-                ],
-                "type": "buff",
-                "name": "Magic damage",
-                "label": "buff_stat",
-                "value": [
-                  {
-                    "type": "percentage",
-                    "value": 60.0
-                  }
-                ],
-                "persistence": "temporary"
+                "type": "status_condition",
+                "status": "active_shield"
+              }
+            ],
+            "type": "buff",
+            "name": "Magic damage",
+            "label": "buff_stat",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 60.0
+              }
+            ],
+            "persistence": "temporary"
               }
             ],
             "summon_effects": [],

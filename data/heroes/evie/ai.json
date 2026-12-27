@@ -396,10 +396,10 @@
   "start_of_battle": [
     {
       "skill_name": "Intel Chase",
-      "selector": "mirrored_enemy",
+      "selector": "self",
       "effect_badge": "immunity",
       "effect_summary": "Teleports to the symmetrical tile on the enemy side and enters concealment.",
-      "tone": "special",
+      "tone": "ally",
       "tile_zone": "mirrored_tile"
     },
     {

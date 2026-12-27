@@ -57,10 +57,12 @@
         "self",
         "frontmost_ally",
         "rearmost_ally",
+        "farthest_ally",
         "adjacent_allies",
         "ally_behind",
         "ally_in_front",
-        "linked_ally"
+        "linked_ally",
+        "enemy_cluster"
       ]
     },
     "effect_badge": {

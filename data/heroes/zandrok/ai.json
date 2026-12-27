@@ -383,10 +383,18 @@
   "start_of_battle": [
     {
       "skill_name": "Rallying Roar",
-      "selector": "all_enemies",
+      "selector": "frontmost_enemy",
       "effect_badge": "damage",
-      "effect_summary": "Summons illusions charging forward in a 5-tile-wide wedge formation.",
+      "effect_summary": "Summons illusions charging forward in a 5-tile-wide wedge formation, damaging enemies and destroying obstacles in their path.",
       "tone": "enemy",
+      "tile_zone": "front_cone"
+    },
+    {
+      "skill_name": "Rallying Roar",
+      "selector": "all_allies",
+      "effect_badge": "buff",
+      "effect_summary": "Inspires allies the charging illusions pass through, including Zandrok, granting extra Max HP, Life Drain, Haste, and movement speed.",
+      "tone": "ally",
       "tile_zone": "front_cone"
     }
   ]

@@ -802,7 +802,7 @@
       "skill_name": "Wraithbrand",
       "selector": "frontmost_enemy",
       "effect_badge": "damage",
-      "effect_summary": "Curses enemies in a straight line in front of him with true damage and summons a phantom.",
+      "effect_summary": "Curses enemies in a straight line in front of him with true damage.",
       "tone": "enemy",
       "tile_zone": "front_cone"
     }
