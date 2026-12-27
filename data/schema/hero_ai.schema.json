@@ -30,6 +30,103 @@
       "additionalProperties": { "type": "string" }
     },
     "play_overview": { "type": ["string", "null"] },
-    "counter_overview": { "type": ["string", "null"] }
+    "counter_overview": { "type": ["string", "null"] },
+    "modes": {
+      "type": "array",
+      "description": "Selectable preparation-phase modes for the hero.",
+      "items": { "$ref": "#/$defs/mode" }
+    },
+    "start_of_battle": {
+      "type": "array",
+      "description": "Deterministic start-of-battle targeting and affected-tile entries.",
+      "items": { "$ref": "#/$defs/start_of_battle_entry" }
+    }
+  },
+  "$defs": {
+    "selector": {
+      "type": "string",
+      "enum": [
+        "rearmost_enemy",
+        "frontmost_enemy",
+        "nearest_enemy",
+        "farthest_enemy",
+        "mirrored_enemy",
+        "all_enemies",
+        "all_allies",
+        "all_units",
+        "self",
+        "frontmost_ally",
+        "rearmost_ally",
+        "farthest_ally",
+        "adjacent_allies",
+        "ally_behind",
+        "ally_in_front",
+        "linked_ally",
+        "enemy_cluster"
+      ]
+    },
+    "effect_badge": {
+      "type": "string",
+      "enum": [
+        "swap",
+        "cc",
+        "debuff",
+        "buff",
+        "shield",
+        "damage",
+        "heal",
+        "mark",
+        "link",
+        "summon",
+        "immunity"
+      ]
+    },
+    "tone": {
+      "type": "string",
+      "enum": ["ally", "enemy", "special"]
+    },
+    "tile_zone": {
+      "type": "string",
+      "enum": [
+        "mirrored_tile",
+        "adjacent_ring",
+        "front_cone",
+        "behind_tiles",
+        "row",
+        "column",
+        "whole_map"
+      ]
+    },
+    "mode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "default"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "label": { "type": "string", "minLength": 1 },
+        "default": { "type": "boolean" }
+      }
+    },
+    "start_of_battle_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "skill_name",
+        "selector",
+        "effect_badge",
+        "effect_summary",
+        "tone"
+      ],
+      "properties": {
+        "skill_name": { "type": "string", "minLength": 1 },
+        "selector": { "$ref": "#/$defs/selector" },
+        "effect_badge": { "$ref": "#/$defs/effect_badge" },
+        "effect_summary": { "type": "string", "minLength": 1 },
+        "tone": { "$ref": "#/$defs/tone" },
+        "count": { "type": "integer", "minimum": 1 },
+        "mode": { "type": "string", "minLength": 1 },
+        "tile_zone": { "$ref": "#/$defs/tile_zone" }
+      }
+    }
   }
 }

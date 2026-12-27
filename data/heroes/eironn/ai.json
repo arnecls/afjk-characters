@@ -344,5 +344,14 @@
     "skill5": "extra magic DEF reduction on immobilized targets"
   },
   "play_overview": "[[Eironn]] can cast his ultimate on any tile at battle start, pulling nearby enemies together for damage and immobilization. His dual-sword sweep reduces enemy Haste and Magic DEF, while a high-dodge shield protects him when pressured. Ranged defense rises at low HP, and immobilized targets take additional Magic DEF reduction. He is a premier opener for control and Magic-damage teams. Pull-immune or Unaffected targets sharply reduce his opening value.",
-  "counter_overview": "The first beat is the whole matchup: his pull lands before slow answers can act, so the counter must be ready at battle start. Answer on the same opening beat with [[Lily May]] or a mirrored [[Sherlock Holmes]] (if no Unaffected cleanses the silence); [[Pandora]] is too slow for this window. Blunt the displacement with [[filter:steadfast]] like [[Igor]] or [[Gunnar]], and separately use [[filter:unaffected]] like [[Callan]] on the opening beat. If the pull connects, punish the clustered follow-up with lasting coverage like [[Shemira]] or [[Gwyneth]]."
+  "counter_overview": "The first beat is the whole matchup: his pull lands before slow answers can act, so the counter must be ready at battle start. Answer on the same opening beat with [[Lily May]] or a mirrored [[Sherlock Holmes]] (if no Unaffected cleanses the silence); [[Pandora]] is too slow for this window. Blunt the displacement with [[filter:steadfast]] like [[Igor]] or [[Gunnar]], and separately use [[filter:unaffected]] like [[Callan]] on the opening beat. If the pull connects, punish the clustered follow-up with lasting coverage like [[Shemira]] or [[Gwyneth]].",
+  "start_of_battle": [
+    {
+      "skill_name": "Howling Hurricane",
+      "selector": "enemy_cluster",
+      "effect_badge": "cc",
+      "effect_summary": "Casts Verdant Cyclone without Energy at battle start, pulling in and immobilizing enemies within 2 tiles of the densest enemy cluster.",
+      "tone": "enemy"
+    }
+  ]
 }

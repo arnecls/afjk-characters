@@ -624,5 +624,30 @@
     "skill5": "both in same row gain initial shield at battle start"
   },
   "play_overview": "[[Phraesto]] sacrifices max HP to **summon an Illusion that casts all his skills**, duplicating his kit while his active ultimate **heals per nearby hit** to recover the cost over time. He and the clone **grant rear allies stat contracts**, apply DoT and reductions on strike, share DEF and cross-transfer energy on damage so both bodies stay fueled through the fight. Row allies start with **shields at battle open**, and if the Illusion dies first he **damages and stuns an enemy** for a punish window. He needs **HP to feed the clone** and allies behind him positioned to honor contracts and benefit from rear buffs. Losing the Illusion early or **denying rear positioning** shrinks his buff, duplication value, and sustain loop across the fight.",
-  "counter_overview": "The rear-ally contracts that [[Phraesto]] and the Illusion hand out make the carries behind him the real payoff, so the matchup is about which body you pressure first. Prefer killing [[Phraesto]] himself — defeating the Illusion first triggers his stun punish. Delete the frontline tank with high-damage melee like [[Himmel]] or [[Shakir]], and blunt the heal loop with [[filter:heal-inhibitor]] like [[Frieren]] or [[Gwyneth]]. Soften rear-buffed carries with [[filter:backline-inhibit]] like [[Bonnie]] or [[Nerion]] so contracts cannot snowball."
+  "counter_overview": "The rear-ally contracts that [[Phraesto]] and the Illusion hand out make the carries behind him the real payoff, so the matchup is about which body you pressure first. Prefer killing [[Phraesto]] himself — defeating the Illusion first triggers his stun punish. Delete the frontline tank with high-damage melee like [[Himmel]] or [[Shakir]], and blunt the heal loop with [[filter:heal-inhibitor]] like [[Frieren]] or [[Gwyneth]]. Soften rear-buffed carries with [[filter:backline-inhibit]] like [[Bonnie]] or [[Nerion]] so contracts cannot snowball.",
+  "start_of_battle": [
+    {
+      "skill_name": "Futile Echo",
+      "selector": "self",
+      "effect_badge": "summon",
+      "effect_summary": "Summons an identical Illusion during preparation that shares row damage reduction.",
+      "tone": "ally"
+    },
+    {
+      "skill_name": "Crimson Contract",
+      "selector": "ally_behind",
+      "effect_badge": "link",
+      "effect_summary": "Phraesto and his Illusion each contract the ally 1 tile behind them for Energy Recovery and stat buffs.",
+      "tone": "ally",
+      "tile_zone": "behind_tiles"
+    },
+    {
+      "skill_name": "Enhance Force",
+      "selector": "self",
+      "effect_badge": "shield",
+      "effect_summary": "Phraesto and his Illusion gain a shield when placed in the same row.",
+      "tone": "ally",
+      "tile_zone": "row"
+    }
+  ]
 }

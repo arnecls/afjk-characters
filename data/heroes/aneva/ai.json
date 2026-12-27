@@ -816,5 +816,15 @@
     "skill5": "battle-start summon on the closest enemy hero; enhanced shield adds damage reduction and unaffected"
   },
   "play_overview": "[[Aneva]] fights by **chaining guillotines onto enemies**: each knock down or large max HP cut spawns one that taunts its target and ticks physical damage, and after a few uninterrupted seconds it **permanently slows and weakens** the victim. Her **fast ultimate** charges through the most crowded line, knocking enemies down and cutting max HP while she is invincible. Rending Hook pulls her onto a priority target behind a chainsaw shield that grows with surrounding enemies, and Shredstorm shreds Phys DEF with HP-loss ticks. Her damage reduction grows with every guillotine out. She shines against **clustered, low-burst teams** and struggles when enemies **break guillotines with normal attacks** or ignore knock downs.",
-  "counter_overview": "Denying [[Aneva]] an **early kill on your mirrored carry** stops her stat snowball before it starts. Protect that backline slot with **[[filter:unaffected]] like [[Callan]]** on the opening beat or [[Alna]] (also negates guillotine taunts), and pair **[[filter:steadfast]] like [[Igor]] or [[Gunnar]]** to ignore the knock downs that spawn guillotines. Delay her ultimate upgrades with [[Lily May]] or [[Dunlingr]] so her guillotines never gain Vitality cuts or buff disables. Do not burst into her invincible charge; once it ends, her high DEFs and constant dives favor lasting coverage from [[Frieren]] or [[Shemira]] over single-target pins."
+  "counter_overview": "Denying [[Aneva]] an **early kill on your mirrored carry** stops her stat snowball before it starts. Protect that backline slot with **[[filter:unaffected]] like [[Callan]]** on the opening beat or [[Alna]] (also negates guillotine taunts), and pair **[[filter:steadfast]] like [[Igor]] or [[Gunnar]]** to ignore the knock downs that spawn guillotines. Delay her ultimate upgrades with [[Lily May]] or [[Dunlingr]] so her guillotines never gain Vitality cuts or buff disables. Do not burst into her invincible charge; once it ends, her high DEFs and constant dives favor lasting coverage from [[Frieren]] or [[Shemira]] over single-target pins.",
+  "start_of_battle": [
+    {
+      "skill_name": "Enhance Force",
+      "selector": "mirrored_enemy",
+      "effect_badge": "damage",
+      "effect_summary": "Summons a guillotine on the enemy closest to her mirrored position.",
+      "tone": "enemy",
+      "tile_zone": "mirrored_tile"
+    }
+  ]
 }

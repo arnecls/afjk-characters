@@ -416,5 +416,52 @@
     "skill5": "rule start grants allies ATK speed or life drain"
   },
   "play_overview": "Before battle, [[Dunlingr]] chooses either **Spellbind**, which locks Ultimates, or **Curelock**, which prevents units from recovering HP for other units. His bell starts the order, and his Ultimate extends it while shields and damage reduction keep him alive. He also grants allies ATK SPD or Life Drain when he reinforces the order, and protects one ally from its restriction. He is strongest against teams built around enemy Ultimates or ally-heal snowballs, especially in **[[Dunlingr]]–[[Gwyneth]]–[[Gunnar]]** defenses. The order can handicap his own team, so non-Ultimate damage and a fast finish before he reinforces it reduce his impact; **[[Bonnie]]–[[Satrana]]–[[Igor]]–[[Dunlingr]]** instead uses the stall window to spread debuffs.",
-  "counter_overview": "Whichever rule he brings, your own roster is what it targets, so ask whether your carries rely on Ultimates or on healing before the fight starts. Against Spellbind, use non-Ultimate damage and pressure the ally he exempts; against Curelock, use direct damage, self-sustain, shields, or your own Ultimate instead of a healer-dependent plan. A [[Dionel]] team works even into [[Dunlingr]], while [[Gwyneth]] or [[filter:backline-assassin]] like [[Ravion]] can pressure the protected carry. Finish quickly before he reinforces the order, and avoid an Ultimate-dependent plan while it is active."
+  "counter_overview": "Whichever rule he brings, your own roster is what it targets, so ask whether your carries rely on Ultimates or on healing before the fight starts. Against Spellbind, use non-Ultimate damage and pressure the ally he exempts; against Curelock, use direct damage, self-sustain, shields, or your own Ultimate instead of a healer-dependent plan. A [[Dionel]] team works even into [[Dunlingr]], while [[Gwyneth]] or [[filter:backline-assassin]] like [[Ravion]] can pressure the protected carry. Finish quickly before he reinforces the order, and avoid an Ultimate-dependent plan while it is active.",
+  "modes": [
+    {
+      "id": "spellbind",
+      "label": "Spellbind",
+      "default": true
+    },
+    {
+      "id": "curelock",
+      "label": "Curelock",
+      "default": false
+    }
+  ],
+  "start_of_battle": [
+    {
+      "skill_name": "Echo of Silence",
+      "selector": "all_units",
+      "effect_badge": "cc",
+      "effect_summary": "Bell of Order prevents all non-boss units from casting Ultimates.",
+      "tone": "special",
+      "mode": "spellbind",
+      "tile_zone": "whole_map"
+    },
+    {
+      "skill_name": "Echo of Silence",
+      "selector": "all_units",
+      "effect_badge": "debuff",
+      "effect_summary": "Bell of Order prevents all non-boss units from recovering HP for others.",
+      "tone": "special",
+      "mode": "curelock",
+      "tile_zone": "whole_map"
+    },
+    {
+      "skill_name": "Echo of Silence",
+      "selector": "all_enemies",
+      "effect_badge": "damage",
+      "effect_summary": "Bell of Order deals AoE Magic damage to all enemies when summoned.",
+      "tone": "enemy",
+      "tile_zone": "whole_map"
+    },
+    {
+      "skill_name": "Clemency Chime",
+      "selector": "farthest_ally",
+      "effect_badge": "immunity",
+      "effect_summary": "Protects the farthest non-summoned ally from the Bell of Order.",
+      "tone": "ally"
+    }
+  ]
 }

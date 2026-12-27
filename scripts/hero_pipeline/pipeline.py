@@ -105,6 +105,7 @@ def render_views(
         "mix_synergy_index": "mix-synergy-index.json",
         "mix_config": "mix-config.json",
         "mix_role_prominence": "mix-role-prominence.json",
+        "mix_targeting": "mix-targeting.json",
     }
     for key, payload in site_outputs.items():
         path = site_data / names[key]

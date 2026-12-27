@@ -8,6 +8,7 @@ from ..presentation.site_payload import (
     build_mix_config,
     build_mix_role_prominence,
     build_mix_synergy_index,
+    build_mix_targeting,
     build_site_payload,
 )
 
@@ -32,4 +33,5 @@ def render_site_outputs(
         "mix_synergy_index": build_mix_synergy_index(view),
         "mix_config": build_mix_config(view),
         "mix_role_prominence": build_mix_role_prominence(view),
+        "mix_targeting": build_mix_targeting(view),
     }

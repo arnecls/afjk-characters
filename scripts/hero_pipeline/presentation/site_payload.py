@@ -402,3 +402,24 @@ def build_mix_role_prominence(view: Mapping[str, Any]) -> dict[str, Any]:
             )
         }
     }
+
+
+def build_mix_targeting(view: Mapping[str, Any]) -> dict[str, Any]:
+    """Return prep-phase modes and start-of-battle targeting rules."""
+    by_slug: dict[str, dict[str, Any]] = {}
+    for hero in sorted(view["heroes"], key=lambda item: item["slug"]):
+        curated = hero.get("curated") or {}
+        modes = curated.get("modes") or []
+        sob = curated.get("start_of_battle") or []
+        if not modes and not sob:
+            continue
+        entry: dict[str, Any] = {}
+        if modes:
+            entry["modes"] = list(modes)
+        if sob:
+            entry["start_of_battle"] = list(sob)
+        by_slug[hero["slug"]] = entry
+    return {
+        "version": "hero-sob-targeting:v1",
+        "bySlug": by_slug,
+    }

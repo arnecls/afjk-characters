@@ -444,5 +444,15 @@
     "skill5": "passive HP regeneration while bonded ally is alive"
   },
   "play_overview": "[[Thador]] designates a **rear ally bond** that grants Crit, then shields both partners when his active skill fires. His ultimate deals AoE damage and ritual debuffs across the affected line. A frontal arc skill knocks down nearby foes, while battle damage-taken reduction keeps this frontliner standing. When the bonded ally casts an ultimate, [[Thador]] triggers AoE damage plus Phys DEF and Magic DEF reduction on all enemies. HP regeneration continues while the bonded ally lives, so the kit needs a reliable rear partner to realize its shielding, Crit, and debuff payoff.",
-  "counter_overview": "He is a durable frontliner that is poor value to attack directly, so the matchup is decided by the partner standing behind him. Kill or delay the bonded carry before the partner's ultimate lands instead of focusing [[Thador]] alone. Priority-delete the partner with [[filter:backline-assassin]] like [[Ravion]] or inhibit it with [[filter:backline-inhibit]] like [[Bonnie]], and use [[Lily May]] for [[Thador]]'s own ultimate if it is the win button. Race your carry with [[filter:energy-provider]] like [[Hugin]] or [[Rowan]]."
+  "counter_overview": "He is a durable frontliner that is poor value to attack directly, so the matchup is decided by the partner standing behind him. Kill or delay the bonded carry before the partner's ultimate lands instead of focusing [[Thador]] alone. Priority-delete the partner with [[filter:backline-assassin]] like [[Ravion]] or inhibit it with [[filter:backline-inhibit]] like [[Bonnie]], and use [[Lily May]] for [[Thador]]'s own ultimate if it is the win button. Race your carry with [[filter:energy-provider]] like [[Hugin]] or [[Rowan]].",
+  "start_of_battle": [
+    {
+      "skill_name": "Darkmoon Pact",
+      "selector": "ally_behind",
+      "effect_badge": "link",
+      "effect_summary": "Designates the ally 1 tile behind him as his lieutenant for Crit and shields.",
+      "tone": "ally",
+      "tile_zone": "behind_tiles"
+    }
+  ]
 }

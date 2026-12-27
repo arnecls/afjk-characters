@@ -261,5 +261,15 @@
     "skill5": "shielded allies reduce their damage taken"
   },
   "play_overview": "[[Hugin]] shields the **weakest ally** with large barriers, then boosts the **highest cumulative damage dealer's ATK and Haste** on ultimate. The ally directly behind gains **ATK**, and recovers Energy whenever he shields anyone on the field. Shielded allies also **reduce damage taken**, and his ultimate adds shields to weak targets alongside the buff. He is a **strong buffer for a rear carry** positioned behind him on the board. Value drops when the **rear partner dies** or when no ally clearly leads damage dealt. He adds **little personal damage** if buff targets are misaligned or the top dealer changes mid-fight.",
-  "counter_overview": "[[Hugin]]'s ultimate comes early on a fast first cast, so the buff reaches their top damage dealer almost at once. The matchup hinges on whether that **buffed carry** snowballs, not on killing [[Hugin]] through shields. **Shove the ally parked behind him off its tile** with [[Eironn]] so the mid-fight buff drops, or delete/inhibit the partner and top dealer with [[filter:backline-inhibit]] like [[Evie]] or [[Bonnie]] before the buff locks in. Race your own carry with [[filter:energy-provider]] like [[Thador]] or [[Rowan]]."
+  "counter_overview": "[[Hugin]]'s ultimate comes early on a fast first cast, so the buff reaches their top damage dealer almost at once. The matchup hinges on whether that **buffed carry** snowballs, not on killing [[Hugin]] through shields. **Shove the ally parked behind him off its tile** with [[Eironn]] so the mid-fight buff drops, or delete/inhibit the partner and top dealer with [[filter:backline-inhibit]] like [[Evie]] or [[Bonnie]] before the buff locks in. Race your own carry with [[filter:energy-provider]] like [[Thador]] or [[Rowan]].",
+  "start_of_battle": [
+    {
+      "skill_name": "Mechanized Bond",
+      "selector": "ally_behind",
+      "effect_badge": "buff",
+      "effect_summary": "Etches a mechanical sigil 1 tile behind him granting an ATK bonus.",
+      "tone": "ally",
+      "tile_zone": "behind_tiles"
+    }
+  ]
 }

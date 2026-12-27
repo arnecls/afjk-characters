@@ -493,5 +493,15 @@
     "skill5": "start of battle: steal basic stats from all non-summoned enemies"
   },
   "play_overview": "[[Eryndor]] turns stat reductions from different allies into permanent **Woe stacks**, making the outcome of his ultimate increasingly reliable. Pair him with broad, repeatable debuff providers so early setup becomes permanent enemy weakness. His high-energy ultimate steals enemy ATK and max HP, while repeated wins add damage and later strip enemy stat buffs. Personal shields and rising Haste help him survive long enough to cycle that payoff. Without varied stat-reduction support, the rolls remain unreliable and his damage ceiling falls sharply.",
-  "counter_overview": "The fight is a race to his first ultimate: Woe stacks grow with every debuff source he is given, so delaying that first cast limits how reliable his later casts become. Pressure [[Eryndor]] and those debuff providers before the stacks make his stat theft reliable; changing your own damage type does not stop enemy-side stacking. His low Magic DEF makes early rear pressure with [[filter:magic-backline-assassin]] like [[Evie]] or [[Nerion]] effective. Use [[Lily May]] to cancel Forced Game if the interrupt window is available, and race the first cast with [[filter:energy-provider]] like [[Thador]] or [[Hugin]]."
+  "counter_overview": "The fight is a race to his first ultimate: Woe stacks grow with every debuff source he is given, so delaying that first cast limits how reliable his later casts become. Pressure [[Eryndor]] and those debuff providers before the stacks make his stat theft reliable; changing your own damage type does not stop enemy-side stacking. His low Magic DEF makes early rear pressure with [[filter:magic-backline-assassin]] like [[Evie]] or [[Nerion]] effective. Use [[Lily May]] to cancel Forced Game if the interrupt window is available, and race the first cast with [[filter:energy-provider]] like [[Thador]] or [[Hugin]].",
+  "start_of_battle": [
+    {
+      "skill_name": "Enhance Force",
+      "selector": "all_enemies",
+      "effect_badge": "debuff",
+      "effect_summary": "Collects 7% of every non-summoned enemy's basic stats at battle start.",
+      "tone": "enemy",
+      "tile_zone": "whole_map"
+    }
+  ]
 }

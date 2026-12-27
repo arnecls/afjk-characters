@@ -338,5 +338,14 @@
     "skill5": "shielding an ally also increases their Phys and Magic DEF"
   },
   "play_overview": "[[Scarlita]] slashes the ground to **send a wave that knocks foes to the edge**, then charges to **knock down survivors** for a two-step displacement combo across the battlefield. Airborne charges **build power for landing AoE stun**, weakest allies gain shields while she is airborne, and each shield sent **stacks execution potential** for later burst. Enough living allies let her **deal true damage**, and shielded allies also gain Phys and Magic DEF from her protection during air time. She needs **clustered enemies for the wave** and air time to charge before landing on grouped targets across the battlefield. **Sparse formations or burst that grounds her early** waste her knockdown follow-through, execution stacks, and true damage payoff.",
-  "counter_overview": "[[Scarlita]] **blinks airborne and stays invincible** for up to about 15 seconds, shielding allies and stacking execution, then descends with AoE stun — her ultimate also **knocks lines to the edge**. You **cannot burst her while airborne**. Answer the edge wave with [[filter:steadfast]] like [[Igor]] or [[Gunnar]], and [[filter:unaffected]] like [[Sylphira]] or [[Shakir]], then punish on **descend** with [[Gwyneth]] or lasting [[Shemira]] or [[Frieren]]. Sparse formations blunt the rock wave; collapsing her living allies can force an earlier landing."
+  "counter_overview": "[[Scarlita]] **blinks airborne and stays invincible** for up to about 15 seconds, shielding allies and stacking execution, then descends with AoE stun — her ultimate also **knocks lines to the edge**. You **cannot burst her while airborne**. Answer the edge wave with [[filter:steadfast]] like [[Igor]] or [[Gunnar]], and [[filter:unaffected]] like [[Sylphira]] or [[Shakir]], then punish on **descend** with [[Gwyneth]] or lasting [[Shemira]] or [[Frieren]]. Sparse formations blunt the rock wave; collapsing her living allies can force an earlier landing.",
+  "start_of_battle": [
+    {
+      "skill_name": "Sanctified Verdict",
+      "selector": "self",
+      "effect_badge": "immunity",
+      "effect_summary": "Ascends into the sky at battle start, becoming Invincible while generating Energy and ATK.",
+      "tone": "ally"
+    }
+  ]
 }

@@ -411,5 +411,22 @@
     "skill5": "drain ally HP at start for lasting ATK boost and shield"
   },
   "play_overview": "[[Shadewing]] applies **sustained DoT scaling on target lost HP** with his ultimate, then dual strikes plus **wound DoT** while converting enemy damage taken into **curse value for a heavy lash** at threshold. Battle ATK climbs, trigger hits **build energy and permanent damage**, and at start he **drains ally HP for lasting ATK and shield** to front-load his scaling. He needs **allies willing to pay the opening HP cost** and sustained damage across the team to fill curse quickly enough for the lash to land on priority targets in longer fights. **Short fights or allies that cannot spare HP** blunt his scaling lash, energy buildup, and self-buff loop across longer fights on the board.",
-  "counter_overview": "This matchup is a clock: his payoff arrives only once the curse threshold fills, so the fight is won by ending it before then or by starving the damage that feeds it. Pressure [[Shadewing]] and the DoT providers that feed his curse with [[filter:backline-inhibit]] like [[Evie]] or [[Bonnie]] before the threshold fills. Do not wait for the curse threshold; race the setup with [[filter:energy-provider]] like [[Thador]] or [[Hugin]] and finish him before the lash."
+  "counter_overview": "This matchup is a clock: his payoff arrives only once the curse threshold fills, so the fight is won by ending it before then or by starving the damage that feeds it. Pressure [[Shadewing]] and the DoT providers that feed his curse with [[filter:backline-inhibit]] like [[Evie]] or [[Bonnie]] before the threshold fills. Do not wait for the curse threshold; race the setup with [[filter:energy-provider]] like [[Thador]] or [[Hugin]] and finish him before the lash.",
+  "start_of_battle": [
+    {
+      "skill_name": "Withering Curse",
+      "selector": "all_enemies",
+      "effect_badge": "debuff",
+      "effect_summary": "Inflicts Withering Curse on all enemies while soaring over the formation.",
+      "tone": "enemy",
+      "tile_zone": "whole_map"
+    },
+    {
+      "skill_name": "Enhance Force",
+      "selector": "ally_in_front",
+      "effect_badge": "buff",
+      "effect_summary": "Drains HP from the ally 1 tile in front to empower Shadewing.",
+      "tone": "ally"
+    }
+  ]
 }

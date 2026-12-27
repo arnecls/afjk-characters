@@ -342,5 +342,30 @@
     "skill5": "rapid attack hits also reduce target vitality"
   },
   "play_overview": "[[Silvina]] opens by **dashing to the closest symmetrical enemy**, landing burst before normal pacing resumes. A brief rapid-strike state and battle-start shield help the opener survive its first exchange. Her ultimate targets the **highest-Energy enemy**, draining that target's Energy before a cast can land. Crit growth and Vitality reduction on rapid hits improve follow-up kills. She shines as an opening assassin against predictable formations, but loses value when no symmetrical target is available or the first dash cannot reach a priority unit.",
-  "counter_overview": "The matchup is decided at battle start by which symmetrical unit of yours she dashes to, and afterward by who holds the most Energy. Break the symmetrical setup and avoid storing Energy on an exposed backliner. Delete this melee opener early with high-damage melee like [[Himmel]] or [[Zandrok]], interrupt the ultimate with [[Lily May]], and inhibit the threatened caster with [[filter:backline-inhibit]] like [[Bonnie]] or [[Evie]]."
+  "counter_overview": "The matchup is decided at battle start by which symmetrical unit of yours she dashes to, and afterward by who holds the most Energy. Break the symmetrical setup and avoid storing Energy on an exposed backliner. Delete this melee opener early with high-damage melee like [[Himmel]] or [[Zandrok]], interrupt the ultimate with [[Lily May]], and inhibit the threatened caster with [[filter:backline-inhibit]] like [[Bonnie]] or [[Evie]].",
+  "start_of_battle": [
+    {
+      "skill_name": "First Strike",
+      "selector": "mirrored_enemy",
+      "effect_badge": "mark",
+      "effect_summary": "Marks the closest enemy in a symmetrical position and flashes next to them.",
+      "tone": "enemy",
+      "tile_zone": "mirrored_tile"
+    },
+    {
+      "skill_name": "First Strike",
+      "selector": "mirrored_enemy",
+      "effect_badge": "damage",
+      "effect_summary": "Strikes the marked symmetrical enemy immediately and stuns them.",
+      "tone": "enemy",
+      "tile_zone": "mirrored_tile"
+    },
+    {
+      "skill_name": "Shield of Light",
+      "selector": "self",
+      "effect_badge": "shield",
+      "effect_summary": "Gains a shield after casting First Strike.",
+      "tone": "ally"
+    }
+  ]
 }

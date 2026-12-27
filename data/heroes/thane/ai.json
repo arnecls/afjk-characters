@@ -489,5 +489,15 @@
     "skill5": "damage dealt increase and damage taken reduction against attacked enemies, which also take extra damage from normal attacks"
   },
   "play_overview": "[[Thane]] opens the fight by **blinking to the rearmost enemy** in each column and forcing a short duel. While dueling he is **unaffected**, and every duel he survives with enough HP heals him and **permanently raises his stats**. Each completed duel also adds hits to his **invincible ultimate**, which marks random enemies and detonates the marks for AoE true damage. Between duels his line slashes keep pressure on the front. He shines against a rear line that cannot burst him early, and he wants **all duels completed with HP to spare**. He struggles when he is **burst below the duel threshold** or when enemies ignore the taunt and finish him first.",
-  "counter_overview": "[[Thane]] snowballs only if he leaves each duel above its HP threshold, so the matchup is settled in the opening seconds. The rearmost unit in each column is taunted and silenced for the duel, so put a sturdy unit there instead of your carry. Skills and CC will not stop him while he is **unaffected**, so burst him below the survival threshold during the duel with [[Himmel]] or [[Shakir]]. Once his duels are done his ultimate runs while he is **invincible**, so hold burst until it ends instead of spending it mid-cast. Cut the heal that each duel grants with [[filter:heal-inhibitor]] like [[Gwyneth]]."
+  "counter_overview": "[[Thane]] snowballs only if he leaves each duel above its HP threshold, so the matchup is settled in the opening seconds. The rearmost unit in each column is taunted and silenced for the duel, so put a sturdy unit there instead of your carry. Skills and CC will not stop him while he is **unaffected**, so burst him below the survival threshold during the duel with [[Himmel]] or [[Shakir]]. Once his duels are done his ultimate runs while he is **invincible**, so hold burst until it ends instead of spending it mid-cast. Cut the heal that each duel grants with [[filter:heal-inhibitor]] like [[Gwyneth]].",
+  "start_of_battle": [
+    {
+      "skill_name": "Duelist's Gambit",
+      "selector": "rearmost_enemy",
+      "effect_badge": "damage",
+      "effect_summary": "Blinks to the rearmost enemy hero in his column and challenges them to a duel.",
+      "tone": "enemy",
+      "tile_zone": "column"
+    }
+  ]
 }

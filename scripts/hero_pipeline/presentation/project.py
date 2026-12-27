@@ -679,6 +679,12 @@ def project_roster(
                     ),
                     "play_overview": bundle["ai"].get("play_overview"),
                     "counter_overview": bundle["ai"].get("counter_overview"),
+                    "modes": copy.deepcopy(
+                        bundle["ai"].get("modes") or []
+                    ),
+                    "start_of_battle": copy.deepcopy(
+                        bundle["ai"].get("start_of_battle") or []
+                    ),
                     "stat_ranks": _stat_ranks(external.get("stat_ranks"))
                     if STAT_RANK_SLUG_ALIASES.get(hero_id, hero_id)
                     == slug_by_id[hero_id]

@@ -379,5 +379,23 @@
     "skill5": "excess healing converts to permanent max HP gain"
   },
   "play_overview": "At battle start, [[Zandrok]] sends illusions charging forward that destroy obstacles and inspire passing allies with Max HP, Life Drain, and Haste. His axe slam clears leftover obstacles near the target while dealing HP-based area damage. A ground stomp hits adjacent enemies with damage that scales on Max HP, and [[Zandrok]]'s Max HP grows over the fight while inspire buffs are active. Normal attacks gain bonus damage from Max HP, and excess healing converts into permanent Max HP. He peaks on obstacle-heavy fields with healing support, but open boards waste much of the terrain value and illusion pathing.",
-  "counter_overview": "[[Zandrok]] is a frontliner whose health pool only grows, so the pool you face in the early fight is the smallest you will see. Pressure [[Zandrok]] and the heal providers before the pool grows; use [[filter:heal-inhibitor]] like [[Frieren]] or [[Gwyneth]] to cut recovery. Delete this melee frontliner with high-damage melee like [[Himmel]] or [[Perseus]], not a single-target rear pin, then finish with lasting coverage like [[Shemira]] or [[Gwyneth]]."
+  "counter_overview": "[[Zandrok]] is a frontliner whose health pool only grows, so the pool you face in the early fight is the smallest you will see. Pressure [[Zandrok]] and the heal providers before the pool grows; use [[filter:heal-inhibitor]] like [[Frieren]] or [[Gwyneth]] to cut recovery. Delete this melee frontliner with high-damage melee like [[Himmel]] or [[Perseus]], not a single-target rear pin, then finish with lasting coverage like [[Shemira]] or [[Gwyneth]].",
+  "start_of_battle": [
+    {
+      "skill_name": "Rallying Roar",
+      "selector": "frontmost_enemy",
+      "effect_badge": "damage",
+      "effect_summary": "Summons illusions charging forward in a 5-tile-wide wedge formation, damaging enemies and destroying obstacles in their path.",
+      "tone": "enemy",
+      "tile_zone": "front_cone"
+    },
+    {
+      "skill_name": "Rallying Roar",
+      "selector": "all_allies",
+      "effect_badge": "buff",
+      "effect_summary": "Inspires allies the charging illusions pass through, including Zandrok, granting extra Max HP, Life Drain, Haste, and movement speed.",
+      "tone": "ally",
+      "tile_zone": "front_cone"
+    }
+  ]
 }
