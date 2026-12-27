@@ -128,6 +128,12 @@ def render_views(
             counter_source.read_text(encoding="utf-8"),
             encoding="utf-8",
         )
+    maps_source = repository.maps_path
+    if maps_source.is_file():
+        (site_data / maps_source.name).write_text(
+            maps_source.read_text(encoding="utf-8"),
+            encoding="utf-8",
+        )
 
 
 def views() -> tuple[int, int]:

@@ -803,6 +803,13 @@ def check_temporary_stat_buffer_tags(
     )
 
 
+def check_maps() -> list[str]:
+    """Validate data/maps.json against maps.schema.json and map invariants."""
+    from hero_pipeline.storage import validate_maps_document
+
+    return validate_maps_document()
+
+
 def check_per_hero_layout() -> list[str]:
     """Validate the manifest, four-file bundles, and freshness hashes."""
     from hero_pipeline.storage import (
@@ -847,6 +854,7 @@ def main() -> int:
             "play_overview",
             "counter_overview",
             "per_hero",
+            "maps",
         ],
         help="Check groups that cause a non-zero exit when failing",
     )
@@ -870,6 +878,15 @@ def main() -> int:
             print("OK: per-hero manifest and bundles are valid")
     elif layout_errors:
         warnings["per_hero"] = layout_errors
+
+    map_errors = check_maps()
+    if "maps" in fail_on:
+        if map_errors:
+            errors.extend(map_errors)
+        else:
+            print("OK: PVP arena maps are valid")
+    elif map_errors:
+        warnings["maps"] = map_errors
 
     if "md_parity" in fail_on:
         md_errors = check_md_parity()
