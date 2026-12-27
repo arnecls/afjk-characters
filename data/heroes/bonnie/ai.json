@@ -329,6 +329,22 @@
     "skill4": "debuff spreads to new targets on max stack or debuffed unit death",
     "skill5": "max-stack debuffed targets suffer increased magic damage"
   },
-  "play_overview": "[[Bonnie]] opens by placing **Aging** on the rearmost enemy, and two separate allied magic sources accelerate its stacks. At maximum stacks, Aging cuts the target's ATK, deals damage over time, increases magic damage taken, and spreads when the target reaches maximum stacks or dies. Her ultimate converts an Aged target into **bonus damage and stun**, while mist form makes her invincible and repositions her. She is strongest in **[[Bonnie]]\u2013[[Satrana]]\u2013[[Igor]]\u2013[[Dunlingr]]** debuff cores or with **[[Satrana]] plus [[Tasi]]** to spread Aging quickly. Killing [[Bonnie]] before she acts prevents the chain, while controlling her magic partners or cleansing Aging cuts off the payoff.",
-  "counter_overview": "The decisive window is the first stretch of the fight, before Aging reaches maximum stacks, so early pressure on her and her magic partners matters more than late cleanup. Do not burst into her mist form; use lasting coverage such as [[Frieren]] and control spread partners such as [[Tasi]] with [[Cyran]]. [[Cyran]] is the stronger matchup-specific control answer, while [[Hewynn]] can cleanse the Aged target if Aging is dispellable. Prioritize [[Bonnie]] and her magic partners instead of relying on a generic debuff-shortening pick."
+  "play_overview": "[[Bonnie]] opens by placing **Aging** on the rearmost enemy, and two separate allied magic sources accelerate its stacks. At maximum stacks, Aging cuts the target's ATK, deals damage over time, increases magic damage taken, and spreads when the target reaches maximum stacks or dies. Her ultimate converts an Aged target into **bonus damage and stun**, while mist form makes her invincible and repositions her. She is strongest in **[[Bonnie]]–[[Satrana]]–[[Igor]]–[[Dunlingr]]** debuff cores or with **[[Satrana]] plus [[Tasi]]** to spread Aging quickly. Killing [[Bonnie]] before she acts prevents the chain, while controlling her magic partners or cleansing Aging cuts off the payoff.",
+  "counter_overview": "The decisive window is the first stretch of the fight, before Aging reaches maximum stacks, so early pressure on her and her magic partners matters more than late cleanup. Do not burst into her mist form; use lasting coverage such as [[Frieren]] and control spread partners such as [[Tasi]] with [[Cyran]]. [[Cyran]] is the stronger matchup-specific control answer, while [[Hewynn]] can cleanse the Aged target if Aging is dispellable. Prioritize [[Bonnie]] and her magic partners instead of relying on a generic debuff-shortening pick.",
+  "start_of_battle": [
+    {
+      "skill_name": "Decay's Reach",
+      "selector": "rearmost_enemy",
+      "effect_badge": "debuff",
+      "effect_summary": "Applies permanent Aging magic to the rearmost enemy, reducing their Haste and prioritizing them.",
+      "tone": "enemy"
+    },
+    {
+      "skill_name": "Decay's Reach",
+      "selector": "rearmost_enemy",
+      "effect_badge": "damage",
+      "effect_summary": "Deals opening Magic damage to the rearmost enemy.",
+      "tone": "enemy"
+    }
+  ]
 }

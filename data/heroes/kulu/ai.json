@@ -322,5 +322,15 @@
     "skill5": "ATK speed and Ranged DEF scale with enemy count on own half"
   },
   "play_overview": "[[Kulu]] opens by **blocking enemy lanes with debris**, then uses skills that **splash to both sides**—allies take reduced friendly-fire damage, but tight formations still suffer. Her ultimate bombards the enemy half with random strikes. Defeated foes can leave **explosive traps**, and her ATK climbs as she damages enemies. She shines when **enemies cluster on their side** and movement paths are contested. **Low raw multipliers** and a modest damage-taken debuff make her a weak pure DPS pick. **Single-target races** or splash-intolerant teams underperform badly.",
-  "counter_overview": "Beyond her opening debris, [[Kulu]] is **Invincible** on her teleport cast and **Unaffected** during her ultimate channel, so neither burst nor control lands in those windows, and she relocates too much for a single-target pin. Answer with lasting wide ultimates like [[Shemira]] or [[Frieren]], and blunt debris knock-back and teleport knock-ups with [[filter:steadfast]] like [[Igor]] or [[Gunnar]], and [[filter:unaffected]] like [[Callan]] or [[Sylphira]] on the opening debris beat."
+  "counter_overview": "Beyond her opening debris, [[Kulu]] is **Invincible** on her teleport cast and **Unaffected** during her ultimate channel, so neither burst nor control lands in those windows, and she relocates too much for a single-target pin. Answer with lasting wide ultimates like [[Shemira]] or [[Frieren]], and blunt debris knock-back and teleport knock-ups with [[filter:steadfast]] like [[Igor]] or [[Gunnar]], and [[filter:unaffected]] like [[Callan]] or [[Sylphira]] on the opening debris beat.",
+  "start_of_battle": [
+    {
+      "skill_name": "Bombs Away!",
+      "selector": "all_enemies",
+      "effect_badge": "debuff",
+      "effect_summary": "Applies an explosive debuff increasing damage taken by all enemies.",
+      "tone": "enemy",
+      "tile_zone": "whole_map"
+    }
+  ]
 }

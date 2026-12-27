@@ -316,32 +316,32 @@
                     "type": "percentage",
                     "value": 600.0
                   }
-            ],
-            "persistence": "temporary"
-          },
-          {
-            "tier": "ex+10",
-            "targeting_label": "Self",
-            "is_max_known": true,
-            "target": "self",
-            "area": "single",
-            "target_count": 1,
-            "conditions": [
+                ],
+                "persistence": "temporary"
+              },
               {
-                "type": "status_condition",
-                "status": "active_shield"
-              }
-            ],
-            "type": "buff",
-            "name": "Magic damage",
-            "label": "buff_stat",
-            "value": [
-              {
-                "type": "percentage",
-                "value": 60.0
-              }
-            ],
-            "persistence": "temporary"
+                "tier": "ex+10",
+                "targeting_label": "Self",
+                "is_max_known": true,
+                "target": "self",
+                "area": "single",
+                "target_count": 1,
+                "conditions": [
+                  {
+                    "type": "status_condition",
+                    "status": "active_shield"
+                  }
+                ],
+                "type": "buff",
+                "name": "Magic damage",
+                "label": "buff_stat",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 60.0
+                  }
+                ],
+                "persistence": "temporary"
               }
             ],
             "summon_effects": [],
@@ -415,5 +415,14 @@
     "skill5": "all non-summon enemies drowning grants permanent empowerment and penetration increase"
   },
   "play_overview": "[[Nerion]] applies **drowning DoT to controlled enemies**, then bounces attacks between drowning targets after an ATK boost on ultimate for chained magic pressure. Enhanced normals **knock back and stun**, projectiles erupt with **delayed knock-up**, and battle start **drowns the rearmost foe** with ATK and haste cuts before control even lands. When every non-summon enemy drowns he gains **permanent empowerment and penetration**, spiking his damage for the rest of the fight. He excels beside **consistent control** that keeps drowning active across multiple targets. **Control-immune or fast-moving lines** never feed his bounce damage or empowerment spike.",
-  "counter_overview": "Pressure on [[Nerion]] has to land early, because the opening drown on your rearmost unit starts a chain that is hard to reverse. Control-immune or hard-to-lock lines starve the bounce and empowerment; blunt delayed knock-up with [[filter:steadfast]] like [[Igor]] or [[Gunnar]], and [[filter:unaffected]] like [[Sylphira]] or [[Shakir]] through his spear windows. Kill him in the **early window** before every non-summon drowns with [[filter:phys-backline-assassin]] like [[Ravion]] or [[Himmel]], or inhibit the rearmost mark with [[filter:backline-inhibit]] like [[Evie]] or [[Bonnie]] while you race with a sped-up carry ([[filter:energy-provider]] like [[Thador]] or [[Hugin]])."
+  "counter_overview": "Pressure on [[Nerion]] has to land early, because the opening drown on your rearmost unit starts a chain that is hard to reverse. Control-immune or hard-to-lock lines starve the bounce and empowerment; blunt delayed knock-up with [[filter:steadfast]] like [[Igor]] or [[Gunnar]], and [[filter:unaffected]] like [[Sylphira]] or [[Shakir]] through his spear windows. Kill him in the **early window** before every non-summon drowns with [[filter:phys-backline-assassin]] like [[Ravion]] or [[Himmel]], or inhibit the rearmost mark with [[filter:backline-inhibit]] like [[Evie]] or [[Bonnie]] while you race with a sped-up carry ([[filter:energy-provider]] like [[Thador]] or [[Hugin]]).",
+  "start_of_battle": [
+    {
+      "skill_name": "Abyssal Embrace",
+      "selector": "rearmost_enemy",
+      "effect_badge": "debuff",
+      "effect_summary": "Applies drowning to the rearmost enemy, reducing ATK and Haste.",
+      "tone": "enemy"
+    }
+  ]
 }

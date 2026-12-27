@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://afkj.local/schema/mix-targeting.schema.json",
+  "title": "Published start-of-battle targeting and prep-phase modes bundle",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "bySlug"],
+  "properties": {
+    "version": {
+      "type": "string",
+      "const": "hero-sob-targeting:v1"
+    },
+    "bySlug": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "modes": {
+            "type": "array",
+            "items": {
+              "$ref": "https://afkj.local/schema/hero-ai.schema.json#/$defs/mode"
+            }
+          },
+          "start_of_battle": {
+            "type": "array",
+            "items": {
+              "$ref": "https://afkj.local/schema/hero-ai.schema.json#/$defs/start_of_battle_entry"
+            }
+          }
+        }
+      }
+    }
+  }
+}

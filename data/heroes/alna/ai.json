@@ -484,6 +484,23 @@
     "skill4": "immunity to damage and control effects",
     "skill5": "shared stat buff; first immunity exit freezes nearby enemies"
   },
-  "play_overview": "Before battle, [[Alna]] selects a same-row **Winter Warrior**, whose survival is central to her protection plan. At battle start, she applies field-wide **Haste reduction** and cycles **damage and control immunity**, with her skill set able to extend those protections to the partner. Her blizzard removes enemy Haste buffs and deals persistent damage, while [[Alna]] and the Winter Warrior recover from damage over time. She is strongest when a protected carry can exploit the time she buys, as in **[[Alna]]\u2013[[Frieren]]** or **[[Alna]]\u2013[[Sylphira]]** shells. Her value drops if the Winter Warrior is exposed or enemies resist Haste reduction, and her later immunity and durability scaling need time to matter.",
-  "counter_overview": "In PVP, [[Alna]] is rarely the unit to kill: the fight is decided by whether your damage can reach the carry she protects while her immunity cycles run. The [[Pandora]]\u2013[[Zorya]]\u2013[[Athalia]] line is a tested option, while [[Eironn]] offers an alternative that disrupts the opening. If the enemy core leans on healing, use [[filter:heal-inhibitor]] like [[Gwyneth]] or [[Frieren]], and focus the paired carry when the Winter Warrior cannot be reached. Against her battle-start setup, [[Eironn]] is the timely grouping option; do not wait for a slow mid-fight answer."
+  "play_overview": "Before battle, [[Alna]] selects a same-row **Winter Warrior**, whose survival is central to her protection plan. At battle start, she applies field-wide **Haste reduction** and cycles **damage and control immunity**, with her skill set able to extend those protections to the partner. Her blizzard removes enemy Haste buffs and deals persistent damage, while [[Alna]] and the Winter Warrior recover from damage over time. She is strongest when a protected carry can exploit the time she buys, as in **[[Alna]]–[[Frieren]]** or **[[Alna]]–[[Sylphira]]** shells. Her value drops if the Winter Warrior is exposed or enemies resist Haste reduction, and her later immunity and durability scaling need time to matter.",
+  "counter_overview": "In PVP, [[Alna]] is rarely the unit to kill: the fight is decided by whether your damage can reach the carry she protects while her immunity cycles run. The [[Pandora]]–[[Zorya]]–[[Athalia]] line is a tested option, while [[Eironn]] offers an alternative that disrupts the opening. If the enemy core leans on healing, use [[filter:heal-inhibitor]] like [[Gwyneth]] or [[Frieren]], and focus the paired carry when the Winter Warrior cannot be reached. Against her battle-start setup, [[Eironn]] is the timely grouping option; do not wait for a slow mid-fight answer.",
+  "start_of_battle": [
+    {
+      "skill_name": "Winter Anthem",
+      "selector": "all_units",
+      "effect_badge": "debuff",
+      "effect_summary": "Blankets the battlefield in frost, reducing Haste and attack range for all other units.",
+      "tone": "enemy",
+      "tile_zone": "whole_map"
+    },
+    {
+      "skill_name": "Chilling Presence",
+      "selector": "self",
+      "effect_badge": "immunity",
+      "effect_summary": "Becomes immune to damage and control effects for 4s at battle start.",
+      "tone": "ally"
+    }
+  ]
 }

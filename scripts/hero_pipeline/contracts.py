@@ -47,6 +47,8 @@ class HeroAI(TypedDict, total=False):
     skill_summaries: dict[str, str]
     play_overview: str | None
     counter_overview: str | None
+    modes: list[dict[str, Any]]
+    start_of_battle: list[dict[str, Any]]
 
 
 class HeroOverrides(TypedDict, total=False):

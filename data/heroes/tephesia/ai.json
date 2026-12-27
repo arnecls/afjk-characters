@@ -668,5 +668,14 @@
     "skill5": "boosts melee HP-loss dealt by allies inside the haste aura"
   },
   "play_overview": "[[Tephesia]] turns the **ally directly in front of her** into a **melee-range vampire thrall**, granting bonus ATK, max HP, damage reduction, and permanent **Unaffected** status while sharing healing from her damage. Because the thrall's range locks to one tile and it receives minimal healing from outside her faction, she pairs best with a **frontline melee carry** who already wants to stay in the thick of combat. Her ultimate deploys a blood circle around the thrall that ticks magic damage, detonates for **scaling true damage** fueled by enemy HP loss, and radiates a permanent **Haste and Life Drain aura** to nearby allies while boosting their melee HP loss. She opens untargetable while the thrall lives, pressures clusters with latched bat DoT, and cripples whoever damages her thrall most with heavy **Haste, ATK, and slow debuffs**. She struggles if the **thrall falls early** or if her team spreads too far from the front line to benefit from the aura.",
-  "counter_overview": "Matchups against [[Tephesia]] turn on denying her **first ultimate**, because losing her before one cast stops the permanent aura entirely. Her opening untargetable window does **not** block AoE or splash damage, so punish her early with wide pressure like [[Eryndor]] or [[Frieren]], or shut down the cast with [[Dunlingr]] (non-C/H: [[Lily May]]). Skip wasting CC on her Unaffected thrall—[[Contess]]'s expel is the main exception—and cut its self-sustain with **[[filter:heal-inhibitor]] like [[Frieren]] or [[Gwyneth]]**. Burn down the melee partner with [[Himmel]] or [[Sylphira]], or shove nearby allies out of her aura with [[Lumont]] or [[Pippa]]."
+  "counter_overview": "Matchups against [[Tephesia]] turn on denying her **first ultimate**, because losing her before one cast stops the permanent aura entirely. Her opening untargetable window does **not** block AoE or splash damage, so punish her early with wide pressure like [[Eryndor]] or [[Frieren]], or shut down the cast with [[Dunlingr]] (non-C/H: [[Lily May]]). Skip wasting CC on her Unaffected thrall—[[Contess]]'s expel is the main exception—and cut its self-sustain with **[[filter:heal-inhibitor]] like [[Frieren]] or [[Gwyneth]]**. Burn down the melee partner with [[Himmel]] or [[Sylphira]], or shove nearby allies out of her aura with [[Lumont]] or [[Pippa]].",
+  "start_of_battle": [
+    {
+      "skill_name": "Crimson Blessing",
+      "selector": "ally_in_front",
+      "effect_badge": "buff",
+      "effect_summary": "Turns the ally positioned 1 tile in front into a vampire thrall.",
+      "tone": "ally"
+    }
+  ]
 }
