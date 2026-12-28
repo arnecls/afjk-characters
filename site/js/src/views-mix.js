@@ -5,10 +5,11 @@ window.AFKJ = window.AFKJ || {};
   const config = window.AFKJ.config;
   const chips = window.AFKJ.chips;
   const tiers = window.AFKJ.tiers;
+  const mixMap = window.AFKJ.mixMap;
   const gridView = window.AFKJ.views.grid;
   const escapeHtml = utils.escapeHtml.bind(utils);
 
-  const MIX_SLOT_COUNT = 5;
+  const MIX_SLOT_COUNT = mixMap ? mixMap.MIX_MAX_PER_SIDE : 5;
   const MIX_CORE_ROLES = ["tank", "damage_dealer", "support", "specialist"];
 
   const MIX_CROWN_BODY =
@@ -56,16 +57,62 @@ window.AFKJ = window.AFKJ || {};
 
   let mixHighlightMap = {};
   let mixHighlightSource = null;
+  let mixHighlightSourceSide = null;
   let mixGridOrder = [];
   let mixGridFadeTimer = null;
   let mixDragDidMove = false;
   let mixDragGhostEl = null;
   let mixGridPointer = null;
+  let mixHexPointer = null;
+  let mixHexDragGhostEl = null;
+  let mixFeedbackTimer = null;
   let mixContextMenuEl = null;
   let mixContextSlotIndex = -1;
+  let mixContextSide = null;
+  let mixContextTileKey = null;
   let mixContextGridSlug = null;
+  let mixSuppressNextDocClick = false;
   let mixSlotLastTap = null;
-  const mixMarked = new Set();
+  const mixMarkedBySide = { attack: new Set(), defense: new Set() };
+  const mixContextMenuExtensions = [];
+
+  function activeMarkedSet() {
+    const side = window.AFKJ.state.mixPlayerSide || "attack";
+    if (!mixMarkedBySide[side]) mixMarkedBySide[side] = new Set();
+    return mixMarkedBySide[side];
+  }
+
+  function isMarkedOnSide(side, slug) {
+    return !!(mixMarkedBySide[side] && mixMarkedBySide[side].has(slug));
+  }
+
+  function syncSlotsFromActiveSide() {
+    const state = window.AFKJ.state;
+    const slugs = mixMap.getActiveSideSlugs(state.mixSides, state.mixPlayerSide);
+    state.mixSlots = slugs
+      .slice(0, MIX_SLOT_COUNT)
+      .concat(Array(Math.max(0, MIX_SLOT_COUNT - slugs.length)).fill(null));
+    state.mixMode = "pvp";
+  }
+
+  function getActiveMapDef() {
+    const state = window.AFKJ.state;
+    return mixMap.getMapById(state.mixMapsData, state.mixMapId);
+  }
+
+  function showMixFeedback(message, isError) {
+    const el = window.AFKJ.state.dom.mixMapFeedback;
+    if (!el) return;
+    el.textContent = message || "";
+    el.classList.toggle("is-error", !!isError);
+    el.classList.toggle("is-visible", !!message);
+    clearTimeout(mixFeedbackTimer);
+    if (message) {
+      mixFeedbackTimer = setTimeout(function () {
+        el.classList.remove("is-visible");
+      }, 2600);
+    }
+  }
 
   function mixDataUrl(path) {
     const state = window.AFKJ.state;
@@ -92,25 +139,53 @@ window.AFKJ = window.AFKJ || {};
 
   function loadMixData() {
     const state = window.AFKJ.state;
-    if (Object.keys(state.mixSynergyIndex).length) {
+    if (
+      Object.keys(state.mixSynergyIndex).length &&
+      state.mixMapsData &&
+      state.mixArtifacts.length
+    ) {
       return Promise.resolve();
     }
     const idxUrl = mixDataUrl("data/mix-synergy-index.json");
     const configUrl = mixDataUrl("data/mix-config.json");
     const promUrl = mixDataUrl("data/mix-role-prominence.json");
+    const mapsUrl = mixDataUrl("data/maps.json");
+    const combatUrl = mixDataUrl("data/combat-sim.json");
 
     return Promise.all([
-      fetch(idxUrl).then(function (r) { return r.json(); }),
-      fetch(configUrl).then(function (r) { return r.json(); }),
-      fetch(promUrl).then(function (r) { return r.json(); }),
+      Object.keys(state.mixSynergyIndex).length
+        ? Promise.resolve(state.mixSynergyIndex)
+        : fetch(idxUrl).then(function (r) { return r.json(); }),
+      Object.keys(state.mixConfig).length
+        ? Promise.resolve(state.mixConfig)
+        : fetch(configUrl).then(function (r) { return r.json(); }),
+      Object.keys(state.mixRoleProminence).length
+        ? Promise.resolve(state.mixRoleProminence)
+        : fetch(promUrl).then(function (r) { return r.json(); }),
+      state.mixMapsData
+        ? Promise.resolve(state.mixMapsData)
+        : fetch(mapsUrl).then(function (r) { return r.json(); }),
+      state.mixArtifacts.length
+        ? Promise.resolve({ artifacts: state.mixArtifacts })
+        : fetch(combatUrl).then(function (r) { return r.json(); }),
     ]).then(function (results) {
       state.mixSynergyIndex = results[0] || {};
       state.mixConfig = normalizeMixConfig(results[1]);
       state.mixRoleProminence = results[2] || {};
+      state.mixMapsData = results[3] || { maps: [] };
+      const cs = results[4] || {};
+      state.mixArtifacts = Array.isArray(cs.artifacts) ? cs.artifacts : [];
+      if (state.mixMapsData.maps && state.mixMapsData.maps.length) {
+        const chosen = mixMap.getMapById(state.mixMapsData, state.mixMapId);
+        if (chosen) state.mixMapId = chosen.id;
+      }
+      populateMixPresetSelect();
+      populateMixArtifactSelects();
     });
   }
 
   function mixSlottedSlugSet() {
+    syncSlotsFromActiveSide();
     const set = {};
     window.AFKJ.state.mixSlots.forEach(function (slug) {
       if (slug) {
@@ -121,14 +196,11 @@ window.AFKJ = window.AFKJ || {};
   }
 
   function compactMixSlots() {
-    const state = window.AFKJ.state;
-    const filled = state.mixSlots.filter(Boolean);
-    state.mixSlots = filled.concat(
-      Array(Math.max(0, MIX_SLOT_COUNT - filled.length)).fill(null)
-    );
+    syncSlotsFromActiveSide();
   }
 
   function mixFirstFreeSlotIndex() {
+    syncSlotsFromActiveSide();
     const slots = window.AFKJ.state.mixSlots;
     for (let i = 0; i < MIX_SLOT_COUNT; i++) {
       if (!slots[i]) {
@@ -138,27 +210,33 @@ window.AFKJ = window.AFKJ || {};
     return -1;
   }
 
-  function removeSlugFromMixSlots(slug) {
+  function removeSlugFromMixSlots(slug, side) {
     const state = window.AFKJ.state;
-    for (let i = 0; i < MIX_SLOT_COUNT; i++) {
-      if (state.mixSlots[i] === slug) {
-        state.mixSlots[i] = null;
-      }
+    const targetSide = side || state.mixPlayerSide;
+    const key = mixMap.findTileKeyForSlug(state.mixSides, targetSide, slug);
+    if (key) {
+      const res = mixMap.removeHeroAtTile(state.mixSides, targetSide, key);
+      state.mixSides = res.mixSides;
     }
-    compactMixSlots();
-    mixMarked.delete(slug);
-    if (mixHighlightSource === slug) {
+    if (mixMarkedBySide[targetSide]) {
+      mixMarkedBySide[targetSide].delete(slug);
+    }
+    if (mixHighlightSource === slug && (!mixHighlightSourceSide || mixHighlightSourceSide === targetSide)) {
       mixHighlightSource = null;
+      mixHighlightSourceSide = null;
       mixHighlightMap = {};
     }
+    syncSlotsFromActiveSide();
   }
 
   function clearMixAlternativeHighlights() {
     mixHighlightSource = null;
+    mixHighlightSourceSide = null;
     mixHighlightMap = {};
   }
 
   function mixSlotIndexForSlug(slug) {
+    syncSlotsFromActiveSide();
     const slots = window.AFKJ.state.mixSlots;
     for (let i = 0; i < MIX_SLOT_COUNT; i++) {
       if (slots[i] === slug) {
@@ -169,36 +247,94 @@ window.AFKJ = window.AFKJ || {};
   }
 
   function tryReplaceHighlightedAlternative(slug) {
+    const state = window.AFKJ.state;
+    const side = mixHighlightSourceSide || state.mixPlayerSide;
     if (!mixHighlightSource || !mixHighlightMap[slug]) {
       return false;
     }
-    if (mixSlottedSlugSet()[slug]) {
+    if (mixMap.findTileKeyForSlug(state.mixSides, side, slug)) {
       return false;
     }
-    const slotIndex = mixSlotIndexForSlug(mixHighlightSource);
-    if (slotIndex < 0) {
+    const sourceKey = mixMap.findTileKeyForSlug(state.mixSides, side, mixHighlightSource);
+    if (!sourceKey) {
       clearMixAlternativeHighlights();
       return false;
     }
-    mixMarked.delete(mixHighlightSource);
-    window.AFKJ.state.mixSlots[slotIndex] = slug;
-    compactMixSlots();
+    const mapDef = getActiveMapDef();
+    const res = mixMap.replaceHeroAtTile(state.mixSides, mapDef, side, sourceKey, slug);
+    if (!res.ok) {
+      return false;
+    }
+    state.mixSides = res.mixSides;
+    if (mixMarkedBySide[side]) mixMarkedBySide[side].delete(mixHighlightSource);
     clearMixAlternativeHighlights();
+    syncSlotsFromActiveSide();
     renderMix();
     return true;
   }
 
-  function addHeroToMixZone(slug) {
-    if (!slug || mixSlottedSlugSet()[slug]) {
+  function describeRejectReason(reason, side) {
+    const sideLabel = side === "defense" ? "Defense" : "Attack";
+    if (reason === "duplicate") return "Already placed on " + sideLabel + " side.";
+    if (reason === "cap" || reason === "no_free_tile") return sideLabel + " side is full (5/5).";
+    if (reason === "invalid_tile") return "Drop onto a valid " + sideLabel + " tile.";
+    if (reason === "occupied") return "Tile is already occupied.";
+    return "Cannot place hero here.";
+  }
+
+  function addHeroToMixZone(slug, side) {
+    const state = window.AFKJ.state;
+    const targetSide = side || state.mixPlayerSide;
+    const mapDef = getActiveMapDef();
+    if (!mapDef) {
+      loadMixData().then(function () {
+        addHeroToMixZone(slug, targetSide);
+      });
       return false;
     }
-    compactMixSlots();
-    const slot = mixFirstFreeSlotIndex();
-    if (slot < 0) {
+    const res = mixMap.placeHeroOnSide(state.mixSides, mapDef, targetSide, slug, null);
+    if (!res.ok) {
+      showMixFeedback(describeRejectReason(res.reason, targetSide), true);
       return false;
     }
-    window.AFKJ.state.mixSlots[slot] = slug;
+    state.mixSides = res.mixSides;
     clearMixAlternativeHighlights();
+    syncSlotsFromActiveSide();
+    showMixFeedback("", false);
+    renderMix();
+    return true;
+  }
+
+  function placeHeroOnMapTile(slug, side, tileKey) {
+    const state = window.AFKJ.state;
+    const mapDef = getActiveMapDef();
+    if (!mapDef) return false;
+    const res = mixMap.placeHeroOnSide(state.mixSides, mapDef, side, slug, tileKey);
+    if (!res.ok) {
+      if (res.reason === "occupied") {
+        // Dropping a new hero from grid onto an occupied tile replaces it cleanly if not duplicate
+        const rep = mixMap.replaceHeroAtTile(state.mixSides, mapDef, side, tileKey, slug);
+        if (!rep.ok) {
+          showMixFeedback(describeRejectReason(rep.reason, side), true);
+          return false;
+        }
+        state.mixSides = rep.mixSides;
+        if (rep.replaced && mixMarkedBySide[side]) {
+          mixMarkedBySide[side].delete(rep.replaced.slug);
+        }
+        clearMixAlternativeHighlights();
+        syncSlotsFromActiveSide();
+        showMixFeedback("", false);
+        renderMix();
+        return true;
+      }
+      showMixFeedback(describeRejectReason(res.reason, side), true);
+      return false;
+    }
+    state.mixSides = res.mixSides;
+    clearMixAlternativeHighlights();
+    syncSlotsFromActiveSide();
+    showMixFeedback("", false);
     renderMix();
     return true;
   }
@@ -208,32 +344,10 @@ window.AFKJ = window.AFKJ || {};
       return false;
     }
     const state = window.AFKJ.state;
-    const fromSlot = source && source.indexOf("slot-") === 0;
-    if (fromSlot) {
-      const fromIndex = parseInt(source.split("-")[1], 10);
-      if (!isNaN(fromIndex) && state.mixSlots[fromIndex] === slug) {
-        state.mixSlots[fromIndex] = null;
-      }
-    } else {
-      removeSlugFromMixSlots(slug);
-    }
-    compactMixSlots();
-    if (mixSlottedSlugSet()[slug]) {
-      renderMix();
+    if (source && source.indexOf("hex:") === 0) {
       return true;
     }
-    const slot = mixFirstFreeSlotIndex();
-    if (slot < 0) {
-      renderMix();
-      return false;
-    }
-    state.mixSlots[slot] = slug;
-    compactMixSlots();
-    if (!fromSlot) {
-      clearMixAlternativeHighlights();
-    }
-    renderMix();
-    return true;
+    return addHeroToMixZone(slug, state.mixPlayerSide);
   }
 
   function getMixCompositionConfig() {
@@ -823,11 +937,11 @@ window.AFKJ = window.AFKJ || {};
         : 2.0;
     team.forEach(function (receiverSlug) {
       const score = synergyScoreForPair(slug, receiverSlug);
-      const mult = mixMarked.has(receiverSlug) ? markMult : 1.0;
+      const mult = activeMarkedSet().has(receiverSlug) ? markMult : 1.0;
       total += score * mult;
     });
     const isMarked = function (s) {
-      return mixMarked.has(s);
+      return activeMarkedSet().has(s);
     };
     total += mixGroupingUplift(
       state.mixSynergyIndex, slug, team, isMarked, markMult
@@ -898,15 +1012,9 @@ window.AFKJ = window.AFKJ || {};
   }
 
   function resolvePrydwenTierRank(hero) {
-    const state = window.AFKJ.state;
-    const mode = state.mixMode;
-    const key = mode === "pvp" ? "pvp" : mode === "afk" ? "afk_stages" : mode === "boss" ? "dream_realm" : "average";
+    // Mix mode is PVP-only
     const modeTiers = window.AFKJ.tiers.getHeroPrydwenTiers(hero);
-    if (key === "average") {
-      const list = Object.values(modeTiers);
-      return averagePrydwenTierRankFromTiers(list);
-    }
-    return window.AFKJ.tiers.prydwenTierRank(modeTiers[key]);
+    return window.AFKJ.tiers.prydwenTierRank(modeTiers.pvp);
   }
 
   function roleProminenceTierPoints(hero) {
@@ -969,7 +1077,6 @@ window.AFKJ = window.AFKJ || {};
   }
 
   function mixPoolHeroes() {
-    const state = window.AFKJ.state;
     const slotsSet = mixSlottedSlugSet();
     const list = window.AFKJ.router.filteredHeroes();
     return list.filter(function (h) {
@@ -979,6 +1086,7 @@ window.AFKJ = window.AFKJ || {};
 
   function mixSortedPoolHeroes() {
     const state = window.AFKJ.state;
+    syncSlotsFromActiveSide();
     const pool = mixPoolHeroes();
     const candidates = [];
     const filledSlots = state.mixSlots.filter(Boolean).length;
@@ -1101,30 +1209,270 @@ window.AFKJ = window.AFKJ || {};
     );
   }
 
-  function renderMixSlots() {
+  function populateMixPresetSelect() {
     const state = window.AFKJ.state;
-    const dom = state.dom;
-    if (!dom.mixDropZone) {
+    const sel = state.dom.mixMapPreset;
+    if (!sel || !state.mixMapsData || !state.mixMapsData.maps) {
       return;
     }
-    compactMixSlots();
-    let html = "";
-    for (let i = 0; i < MIX_SLOT_COUNT; i++) {
-      const slug = state.mixSlots[i];
-      html += '<div class="mix-slot" data-slot="' + i + '">';
-      if (slug && state.heroBySlug[slug]) {
-        html += renderMixHeroCard(state.heroBySlug[slug], {
-          inSlot: true,
-          marked: mixMarked.has(slug),
-          highlightSource: mixHighlightSource === slug,
-          mixSource: "slot-" + i,
-        });
-      } else {
-        html += '<div class="mix-slot--empty" aria-label="Empty slot"></div>';
-      }
-      html += "</div>";
+    const groups = mixMap.groupMapPresets(state.mixMapsData.maps);
+    sel.innerHTML = groups
+      .map(function (group) {
+        const opts = group.maps
+          .map(function (m) {
+            return (
+              '<option value="' +
+              escapeHtml(m.id) +
+              '">' +
+              escapeHtml(m.name) +
+              "</option>"
+            );
+          })
+          .join("");
+        return (
+          '<optgroup label="' + escapeHtml(group.label) + '">' + opts + "</optgroup>"
+        );
+      })
+      .join("");
+    sel.value = state.mixMapId;
+  }
+
+  function populateMixArtifactSelects() {
+    const state = window.AFKJ.state;
+    const artifacts = state.mixArtifacts || [];
+    const optionsHtml = artifacts
+      .map(function (art) {
+        const label = art.name || art.id;
+        return (
+          '<option value="' +
+          escapeHtml(art.id) +
+          '">' +
+          escapeHtml(label) +
+          "</option>"
+        );
+      })
+      .join("");
+
+    [
+      { el: state.dom.mixArtifactAttack, side: "attack" },
+      { el: state.dom.mixArtifactDefense, side: "defense" },
+    ].forEach(function (pair) {
+      if (!pair.el) return;
+      pair.el.innerHTML = optionsHtml;
+      const sideState = state.mixSides[pair.side];
+      const desired = (sideState && sideState.artifactId) || mixMap.DEFAULT_ARTIFACT_ID;
+      pair.el.value = desired;
+    });
+  }
+
+  function renderMixHexMap() {
+    const state = window.AFKJ.state;
+    const container = state.dom.mixMapContainer;
+    if (!container) return;
+    const mapDef = getActiveMapDef();
+    if (!mapDef) {
+      container.innerHTML =
+        '<div class="mix-map-loading">Loading arena map…</div>';
+      return;
     }
-    dom.mixDropZone.innerHTML = html;
+
+    const size = 38;
+    const layout = mixMap.computeMapLayout(mapDef, size, 16);
+    const playerSide = state.mixPlayerSide || "attack";
+    const defsParts = [];
+    const tileParts = [];
+
+    layout.tiles.forEach(function (tile) {
+      const side = mixMap.sideForTileType(tile.type);
+      const isPlayerSide = side && side === playerSide;
+      const placement =
+        side && state.mixSides[side] && state.mixSides[side].placements
+          ? state.mixSides[side].placements[tile.key]
+          : null;
+      const hero = placement && state.heroBySlug[placement.slug];
+      const isSpecial = !!(tile.special && tile.special.label);
+      const isMarked = !!(hero && isMarkedOnSide(side, hero.slug));
+      const isHighlightSrc = !!(
+        hero &&
+        mixHighlightSource === hero.slug &&
+        (!mixHighlightSourceSide || mixHighlightSourceSide === side)
+      );
+
+      const classes = ["mix-hex-tile", "mix-hex-tile--" + tile.type];
+      if (isPlayerSide) classes.push("is-player-side");
+      if (isSpecial) classes.push("has-special");
+      if (hero) classes.push("is-occupied");
+      if (isMarked || isHighlightSrc) classes.push("is-marked");
+
+      const tooltipLines = [];
+      if (tile.type === "attacker") tooltipLines.push("Attack tile (" + tile.q + ", " + tile.r + ")");
+      else if (tile.type === "defender") tooltipLines.push("Defense tile (" + tile.q + ", " + tile.r + ")");
+      else if (tile.type === "wall") tooltipLines.push("Wall obstacle");
+      else tooltipLines.push("Walkable tile (" + tile.q + ", " + tile.r + ")");
+      if (isSpecial) tooltipLines.push("Special: " + tile.special.label);
+      if (hero) tooltipLines.push(hero.name + " (click/tap for options, drag to move/swap)");
+
+      const safeId = "hex-clip-" + tile.key.replace(/[^a-zA-Z0-9_-]/g, "_");
+      let inner =
+        "<title>" +
+        escapeHtml(tooltipLines.join(" · ")) +
+        "</title>" +
+        '<polygon class="mix-hex-poly" points="' +
+        tile.points +
+        '"/>';
+
+      if (isSpecial) {
+        const badgeY = tile.cy + (hero ? size * 0.48 : 0);
+        inner +=
+          '<circle class="mix-hex-special-dot" cx="' +
+          tile.cx.toFixed(1) +
+          '" cy="' +
+          badgeY.toFixed(1) +
+          '" r="' +
+          (hero ? "5.5" : "7") +
+          '"/>';
+        if (!hero) {
+          inner +=
+            '<text class="mix-hex-special-text" x="' +
+            tile.cx.toFixed(1) +
+            '" y="' +
+            (tile.cy + 1).toFixed(1) +
+            '" text-anchor="middle" dominant-baseline="central">✦</text>';
+        }
+      }
+
+      if (hero) {
+        const portraitPath = utils.characterPortraitPath(hero);
+        const imgSize = size * 1.65;
+        const x = tile.cx - imgSize / 2;
+        const y = tile.cy - imgSize / 2;
+        defsParts.push(
+          '<clipPath id="' +
+            safeId +
+            '"><polygon points="' +
+            tile.points +
+            '"/></clipPath>'
+        );
+        if (portraitPath) {
+          inner +=
+            '<image class="mix-hex-portrait" href="' +
+            escapeHtml(utils.assetUrl(portraitPath)) +
+            '" x="' +
+            x.toFixed(1) +
+            '" y="' +
+            y.toFixed(1) +
+            '" width="' +
+            imgSize.toFixed(1) +
+            '" height="' +
+            imgSize.toFixed(1) +
+            '" preserveAspectRatio="xMidYMin slice" clip-path="url(#' +
+            safeId +
+            ')"/>';
+        }
+        inner +=
+          '<polygon class="mix-hex-ring" points="' + tile.points + '"/>';
+        if (isMarked || isHighlightSrc) {
+          inner +=
+            '<g class="mix-hex-crown" transform="translate(' +
+            (tile.cx - 10).toFixed(1) +
+            "," +
+            (tile.cy - size * 0.92).toFixed(1) +
+            ') scale(0.83)">' +
+            '<path fill="#d4a017" stroke="#1f2937" stroke-width="1" d="' +
+            MIX_CROWN_BODY +
+            '"/>' +
+            '<rect fill="#d4a017" ' +
+            MIX_CROWN_BAND +
+            "/></g>";
+        }
+      } else if (tile.type === "wall") {
+        inner +=
+          '<text class="mix-hex-wall-icon" x="' +
+          tile.cx.toFixed(1) +
+          '" y="' +
+          (tile.cy + 1).toFixed(1) +
+          '" text-anchor="middle" dominant-baseline="central">✕</text>';
+      }
+
+      tileParts.push(
+        '<g class="' +
+          classes.join(" ") +
+          '" data-tile-key="' +
+          escapeHtml(tile.key) +
+          '" data-tile-type="' +
+          escapeHtml(tile.type) +
+          '"' +
+          (side ? ' data-side="' + escapeHtml(side) + '"' : "") +
+          (hero ? ' data-slug="' + escapeHtml(hero.slug) + '"' : "") +
+          ' tabindex="' +
+          (hero ? "0" : "-1") +
+          '" role="' +
+          (hero ? "button" : "presentation") +
+          '" aria-label="' +
+          escapeHtml(tooltipLines[0] + (hero ? " - " + hero.name : "")) +
+          '">' +
+          inner +
+          "</g>"
+      );
+    });
+
+    container.innerHTML =
+      '<svg class="mix-hex-svg" viewBox="' +
+      layout.viewBox +
+      '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="' +
+      escapeHtml(mapDef.name + " PVP arena hex map") +
+      '">' +
+      (defsParts.length ? "<defs>" + defsParts.join("") + "</defs>" : "") +
+      tileParts.join("") +
+      "</svg>";
+  }
+
+  function renderMixSidebar() {
+    const state = window.AFKJ.state;
+    const dom = state.dom;
+    const playerSide = state.mixPlayerSide || "attack";
+
+    if (dom.mixMapPreset && state.mixMapId) {
+      dom.mixMapPreset.value = state.mixMapId;
+    }
+
+    if (dom.mixView) {
+      dom.mixView.querySelectorAll(".mix-side-btn").forEach(function (btn) {
+        const active = btn.dataset.side === playerSide;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+      dom.mixView.querySelectorAll(".mix-side-card").forEach(function (card) {
+        card.classList.toggle("is-player-side", card.dataset.sideCard === playerSide);
+      });
+    }
+
+    ["attack", "defense"].forEach(function (side) {
+      const sideState = state.mixSides[side] || { placements: {}, artifactId: mixMap.DEFAULT_ARTIFACT_ID };
+      const count = mixMap.getSideSlugCount(state.mixSides, side);
+      const countEl = side === "attack" ? dom.mixSideCountAttack : dom.mixSideCountDefense;
+      if (countEl) {
+        countEl.textContent = count + "/" + MIX_SLOT_COUNT;
+      }
+      const bonusEl = side === "attack" ? dom.mixFactionBonusAttack : dom.mixFactionBonusDefense;
+      if (bonusEl) {
+        const bonus = mixMap.computeFactionBonus(sideState.placements, state.heroBySlug);
+        bonusEl.textContent =
+          bonus.pct > 0
+            ? "Faction bonus: " + bonus.label + " ATK/HP (" + bonus.topGroup + ")"
+            : "Faction bonus: 0%";
+        bonusEl.classList.toggle("has-bonus", bonus.pct > 0);
+      }
+      const artEl = side === "attack" ? dom.mixArtifactAttack : dom.mixArtifactDefense;
+      if (artEl && sideState.artifactId) {
+        artEl.value = sideState.artifactId;
+      }
+    });
+  }
+
+  function renderMixSlots() {
+    renderMixHexMap();
+    renderMixSidebar();
   }
 
   const MIX_GRID_FADE_MS = 200;
@@ -1222,6 +1570,7 @@ window.AFKJ = window.AFKJ || {};
   }
 
   function renderMix() {
+    syncSlotsFromActiveSide();
     renderMixSlots();
     renderMixGrid();
     syncMixFocusButtons();
@@ -1243,17 +1592,8 @@ window.AFKJ = window.AFKJ || {};
   }
 
   function syncMixModeButtons() {
-    const state = window.AFKJ.state;
-    const toolbar = document.querySelector(".mix-mode-selector");
-    if (!toolbar) {
-      return;
-    }
-    toolbar.querySelectorAll(".mix-mode-btn").forEach(function (btn) {
-      const mKey = btn.dataset.mode;
-      const active = state.mixMode === mKey;
-      btn.classList.toggle("active", active);
-      btn.setAttribute("aria-pressed", active ? "true" : "false");
-    });
+    // PVP-only mode: force mixMode to "pvp"
+    window.AFKJ.state.mixMode = "pvp";
   }
 
   function buildMixHighlightMap(sourceSlug) {
@@ -1317,6 +1657,10 @@ window.AFKJ = window.AFKJ || {};
       }
     });
     document.addEventListener("click", function (e) {
+      if (mixSuppressNextDocClick) {
+        mixSuppressNextDocClick = false;
+        return;
+      }
       if (
         mixContextMenuEl &&
         !mixContextMenuEl.hidden &&
@@ -1338,7 +1682,25 @@ window.AFKJ = window.AFKJ || {};
       mixContextMenuEl.hidden = true;
     }
     mixContextSlotIndex = -1;
+    mixContextSide = null;
+    mixContextTileKey = null;
     mixContextGridSlug = null;
+  }
+
+  function getContextTarget() {
+    const state = window.AFKJ.state;
+    if (!mixContextSide || !mixContextTileKey) return null;
+    const placement =
+      state.mixSides[mixContextSide] &&
+      state.mixSides[mixContextSide].placements[mixContextTileKey];
+    if (!placement) return null;
+    return { side: mixContextSide, tileKey: mixContextTileKey, placement: placement };
+  }
+
+  function registerContextMenuExtension(fn) {
+    if (typeof fn === "function") {
+      mixContextMenuExtensions.push(fn);
+    }
   }
 
   function positionMixContextMenu(menu, clientX, clientY) {
@@ -1372,23 +1734,34 @@ window.AFKJ = window.AFKJ || {};
     );
   }
 
-  function openMixContextMenu(slotIndex, clientX, clientY) {
+  function openMixHexContextMenu(side, tileKey, clientX, clientY) {
     const state = window.AFKJ.state;
-    const slug = state.mixSlots[slotIndex];
-    if (!slug) {
+    const placement =
+      state.mixSides[side] &&
+      state.mixSides[side].placements &&
+      state.mixSides[side].placements[tileKey];
+    if (!placement || !placement.slug) {
       return;
     }
+    const slug = placement.slug;
     const menu = ensureMixContextMenu();
-    mixContextSlotIndex = slotIndex;
+    mixContextSlotIndex = -1;
+    mixContextSide = side;
+    mixContextTileKey = tileKey;
     mixContextGridSlug = null;
-    let html = "";
-    if (mixMarked.has(slug)) {
+    const hero = state.heroBySlug[slug];
+    const sideLabel = side === "defense" ? "Defense" : "Attack";
+    let html =
+      '<div class="mix-context-menu-header">' +
+      escapeHtml((hero ? hero.name : slug) + " · " + sideLabel) +
+      "</div>";
+    if (isMarkedOnSide(side, slug)) {
       html += mixContextMenuItem("Unmark", "unmark", "unmark");
     } else {
       html += mixContextMenuItem("Mark", "mark", "mark");
     }
     html += mixContextMenuItem(
-      mixHighlightSource === slug
+      mixHighlightSource === slug && (!mixHighlightSourceSide || mixHighlightSourceSide === side)
         ? "Unmark alternatives"
         : "Highlight alternatives",
       "highlight",
@@ -1400,19 +1773,43 @@ window.AFKJ = window.AFKJ || {};
     html += mixContextMenuItem("View character", "view", "view");
     html += mixContextMenuItem("Remove", "remove", "remove");
     menu.innerHTML = html;
+    mixContextMenuExtensions.forEach(function (ext) {
+      try {
+        ext(menu, { side: side, tileKey: tileKey, placement: placement, hero: hero });
+      } catch (err) {
+        /* ignore extension error */
+      }
+    });
     positionMixContextMenu(menu, clientX, clientY);
+  }
+
+  function openMixContextMenu(slotIndex, clientX, clientY) {
+    const state = window.AFKJ.state;
+    syncSlotsFromActiveSide();
+    const slug = state.mixSlots[slotIndex];
+    if (!slug) {
+      return;
+    }
+    const side = state.mixPlayerSide || "attack";
+    const key = mixMap.findTileKeyForSlug(state.mixSides, side, slug);
+    if (key) {
+      openMixHexContextMenu(side, key, clientX, clientY);
+    }
   }
 
   function openMixGridContextMenu(slug, clientX, clientY) {
     if (!slug || mixSlottedSlugSet()[slug]) {
       return;
     }
+    const state = window.AFKJ.state;
     const menu = ensureMixContextMenu();
     mixContextSlotIndex = -1;
+    mixContextSide = null;
+    mixContextTileKey = null;
     mixContextGridSlug = slug;
     const isReplacement =
       mixHighlightSource && mixHighlightMap[slug];
-    const zoneFull = mixFirstFreeSlotIndex() < 0;
+    const zoneFull = mixMap.getSideSlugCount(state.mixSides, state.mixPlayerSide) >= MIX_SLOT_COUNT;
     const addDisabled = !isReplacement && zoneFull;
     let html = mixContextMenuItem("View character", "view", "grid-view");
     html += mixContextMenuItem(
@@ -1427,16 +1824,12 @@ window.AFKJ = window.AFKJ || {};
 
   function removeHeroFromMixSlot(slotIndex) {
     const state = window.AFKJ.state;
+    syncSlotsFromActiveSide();
     const slug = state.mixSlots[slotIndex];
     if (!slug) {
       return;
     }
-    state.mixSlots[slotIndex] = null;
-    mixMarked.delete(slug);
-    if (mixHighlightSource === slug) {
-      clearMixAlternativeHighlights();
-    }
-    compactMixSlots();
+    removeSlugFromMixSlots(slug, state.mixPlayerSide);
     renderMix();
   }
 
@@ -1461,10 +1854,13 @@ window.AFKJ = window.AFKJ || {};
 
   function handleMixContextAction(action) {
     const state = window.AFKJ.state;
-    const slotIndex = mixContextSlotIndex;
-    const slug = slotIndex >= 0 ? state.mixSlots[slotIndex] : null;
+    const side = mixContextSide || state.mixPlayerSide || "attack";
+    const key = mixContextTileKey;
+    const placement =
+      key && state.mixSides[side] && state.mixSides[side].placements[key];
+    const slug = placement ? placement.slug : null;
     closeMixContextMenu();
-    if (!slug) {
+    if (!slug || !key) {
       return;
     }
     if (action === "view") {
@@ -1472,21 +1868,22 @@ window.AFKJ = window.AFKJ || {};
       return;
     }
     if (action === "mark") {
-      mixMarked.add(slug);
+      if (!mixMarkedBySide[side]) mixMarkedBySide[side] = new Set();
+      mixMarkedBySide[side].add(slug);
       renderMix();
       return;
     }
     if (action === "unmark") {
-      mixMarked.delete(slug);
+      if (mixMarkedBySide[side]) mixMarkedBySide[side].delete(slug);
       renderMix();
       return;
     }
     if (action === "highlight") {
-      if (mixHighlightSource === slug) {
-        mixHighlightSource = null;
-        mixHighlightMap = {};
+      if (mixHighlightSource === slug && (!mixHighlightSourceSide || mixHighlightSourceSide === side)) {
+        clearMixAlternativeHighlights();
       } else {
         mixHighlightSource = slug;
+        mixHighlightSourceSide = side;
         mixHighlightMap = buildMixHighlightMap(slug);
       }
       renderMix();
@@ -1497,18 +1894,30 @@ window.AFKJ = window.AFKJ || {};
       if (!rep || !rep.slug) {
         return;
       }
-      state.mixSlots[slotIndex] = rep.slug;
-      mixMarked.delete(slug);
-      if (mixHighlightSource === slug) {
-        mixHighlightSource = null;
-        mixHighlightMap = {};
+      const mapDef = getActiveMapDef();
+      const res = mixMap.replaceHeroAtTile(state.mixSides, mapDef, side, key, rep.slug);
+      if (!res.ok) {
+        showMixFeedback(describeRejectReason(res.reason, side), true);
+        return;
       }
-      compactMixSlots();
+      state.mixSides = res.mixSides;
+      if (mixMarkedBySide[side]) mixMarkedBySide[side].delete(slug);
+      if (mixHighlightSource === slug && (!mixHighlightSourceSide || mixHighlightSourceSide === side)) {
+        clearMixAlternativeHighlights();
+      }
+      syncSlotsFromActiveSide();
       renderMix();
       return;
     }
     if (action === "remove") {
-      removeHeroFromMixSlot(slotIndex);
+      const res = mixMap.removeHeroAtTile(state.mixSides, side, key);
+      state.mixSides = res.mixSides;
+      if (mixMarkedBySide[side]) mixMarkedBySide[side].delete(slug);
+      if (mixHighlightSource === slug && (!mixHighlightSourceSide || mixHighlightSourceSide === side)) {
+        clearMixAlternativeHighlights();
+      }
+      syncSlotsFromActiveSide();
+      renderMix();
     }
   }
 
@@ -1553,6 +1962,43 @@ window.AFKJ = window.AFKJ || {};
     return card ? card.dataset.mixSource : "";
   }
 
+  function clearHexDragGhost() {
+    if (mixHexDragGhostEl && mixHexDragGhostEl.parentNode) {
+      mixHexDragGhostEl.parentNode.removeChild(mixHexDragGhostEl);
+    }
+    mixHexDragGhostEl = null;
+  }
+
+  function showHexDragGhost(hero, x, y) {
+    clearHexDragGhost();
+    if (!hero) return;
+    const el = document.createElement("div");
+    el.className = "mix-hex-drag-ghost";
+    el.setAttribute("aria-hidden", "true");
+    const portrait = utils.characterPortraitPath(hero);
+    if (portrait) {
+      const img = document.createElement("img");
+      img.src = utils.assetUrl(portrait);
+      img.alt = "";
+      el.appendChild(img);
+    } else {
+      el.textContent = hero.name.slice(0, 2);
+    }
+    el.style.left = x + "px";
+    el.style.top = y + "px";
+    document.body.appendChild(el);
+    mixHexDragGhostEl = el;
+  }
+
+  function clearHexDragHighlights(rootEl) {
+    if (!rootEl) return;
+    rootEl
+      .querySelectorAll(".mix-hex-tile.is-drop-valid, .mix-hex-tile.is-drop-invalid, .mix-hex-tile.is-dragging")
+      .forEach(function (el) {
+        el.classList.remove("is-drop-valid", "is-drop-invalid", "is-dragging");
+      });
+  }
+
   function initMixInteractions() {
     const state = window.AFKJ.state;
     const dom = state.dom;
@@ -1576,34 +2022,79 @@ window.AFKJ = window.AFKJ || {};
       });
     }
 
-    const modeSelector = dom.mixView.querySelector(".mix-mode-selector");
-    if (modeSelector) {
-      modeSelector.addEventListener("click", function (e) {
-        const btn = e.target.closest(".mix-mode-btn");
-        if (!btn) {
-          return;
-        }
-        const mode = btn.dataset.mode;
-        state.mixMode = state.mixMode === mode ? null : mode;
+    // Map preset selector (remaps heroes on both sides preserving config)
+    if (dom.mixMapPreset) {
+      dom.mixMapPreset.addEventListener("change", function () {
+        const nextId = dom.mixMapPreset.value;
+        if (!nextId || nextId === state.mixMapId) return;
+        const nextMap = mixMap.getMapById(state.mixMapsData, nextId);
+        if (!nextMap) return;
+        state.mixMapId = nextMap.id;
+        state.mixSides = mixMap.remapSidesToMap(state.mixSides, nextMap);
+        syncSlotsFromActiveSide();
+        showMixFeedback("Switched to " + nextMap.name + ".", false);
         renderMix();
       });
     }
 
-    if (dom.mixRemoveAllBtn) {
-      dom.mixRemoveAllBtn.addEventListener("click", function () {
-        state.mixSlots = [null, null, null, null, null];
-        mixMarked.clear();
-        mixHighlightSource = null;
-        mixHighlightMap = {};
+    // Attack / Defense player-side toggle
+    const sideToggle = dom.mixView.querySelector(".mix-side-toggle");
+    if (sideToggle) {
+      sideToggle.addEventListener("click", function (e) {
+        const btn = e.target.closest(".mix-side-btn");
+        if (!btn) return;
+        const nextSide = btn.dataset.side;
+        if (!mixMap.isValidSide(nextSide) || nextSide === state.mixPlayerSide) return;
+        state.mixPlayerSide = nextSide;
+        clearMixAlternativeHighlights();
+        syncSlotsFromActiveSide();
+        showMixFeedback("", false);
         renderMix();
       });
     }
 
+    // Per-side Starter Story Artifact pickers
+    [
+      { el: dom.mixArtifactAttack, side: "attack" },
+      { el: dom.mixArtifactDefense, side: "defense" },
+    ].forEach(function (pair) {
+      if (!pair.el) return;
+      pair.el.addEventListener("change", function () {
+        state.mixSides = mixMap.setSideArtifact(state.mixSides, pair.side, pair.el.value);
+      });
+    });
+
+    // Clear active side / Clear all
+    if (dom.mixClearSideBtn) {
+      dom.mixClearSideBtn.addEventListener("click", function () {
+        const side = state.mixPlayerSide || "attack";
+        state.mixSides = mixMap.clearSide(state.mixSides, side);
+        if (mixMarkedBySide[side]) mixMarkedBySide[side].clear();
+        if (mixHighlightSourceSide === side) clearMixAlternativeHighlights();
+        syncSlotsFromActiveSide();
+        showMixFeedback("Cleared " + (side === "defense" ? "Defense" : "Attack") + " side.", false);
+        renderMix();
+      });
+    }
+
+    if (dom.mixClearAllBtn) {
+      dom.mixClearAllBtn.addEventListener("click", function () {
+        state.mixSides = mixMap.clearAllSides(state.mixSides);
+        mixMarkedBySide.attack.clear();
+        mixMarkedBySide.defense.clear();
+        clearMixAlternativeHighlights();
+        syncSlotsFromActiveSide();
+        showMixFeedback("Cleared both sides.", false);
+        renderMix();
+      });
+    }
+
+    // HTML5 drag from hero grid onto hex map tiles
     dom.mixView.addEventListener("dragstart", function (e) {
       if (state.viewMode !== "mix") {
         return;
       }
-      const card = e.target.closest(".hero-card[data-slug]");
+      const card = e.target.closest("#mix-hero-grid .hero-card[data-slug]");
       const slug = card ? card.dataset.slug : "";
       if (!slug) {
         return;
@@ -1624,6 +2115,7 @@ window.AFKJ = window.AFKJ || {};
 
     dom.mixView.addEventListener("dragend", function () {
       clearMixDragGhost();
+      clearHexDragHighlights(dom.mixView);
       setTimeout(function () {
         mixDragDidMove = false;
       }, 0);
@@ -1633,19 +2125,17 @@ window.AFKJ = window.AFKJ || {};
       if (state.viewMode !== "mix") {
         return;
       }
-      const grid = e.target.closest(".mix-hero-grid");
-      const zone = e.target.closest(".mix-drop-zone");
-      if (zone || grid) {
-        e.preventDefault();
-        e.dataTransfer.dropEffect = "move";
-      }
-      dom.mixView.querySelectorAll(".mix-drag-over").forEach(function (el) {
-        el.classList.remove("mix-drag-over");
-      });
-      if (zone) {
-        zone.classList.add("mix-drag-over");
-      } else if (grid) {
-        grid.classList.add("mix-drag-over");
+      const hexTile = e.target.closest(".mix-hex-tile");
+      clearHexDragHighlights(dom.mixView);
+      if (hexTile) {
+        const side = hexTile.dataset.side;
+        if (side) {
+          e.preventDefault();
+          e.dataTransfer.dropEffect = "move";
+          hexTile.classList.add("is-drop-valid");
+        } else {
+          hexTile.classList.add("is-drop-invalid");
+        }
       }
     });
 
@@ -1654,9 +2144,7 @@ window.AFKJ = window.AFKJ || {};
       if (related && dom.mixView.contains(related)) {
         return;
       }
-      dom.mixView.querySelectorAll(".mix-drag-over").forEach(function (el) {
-        el.classList.remove("mix-drag-over");
-      });
+      clearHexDragHighlights(dom.mixView);
     });
 
     dom.mixView.addEventListener("drop", function (e) {
@@ -1664,33 +2152,49 @@ window.AFKJ = window.AFKJ || {};
         return;
       }
       e.preventDefault();
-      dom.mixView.querySelectorAll(".mix-drag-over").forEach(function (el) {
-        el.classList.remove("mix-drag-over");
-      });
+      clearHexDragHighlights(dom.mixView);
       const slug = e.dataTransfer.getData("text/plain");
-      const source = e.dataTransfer.getData("application/x-afkj-mix-source");
       if (!slug) {
         return;
       }
-      const slotEl = e.target.closest(".mix-slot");
-      const gridEl = e.target.closest(".mix-hero-grid");
-      const zoneEl = e.target.closest(".mix-drop-zone");
-
-      if (gridEl && source.indexOf("slot-") === 0) {
-        removeSlugFromMixSlots(slug);
-        renderMix();
-        return;
-      }
-
-      if (slotEl || zoneEl) {
-        placeHeroInMixZone(slug, source);
+      const hexTile = e.target.closest(".mix-hex-tile");
+      if (hexTile) {
+        const side = hexTile.dataset.side;
+        const tileKey = hexTile.dataset.tileKey;
+        if (side && tileKey) {
+          placeHeroOnMapTile(slug, side, tileKey);
+        } else {
+          showMixFeedback("Drop onto an Attack or Defense tile.", true);
+        }
       }
     });
 
+    // Click / tap-to-add from hero grid
     dom.mixView.addEventListener("pointerdown", function (e) {
       if (state.viewMode !== "mix" || e.button !== 0) {
         return;
       }
+      const hexTile = e.target.closest(".mix-hex-tile.is-occupied");
+      if (hexTile && hexTile.dataset.side && hexTile.dataset.tileKey && hexTile.dataset.slug) {
+        mixHexPointer = {
+          side: hexTile.dataset.side,
+          tileKey: hexTile.dataset.tileKey,
+          slug: hexTile.dataset.slug,
+          startX: e.clientX,
+          startY: e.clientY,
+          dragging: false,
+          el: hexTile,
+        };
+        if (hexTile.setPointerCapture) {
+          try {
+            hexTile.setPointerCapture(e.pointerId);
+          } catch (err) {
+            /* ignore */
+          }
+        }
+        return;
+      }
+
       const card = e.target.closest("#mix-hero-grid .hero-card");
       if (!card) {
         mixGridPointer = null;
@@ -1703,8 +2207,84 @@ window.AFKJ = window.AFKJ || {};
       };
     });
 
+    dom.mixView.addEventListener("pointermove", function (e) {
+      if (state.viewMode !== "mix" || !mixHexPointer) {
+        return;
+      }
+      const dx = e.clientX - mixHexPointer.startX;
+      const dy = e.clientY - mixHexPointer.startY;
+      if (!mixHexPointer.dragging && dx * dx + dy * dy > 36) {
+        mixHexPointer.dragging = true;
+        mixHexPointer.el.classList.add("is-dragging");
+        showHexDragGhost(state.heroBySlug[mixHexPointer.slug], e.clientX, e.clientY);
+      }
+      if (mixHexPointer.dragging) {
+        if (mixHexDragGhostEl) {
+          mixHexDragGhostEl.style.left = e.clientX + "px";
+          mixHexDragGhostEl.style.top = e.clientY + "px";
+        }
+        clearHexDragHighlights(dom.mixMapContainer);
+        mixHexPointer.el.classList.add("is-dragging");
+        const under = document.elementFromPoint(e.clientX, e.clientY);
+        const destTile = under && under.closest ? under.closest(".mix-hex-tile") : null;
+        if (destTile && destTile !== mixHexPointer.el) {
+          const isValid = destTile.dataset.side === mixHexPointer.side;
+          destTile.classList.add(isValid ? "is-drop-valid" : "is-drop-invalid");
+        }
+      }
+    });
+
     dom.mixView.addEventListener("pointerup", function (e) {
-      if (state.viewMode !== "mix" || !mixGridPointer) {
+      if (state.viewMode !== "mix") {
+        mixHexPointer = null;
+        mixGridPointer = null;
+        clearHexDragGhost();
+        return;
+      }
+
+      if (mixHexPointer) {
+        const drag = mixHexPointer;
+        mixHexPointer = null;
+        clearHexDragGhost();
+        clearHexDragHighlights(dom.mixMapContainer);
+
+        if (drag.dragging) {
+          const under = document.elementFromPoint(e.clientX, e.clientY);
+          const destTile = under && under.closest ? under.closest(".mix-hex-tile") : null;
+          if (!destTile) {
+            return;
+          }
+          const toKey = destTile.dataset.tileKey;
+          const destSide = destTile.dataset.side;
+          if (!destSide || destSide !== drag.side) {
+            showMixFeedback("Can only move or swap on the same side.", true);
+            return;
+          }
+          const mapDef = getActiveMapDef();
+          const res = mixMap.moveOrSwapHero(state.mixSides, mapDef, drag.side, drag.tileKey, toKey);
+          if (!res.ok) {
+            showMixFeedback(describeRejectReason(res.reason, drag.side), true);
+            return;
+          }
+          state.mixSides = res.mixSides;
+          syncSlotsFromActiveSide();
+          showMixFeedback("", false);
+          renderMix();
+          return;
+        }
+
+        // Click/tap without dragging opens the hero context menu
+        e.preventDefault();
+        e.stopPropagation();
+        mixSuppressNextDocClick = true;
+        setTimeout(function () {
+          mixSuppressNextDocClick = false;
+        }, 0);
+        openMixHexContextMenu(drag.side, drag.tileKey, e.clientX, e.clientY);
+        return;
+      }
+
+      if (!mixGridPointer) {
         return;
       }
       const card = e.target.closest("#mix-hero-grid .hero-card");
@@ -1724,71 +2304,22 @@ window.AFKJ = window.AFKJ || {};
       }
     });
 
-    dom.mixView.addEventListener("click", function (e) {
-      if (state.viewMode !== "mix") {
-        return;
-      }
-      const slotCard = e.target.closest(".mix-slot .hero-card");
-      if (slotCard) {
-        e.preventDefault();
-        e.stopPropagation();
-        if (MIX_TOUCH_DEVICE.matches) {
-          return;
-        }
-        const slot = slotCard.closest(".mix-slot");
-        const index = slot ? parseInt(slot.dataset.slot, 10) : -1;
-        if (index >= 0) {
-          removeHeroFromMixSlot(index);
-        }
-        return;
-      }
-    });
-
-    dom.mixView.addEventListener("touchend", function (e) {
-      if (state.viewMode !== "mix") {
-        return;
-      }
-      const slotCard = e.target.closest(".mix-slot .hero-card");
-      if (!slotCard) {
-        return;
-      }
-      const slot = slotCard.closest(".mix-slot");
-      const index = slot ? parseInt(slot.dataset.slot, 10) : -1;
-      if (index < 0) {
-        return;
-      }
-      const touch = e.changedTouches[0];
-      if (!touch) {
-        return;
-      }
-      const tapKey = index + "|" + slotCard.dataset.slug;
-      const now = Date.now();
-      if (
-        mixSlotLastTap &&
-        mixSlotLastTap.key === tapKey &&
-        now - mixSlotLastTap.time < config.MIX_SLOT_DOUBLE_TAP_MS
-      ) {
-        e.preventDefault();
-        mixSlotLastTap = null;
-        openMixContextMenu(index, touch.clientX, touch.clientY);
-        return;
-      }
-      mixSlotLastTap = { key: tapKey, time: now };
+    dom.mixView.addEventListener("pointercancel", function () {
+      mixHexPointer = null;
+      mixGridPointer = null;
+      clearHexDragGhost();
+      clearHexDragHighlights(dom.mixMapContainer);
     });
 
     dom.mixView.addEventListener("contextmenu", function (e) {
       if (state.viewMode !== "mix") {
         return;
       }
-      const slotCard = e.target.closest(".mix-slot .hero-card");
-      if (slotCard) {
+      const hexTile = e.target.closest(".mix-hex-tile.is-occupied");
+      if (hexTile && hexTile.dataset.side && hexTile.dataset.tileKey) {
         e.preventDefault();
         e.stopPropagation();
-        const slot = slotCard.closest(".mix-slot");
-        const index = slot ? parseInt(slot.dataset.slot, 10) : -1;
-        if (index >= 0) {
-          openMixContextMenu(index, e.clientX, e.clientY);
-        }
+        openMixHexContextMenu(hexTile.dataset.side, hexTile.dataset.tileKey, e.clientX, e.clientY);
         return;
       }
       const gridCard = e.target.closest("#mix-hero-grid .hero-card");
@@ -1797,6 +2328,28 @@ window.AFKJ = window.AFKJ || {};
         e.stopPropagation();
         openMixGridContextMenu(gridCard.dataset.slug, e.clientX, e.clientY);
       }
+    });
+
+    dom.mixView.addEventListener("keydown", function (e) {
+      if (state.viewMode !== "mix") {
+        return;
+      }
+      if (e.key !== "Enter" && e.key !== " ") {
+        return;
+      }
+      const hexTile = e.target.closest(".mix-hex-tile.is-occupied");
+      if (!hexTile || !hexTile.dataset.side || !hexTile.dataset.tileKey) {
+        return;
+      }
+      e.preventDefault();
+      e.stopPropagation();
+      const rect = hexTile.getBoundingClientRect();
+      openMixHexContextMenu(
+        hexTile.dataset.side,
+        hexTile.dataset.tileKey,
+        rect.left + rect.width / 2,
+        rect.top + rect.height / 2
+      );
     });
 
     ensureMixContextMenu();
@@ -1814,6 +2367,7 @@ window.AFKJ = window.AFKJ || {};
     tryReplaceHighlightedAlternative: tryReplaceHighlightedAlternative,
     addHeroToMixZone: addHeroToMixZone,
     placeHeroInMixZone: placeHeroInMixZone,
+    placeHeroOnMapTile: placeHeroOnMapTile,
     synergyScoreForPair: synergyScoreForPair,
     mixHasGrouper: mixHasGrouper,
     mixGroupingUplift: mixGroupingUplift,
@@ -1844,6 +2398,8 @@ window.AFKJ = window.AFKJ || {};
     mixSortedPoolHeroes: mixSortedPoolHeroes,
     renderMixHeroCard: renderMixHeroCard,
     renderMixSlots: renderMixSlots,
+    renderMixHexMap: renderMixHexMap,
+    renderMixSidebar: renderMixSidebar,
     renderMixGrid: renderMixGrid,
     renderMix: renderMix,
     syncMixFocusButtons: syncMixFocusButtons,
@@ -1852,7 +2408,10 @@ window.AFKJ = window.AFKJ || {};
     getMixOverallReplacement: getMixOverallReplacement,
     closeMixContextMenu: closeMixContextMenu,
     openMixContextMenu: openMixContextMenu,
+    openMixHexContextMenu: openMixHexContextMenu,
     openMixGridContextMenu: openMixGridContextMenu,
+    getContextTarget: getContextTarget,
+    registerContextMenuExtension: registerContextMenuExtension,
     removeHeroFromMixSlot: removeHeroFromMixSlot,
     initMixInteractions: initMixInteractions,
   };

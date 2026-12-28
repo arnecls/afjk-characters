@@ -42,6 +42,7 @@ SRC_FILES = [
     "views-grid.js",
     "views-list.js",
     "list-filters.js",
+    "mix-map.js",
     "views-mix.js",
     "views-detail.js",
     "router.js",

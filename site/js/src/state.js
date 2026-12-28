@@ -35,9 +35,17 @@ window.AFKJ.state = {
   // Popover state
   closeSkillCardPopover: function () {},
 
-  // Mix mode state
-  mixSlots: [null, null, null, null, null],
+  // Mix mode state (PVP-only hex map)
+  mixSlots: [null, null, null, null, null], // synced from active side for compatibility
   mixMarked: [false, false, false, false, false],
+  mixMapId: "arena-1",
+  mixPlayerSide: "attack",
+  mixSides: {
+    attack: { placements: {}, artifactId: "awakening" },
+    defense: { placements: {}, artifactId: "awakening" },
+  },
+  mixMapsData: null,
+  mixArtifacts: [],
   mixFocus: {
     cc: false,
     ccImmunity: false,
@@ -45,11 +53,13 @@ window.AFKJ.state = {
     speed: false,
     noUltimate: false,
   },
-  mixMode: "", // empty, 'pvp', 'afk', or 'boss'
+  mixMode: "pvp", // PVP-only in Mix mode
   mixSynergyIndex: {},
   mixConfig: {},
   mixRoleProminence: {},
   mixContextSlotIndex: -1,
+  mixContextSide: null,
+  mixContextTileKey: null,
   mixContextGridSlug: null,
   mixSlotLastTap: null,
 
@@ -62,6 +72,18 @@ window.AFKJ.state = {
     heroGrid: null,
     mixHeroGrid: null,
     mixDropZone: null,
+    mixMapContainer: null,
+    mixMapActionsLeft: null,
+    mixMapPreset: null,
+    mixMapFeedback: null,
+    mixArtifactAttack: null,
+    mixArtifactDefense: null,
+    mixFactionBonusAttack: null,
+    mixFactionBonusDefense: null,
+    mixSideCountAttack: null,
+    mixSideCountDefense: null,
+    mixClearSideBtn: null,
+    mixClearAllBtn: null,
     mixEmptyState: null,
     mixRemoveAllBtn: null,
     heroDetail: null,
