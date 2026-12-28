@@ -1661,9 +1661,11 @@ const range=max-min;pool.forEach(function(h){const raw=scoreFn(h);bonuses[h.slug
 function computeNormalizedRoleBonuses(pool,roleKey){if(!roleKey){return{};}
 return normalizeScores(pool,function(h){return mixCombinedRoleProminenceRaw(h,roleKey);});}
 function computeNormalizedTierBonuses(pool){return normalizeScores(pool,function(h){return roleProminenceTierPoints(h);});}
-function mixPoolHeroes(){const slotsSet=mixSlottedSlugSet();const list=window.AFKJ.router.filteredHeroes();return list.filter(function(h){return!slotsSet[h.slug];});}
-function mixSortedPoolHeroes(){const state=window.AFKJ.state;syncSlotsFromActiveSide();const pool=mixPoolHeroes();const candidates=[];const filledSlots=state.mixSlots.filter(Boolean).length;const missingRoles=getMixMissingCoreRoles();const carryScores=missingRoles.indexOf("damage_dealer")>=0?computeDamageDealerCarryScores(pool):null;const modeTiers=computeNormalizedTierBonuses(pool);const roleTiers=state.activeRole?computeNormalizedRoleBonuses(pool,state.activeRole):{};pool.forEach(function(h){const score=computeMixScore(h.slug);let promBonus=0;if(state.activeRole){promBonus=roleTiers[h.slug]||0;}else{promBonus=modeTiers[h.slug]||0;}
-const compBonus=computeMixCompositionBonus(h.slug,missingRoles,filledSlots,carryScores);const finalScore=score+promBonus+compBonus;candidates.push({hero:h,score:finalScore});});candidates.sort(function(a,b){if(Math.abs(a.score-b.score)<0.0001){return a.hero.name.localeCompare(b.hero.name);}
+function getHeroPlacedSides(slug){const state=window.AFKJ.state;const attack=!!(slug&&state.mixSides&&mixMap.findTileKeyForSlug(state.mixSides,"attack",slug));const defense=!!(slug&&state.mixSides&&mixMap.findTileKeyForSlug(state.mixSides,"defense",slug));return{attack:attack,defense:defense};}
+function mixPoolHeroes(){const list=window.AFKJ.router.filteredHeroes();return list.filter(function(h){const placed=getHeroPlacedSides(h.slug);return!(placed.attack&&placed.defense);});}
+function mixSortedPoolHeroes(){const state=window.AFKJ.state;syncSlotsFromActiveSide();const pool=mixPoolHeroes();const candidates=[];const filledSlots=state.mixSlots.filter(Boolean).length;const missingRoles=getMixMissingCoreRoles();const carryScores=missingRoles.indexOf("damage_dealer")>=0?computeDamageDealerCarryScores(pool):null;const modeTiers=computeNormalizedTierBonuses(pool);const roleTiers=state.activeRole?computeNormalizedRoleBonuses(pool,state.activeRole):{};pool.forEach(function(h){const placed=getHeroPlacedSides(h.slug);const isPlacedOnce=(placed.attack||placed.defense)&&!(placed.attack&&placed.defense);const score=computeMixScore(h.slug);let promBonus=0;if(state.activeRole){promBonus=roleTiers[h.slug]||0;}else{promBonus=modeTiers[h.slug]||0;}
+const compBonus=computeMixCompositionBonus(h.slug,missingRoles,filledSlots,carryScores);const finalScore=score+promBonus+compBonus;candidates.push({hero:h,score:finalScore,placedOnce:isPlacedOnce?1:0});});candidates.sort(function(a,b){if(a.placedOnce!==b.placedOnce){return b.placedOnce-a.placedOnce;}
+if(Math.abs(a.score-b.score)<0.0001){return a.hero.name.localeCompare(b.hero.name);}
 return b.score-a.score;});return candidates.map(function(c){return c.hero;});}
 function replacementCategoryIcon(label){return config.REPLACEMENT_CATEGORY_ICONS[label]||"";}
 function renderMixHighlightIcons(categories){if(!categories||!categories.length){return"";}
@@ -1672,11 +1674,13 @@ escapeHtml(label)+'">'+
 escapeHtml(icon)+"</span>";});html+="</div>";return html;}
 function renderMixHeroCard(h,opts){opts=opts||{};const factionKey=utils.factionDataKey(h.faction);let extraClass="";const isHighlightSource=opts.highlightSource||mixHighlightSource===h.slug;if(opts.marked||isHighlightSource){extraClass+=" hero-card--mix-marked";}
 let highlightCats=[];if(!opts.inSlot&&mixHighlightMap[h.slug]){highlightCats=mixHighlightMap[h.slug];extraClass+=" hero-card--mix-highlight";}
+let placedSideAttr="";if(opts.mixSource==="grid"){const placed=getHeroPlacedSides(h.slug);if(placed.attack&&!placed.defense){extraClass+=" hero-card--placed-attack";placedSideAttr=' data-placed-side="attack"';}else if(placed.defense&&!placed.attack){extraClass+=" hero-card--placed-defense";placedSideAttr=' data-placed-side="defense"';}}
 const draggable=opts.draggable!==false;const chromeHtml=(opts.marked||isHighlightSource?MIX_CROWN_SVG:"")+
 (highlightCats.length&&!opts.inSlot?renderMixHighlightIcons(highlightCats):"");const cardHtml='<article class="hero-card afkj-box afkj-box-sm'+
 extraClass+'" data-slug="'+
 escapeHtml(h.slug)+'" data-faction="'+
 escapeHtml(factionKey)+'"'+
+placedSideAttr+
 (draggable?' draggable="true"':"")+
 (opts.mixSource?' data-mix-source="'+escapeHtml(opts.mixSource)+'"':"")+' tabindex="0" aria-label="'+
 escapeHtml(h.name)+'">'+
@@ -1696,7 +1700,7 @@ function populateMixArtifactSelects(){const state=window.AFKJ.state;const artifa
 escapeHtml(art.id)+'">'+
 escapeHtml(label)+"</option>");}).join("");[{el:state.dom.mixArtifactAttack,side:"attack"},{el:state.dom.mixArtifactDefense,side:"defense"},].forEach(function(pair){if(!pair.el)return;pair.el.innerHTML=optionsHtml;const sideState=state.mixSides[pair.side];const desired=(sideState&&sideState.artifactId)||mixMap.DEFAULT_ARTIFACT_ID;pair.el.value=desired;});}
 function renderMixHexMap(opts){const state=window.AFKJ.state;const container=state.dom.mixMapContainer;if(!container)return;const mapDef=getActiveMapDef();if(!mapDef){container.innerHTML='<div class="mix-map-loading">Loading arena map…</div>';return;}
-const size=38;const layout=mixMap.computeMapLayout(mapDef,size,16);const playerSide=state.mixPlayerSide||"attack";const defsParts=[];const tileParts=[];layout.tiles.forEach(function(tile){const side=mixMap.sideForTileType(tile.type);const isPlayerSide=side&&side===playerSide;const placement=side&&state.mixSides[side]&&state.mixSides[side].placements?state.mixSides[side].placements[tile.key]:null;const hero=placement&&state.heroBySlug[placement.slug];const isSpecial=!!(tile.special&&tile.special.label);const isMarked=!!(hero&&isMarkedOnSide(side,hero.slug));const isHighlightSrc=!!(hero&&mixHighlightSource===hero.slug&&(!mixHighlightSourceSide||mixHighlightSourceSide===side));const classes=["mix-hex-tile","mix-hex-tile--"+tile.type];if(tile.type==="wall"&&tile.breakable)classes.push("is-breakable");if(isPlayerSide)classes.push("is-player-side");if(isSpecial)classes.push("has-special");if(hero)classes.push("is-occupied");if(isMarked||isHighlightSrc)classes.push("is-marked");const tooltipLines=[];if(tile.type==="attacker")tooltipLines.push("Attack tile ("+tile.q+", "+tile.r+")");else if(tile.type==="defender")tooltipLines.push("Defense tile ("+tile.q+", "+tile.r+")");else if(tile.type==="wall")tooltipLines.push(tile.breakable?"Breakable wall obstacle":"Wall obstacle");else tooltipLines.push("Walkable tile ("+tile.q+", "+tile.r+")");if(isSpecial)tooltipLines.push("Special: "+tile.special.label);if(hero){const badge=mixMap.formatPlacementBadge(placement,getHeroModes(hero.slug));const badgeTip=badge.combined+(badge.modeLabel?" · "+badge.modeLabel:"");tooltipLines.push(hero.name+" · "+badgeTip+" (click/tap for options, drag to move/swap)");}
+const size=38;const layout=mixMap.computeMapLayout(mapDef,size,16);const playerSide=state.mixPlayerSide||"attack";const defsParts=[];const tileParts=[];layout.tiles.forEach(function(tile){const side=mixMap.sideForTileType(tile.type);const isPlayerSide=side&&side===playerSide;const placement=side&&state.mixSides[side]&&state.mixSides[side].placements?state.mixSides[side].placements[tile.key]:null;const hero=placement&&state.heroBySlug[placement.slug];const isSpecial=!!(tile.special&&tile.special.label);const isMarked=!!(hero&&isMarkedOnSide(side,hero.slug));const isHighlightSrc=!!(hero&&mixHighlightSource===hero.slug&&(!mixHighlightSourceSide||mixHighlightSourceSide===side));const isSelected=!!(hero&&mixContextMenuEl&&!mixContextMenuEl.hidden&&mixContextSide===side&&mixContextTileKey===tile.key);const classes=["mix-hex-tile","mix-hex-tile--"+tile.type];if(tile.type==="wall"&&tile.breakable)classes.push("is-breakable");if(isPlayerSide)classes.push("is-player-side");if(isSpecial)classes.push("has-special");if(hero)classes.push("is-occupied");if(isMarked||isHighlightSrc)classes.push("is-marked");if(isSelected)classes.push("is-selected");const tooltipLines=[];if(tile.type==="attacker")tooltipLines.push("Attack tile ("+tile.q+", "+tile.r+")");else if(tile.type==="defender")tooltipLines.push("Defense tile ("+tile.q+", "+tile.r+")");else if(tile.type==="wall")tooltipLines.push(tile.breakable?"Breakable wall obstacle":"Wall obstacle");else tooltipLines.push("Walkable tile ("+tile.q+", "+tile.r+")");if(isSpecial)tooltipLines.push("Special: "+tile.special.label);if(hero){const badge=mixMap.formatPlacementBadge(placement,getHeroModes(hero.slug));const badgeTip=badge.combined+(badge.modeLabel?" · "+badge.modeLabel:"");tooltipLines.push(hero.name+" · "+badgeTip+" (click/tap for options, drag to move/swap)");}
 const safeId="hex-clip-"+tile.key.replace(/[^a-zA-Z0-9_-]/g,"_");let inner="<title>"+
 escapeHtml(tooltipLines.join(" · "))+"</title>"+'<polygon class="mix-hex-poly" points="'+
 tile.points+'"/>';if(isSpecial&&!hero){inner+='<circle class="mix-hex-special-dot" cx="'+
@@ -1704,14 +1708,14 @@ tile.cx.toFixed(1)+'" cy="'+
 tile.cy.toFixed(1)+'" r="7"/>'+'<text class="mix-hex-special-text" x="'+
 tile.cx.toFixed(1)+'" y="'+
 (tile.cy+1).toFixed(1)+'" text-anchor="middle" dominant-baseline="central">✦</text>';}
-if(hero){const portraitPath=utils.characterPortraitPath(hero);const imgSize=size*1.65;const x=tile.cx-imgSize/2;const y=tile.cy-imgSize/2;defsParts.push('<clipPath id="'+
+if(hero){const portraitPath=utils.characterPortraitPath(hero);const imgW=size*1.72;const imgH=size*2.35;const x=tile.cx-imgW/2;const y=tile.cy-size*1.25;defsParts.push('<clipPath id="'+
 safeId+'"><polygon points="'+
 tile.points+'"/></clipPath>');if(portraitPath){inner+='<image class="mix-hex-portrait" href="'+
 escapeHtml(utils.assetUrl(portraitPath))+'" x="'+
 x.toFixed(1)+'" y="'+
 y.toFixed(1)+'" width="'+
-imgSize.toFixed(1)+'" height="'+
-imgSize.toFixed(1)+'" preserveAspectRatio="xMidYMin slice" clip-path="url(#'+
+imgW.toFixed(1)+'" height="'+
+imgH.toFixed(1)+'" preserveAspectRatio="xMidYMin slice" clip-path="url(#'+
 safeId+')"/>';}
 inner+='<polygon class="mix-hex-ring" points="'+tile.points+'"/>';if(isSpecial){const dotCx=tile.cx-size*0.48;const dotCy=tile.cy-size*0.48;inner+='<circle class="mix-hex-special-dot" cx="'+
 dotCx.toFixed(1)+'" cy="'+
@@ -1791,8 +1795,10 @@ state.mixSides=res.mixSides;renderMixHexMap({skipSobOverlay:true});if(window.AFK
 emitContextChange(mixContextSide,mixContextTileKey,res.placement);});mixContextMenuEl.addEventListener("pointerdown",function(e){e.stopPropagation();});mixContextMenuEl.addEventListener("click",function(e){const menuBtn=e.target.closest(".mix-context-menu-item");if(!menuBtn||menuBtn.disabled){return;}
 e.preventDefault();e.stopPropagation();if(mixContextGridSlug){handleMixGridContextAction(menuBtn.dataset.action);}else{handleMixContextAction(menuBtn.dataset.action);}});document.addEventListener("click",function(e){if(mixSuppressNextDocClick){mixSuppressNextDocClick=false;return;}
 if(mixContextMenuEl&&!mixContextMenuEl.hidden&&!mixContextMenuEl.contains(e.target)){closeMixContextMenu();}});document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeMixContextMenu();}});return mixContextMenuEl;}
+function syncSelectedHexTileClass(){const dom=window.AFKJ.state.dom;if(!dom||!dom.mixHexMap){return;}
+const activeOpen=!!(mixContextMenuEl&&!mixContextMenuEl.hidden&&mixContextSide&&mixContextTileKey);dom.mixHexMap.querySelectorAll(".mix-hex-tile.is-selected").forEach(function(el){el.classList.remove("is-selected");});if(activeOpen){const sel=dom.mixHexMap.querySelector('.mix-hex-tile[data-side="'+mixContextSide+'"][data-tile-key="'+mixContextTileKey+'"]');if(sel){sel.classList.add("is-selected");}}}
 function closeMixContextMenu(){const wasOpen=!!(mixContextMenuEl&&!mixContextMenuEl.hidden);if(mixContextMenuEl){mixContextMenuEl.hidden=true;}
-mixContextSlotIndex=-1;mixContextSide=null;mixContextTileKey=null;mixContextGridSlug=null;if(wasOpen){emitContextClose();}}
+mixContextSlotIndex=-1;mixContextSide=null;mixContextTileKey=null;mixContextGridSlug=null;syncSelectedHexTileClass();if(wasOpen){emitContextClose();}}
 function getContextTarget(){const state=window.AFKJ.state;if(!mixContextSide||!mixContextTileKey)return null;const placement=state.mixSides[mixContextSide]&&state.mixSides[mixContextSide].placements[mixContextTileKey];if(!placement)return null;return{side:mixContextSide,tileKey:mixContextTileKey,placement:placement};}
 function registerContextMenuExtension(fn){if(typeof fn==="function"){mixContextMenuExtensions.push(fn);}}
 function positionMixContextMenu(menu,clientX,clientY){menu.hidden=false;menu.style.left=clientX+"px";menu.style.top=clientY+"px";const rect=menu.getBoundingClientRect();let left=clientX;let top=clientY;if(rect.right>window.innerWidth-8){left=clientX-rect.width;}
@@ -1822,12 +1828,12 @@ controlsHtml+="</div>";let html='<div class="mix-context-menu-header">'+
 escapeHtml((hero?hero.name:slug)+" · "+sideLabel)+"</div>"+
 controlsHtml;if(isMarkedOnSide(side,slug)){html+=mixContextMenuItem("Unmark","unmark","unmark");}else{html+=mixContextMenuItem("Mark","mark","mark");}
 html+=mixContextMenuItem(mixHighlightSource===slug&&(!mixHighlightSourceSide||mixHighlightSourceSide===side)?"Unmark alternatives":"Highlight alternatives","highlight","highlight");if(getMixOverallReplacement(slug)){html+=mixContextMenuItem("Replace","replace","replace");}
-html+=mixContextMenuItem("View character","view","view");html+=mixContextMenuItem("Remove","remove","remove");menu.innerHTML=html;mixContextMenuExtensions.forEach(function(ext){try{ext(menu,{side:side,tileKey:tileKey,placement:placement,hero:hero});}catch(err){}});positionMixContextMenu(menu,clientX,clientY);emitContextOpen(side,tileKey,placement);}
+html+=mixContextMenuItem("View character","view","view");html+=mixContextMenuItem("Remove","remove","remove");menu.innerHTML=html;mixContextMenuExtensions.forEach(function(ext){try{ext(menu,{side:side,tileKey:tileKey,placement:placement,hero:hero});}catch(err){}});positionMixContextMenu(menu,clientX,clientY);syncSelectedHexTileClass();emitContextOpen(side,tileKey,placement);}
 function openMixContextMenu(slotIndex,clientX,clientY){const state=window.AFKJ.state;syncSlotsFromActiveSide();const slug=state.mixSlots[slotIndex];if(!slug){return;}
 const side=state.mixPlayerSide||"attack";const key=mixMap.findTileKeyForSlug(state.mixSides,side,slug);if(key){openMixHexContextMenu(side,key,clientX,clientY);}}
-function openMixGridContextMenu(slug,clientX,clientY){if(!slug||mixSlottedSlugSet()[slug]){return;}
-const state=window.AFKJ.state;if(mixContextSide&&mixContextTileKey&&mixContextMenuEl&&!mixContextMenuEl.hidden){emitContextClose();}
-const menu=ensureMixContextMenu();mixContextSlotIndex=-1;mixContextSide=null;mixContextTileKey=null;mixContextGridSlug=slug;const isReplacement=mixHighlightSource&&mixHighlightMap[slug];const zoneFull=mixMap.getSideSlugCount(state.mixSides,state.mixPlayerSide)>=MIX_SLOT_COUNT;const addDisabled=!isReplacement&&zoneFull;let html=mixContextMenuItem("View character","view","grid-view");html+=mixContextMenuItem(isReplacement?"Replace":"Add",isReplacement?"replace":"add",isReplacement?"grid-replace":"grid-add",addDisabled);menu.innerHTML=html;positionMixContextMenu(menu,clientX,clientY);}
+function openMixGridContextMenu(slug,clientX,clientY){if(!slug){return;}
+const state=window.AFKJ.state;const onActiveSide=!!mixSlottedSlugSet()[slug];if(mixContextSide&&mixContextTileKey&&mixContextMenuEl&&!mixContextMenuEl.hidden){emitContextClose();}
+const menu=ensureMixContextMenu();mixContextSlotIndex=-1;mixContextSide=null;mixContextTileKey=null;mixContextGridSlug=slug;syncSelectedHexTileClass();const isReplacement=mixHighlightSource&&mixHighlightMap[slug];const zoneFull=mixMap.getSideSlugCount(state.mixSides,state.mixPlayerSide)>=MIX_SLOT_COUNT;const addDisabled=onActiveSide||(!isReplacement&&zoneFull);let html=mixContextMenuItem("View character","view","grid-view");html+=mixContextMenuItem(isReplacement?"Replace":"Add",isReplacement?"replace":"add",isReplacement?"grid-replace":"grid-add",addDisabled);menu.innerHTML=html;positionMixContextMenu(menu,clientX,clientY);}
 function removeHeroFromMixSlot(slotIndex){const state=window.AFKJ.state;syncSlotsFromActiveSide();const slug=state.mixSlots[slotIndex];if(!slug){return;}
 closeMixContextMenu();removeSlugFromMixSlots(slug,state.mixPlayerSide);renderMix();}
 function handleMixGridContextAction(action){const slug=mixContextGridSlug;closeMixContextMenu();if(!slug){return;}

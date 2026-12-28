@@ -4595,9 +4595,49 @@ a.chip-filter-link:focus-visible .chip {
   stroke: #b83b3b;
 }
 
+.mix-hex-tile:focus,
+.mix-hex-tile:focus-visible {
+  outline: none;
+}
+
+.mix-hex-tile:focus-visible .mix-hex-ring,
+.mix-hex-tile.is-selected .mix-hex-ring {
+  stroke-width: 4.2;
+  filter: drop-shadow(0 0 4px rgba(37, 99, 235, 0.55));
+}
+
+.mix-hex-tile--attacker:focus-visible .mix-hex-ring,
+.mix-hex-tile--attacker.is-selected .mix-hex-ring {
+  stroke: #1d4ed8;
+  filter: drop-shadow(0 0 5px rgba(37, 99, 235, 0.65));
+}
+
+.mix-hex-tile--defender:focus-visible .mix-hex-ring,
+.mix-hex-tile--defender.is-selected .mix-hex-ring {
+  stroke: #b91c1c;
+  filter: drop-shadow(0 0 5px rgba(220, 38, 38, 0.65));
+}
+
+.mix-hex-tile:focus-visible .mix-hex-poly,
+.mix-hex-tile.is-selected .mix-hex-poly {
+  stroke-width: 3.2;
+}
+
 .mix-hex-tile.is-marked .mix-hex-ring {
   stroke: #d4a017;
   stroke-width: 3.4;
+}
+
+.mix-hero-grid .hero-card.hero-card--placed-attack {
+  border-color: #2f69ad;
+  border-width: 3px;
+  box-shadow: 0 0 0 1px rgba(47, 105, 173, 0.35);
+}
+
+.mix-hero-grid .hero-card.hero-card--placed-defense {
+  border-color: #c75b5b;
+  border-width: 3px;
+  box-shadow: 0 0 0 1px rgba(199, 91, 91, 0.35);
 }
 
 .mix-hex-crown {
@@ -4995,6 +5035,28 @@ a.chip-filter-link:focus-visible .chip {
   stroke-dasharray: 5 3;
 }
 
+:root[data-theme="dark"] .mix-hex-tile--attacker:focus-visible .mix-hex-ring,
+:root[data-theme="dark"] .mix-hex-tile--attacker.is-selected .mix-hex-ring {
+  stroke: #60a5fa;
+  filter: drop-shadow(0 0 5px rgba(96, 165, 250, 0.7));
+}
+
+:root[data-theme="dark"] .mix-hex-tile--defender:focus-visible .mix-hex-ring,
+:root[data-theme="dark"] .mix-hex-tile--defender.is-selected .mix-hex-ring {
+  stroke: #f87171;
+  filter: drop-shadow(0 0 5px rgba(248, 113, 113, 0.7));
+}
+
+:root[data-theme="dark"] .mix-hero-grid .hero-card.hero-card--placed-attack {
+  border-color: #5b9de8;
+  box-shadow: 0 0 0 1px rgba(91, 157, 232, 0.4);
+}
+
+:root[data-theme="dark"] .mix-hero-grid .hero-card.hero-card--placed-defense {
+  border-color: #e06c6c;
+  box-shadow: 0 0 0 1px rgba(224, 108, 108, 0.4);
+}
+
 :root[data-theme="dark"] .mix-hex-tile.has-special .mix-hex-poly {
   stroke: #e0b341;
 }
@@ -5101,6 +5163,28 @@ a.chip-filter-link:focus-visible .chip {
     fill: #3d4654;
     stroke: #6e7b8f;
     stroke-dasharray: 5 3;
+  }
+
+  :root:not([data-theme="light"]) .mix-hex-tile--attacker:focus-visible .mix-hex-ring,
+  :root:not([data-theme="light"]) .mix-hex-tile--attacker.is-selected .mix-hex-ring {
+    stroke: #60a5fa;
+    filter: drop-shadow(0 0 5px rgba(96, 165, 250, 0.7));
+  }
+
+  :root:not([data-theme="light"]) .mix-hex-tile--defender:focus-visible .mix-hex-ring,
+  :root:not([data-theme="light"]) .mix-hex-tile--defender.is-selected .mix-hex-ring {
+    stroke: #f87171;
+    filter: drop-shadow(0 0 5px rgba(248, 113, 113, 0.7));
+  }
+
+  :root:not([data-theme="light"]) .mix-hero-grid .hero-card.hero-card--placed-attack {
+    border-color: #5b9de8;
+    box-shadow: 0 0 0 1px rgba(91, 157, 232, 0.4);
+  }
+
+  :root:not([data-theme="light"]) .mix-hero-grid .hero-card.hero-card--placed-defense {
+    border-color: #e06c6c;
+    box-shadow: 0 0 0 1px rgba(224, 108, 108, 0.4);
   }
 
   :root:not([data-theme="light"]) .mix-hex-tile.has-special .mix-hex-poly {

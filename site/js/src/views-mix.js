@@ -1175,11 +1175,26 @@ window.AFKJ = window.AFKJ || {};
     });
   }
 
+  function getHeroPlacedSides(slug) {
+    const state = window.AFKJ.state;
+    const attack = !!(
+      slug &&
+      state.mixSides &&
+      mixMap.findTileKeyForSlug(state.mixSides, "attack", slug)
+    );
+    const defense = !!(
+      slug &&
+      state.mixSides &&
+      mixMap.findTileKeyForSlug(state.mixSides, "defense", slug)
+    );
+    return { attack: attack, defense: defense };
+  }
+
   function mixPoolHeroes() {
-    const slotsSet = mixSlottedSlugSet();
     const list = window.AFKJ.router.filteredHeroes();
     return list.filter(function (h) {
-      return !slotsSet[h.slug];
+      const placed = getHeroPlacedSides(h.slug);
+      return !(placed.attack && placed.defense);
     });
   }
 
@@ -1199,6 +1214,8 @@ window.AFKJ = window.AFKJ || {};
     const roleTiers = state.activeRole ? computeNormalizedRoleBonuses(pool, state.activeRole) : {};
 
     pool.forEach(function (h) {
+      const placed = getHeroPlacedSides(h.slug);
+      const isPlacedOnce = (placed.attack || placed.defense) && !(placed.attack && placed.defense);
       const score = computeMixScore(h.slug);
       let promBonus = 0;
       if (state.activeRole) {
@@ -1213,10 +1230,13 @@ window.AFKJ = window.AFKJ || {};
         carryScores
       );
       const finalScore = score + promBonus + compBonus;
-      candidates.push({ hero: h, score: finalScore });
+      candidates.push({ hero: h, score: finalScore, placedOnce: isPlacedOnce ? 1 : 0 });
     });
 
     candidates.sort(function (a, b) {
+      if (a.placedOnce !== b.placedOnce) {
+        return b.placedOnce - a.placedOnce;
+      }
       if (Math.abs(a.score - b.score) < 0.0001) {
         return a.hero.name.localeCompare(b.hero.name);
       }
@@ -1264,6 +1284,17 @@ window.AFKJ = window.AFKJ || {};
       highlightCats = mixHighlightMap[h.slug];
       extraClass += " hero-card--mix-highlight";
     }
+    let placedSideAttr = "";
+    if (opts.mixSource === "grid") {
+      const placed = getHeroPlacedSides(h.slug);
+      if (placed.attack && !placed.defense) {
+        extraClass += " hero-card--placed-attack";
+        placedSideAttr = ' data-placed-side="attack"';
+      } else if (placed.defense && !placed.attack) {
+        extraClass += " hero-card--placed-defense";
+        placedSideAttr = ' data-placed-side="defense"';
+      }
+    }
     const draggable = opts.draggable !== false;
     const chromeHtml =
       (opts.marked || isHighlightSource ? MIX_CROWN_SVG : "") +
@@ -1278,6 +1309,7 @@ window.AFKJ = window.AFKJ || {};
       '" data-faction="' +
       escapeHtml(factionKey) +
       '"' +
+      placedSideAttr +
       (draggable ? ' draggable="true"' : "") +
       (opts.mixSource
         ? ' data-mix-source="' + escapeHtml(opts.mixSource) + '"'
@@ -1397,12 +1429,20 @@ window.AFKJ = window.AFKJ || {};
         (!mixHighlightSourceSide || mixHighlightSourceSide === side)
       );
 
+      const isSelected = !!(
+        hero &&
+        mixContextMenuEl &&
+        !mixContextMenuEl.hidden &&
+        mixContextSide === side &&
+        mixContextTileKey === tile.key
+      );
       const classes = ["mix-hex-tile", "mix-hex-tile--" + tile.type];
       if (tile.type === "wall" && tile.breakable) classes.push("is-breakable");
       if (isPlayerSide) classes.push("is-player-side");
       if (isSpecial) classes.push("has-special");
       if (hero) classes.push("is-occupied");
       if (isMarked || isHighlightSrc) classes.push("is-marked");
+      if (isSelected) classes.push("is-selected");
 
       const tooltipLines = [];
       if (tile.type === "attacker") tooltipLines.push("Attack tile (" + tile.q + ", " + tile.r + ")");
@@ -1441,9 +1481,10 @@ window.AFKJ = window.AFKJ || {};
 
       if (hero) {
         const portraitPath = utils.characterPortraitPath(hero);
-        const imgSize = size * 1.65;
-        const x = tile.cx - imgSize / 2;
-        const y = tile.cy - imgSize / 2;
+        const imgW = size * 1.72;
+        const imgH = size * 2.35;
+        const x = tile.cx - imgW / 2;
+        const y = tile.cy - size * 1.25;
         defsParts.push(
           '<clipPath id="' +
             safeId +
@@ -1460,9 +1501,9 @@ window.AFKJ = window.AFKJ || {};
             '" y="' +
             y.toFixed(1) +
             '" width="' +
-            imgSize.toFixed(1) +
+            imgW.toFixed(1) +
             '" height="' +
-            imgSize.toFixed(1) +
+            imgH.toFixed(1) +
             '" preserveAspectRatio="xMidYMin slice" clip-path="url(#' +
             safeId +
             ')"/>';
@@ -1912,6 +1953,25 @@ window.AFKJ = window.AFKJ || {};
     return mixContextMenuEl;
   }
 
+  function syncSelectedHexTileClass() {
+    const dom = window.AFKJ.state.dom;
+    if (!dom || !dom.mixHexMap) {
+      return;
+    }
+    const activeOpen = !!(mixContextMenuEl && !mixContextMenuEl.hidden && mixContextSide && mixContextTileKey);
+    dom.mixHexMap.querySelectorAll(".mix-hex-tile.is-selected").forEach(function (el) {
+      el.classList.remove("is-selected");
+    });
+    if (activeOpen) {
+      const sel = dom.mixHexMap.querySelector(
+        '.mix-hex-tile[data-side="' + mixContextSide + '"][data-tile-key="' + mixContextTileKey + '"]'
+      );
+      if (sel) {
+        sel.classList.add("is-selected");
+      }
+    }
+  }
+
   function closeMixContextMenu() {
     const wasOpen = !!(mixContextMenuEl && !mixContextMenuEl.hidden);
     if (mixContextMenuEl) {
@@ -1921,6 +1981,7 @@ window.AFKJ = window.AFKJ || {};
     mixContextSide = null;
     mixContextTileKey = null;
     mixContextGridSlug = null;
+    syncSelectedHexTileClass();
     if (wasOpen) {
       emitContextClose();
     }
@@ -2087,6 +2148,7 @@ window.AFKJ = window.AFKJ || {};
       }
     });
     positionMixContextMenu(menu, clientX, clientY);
+    syncSelectedHexTileClass();
     emitContextOpen(side, tileKey, placement);
   }
 
@@ -2105,10 +2167,11 @@ window.AFKJ = window.AFKJ || {};
   }
 
   function openMixGridContextMenu(slug, clientX, clientY) {
-    if (!slug || mixSlottedSlugSet()[slug]) {
+    if (!slug) {
       return;
     }
     const state = window.AFKJ.state;
+    const onActiveSide = !!mixSlottedSlugSet()[slug];
     if (
       mixContextSide &&
       mixContextTileKey &&
@@ -2122,10 +2185,11 @@ window.AFKJ = window.AFKJ || {};
     mixContextSide = null;
     mixContextTileKey = null;
     mixContextGridSlug = slug;
+    syncSelectedHexTileClass();
     const isReplacement =
       mixHighlightSource && mixHighlightMap[slug];
     const zoneFull = mixMap.getSideSlugCount(state.mixSides, state.mixPlayerSide) >= MIX_SLOT_COUNT;
-    const addDisabled = !isReplacement && zoneFull;
+    const addDisabled = onActiveSide || (!isReplacement && zoneFull);
     let html = mixContextMenuItem("View character", "view", "grid-view");
     html += mixContextMenuItem(
       isReplacement ? "Replace" : "Add",
