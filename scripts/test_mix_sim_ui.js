@@ -181,3 +181,178 @@ test("computeBoardSignature detects staleness on move, upgrade, artifact, and ma
   // Map preset switch
   assert.equal(mixSimUi.isResultStale(baseSig, ARENA_2.id, sides), true, "map preset switch must invalidate");
 });
+
+test("buildSimInput resolves -and- slug aliases against combatBundle.heroes", () => {
+  const mockBundle = {
+    baseline: { ascension_tier: "supreme_plus", ex_tier: "10" },
+    heroes: {
+      "smokey-meerky": { slug: "smokey-meerky" },
+      "taichi-agumon": { slug: "taichi-agumon" },
+      "yamato-gabumon": { slug: "yamato-gabumon" },
+      "eironn": { slug: "eironn" },
+    },
+  };
+  const sides = {
+    attack: {
+      artifactId: "awakening",
+      placements: {
+        "0,2": { slug: "smokey-and-meerky" },
+        "1,2": { slug: "taichi-and-agumon" },
+      },
+    },
+    defense: {
+      artifactId: "awakening",
+      placements: {
+        "0,-2": { slug: "yamato-and-gabumon" },
+        "1,-2": { slug: "eironn" },
+      },
+    },
+  };
+  const input = mixSimUi.buildSimInput(ARENA_1, sides, mockBundle);
+  assert.deepEqual(
+    input.attack.heroes.map((h) => h.slug),
+    ["smokey-meerky", "taichi-agumon"]
+  );
+  assert.deepEqual(
+    input.defense.heroes.map((h) => h.slug),
+    ["yamato-gabumon", "eironn"]
+  );
+});
+
+function withMockDom(fn) {
+  const prevDoc = global.document;
+  const prevWin = global.window;
+
+  function makeClassList() {
+    const set = new Set();
+    return {
+      add(...cls) { cls.forEach((c) => set.add(c)); },
+      remove(...cls) { cls.forEach((c) => set.delete(c)); },
+      contains(c) { return set.has(c); },
+      toggle(c, force) {
+        if (force === undefined) {
+          if (set.has(c)) { set.delete(c); return false; }
+          set.add(c); return true;
+        }
+        if (force) set.add(c); else set.delete(c);
+        return Boolean(force);
+      },
+    };
+  }
+
+  const staleBanner = {
+    classList: makeClassList(),
+    textContent: "",
+  };
+  const panel = {
+    classList: makeClassList(),
+    innerHTML: "",
+    querySelector(sel) {
+      if (sel === ".mix-sim-stale-banner") return staleBanner;
+      return null;
+    },
+  };
+  panel.classList.add("hidden");
+
+  global.document = {
+    getElementById(id) {
+      if (id === "mix-sim-result-panel") return panel;
+      return null;
+    },
+  };
+  global.window = {};
+
+  try {
+    return fn({ panel, staleBanner });
+  } finally {
+    global.document = prevDoc;
+    global.window = prevWin;
+  }
+}
+
+test("renderResultPanel routes valid === false and emptySide === true to error state", () => {
+  withMockDom(({ panel }) => {
+    mixSimUi.renderResultPanel({
+      valid: false,
+      winner: "defense",
+      reason: "elimination",
+      duration_s: 0,
+      sides: { attack: { heroes: [] }, defense: { heroes: [] } },
+      events: [],
+    }, "sig-1");
+    assert.equal(panel.classList.contains("is-error"), true);
+    assert.match(panel.innerHTML, /Simulation Unavailable/);
+    assert.match(panel.innerHTML, /no simulatable heroes/i);
+    assert.doesNotMatch(panel.innerHTML, /Defense Wins/);
+
+    mixSimUi.renderResultPanel({
+      emptySide: true,
+      winner: "attack",
+      reason: "elimination",
+      duration_s: 0,
+      sides: { attack: { heroes: [] }, defense: { heroes: [] } },
+      events: [],
+    }, "sig-2");
+    assert.equal(panel.classList.contains("is-error"), true);
+    assert.match(panel.innerHTML, /Simulation Unavailable/);
+    assert.doesNotMatch(panel.innerHTML, /Attack Wins/);
+  });
+});
+
+test("renderResultPanel renders 0% bar widths with no NaN% on zero denominators", () => {
+  withMockDom(({ panel }) => {
+    mixSimUi.renderResultPanel({
+      valid: true,
+      emptySide: false,
+      winner: "attack",
+      reason: "timeout",
+      duration_s: 90,
+      sides: {
+        attack: {
+          artifact: "awakening",
+          faction_bonus: "none",
+          total_damage: 0,
+          total_healing: 0,
+          alive_count: 1,
+          heroes: [
+            {
+              slug: "thoran",
+              tileKey: "0,2",
+              alive: true,
+              hp_remaining: 0,
+              hp_max: 0,
+              ults_cast: 0,
+              damage_dealt: 0,
+              healing_done: 0,
+              damage_taken: 0,
+            },
+          ],
+        },
+        defense: {
+          artifact: "awakening",
+          faction_bonus: "none",
+          total_damage: 0,
+          total_healing: 0,
+          alive_count: 1,
+          heroes: [
+            {
+              slug: "eironn",
+              tileKey: "0,-2",
+              alive: true,
+              hp_remaining: 0,
+              hp_max: 0,
+              ults_cast: 0,
+              damage_dealt: 0,
+              healing_done: 0,
+              damage_taken: 0,
+            },
+          ],
+        },
+      },
+      events: [],
+    }, "sig-zero");
+    assert.equal(panel.classList.contains("is-error"), false);
+    assert.doesNotMatch(panel.innerHTML, /NaN%/);
+    assert.match(panel.innerHTML, /style="width:0%"/);
+  });
+});

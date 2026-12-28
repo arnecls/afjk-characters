@@ -9,6 +9,9 @@
 
   var DISABLED_TOOLTIP = "Place at least 1 hero on each side to simulate";
   var ENABLED_TOOLTIP = "Run a fast 90s PVP simulation for the current board";
+  var STALE_BANNER_TEXT = "Board changed since this simulation — click Simulate to refresh.";
+  var STALE_BANNER_DISABLED_TEXT = "Board changed — place at least 1 hero on each side to simulate again.";
+  var EMPTY_SIDE_ERROR_TEXT = "Simulation could not run because one side has no simulatable heroes.";
 
   var FACTION_BONUS_LABELS = {
     faction_5: "+22%",
@@ -61,7 +64,24 @@
     );
   }
 
-  function normalizeSideInput(mixSides, side, baselineAsc, baselineEx) {
+  function resolveCombatHeroSlug(slug, combatBundle) {
+    if (!slug || !combatBundle || !combatBundle.heroes) {
+      return slug;
+    }
+    if (Object.prototype.hasOwnProperty.call(combatBundle.heroes, slug)) {
+      return slug;
+    }
+    var normalized = String(slug).replace(/-and-/g, "-");
+    if (
+      normalized !== slug &&
+      Object.prototype.hasOwnProperty.call(combatBundle.heroes, normalized)
+    ) {
+      return normalized;
+    }
+    return slug;
+  }
+
+  function normalizeSideInput(mixSides, side, baselineAsc, baselineEx, combatBundle) {
     var sideObj = (mixSides && mixSides[side]) || {};
     var placements = sideObj.placements || {};
     var tileKeys = Object.keys(placements).sort();
@@ -73,7 +93,7 @@
       if (!p || !p.slug) continue;
       var exVal = p.ex != null ? String(p.ex) : baselineEx;
       var entry = {
-        slug: p.slug,
+        slug: resolveCombatHeroSlug(p.slug, combatBundle),
         tileKey: tk,
         ascension: p.ascension != null ? p.ascension : baselineAsc,
         exTier: exVal,
@@ -101,8 +121,8 @@
     var input = {
       bundle: bundle,
       mapPreset: mapPreset || null,
-      attack: normalizeSideInput(mixSides, "attack", baselineAsc, baselineEx),
-      defense: normalizeSideInput(mixSides, "defense", baselineAsc, baselineEx),
+      attack: normalizeSideInput(mixSides, "attack", baselineAsc, baselineEx, bundle),
+      defense: normalizeSideInput(mixSides, "defense", baselineAsc, baselineEx, bundle),
     };
 
     if (opts && opts.mixTargeting) {
@@ -363,6 +383,11 @@
     var staleBanner = panel.querySelector(".mix-sim-stale-banner");
     if (staleBanner) {
       staleBanner.classList.toggle("hidden", !stale);
+      if (stale) {
+        staleBanner.textContent = canSimulate(state && state.mixSides)
+          ? STALE_BANNER_TEXT
+          : STALE_BANNER_DISABLED_TEXT;
+      }
     }
   }
 
@@ -611,7 +636,12 @@
 
   function renderResultPanel(result, signature) {
     var panel = getResultPanelEl();
-    if (!panel || !result || !result.sides) return;
+    if (!panel || !result) return;
+    if (result.valid === false || result.emptySide === true) {
+      renderErrorPanel(EMPTY_SIDE_ERROR_TEXT);
+      return;
+    }
+    if (!result.sides) return;
 
     lastSimResult = result;
     lastResultSignature = signature;
@@ -658,7 +688,9 @@
       "</div>" +
       '<button type="button" class="mix-sim-close-btn" id="mix-sim-close-btn" aria-label="Close simulation result">×</button>' +
       "</div>" +
-      '<div class="mix-sim-stale-banner hidden" role="status">Board changed since this simulation — click Simulate to refresh.</div>' +
+      '<div class="mix-sim-stale-banner hidden" role="status">' +
+      escHtml(STALE_BANNER_TEXT) +
+      "</div>" +
       '<div class="mix-sim-sides">' +
       renderSideColumn("attack", attack, winner === "attack", maxValues) +
       renderSideColumn("defense", defense, winner === "defense", maxValues) +
@@ -741,7 +773,11 @@
               mixTargeting: state.mixTargetingData || null,
             });
             var result = sim.simulate(input);
-            renderResultPanel(result, signature);
+            if (!result || result.valid === false || result.emptySide === true) {
+              renderErrorPanel(EMPTY_SIDE_ERROR_TEXT);
+            } else {
+              renderResultPanel(result, signature);
+            }
             resolve(result);
           })
           .catch(function (err) {

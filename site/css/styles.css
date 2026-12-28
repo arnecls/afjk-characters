@@ -5611,11 +5611,16 @@ a.chip-filter-link:focus-visible .chip {
   --sim-atk-accent: #2563eb;
   --sim-atk-bg: #eff6ff;
   --sim-atk-border: #93c5fd;
+  --sim-atk-badge-bg: #1d4ed8;
+  --sim-atk-badge-fg: #ffffff;
   --sim-def-accent: #dc2626;
   --sim-def-bg: #fef2f2;
   --sim-def-border: #fca5a5;
+  --sim-def-badge-bg: #b91c1c;
+  --sim-def-badge-fg: #ffffff;
   --sim-dmg-bar: #e06d53;
   --sim-heal-bar: #16a34a;
+  --sim-bonus-fg: #15803d;
   --sim-tank-bar: #3b82f6;
   --sim-hp-bar: #22c55e;
   --sim-track-bg: rgba(15, 23, 42, 0.08);
@@ -5624,6 +5629,8 @@ a.chip-filter-link:focus-visible .chip {
   --sim-stale-fg: #92400e;
   --sim-err-bg: #fee2e2;
   --sim-err-border: #f87171;
+  --sim-err-badge-bg: #b91c1c;
+  --sim-err-badge-fg: #ffffff;
   --sim-err-fg: #991b1b;
   --sim-pill-bg: rgba(15, 23, 42, 0.06);
   --sim-badge-default-bg: #e2e8f0;
@@ -5637,11 +5644,16 @@ a.chip-filter-link:focus-visible .chip {
   --sim-atk-accent: #60a5fa;
   --sim-atk-bg: rgba(30, 58, 138, 0.28);
   --sim-atk-border: #3b82f6;
+  --sim-atk-badge-bg: #93c5fd;
+  --sim-atk-badge-fg: #0f172a;
   --sim-def-accent: #f87171;
   --sim-def-bg: rgba(127, 29, 29, 0.28);
   --sim-def-border: #ef4444;
+  --sim-def-badge-bg: #fca5a5;
+  --sim-def-badge-fg: #0f172a;
   --sim-dmg-bar: #f08a72;
   --sim-heal-bar: #4ade80;
+  --sim-bonus-fg: #4ade80;
   --sim-tank-bar: #60a5fa;
   --sim-hp-bar: #4ade80;
   --sim-track-bg: rgba(148, 163, 184, 0.16);
@@ -5650,6 +5662,8 @@ a.chip-filter-link:focus-visible .chip {
   --sim-stale-fg: #fde68a;
   --sim-err-bg: rgba(127, 29, 29, 0.38);
   --sim-err-border: #dc2626;
+  --sim-err-badge-bg: #b91c1c;
+  --sim-err-badge-fg: #ffffff;
   --sim-err-fg: #fecaca;
   --sim-pill-bg: rgba(148, 163, 184, 0.14);
   --sim-badge-default-bg: rgba(148, 163, 184, 0.18);
@@ -5664,11 +5678,16 @@ a.chip-filter-link:focus-visible .chip {
     --sim-atk-accent: #60a5fa;
     --sim-atk-bg: rgba(30, 58, 138, 0.28);
     --sim-atk-border: #3b82f6;
+    --sim-atk-badge-bg: #93c5fd;
+    --sim-atk-badge-fg: #0f172a;
     --sim-def-accent: #f87171;
     --sim-def-bg: rgba(127, 29, 29, 0.28);
     --sim-def-border: #ef4444;
+    --sim-def-badge-bg: #fca5a5;
+    --sim-def-badge-fg: #0f172a;
     --sim-dmg-bar: #f08a72;
     --sim-heal-bar: #4ade80;
+    --sim-bonus-fg: #4ade80;
     --sim-tank-bar: #60a5fa;
     --sim-hp-bar: #4ade80;
     --sim-track-bg: rgba(148, 163, 184, 0.16);
@@ -5677,6 +5696,8 @@ a.chip-filter-link:focus-visible .chip {
     --sim-stale-fg: #fde68a;
     --sim-err-bg: rgba(127, 29, 29, 0.38);
     --sim-err-border: #dc2626;
+    --sim-err-badge-bg: #b91c1c;
+    --sim-err-badge-fg: #ffffff;
     --sim-err-fg: #fecaca;
     --sim-pill-bg: rgba(148, 163, 184, 0.14);
     --sim-badge-default-bg: rgba(148, 163, 184, 0.18);
@@ -5783,19 +5804,21 @@ a.chip-filter-link:focus-visible .chip {
   border-radius: 999px;
   font-size: 0.88rem;
   font-weight: 700;
-  color: #ffffff;
 }
 
 .mix-sim-winner-badge--attack {
-  background: var(--sim-atk-accent);
+  background: var(--sim-atk-badge-bg);
+  color: var(--sim-atk-badge-fg);
 }
 
 .mix-sim-winner-badge--defense {
-  background: var(--sim-def-accent);
+  background: var(--sim-def-badge-bg);
+  color: var(--sim-def-badge-fg);
 }
 
 .mix-sim-winner-badge--error {
-  background: var(--sim-err-border);
+  background: var(--sim-err-badge-bg);
+  color: var(--sim-err-badge-fg);
 }
 
 .mix-sim-reason-pill,
@@ -5812,7 +5835,7 @@ a.chip-filter-link:focus-visible .chip {
 }
 
 .mix-sim-meta-pill--bonus {
-  color: var(--sim-heal-bar);
+  color: var(--sim-bonus-fg);
 }
 
 .mix-sim-error-text {
