@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://afkj.local/schema/combat_mechanics_pvp.schema.json",
+  "title": "PVP Combat Mechanics (combat-mechanics-pvp:v1)",
+  "description": "Deterministic PVP combat simulation constants, formulas, and calibration parameters.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "contract_id",
+    "sim_profile",
+    "battle_defaults",
+    "energy",
+    "haste_and_atk_spd",
+    "faction_bonus",
+    "damage",
+    "cc",
+    "support_and_sustain"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "contract_id": {
+      "type": "string",
+      "const": "combat-mechanics-pvp:v1"
+    },
+    "source_build": {
+      "type": "object"
+    },
+    "sim_profile": {
+      "type": "object",
+      "required": ["name", "mode", "rng_policy"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "mode": { "type": "string", "minLength": 1 },
+        "priority": { "type": "string" },
+        "rng_policy": { "type": "string", "minLength": 1 }
+      }
+    },
+    "battle_defaults": {
+      "type": "object",
+      "required": ["duration_seconds", "tick_seconds", "max_ticks", "team_size", "melee_hex_range"],
+      "properties": {
+        "duration_seconds": { "type": "number", "exclusiveMinimum": 0 },
+        "tick_seconds": { "type": "number", "exclusiveMinimum": 0 },
+        "max_ticks": { "type": "integer", "minimum": 1 },
+        "team_size": { "type": "integer", "minimum": 1 },
+        "melee_hex_range": { "type": "number", "minimum": 1 }
+      }
+    },
+    "energy": {
+      "type": "object",
+      "required": ["ult_threshold_default", "min_energy", "max_energy", "basic_attack_gain", "damage_taken_gain"],
+      "additionalProperties": true
+    },
+    "haste_and_atk_spd": {
+      "type": "object",
+      "required": ["haste_attr", "atk_spd_attr", "default_base_attack_interval_s"],
+      "additionalProperties": true
+    },
+    "faction_bonus": {
+      "type": "object",
+      "required": ["tiers"],
+      "additionalProperties": true
+    },
+    "damage": {
+      "type": "object",
+      "required": ["def_formula_coef", "def_penetration", "crit"],
+      "additionalProperties": true
+    },
+    "cc": {
+      "type": "object",
+      "required": ["debuff_duration", "proficiency_resistance"],
+      "additionalProperties": true
+    },
+    "support_and_sustain": {
+      "type": "object",
+      "required": ["support_coef", "life_drain"],
+      "additionalProperties": true
+    },
+    "approximations": {
+      "type": "array",
+      "items": { "type": "object" }
+    }
+  }
+}

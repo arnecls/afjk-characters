@@ -910,6 +910,48 @@ def validate_maps_document(
     return errors
 
 
+COMBAT_SCHEMA_FILES: tuple[tuple[str, str], ...] = (
+    ("upgrade-tiers.json", "combat_upgrade_tiers.schema.json"),
+    ("artifacts-starter.json", "combat_artifacts_starter.schema.json"),
+    ("combat-mechanics-pvp.json", "combat_mechanics_pvp.schema.json"),
+    ("hero-combat-stats.json", "combat_hero_stats.schema.json"),
+)
+
+
+def validate_combat_documents() -> list[str]:
+    """Validate data/combat/*.json against their combat JSON Schemas."""
+    combat_dir = _repo().combat_dir
+    if not combat_dir.is_dir():
+        return []
+    try:
+        import jsonschema
+    except ImportError:
+        return ["jsonschema is required for combat schema validation"]
+
+    errors: list[str] = []
+    for data_name, schema_name in COMBAT_SCHEMA_FILES:
+        data_path = combat_dir / data_name
+        schema_path = _schema_dir() / schema_name
+        if not data_path.is_file():
+            errors.append(f"missing combat data file: {data_path}")
+            continue
+        if not schema_path.is_file():
+            errors.append(f"missing combat schema: {schema_path}")
+            continue
+        try:
+            document = load_json(data_path)
+        except json.JSONDecodeError as exc:
+            errors.append(f"combat/{data_name} JSON parse error: {exc}")
+            continue
+        schema = load_json(schema_path)
+        validator = jsonschema.Draft202012Validator(schema)
+        for error in validator.iter_errors(document):
+            location = ".".join(str(part) for part in error.absolute_path)
+            suffix = f" at {location}" if location else ""
+            errors.append(f"combat/{data_name}{suffix}: {error.message}")
+    return errors
+
+
 def validate_schema_documents(
     manifest: dict[str, Any] | None = None,
     bundles: dict[str, dict[str, Any]] | None = None,
@@ -969,4 +1011,5 @@ def validate_schema_documents(
             errors.append(f"{label}{suffix}: {error.message}")
     errors.extend(validate_bundle_documents(manifest, bundles))
     errors.extend(validate_maps_document())
+    errors.extend(validate_combat_documents())
     return errors

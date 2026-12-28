@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://afkj.local/schema/combat_artifacts_starter.schema.json",
+  "title": "Starter Story Artifacts (artifacts-starter:v1)",
+  "description": "Max-level (Lv. 10) Starter Story Artifact definitions for PVP combat simulation.",
+  "type": "object",
+  "required": ["schema", "schema_version", "game_build", "level", "artifacts"],
+  "additionalProperties": true,
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "artifacts-starter:v1"
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "game_build": {
+      "type": "string",
+      "minLength": 1
+    },
+    "level": {
+      "type": "integer",
+      "const": 10
+    },
+    "sources": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "artifacts": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "$ref": "#/$defs/artifact"
+      }
+    }
+  },
+  "$defs": {
+    "targeting": {
+      "type": "object",
+      "required": ["type", "camp"],
+      "properties": {
+        "type": { "type": "string", "minLength": 1 },
+        "camp": { "type": "string", "enum": ["ally", "enemy", "self"] },
+        "count": { "type": ["integer", "null"] },
+        "hex_radius": { "type": ["number", "null"] },
+        "priority_raw": { "type": ["string", "null"] }
+      }
+    },
+    "effect": {
+      "type": "object",
+      "required": ["kind"],
+      "properties": {
+        "kind": { "type": "string", "minLength": 1 },
+        "damage_type": { "type": "string" },
+        "stat": { "type": "string" },
+        "cc_type": { "type": "string" },
+        "immunity_type": { "type": "string" },
+        "scaling": { "type": "string" },
+        "value": { "type": "number" },
+        "cap_scaling": { "type": "string" },
+        "cap_value": { "type": "number" },
+        "duration_s": { "type": ["number", "null"] },
+        "recurring_interval_s": { "type": ["number", "null"] },
+        "permanent": { "type": "boolean" },
+        "undispellable": { "type": "boolean" }
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "skill_name",
+        "max_level",
+        "trigger",
+        "targeting",
+        "effects",
+        "passive_stats"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:_[a-z0-9]+)*$"
+        },
+        "name": { "type": "string", "minLength": 1 },
+        "skill_name": { "type": "string", "minLength": 1 },
+        "fairy_id": { "type": "integer" },
+        "skill_id": { "type": "integer" },
+        "skill_script": { "type": "string" },
+        "max_level": { "type": "integer", "minimum": 1 },
+        "trigger": { "type": "string", "minLength": 1 },
+        "trigger_params": { "type": "object" },
+        "initial_delay_s": { "type": ["number", "null"] },
+        "cooldown_s": { "type": ["number", "null"] },
+        "targeting": { "$ref": "#/$defs/targeting" },
+        "effects": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/effect" }
+        },
+        "passive_stats": {
+          "type": "object",
+          "additionalProperties": { "type": "number" }
+        },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

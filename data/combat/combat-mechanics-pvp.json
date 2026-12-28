@@ -1,0 +1,504 @@
+{
+  "schema_version": "1.0.0",
+  "contract_id": "combat-mechanics-pvp:v1",
+  "source_build": {
+    "docs_build": "1.7.22",
+    "tables_build": "1.8.31",
+    "generated_at": "2026-12-27",
+    "notes": "Synthesizes game build 1.7.22 PVP combat formulas with 1.8.31 unit and skill metadata. Non-extracted engine constants are marked calibrated_approx."
+  },
+  "sim_profile": {
+    "name": "fast-pvp-0.25s-deterministic",
+    "mode": "deterministic",
+    "priority": "fast_close_enough_approximation",
+    "rng_policy": "expected_value"
+  },
+  "battle_defaults": {
+    "duration_seconds": 90,
+    "tick_seconds": 0.25,
+    "max_ticks": 360,
+    "team_size": 5,
+    "melee_hex_range": 1
+  },
+  "energy": {
+    "formula_id": "energy_gain_v1",
+    "ult_threshold_default": 1000,
+    "min_energy": 0,
+    "max_energy": 1000,
+    "start_mp_distribution_1_8_31": {
+      "unit_count": 139,
+      "all_base_mp_equal_1000": true,
+      "by_start_mp": {
+        "0": 70,
+        "200": 11,
+        "250": 1,
+        "300": 14,
+        "350": 1,
+        "400": 17,
+        "450": 1,
+        "500": 9,
+        "550": 1,
+        "600": 9,
+        "700": 1,
+        "750": 1,
+        "1000": 3
+      }
+    },
+    "basic_attack_gain": {
+      "base_energy": 80,
+      "affected_by_mp_p": false,
+      "affected_by_pvp_mp_d": false,
+      "confidence": "verified_apk",
+      "source": "Median GainMP across 138/139 non-zero playable *_atk rows in build 1.8.31 skill tables (median 80, mean 84.28, range 23-250; gargoyle_atk has GainMP=0; across all 139 rows median 80, mean 83.67). Heroes with non-standard basic-attack GainMP should override per hero."
+    },
+    "damage_taken_gain": {
+      "energy_per_full_max_hp_lost": 500,
+      "per_hit_cap": 250,
+      "per_tick_cap": 300,
+      "affected_by_mp_p": true,
+      "affected_by_pvp_mp_d": true,
+      "include_shield_absorbed": false,
+      "confidence": "calibrated_approx",
+      "source": "Scaled by (hp_lost / max_hp) * 500 * clamp(1 + (defender.MpP + defender.PVPMpP)/100, 0, 3.0) * (1 - clamp(attacker.PVPMpD/100, 0, 0.9)), capped per hit/tick so bursts do not over-refund energy. Exact native hook is outside Unit:TakeDamage disasm."
+    },
+    "kill_gain": {
+      "base_energy": 200,
+      "affected_by_pvp_mp_d": false,
+      "confidence": "calibrated_approx",
+      "source": "Standard AFK-family kill refund heuristic (~20% of BaseMP) to reward early picks in 90s PVP."
+    },
+    "skill_battery_grants": {
+      "use_skill_specified_amount": true,
+      "respects_pvp_mp_d_when_flagged": true,
+      "respects_unheal_mp_block": true,
+      "notes": "Explicit skill/artifact energy grants (e.g. Thador, Rowan) add their parsed energy directly, multiplied by mp_d_factor = (1 - clamp(attacker.PVPMpD/100, 0, 0.9)) when flagged subject to Energy Regen Reduction and respecting anti-energy (unheal MP branch) blocks."
+    },
+    "mp_p_scaling": {
+      "stat_attr": "MpP",
+      "pvp_fold_attr": "PVPMpP",
+      "pct_per_point": 0.01,
+      "min_mult": 0.0,
+      "max_mult": 3.0
+    },
+    "pvp_mp_d_scaling": {
+      "stat_attr": "PVPMpD",
+      "pct_reduction_per_point": 0.01,
+      "min_reduction": 0.0,
+      "max_reduction": 0.9
+    },
+    "exceptions": [
+      {
+        "hero": "Shakir",
+        "ult_cost_override": 0,
+        "reason": "1.8.31 wolf_ult has CostMP=0 (StartMP=400, BaseMP=1000).",
+        "source": "game build 1.8.31 skill tables"
+      },
+      {
+        "hero": "Pang",
+        "ult_cost_override": 0,
+        "reason": "1.8.31 panda_ult has CostMP=0 (StartMP=500, BaseMP=1000).",
+        "source": "game build 1.8.31 skill tables"
+      },
+      {
+        "hero": "Zorya",
+        "ult_cost_override": 0,
+        "reason": "1.8.31 gargoyle_ult has CostMP=0 (StartMP=0, BaseMP=1000).",
+        "source": "game build 1.8.31 skill tables"
+      },
+      {
+        "hero": "Marcille",
+        "ult_cost_override": 0,
+        "reason": "1.8.31 aabb2_ult has CostMP=0 (StartMP=400, BaseMP=1000).",
+        "source": "game build 1.8.31 skill tables"
+      },
+      {
+        "hero": "Valka",
+        "ult_cost_override": 100,
+        "reason": "1.8.31 swordswoman_ult has CostMP=100 (StartMP=1000, BaseMP=1000).",
+        "source": "game build 1.8.31 skill tables"
+      },
+      {
+        "hero": "Velara",
+        "ult_cost_override": 200,
+        "reason": "1.8.31 priestess_ult has CostMP=200 (StartMP=400, BaseMP=1000).",
+        "source": "game build 1.8.31 skill tables"
+      },
+      {
+        "hero": "Senea",
+        "ult_cost_override": 200,
+        "reason": "1.8.31 opera_ult has CostMP=200 (StartMP=500, BaseMP=1000).",
+        "source": "game build 1.8.31 skill tables"
+      },
+      {
+        "hero": "Faramor",
+        "ult_cost_override": 250,
+        "reason": "1.8.31 whitewolf_ult has CostMP=250 (StartMP=300, BaseMP=1000).",
+        "source": "game build 1.8.31 skill tables"
+      },
+      {
+        "hero": "Galahad",
+        "ult_cost_override": 400,
+        "reason": "1.8.31 gala_ult has CostMP=400 (StartMP=400, BaseMP=1000).",
+        "source": "game build 1.8.31 skill tables"
+      },
+      {
+        "hero": "Aster",
+        "ult_cost_override": 600,
+        "reason": "1.8.31 nebula_ult has CostMP=600 (StartMP=200, BaseMP=1000).",
+        "source": "game build 1.8.31 skill tables"
+      }
+    ]
+  },
+  "haste_and_atk_spd": {
+    "formula_id": "attack_interval_v1",
+    "haste_attr": "HAST",
+    "atk_spd_attr": "ATKHAST",
+    "haste_pct_per_point": 0.01,
+    "atk_spd_pct_per_point": 0.01,
+    "basic_speed_mult_min": 0.25,
+    "basic_speed_mult_max": 4.0,
+    "skill_speed_mult_min": 0.25,
+    "skill_speed_mult_max": 4.0,
+    "default_base_attack_interval_s": 1.25,
+    "min_attack_interval_s": 0.25,
+    "max_attack_interval_s": 5.0,
+    "haste_affects_skill_cd": true,
+    "atk_spd_affects_skill_cd": false,
+    "walk_speed_base_1_8_31": {
+      "zero": 0,
+      "slow": 2,
+      "normal": 3,
+      "fast": 5,
+      "veryfast": 8,
+      "default_fallback": 3
+    }
+  },
+  "faction_bonus": {
+    "formula_id": "faction_bonus_v1",
+    "applies_to": "all_deployed_allies",
+    "tiers": [
+      {
+        "id": "faction_3",
+        "pattern": [3],
+        "atk_bonus_pct": 0.10,
+        "hp_bonus_pct": 0.10
+      },
+      {
+        "id": "faction_3_2",
+        "pattern": [3, 2],
+        "atk_bonus_pct": 0.14,
+        "hp_bonus_pct": 0.14
+      },
+      {
+        "id": "faction_4",
+        "pattern": [4],
+        "atk_bonus_pct": 0.18,
+        "hp_bonus_pct": 0.18
+      },
+      {
+        "id": "faction_5",
+        "pattern": [5],
+        "atk_bonus_pct": 0.22,
+        "hp_bonus_pct": 0.22
+      }
+    ],
+    "counting_rules": {
+      "unit_race_ids": {
+        "Lightbearer": 1,
+        "Wilder": 2,
+        "Mauler": 3,
+        "Graveborn": 4,
+        "Celestial": 5,
+        "Hypogean": 6,
+        "Dimensional": 9
+      },
+      "celestial_hypogean_combined": true,
+      "combined_group_name": "Celestial+Hypogean",
+      "dimensional_merges_with_celestial_hypogean": false,
+      "dimensional_counts_as_own_faction": true,
+      "notes": "In 1.7.22 UnitFaction/FactionAttribs, getFactionCoef runs once per side and applies to all deployed allies (no per-hero camp filter). Celestial (5) and Hypogean (6) are summed together as one faction bucket. Dimensional (9) is a separate UnitRace roster tag and does not merge into Celestial+Hypogean."
+    },
+    "mode_matrix": [
+      {
+        "mode": "Arena",
+        "faction_bonus_active": true,
+        "disable_faction_attr": false,
+        "use_camp_pet": false,
+        "replacement": null
+      },
+      {
+        "mode": "Supreme Arena",
+        "faction_bonus_active": false,
+        "disable_faction_attr": false,
+        "use_camp_pet": true,
+        "replacement": "Soul Pact / Faction Phantimal"
+      },
+      {
+        "mode": "Guild Supremacy",
+        "faction_bonus_active": false,
+        "disable_faction_attr": false,
+        "use_camp_pet": true,
+        "replacement": "Soul Pact / Faction Phantimal"
+      },
+      {
+        "mode": "Supreme League",
+        "faction_bonus_active": false,
+        "disable_faction_attr": false,
+        "use_camp_pet": true,
+        "replacement": "Soul Pact / Faction Phantimal"
+      },
+      {
+        "mode": "Clash Fronts",
+        "faction_bonus_active": false,
+        "disable_faction_attr": false,
+        "use_camp_pet": true,
+        "replacement": "Soul Pact / Faction Phantimal"
+      },
+      {
+        "mode": "Crystal Clash",
+        "faction_bonus_active": false,
+        "disable_faction_attr": false,
+        "use_camp_pet": true,
+        "replacement": "Soul Pact / Faction Phantimal"
+      },
+      {
+        "mode": "Fight Pit",
+        "faction_bonus_active": false,
+        "disable_faction_attr": true,
+        "use_camp_pet": false,
+        "replacement": "FightPitHeroInfluence"
+      },
+      {
+        "mode": "Draft",
+        "faction_bonus_active": false,
+        "disable_faction_attr": true,
+        "use_camp_pet": false,
+        "replacement": "DraftHeroMod"
+      },
+      {
+        "mode": "Wand Wars / Solstice Clash",
+        "faction_bonus_active": false,
+        "disable_faction_attr": true,
+        "use_camp_pet": false,
+        "replacement": "Normalized event rules"
+      }
+    ],
+    "source": "UnitFaction (1.7.22) and UnitRace IDs"
+  },
+  "damage": {
+    "formula_id": "pvp_damage_v1",
+    "def_formula_coef": 3.0,
+    "def_penetration": {
+      "stat_attr": "PT",
+      "pvp_fold_attr": "PVPPT",
+      "pct_per_point": 0.01,
+      "min_effective_def": 0.0
+    },
+    "crit": {
+      "rate_min": 0.0,
+      "rate_max": 1.0,
+      "rate_pct_per_point": 0.01,
+      "base_crit_mult": 1.5,
+      "mult_min": 1.2,
+      "mult_max": 3.0,
+      "mult_pct_per_point": 0.01,
+      "deterministic_mode": "expected_value",
+      "pve_enemy_boss_crit_floor_applies": false
+    },
+    "execution": {
+      "hp_ratio_threshold": 0.5,
+      "pct_bonus_per_point": 0.01,
+      "stat_attr": "HalfHp",
+      "pvp_fold_attr": "PVPHalfHp"
+    },
+    "ranged_def": {
+      "applies_when_hex_distance_gt": 1,
+      "min_damage_mult": 0.1,
+      "max_damage_mult": 1.0,
+      "pct_reduction_per_point": 0.01,
+      "stat_attr": "BLOCK",
+      "pvp_fold_attr": "PVPBLOCK"
+    },
+    "dmg_boost_reduction": {
+      "sim_formula_id": "dmg_boost_linear_clamped_v1",
+      "boost_attr": "DmgP",
+      "boost_pvp_fold": "PVPDmgP",
+      "reduction_attr": "DmgD",
+      "reduction_pvp_fold": "PVPDmgD",
+      "pct_per_point": 0.01,
+      "min_mult": 0.1,
+      "max_mult": 3.0,
+      "exact_soft_curve_ref": "combat_damage_pvp#dmg_boost_multiplier"
+    },
+    "level_and_ep_suppress": {
+      "level_suppress_floor": -0.8,
+      "ep_suppress_floor": -0.93,
+      "ep_suppress_step": 0.016,
+      "ignored_when_equal_level": true
+    },
+    "variance": {
+      "exact_half_width": 0.025,
+      "sim_half_width": 0.0
+    },
+    "lost_hp_and_true_damage": {
+      "bypasses_def": true,
+      "bypasses_shield": true,
+      "bypasses_crit": true,
+      "holy_bypasses_crit": false,
+      "applies_dmg_boost_reduction": true,
+      "applies_hp_loss_buffs": true,
+      "notes": "LostHp unconditionally bypasses DEF, shield, and crit (bypasses_crit=true). Holy true damage bypasses DEF and shield but can still crit unless prevented by the skill (holy_bypasses_crit=false). The fast sim may treat both uniformly or allow Holy crit."
+    },
+    "rivalry_stat_folds": {
+      "DmgP": "PVPDmgP",
+      "DmgD": "PVPDmgD",
+      "CritP": "PVPCritP",
+      "CritD": "PVPCritD",
+      "HalfHp": "PVPHalfHp",
+      "BLOCK": "PVPBLOCK",
+      "PT": "PVPPT",
+      "CRIT": "PVPCRIT",
+      "RES": "PVPRES",
+      "DebuffP": "PVPDebuffP",
+      "DebuffD": "PVPDebuffD",
+      "SUP": "PVPSUP",
+      "MpP": "PVPMpP"
+    }
+  },
+  "cc": {
+    "formula_id": "pvp_cc_v1",
+    "debuff_duration": {
+      "focus_attr": "DebuffP",
+      "focus_pvp_fold": "PVPDebuffP",
+      "resilience_attr": "DebuffD",
+      "resilience_pvp_fold": "PVPDebuffD",
+      "delta_clamp_min": -0.75,
+      "delta_clamp_max": 1.5,
+      "min_mult": 0.25,
+      "max_mult": 2.5
+    },
+    "ally_buff_duration": {
+      "sup_attr": "SUP",
+      "sup_pvp_fold": "PVPSUP",
+      "delta_clamp_min": 0.0,
+      "delta_clamp_max": 1.0,
+      "min_mult": 1.0,
+      "max_mult": 2.0
+    },
+    "proficiency_resistance": {
+      "attr": "PRFC",
+      "has_pvp_fold": false,
+      "resist_prob_per_level_deficit": 0.2,
+      "sim_mode": "expected_duration_mult",
+      "min_duration_mult": 0.0
+    },
+    "thump_knockdown": {
+      "default_condition_ratio": 0.16,
+      "resistance_level_step": 0.035,
+      "sim_enabled": false,
+      "blocked_by_uncontrollable": true
+    },
+    "pierce_control_types": ["suppress", "superstun", "supersilence"],
+    "anti_cc_flags": ["uncontrollable", "stable", "noKnock", "untargetable", "invulnerable"]
+  },
+  "support_and_sustain": {
+    "formula_id": "pvp_support_v1",
+    "heal_shield_crit_allowed": false,
+    "support_coef": {
+      "vitality_attr": "HEAL",
+      "healing_attr": "CURE",
+      "pct_per_point": 0.01,
+      "min_mult": 0.0,
+      "max_mult": 2.5
+    },
+    "rivalry_camp_modifier": {
+      "inspiration_attr": "PVPCoopB",
+      "intimidation_attr": "PVPCoopN",
+      "delta_clamp_min": -0.98,
+      "delta_clamp_max": 1.5
+    },
+    "life_drain": {
+      "stat_attr": "LFS",
+      "pct_of_actual_hp_lost_per_point": 0.01,
+      "uses_take_heal_vitality": true,
+      "can_crit_separately": false
+    },
+    "pvp_overtime_dampening": {
+      "enabled": true,
+      "start_time_s": 45.0,
+      "step_interval_s": 10.0,
+      "heal_shield_mult_per_step": 0.85,
+      "min_heal_shield_mult": 0.25,
+      "dmg_dealt_bonus_per_step": 0.10,
+      "max_dmg_dealt_mult": 1.60,
+      "confidence": "calibrated_approx",
+      "source": "Calibrated late-battle dampening curve to prevent sustain stalemates within 90s PVP matches; mode-specific server overtime values are not in extracted Unit Lua tables."
+    }
+  },
+  "approximations": [
+    {
+      "id": "approx_crit_expected_value",
+      "area": "damage.crit",
+      "exact_source": "combat_damage_pvp#crit_after",
+      "sim_rule": "Replace per-hit Bernoulli crit roll with expected value: 1 + crit_rate * (crit_coef - 1).",
+      "accuracy_tradeoff": "Preserves exact average DPS with zero RNG noise; smooths out high-variance burst crits and crit-triggered edge effects.",
+      "confidence": "verified_docs"
+    },
+    {
+      "id": "approx_dmg_boost_linear",
+      "area": "damage.dmg_boost_reduction",
+      "exact_source": "combat_damage_pvp#dmg_boost_multiplier",
+      "sim_rule": "Use monotonic clamp(1 + (DmgP - DmgD)/100, 0.1, 3.0) instead of disassembled soft curve.",
+      "accuracy_tradeoff": "Matches ±1%/point rule and avoids the diff=-40 singularity in the disasm note; slightly diverges at extreme DmgP-DmgD gaps.",
+      "confidence": "verified_docs"
+    },
+    {
+      "id": "approx_zero_variance",
+      "area": "damage.variance",
+      "exact_source": "combat_damage_pvp#caldmguprule",
+      "sim_rule": "Drop ±2.5% uniform hit variance in deterministic mode.",
+      "accuracy_tradeoff": "Zero bias on average damage; eliminates run-to-run jitter so matchups are reproducible.",
+      "confidence": "verified_docs"
+    },
+    {
+      "id": "approx_energy_gain_model",
+      "area": "energy",
+      "exact_source": "build 1.8.31 skill tables *_atk GainMP (median 80, mean 84.28 across 138/139 non-zero rows) and native Unit:TakeDamage MP gain hook (not in extracted tables)",
+      "sim_rule": "80 energy/basic attack (median GainMP), 500*(hp_lost/max_hp)*clamp(1+(defender.MpP+defender.PVPMpP)/100,0,3.0)*(1-clamp(attacker.PVPMpD/100,0,0.9)) on damage taken (capped 250/hit, 300/tick), 200 on kill, plus explicit skill grants.",
+      "accuracy_tradeoff": "Captures battery, hit-sponge, and kill-snowball tempo cleanly; individual heroes with non-standard basic-attack GainMP can override base_energy.",
+      "confidence": "calibrated_approx"
+    },
+    {
+      "id": "approx_haste_atk_spd_interval",
+      "area": "haste_and_atk_spd",
+      "exact_source": "character_stat_formulas (HAST / ATKHAST)",
+      "sim_rule": "interval = max(0.25, base_interval / clamp(1 + (HAST + ATKHAST)/100, 0.25, 4.0)); skill CD divides by clamp(1 + HAST/100, 0.25, 4.0).",
+      "accuracy_tradeoff": "Ignores animation frame quantization and projectile travel time; matches long-run attack/cast frequency within ~5-10%.",
+      "confidence": "calibrated_approx"
+    },
+    {
+      "id": "approx_proficiency_duration_mult",
+      "area": "cc.proficiency_resistance",
+      "exact_source": "combat_cc_pvp#check_resistance",
+      "sim_rule": "For pierce-tagged CC when PRFC < target_level, scale duration by max(0, 1 - abs(PRFC - level)*0.2) instead of rolling resist.",
+      "accuracy_tradeoff": "Avoids per-tick RNG while preserving exact expected CC uptime across level deficits.",
+      "confidence": "verified_docs"
+    },
+    {
+      "id": "approx_skip_thump_knockdown",
+      "area": "cc.thump_knockdown",
+      "exact_source": "combat_cc_pvp#check_thump",
+      "sim_rule": "Disable hit-damage Thump knockdown RNG in the base 0.25s sim (explicit skill knockups remain modeled).",
+      "accuracy_tradeoff": "Removes micro-stutter RNG from heavy hits; minor underestimate of interrupt pressure against units without Steadfast/Unaffected.",
+      "confidence": "verified_docs"
+    },
+    {
+      "id": "approx_pvp_overtime_dampening",
+      "area": "support_and_sustain.pvp_overtime_dampening",
+      "exact_source": "No overtime table in extracted 1.8.31 Unit Lua files",
+      "sim_rule": "For t >= 45s, step = floor((t - 45)/10) + 1: multiply heal/shield output by 0.85^step (floor 0.25) and multiply damage dealt by min(1.60, 1 + 0.10*step).",
+      "accuracy_tradeoff": "Prevents stall comps from drawing out every 90s match; exact live-server Arena dampening curve is not verified.",
+      "confidence": "calibrated_approx"
+    }
+  ]
+}
