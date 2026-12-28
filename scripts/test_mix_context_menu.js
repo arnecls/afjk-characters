@@ -249,4 +249,17 @@ test("short badge formatting handles defaults, max upgrades, and modes", () => {
     modeLabel: "",
     isDefault: true,
   });
+
+  const rawModeHeroBadge = mixMap.formatPlacementBadge(
+    { slug: "dunlingr", ascension: "supreme_plus", ex: "10", mode: null },
+    DUNLINGR_MODES
+  );
+  assert.deepEqual(rawModeHeroBadge, {
+    ascension: "S+",
+    ex: "+10",
+    combined: "S+ +10",
+    mode: "S",
+    modeLabel: "Spellbind",
+    isDefault: true,
+  });
 });

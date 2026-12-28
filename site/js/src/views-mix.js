@@ -1418,24 +1418,18 @@ window.AFKJ = window.AFKJ || {};
         tile.points +
         '"/>';
 
-      if (isSpecial) {
-        const badgeY = tile.cy + (hero ? size * 0.48 : 0);
+      if (isSpecial && !hero) {
         inner +=
           '<circle class="mix-hex-special-dot" cx="' +
           tile.cx.toFixed(1) +
           '" cy="' +
-          badgeY.toFixed(1) +
-          '" r="' +
-          (hero ? "5.5" : "7") +
-          '"/>';
-        if (!hero) {
-          inner +=
-            '<text class="mix-hex-special-text" x="' +
-            tile.cx.toFixed(1) +
-            '" y="' +
-            (tile.cy + 1).toFixed(1) +
-            '" text-anchor="middle" dominant-baseline="central">✦</text>';
-        }
+          tile.cy.toFixed(1) +
+          '" r="7"/>' +
+          '<text class="mix-hex-special-text" x="' +
+          tile.cx.toFixed(1) +
+          '" y="' +
+          (tile.cy + 1).toFixed(1) +
+          '" text-anchor="middle" dominant-baseline="central">✦</text>';
       }
 
       if (hero) {
@@ -1468,6 +1462,16 @@ window.AFKJ = window.AFKJ || {};
         }
         inner +=
           '<polygon class="mix-hex-ring" points="' + tile.points + '"/>';
+        if (isSpecial) {
+          const dotCx = tile.cx - size * 0.48;
+          const dotCy = tile.cy - size * 0.48;
+          inner +=
+            '<circle class="mix-hex-special-dot" cx="' +
+            dotCx.toFixed(1) +
+            '" cy="' +
+            dotCy.toFixed(1) +
+            '" r="5" pointer-events="none"/>';
+        }
         const badge = mixMap.formatPlacementBadge(placement, getHeroModes(hero.slug));
         const badgeY = tile.cy + size * 0.48;
         const badgeW = Math.max(32, badge.combined.length * 5.2 + 8);
@@ -2043,6 +2047,14 @@ window.AFKJ = window.AFKJ || {};
       return;
     }
     const state = window.AFKJ.state;
+    if (
+      mixContextSide &&
+      mixContextTileKey &&
+      mixContextMenuEl &&
+      !mixContextMenuEl.hidden
+    ) {
+      emitContextClose();
+    }
     const menu = ensureMixContextMenu();
     mixContextSlotIndex = -1;
     mixContextSide = null;
@@ -2279,6 +2291,7 @@ window.AFKJ = window.AFKJ || {};
         if (!nextMap) return;
         state.mixMapId = nextMap.id;
         state.mixSides = mixMap.remapSidesToMap(state.mixSides, nextMap);
+        closeMixContextMenu();
         syncSlotsFromActiveSide();
         showMixFeedback("Switched to " + nextMap.name + ".", false);
         renderMix();
@@ -2462,6 +2475,7 @@ window.AFKJ = window.AFKJ || {};
       const dx = e.clientX - mixHexPointer.startX;
       const dy = e.clientY - mixHexPointer.startY;
       if (!mixHexPointer.dragging && dx * dx + dy * dy > 36) {
+        closeMixContextMenu();
         mixHexPointer.dragging = true;
         mixHexPointer.el.classList.add("is-dragging");
         showHexDragGhost(state.heroBySlug[mixHexPointer.slug], e.clientX, e.clientY);

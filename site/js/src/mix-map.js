@@ -238,13 +238,15 @@
     const exId = p.ex != null ? String(p.ex) : DEFAULT_EX;
     const ascShort = ascensionShortLabel(ascId);
     const exShort = exShortLabel(exId);
-    const modeLabel = getModeLabel(heroModes, p.mode);
-    const modeShort = modeLabel ? modeLabel.charAt(0).toUpperCase() : "";
     const defaultMode = getDefaultModeId(heroModes);
+    const effectiveMode =
+      hasModes(heroModes) && !p.mode ? defaultMode : p.mode;
+    const modeLabel = getModeLabel(heroModes, effectiveMode);
+    const modeShort = modeLabel ? modeLabel.charAt(0).toUpperCase() : "";
     const isDefault =
       ascId === DEFAULT_ASCENSION &&
       exId === DEFAULT_EX &&
-      (!hasModes(heroModes) || p.mode === defaultMode);
+      (!hasModes(heroModes) || effectiveMode === defaultMode);
     return {
       ascension: ascShort,
       ex: exShort,
