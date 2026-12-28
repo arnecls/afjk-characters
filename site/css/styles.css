@@ -4898,6 +4898,71 @@ a.chip-filter-link:focus-visible .chip {
   font-family: inherit;
 }
 
+/* Start-of-battle targeting & tile highlight overlay (WI-12) */
+.mix-sob-tile-highlight {
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+  transition: opacity 0.12s ease;
+}
+
+.mix-sob-tile-highlight.mix-sob-tone--ally {
+  fill: rgba(16, 185, 129, 0.24);
+  stroke: #059669;
+}
+
+.mix-sob-tile-highlight.mix-sob-tone--enemy {
+  fill: rgba(239, 68, 68, 0.24);
+  stroke: #dc2626;
+}
+
+.mix-sob-tile-highlight.mix-sob-tone--special {
+  fill: rgba(234, 179, 8, 0.28);
+  stroke: #ca8a04;
+}
+
+.mix-sob-badge {
+  cursor: help;
+}
+
+.mix-sob-badge-bg {
+  stroke-width: 0.9;
+  filter: drop-shadow(0 1px 1.5px rgba(15, 23, 42, 0.28));
+}
+
+.mix-sob-badge-text {
+  font-size: 6.8px;
+  font-weight: 800;
+  letter-spacing: 0.015em;
+  font-family: inherit;
+}
+
+.mix-sob-badge.mix-sob-tone--ally .mix-sob-badge-bg {
+  fill: #059669;
+  stroke: #ecfdf5;
+}
+
+.mix-sob-badge.mix-sob-tone--ally .mix-sob-badge-text {
+  fill: #ffffff;
+}
+
+.mix-sob-badge.mix-sob-tone--enemy .mix-sob-badge-bg {
+  fill: #dc2626;
+  stroke: #fef2f2;
+}
+
+.mix-sob-badge.mix-sob-tone--enemy .mix-sob-badge-text {
+  fill: #ffffff;
+}
+
+.mix-sob-badge.mix-sob-tone--special .mix-sob-badge-bg {
+  fill: #d97706;
+  stroke: #fffbeb;
+}
+
+.mix-sob-badge.mix-sob-tone--special .mix-sob-badge-text {
+  fill: #ffffff;
+}
+
 :root[data-theme="dark"] .mix-hex-tile--walkable .mix-hex-poly {
   fill: #27303d;
   stroke: #404c5e;
@@ -4967,6 +5032,36 @@ a.chip-filter-link:focus-visible .chip {
 
 :root[data-theme="dark"] .mix-hex-mode-text {
   fill: #ffffff;
+}
+
+:root[data-theme="dark"] .mix-sob-tile-highlight.mix-sob-tone--ally {
+  fill: rgba(52, 211, 153, 0.24);
+  stroke: #34d399;
+}
+
+:root[data-theme="dark"] .mix-sob-tile-highlight.mix-sob-tone--enemy {
+  fill: rgba(248, 113, 113, 0.24);
+  stroke: #f87171;
+}
+
+:root[data-theme="dark"] .mix-sob-tile-highlight.mix-sob-tone--special {
+  fill: rgba(250, 204, 21, 0.26);
+  stroke: #facc15;
+}
+
+:root[data-theme="dark"] .mix-sob-badge.mix-sob-tone--ally .mix-sob-badge-bg {
+  fill: #047857;
+  stroke: #a7f3d0;
+}
+
+:root[data-theme="dark"] .mix-sob-badge.mix-sob-tone--enemy .mix-sob-badge-bg {
+  fill: #b91c1c;
+  stroke: #fecaca;
+}
+
+:root[data-theme="dark"] .mix-sob-badge.mix-sob-tone--special .mix-sob-badge-bg {
+  fill: #b45309;
+  stroke: #fde68a;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -5039,6 +5134,36 @@ a.chip-filter-link:focus-visible .chip {
 
   :root:not([data-theme="light"]) .mix-hex-mode-text {
     fill: #ffffff;
+  }
+
+  :root:not([data-theme="light"]) .mix-sob-tile-highlight.mix-sob-tone--ally {
+    fill: rgba(52, 211, 153, 0.24);
+    stroke: #34d399;
+  }
+
+  :root:not([data-theme="light"]) .mix-sob-tile-highlight.mix-sob-tone--enemy {
+    fill: rgba(248, 113, 113, 0.24);
+    stroke: #f87171;
+  }
+
+  :root:not([data-theme="light"]) .mix-sob-tile-highlight.mix-sob-tone--special {
+    fill: rgba(250, 204, 21, 0.26);
+    stroke: #facc15;
+  }
+
+  :root:not([data-theme="light"]) .mix-sob-badge.mix-sob-tone--ally .mix-sob-badge-bg {
+    fill: #047857;
+    stroke: #a7f3d0;
+  }
+
+  :root:not([data-theme="light"]) .mix-sob-badge.mix-sob-tone--enemy .mix-sob-badge-bg {
+    fill: #b91c1c;
+    stroke: #fecaca;
+  }
+
+  :root:not([data-theme="light"]) .mix-sob-badge.mix-sob-tone--special .mix-sob-badge-bg {
+    fill: #b45309;
+    stroke: #fde68a;
   }
 }
 
