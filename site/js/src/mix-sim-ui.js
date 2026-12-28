@@ -460,7 +460,11 @@
   }
 
   function renderHeroRow(side, heroRes, maxValues) {
-    var info = heroDisplayInfo(heroRes.slug);
+    var state = getState();
+    var placements = getSidePlacementsSafe(state && state.mixSides, side);
+    var placement = placements[heroRes.tileKey] || null;
+    var displaySlug = (placement && placement.slug) || heroRes.slug;
+    var info = heroDisplayInfo(displaySlug);
     var badge = formatHeroBadgeText(side, heroRes);
     var hpPct = computeBarWidthPct(heroRes.hp_remaining, heroRes.hp_max);
     var alive = !!heroRes.alive;

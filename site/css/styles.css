@@ -5613,14 +5613,14 @@ a.chip-filter-link:focus-visible .chip {
   --sim-atk-border: #93c5fd;
   --sim-atk-badge-bg: #1d4ed8;
   --sim-atk-badge-fg: #ffffff;
-  --sim-def-accent: #dc2626;
+  --sim-def-accent: #b91c1c;
   --sim-def-bg: #fef2f2;
   --sim-def-border: #fca5a5;
   --sim-def-badge-bg: #b91c1c;
   --sim-def-badge-fg: #ffffff;
   --sim-dmg-bar: #e06d53;
   --sim-heal-bar: #16a34a;
-  --sim-bonus-fg: #15803d;
+  --sim-bonus-fg: #166534;
   --sim-tank-bar: #3b82f6;
   --sim-hp-bar: #22c55e;
   --sim-track-bg: rgba(15, 23, 42, 0.08);

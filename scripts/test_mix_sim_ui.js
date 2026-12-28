@@ -356,3 +356,269 @@ test("renderResultPanel renders 0% bar widths with no NaN% on zero denominators"
     assert.match(panel.innerHTML, /style="width:0%"/);
   });
 });
+
+function withBrowserMixSimUi(afkjState, afkjUtils, fn) {
+  const prevDoc = global.document;
+  const prevWin = global.window;
+  const modPath = require.resolve("../site/js/src/mix-sim-ui.js");
+  const prevCached = require.cache[modPath];
+
+  function makeClassList() {
+    const set = new Set();
+    return {
+      add(...cls) { cls.forEach((c) => set.add(c)); },
+      remove(...cls) { cls.forEach((c) => set.delete(c)); },
+      contains(c) { return set.has(c); },
+      toggle(c, force) {
+        if (force === undefined) {
+          if (set.has(c)) { set.delete(c); return false; }
+          set.add(c); return true;
+        }
+        if (force) set.add(c); else set.delete(c);
+        return Boolean(force);
+      },
+    };
+  }
+
+  const staleBanner = {
+    classList: makeClassList(),
+    textContent: "",
+  };
+  const panel = {
+    classList: makeClassList(),
+    innerHTML: "",
+    querySelector(sel) {
+      if (sel === ".mix-sim-stale-banner") return staleBanner;
+      return null;
+    },
+  };
+  panel.classList.add("hidden");
+
+  const simBtn = {
+    disabled: false,
+    title: "",
+    classList: makeClassList(),
+    attrs: {},
+    setAttribute(k, v) { this.attrs[k] = v; },
+    addEventListener() {},
+    querySelector() { return null; },
+  };
+  const actionsLeft = {
+    querySelector(sel) {
+      if (sel === "#mix-simulate-btn") return simBtn;
+      return null;
+    },
+    appendChild() {},
+  };
+
+  global.document = {
+    getElementById(id) {
+      if (id === "mix-sim-result-panel") return panel;
+      if (id === "mix-map-actions-left") return actionsLeft;
+      return null;
+    },
+    createElement() { return simBtn; },
+  };
+  global.window = {
+    AFKJ: {
+      state: afkjState,
+      utils: afkjUtils || {},
+    },
+  };
+
+  delete require.cache[modPath];
+  const browserMixSimUi = require(modPath);
+
+  try {
+    return fn({ ui: browserMixSimUi, panel, staleBanner, simBtn });
+  } finally {
+    if (prevCached) {
+      require.cache[modPath] = prevCached;
+    } else {
+      delete require.cache[modPath];
+    }
+    global.document = prevDoc;
+    global.window = prevWin;
+  }
+}
+
+test("renderResultPanel resolves display name and portrait for -and- heroes from placement slug", () => {
+  const state = {
+    mixMapId: ARENA_1.id,
+    mixSides: {
+      attack: {
+        artifactId: "awakening",
+        placements: {
+          "0,2": { slug: "smokey-and-meerky" },
+        },
+      },
+      defense: {
+        artifactId: "awakening",
+        placements: {
+          "0,-2": { slug: "eironn" },
+        },
+      },
+    },
+    heroBySlug: {
+      "smokey-and-meerky": { slug: "smokey-and-meerky", name: "Smokey & Meerky" },
+      "eironn": { slug: "eironn", name: "Eironn" },
+    },
+  };
+  const utils = {
+    characterPortraitPath(hero) {
+      return `assets/portraits/${hero.slug}.png`;
+    },
+    assetUrl(rel) {
+      return rel;
+    },
+  };
+
+  withBrowserMixSimUi(state, utils, ({ ui, panel }) => {
+    ui.renderResultPanel({
+      valid: true,
+      emptySide: false,
+      winner: "attack",
+      reason: "elimination",
+      duration_s: 12.5,
+      sides: {
+        attack: {
+          artifact: "awakening",
+          faction_bonus: "none",
+          total_damage: 1000,
+          total_healing: 200,
+          alive_count: 1,
+          heroes: [
+            {
+              slug: "smokey-meerky",
+              tileKey: "0,2",
+              alive: true,
+              hp_remaining: 500,
+              hp_max: 1000,
+              ults_cast: 1,
+              damage_dealt: 1000,
+              healing_done: 200,
+              damage_taken: 500,
+            },
+          ],
+        },
+        defense: {
+          artifact: "awakening",
+          faction_bonus: "none",
+          total_damage: 500,
+          total_healing: 0,
+          alive_count: 0,
+          heroes: [
+            {
+              slug: "eironn",
+              tileKey: "0,-2",
+              alive: false,
+              death_time_s: 12.5,
+              hp_remaining: 0,
+              hp_max: 1000,
+              ults_cast: 0,
+              damage_dealt: 500,
+              healing_done: 0,
+              damage_taken: 1000,
+            },
+          ],
+        },
+      },
+      events: [],
+    }, "sig-and-hero");
+
+    assert.match(panel.innerHTML, /Smokey &amp; Meerky/);
+    assert.match(panel.innerHTML, /src="assets\/portraits\/smokey-and-meerky\.png"/);
+    assert.doesNotMatch(panel.innerHTML, /mix-sim-hero-portrait--fallback/);
+  });
+});
+
+test("handleBoardChange sets disabled stale banner text when a side becomes empty after a prior result", () => {
+  const state = {
+    mixMapId: ARENA_1.id,
+    mixSides: {
+      attack: {
+        artifactId: "awakening",
+        placements: {
+          "0,2": { slug: "thoran" },
+        },
+      },
+      defense: {
+        artifactId: "awakening",
+        placements: {
+          "0,-2": { slug: "eironn" },
+        },
+      },
+    },
+    heroBySlug: {
+      thoran: { slug: "thoran", name: "Thoran" },
+      eironn: { slug: "eironn", name: "Eironn" },
+    },
+  };
+
+  withBrowserMixSimUi(state, null, ({ ui, panel, staleBanner, simBtn }) => {
+    const sig = ui.computeBoardSignature(state.mixMapId, state.mixSides);
+    ui.renderResultPanel({
+      valid: true,
+      emptySide: false,
+      winner: "attack",
+      reason: "elimination",
+      duration_s: 15,
+      sides: {
+        attack: {
+          artifact: "awakening",
+          faction_bonus: "none",
+          total_damage: 1000,
+          total_healing: 0,
+          alive_count: 1,
+          heroes: [
+            {
+              slug: "thoran",
+              tileKey: "0,2",
+              alive: true,
+              hp_remaining: 500,
+              hp_max: 1000,
+              ults_cast: 1,
+              damage_dealt: 1000,
+              healing_done: 0,
+              damage_taken: 500,
+            },
+          ],
+        },
+        defense: {
+          artifact: "awakening",
+          faction_bonus: "none",
+          total_damage: 500,
+          total_healing: 0,
+          alive_count: 0,
+          heroes: [
+            {
+              slug: "eironn",
+              tileKey: "0,-2",
+              alive: false,
+              death_time_s: 15,
+              hp_remaining: 0,
+              hp_max: 1000,
+              ults_cast: 0,
+              damage_dealt: 500,
+              healing_done: 0,
+              damage_taken: 1000,
+            },
+          ],
+        },
+      },
+      events: [],
+    }, sig);
+
+    // Clear defense placements so canSimulate becomes false
+    state.mixSides.defense.placements = {};
+    ui.handleBoardChange();
+
+    assert.equal(simBtn.disabled, true);
+    assert.equal(panel.classList.contains("is-stale"), true);
+    assert.equal(staleBanner.classList.contains("hidden"), false);
+    assert.equal(
+      staleBanner.textContent,
+      "Board changed — place at least 1 hero on each side to simulate again."
+    );
+  });
+});
