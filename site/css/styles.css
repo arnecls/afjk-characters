@@ -4822,6 +4822,82 @@ a.chip-filter-link:focus-visible .chip {
   margin-bottom: 0.25rem;
 }
 
+.mix-context-menu-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.3rem 0.75rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0.25rem;
+}
+
+.mix-context-menu-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.mix-context-menu-field-label {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.mix-context-menu-select {
+  min-width: 6.4rem;
+  padding: 0.2rem 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.75rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.mix-context-menu-select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.mix-hex-badge-bg {
+  fill: rgba(255, 255, 255, 0.92);
+  stroke: rgba(31, 41, 55, 0.28);
+  stroke-width: 0.9;
+}
+
+.mix-hex-badge-text {
+  font-size: 7.4px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  fill: #1f2937;
+  font-family: inherit;
+}
+
+.mix-hex-badge.is-non-default .mix-hex-badge-bg {
+  fill: #fff3c4;
+  stroke: #b7791f;
+}
+
+.mix-hex-badge.is-non-default .mix-hex-badge-text {
+  fill: #5c3a00;
+}
+
+.mix-hex-mode-bg {
+  fill: #1d4ed8;
+  stroke: rgba(255, 255, 255, 0.95);
+  stroke-width: 1.1;
+}
+
+.mix-hex-mode-text {
+  font-size: 7.8px;
+  font-weight: 800;
+  fill: #ffffff;
+  font-family: inherit;
+}
+
 :root[data-theme="dark"] .mix-hex-tile--walkable .mix-hex-poly {
   fill: #27303d;
   stroke: #404c5e;
@@ -4864,6 +4940,33 @@ a.chip-filter-link:focus-visible .chip {
 :root[data-theme="dark"] .mix-legend-swatch--special {
   background: #5a4617;
   border-color: #e0b341;
+}
+
+:root[data-theme="dark"] .mix-hex-badge-bg {
+  fill: rgba(15, 23, 42, 0.92);
+  stroke: rgba(148, 163, 184, 0.55);
+}
+
+:root[data-theme="dark"] .mix-hex-badge-text {
+  fill: #f1f5f9;
+}
+
+:root[data-theme="dark"] .mix-hex-badge.is-non-default .mix-hex-badge-bg {
+  fill: #5a4212;
+  stroke: #e0b341;
+}
+
+:root[data-theme="dark"] .mix-hex-badge.is-non-default .mix-hex-badge-text {
+  fill: #fde68a;
+}
+
+:root[data-theme="dark"] .mix-hex-mode-bg {
+  fill: #3b82f6;
+  stroke: #0f172a;
+}
+
+:root[data-theme="dark"] .mix-hex-mode-text {
+  fill: #ffffff;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -4909,6 +5012,33 @@ a.chip-filter-link:focus-visible .chip {
   :root:not([data-theme="light"]) .mix-legend-swatch--special {
     background: #5a4617;
     border-color: #e0b341;
+  }
+
+  :root:not([data-theme="light"]) .mix-hex-badge-bg {
+    fill: rgba(15, 23, 42, 0.92);
+    stroke: rgba(148, 163, 184, 0.55);
+  }
+
+  :root:not([data-theme="light"]) .mix-hex-badge-text {
+    fill: #f1f5f9;
+  }
+
+  :root:not([data-theme="light"]) .mix-hex-badge.is-non-default .mix-hex-badge-bg {
+    fill: #5a4212;
+    stroke: #e0b341;
+  }
+
+  :root:not([data-theme="light"]) .mix-hex-badge.is-non-default .mix-hex-badge-text {
+    fill: #fde68a;
+  }
+
+  :root:not([data-theme="light"]) .mix-hex-mode-bg {
+    fill: #3b82f6;
+    stroke: #0f172a;
+  }
+
+  :root:not([data-theme="light"]) .mix-hex-mode-text {
+    fill: #ffffff;
   }
 }
 

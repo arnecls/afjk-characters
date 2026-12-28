@@ -13,6 +13,34 @@
   const SIDES = ["attack", "defense"];
   const CELESTIAL_HYPOGEAN_KEY = "celestialhypogean";
 
+  const ASCENSION_TIERS = [
+    { id: "epic", label: "Epic", short: "E" },
+    { id: "epic_plus", label: "Epic+", short: "E+" },
+    { id: "legendary", label: "Legendary", short: "L" },
+    { id: "legendary_plus", label: "Legendary+", short: "L+" },
+    { id: "mythic", label: "Mythic", short: "M" },
+    { id: "mythic_plus", label: "Mythic+", short: "M+" },
+    { id: "supreme", label: "Supreme", short: "S" },
+    { id: "supreme_plus", label: "Supreme+", short: "S+" },
+    { id: "paragon_1", label: "Paragon 1", short: "P1" },
+    { id: "paragon_2", label: "Paragon 2", short: "P2" },
+    { id: "paragon_3", label: "Paragon 3", short: "P3" },
+    { id: "paragon_4", label: "Paragon 4", short: "P4" },
+  ];
+
+  const EX_TIERS = [
+    { id: "0", label: "EX 0", short: "+0" },
+    { id: "5", label: "+5", short: "+5" },
+    { id: "10", label: "+10", short: "+10" },
+    { id: "15", label: "+15", short: "+15" },
+    { id: "20", label: "+20", short: "+20" },
+    { id: "25", label: "+25", short: "+25" },
+    { id: "r1", label: "R1", short: "R1" },
+    { id: "r2", label: "R2", short: "R2" },
+    { id: "r3", label: "R3", short: "R3" },
+    { id: "r4", label: "R4", short: "R4" },
+  ];
+
   const FACTION_BONUS_TIERS = [
     { id: "faction_5", pattern: [5], pct: 0.22, label: "+22%" },
     { id: "faction_4", pattern: [4], pct: 0.18, label: "+18%" },
@@ -148,6 +176,91 @@
         " " +
         height.toFixed(1),
       size: hexSize,
+    };
+  }
+
+  function getAscensionTier(id) {
+    for (let i = 0; i < ASCENSION_TIERS.length; i++) {
+      if (ASCENSION_TIERS[i].id === id) return ASCENSION_TIERS[i];
+    }
+    return ASCENSION_TIERS.find(function (t) { return t.id === DEFAULT_ASCENSION; }) || ASCENSION_TIERS[0];
+  }
+
+  function getExTier(id) {
+    const key = String(id != null ? id : DEFAULT_EX);
+    for (let i = 0; i < EX_TIERS.length; i++) {
+      if (EX_TIERS[i].id === key) return EX_TIERS[i];
+    }
+    return EX_TIERS.find(function (t) { return t.id === DEFAULT_EX; }) || EX_TIERS[0];
+  }
+
+  function ascensionShortLabel(id) {
+    return getAscensionTier(id).short;
+  }
+
+  function exShortLabel(id) {
+    return getExTier(id).short;
+  }
+
+  function hasModes(heroModes) {
+    return Array.isArray(heroModes) && heroModes.length > 0;
+  }
+
+  function getDefaultModeId(heroModes) {
+    if (!hasModes(heroModes)) return null;
+    for (let i = 0; i < heroModes.length; i++) {
+      if (heroModes[i] && heroModes[i].default && heroModes[i].id) {
+        return heroModes[i].id;
+      }
+    }
+    return heroModes[0] && heroModes[0].id ? heroModes[0].id : null;
+  }
+
+  function getModeLabel(heroModes, modeId) {
+    if (!hasModes(heroModes) || !modeId) return "";
+    for (let i = 0; i < heroModes.length; i++) {
+      if (heroModes[i] && heroModes[i].id === modeId) {
+        return heroModes[i].label || heroModes[i].id;
+      }
+    }
+    return "";
+  }
+
+  function modeShortLabel(heroModes, modeId) {
+    const label = getModeLabel(heroModes, modeId);
+    if (!label) return "";
+    return label.charAt(0).toUpperCase();
+  }
+
+  function formatPlacementBadge(placement, heroModes) {
+    const p = placement || {};
+    const ascId = p.ascension != null ? p.ascension : DEFAULT_ASCENSION;
+    const exId = p.ex != null ? String(p.ex) : DEFAULT_EX;
+    const ascShort = ascensionShortLabel(ascId);
+    const exShort = exShortLabel(exId);
+    const modeLabel = getModeLabel(heroModes, p.mode);
+    const modeShort = modeLabel ? modeLabel.charAt(0).toUpperCase() : "";
+    const defaultMode = getDefaultModeId(heroModes);
+    const isDefault =
+      ascId === DEFAULT_ASCENSION &&
+      exId === DEFAULT_EX &&
+      (!hasModes(heroModes) || p.mode === defaultMode);
+    return {
+      ascension: ascShort,
+      ex: exShort,
+      combined: ascShort + " " + exShort,
+      mode: modeShort,
+      modeLabel: modeLabel,
+      isDefault: isDefault,
+    };
+  }
+
+  function createPlacement(slug, heroModes) {
+    return {
+      slug: slug,
+      ascension: DEFAULT_ASCENSION,
+      ex: DEFAULT_EX,
+      mode: getDefaultModeId(heroModes),
     };
   }
 
@@ -389,16 +502,20 @@
     return { ok: true, replaced: prev || null, mixSides: next };
   }
 
-  function updateHeroPlacementConfig(mixSides, side, key, patch) {
+  function updatePlacementConfig(mixSides, side, key, patch) {
     const next = cloneMixSides(mixSides);
     if (!isValidSide(side) || !key || !next[side].placements[key] || !patch) {
       return { ok: false, mixSides: next };
     }
     const entry = next[side].placements[key];
     if (patch.ascension != null) entry.ascension = patch.ascension;
-    if (patch.ex != null) entry.ex = patch.ex;
+    if (patch.ex != null) entry.ex = String(patch.ex);
     if (patch.mode !== undefined) entry.mode = patch.mode;
     return { ok: true, placement: entry, mixSides: next };
+  }
+
+  function updateHeroPlacementConfig(mixSides, side, key, patch) {
+    return updatePlacementConfig(mixSides, side, key, patch);
   }
 
   function remapSidesToMap(mixSides, newMapDef) {
@@ -588,6 +705,8 @@
     DEFAULT_ARTIFACT_ID: DEFAULT_ARTIFACT_ID,
     DEFAULT_ASCENSION: DEFAULT_ASCENSION,
     DEFAULT_EX: DEFAULT_EX,
+    ASCENSION_TIERS: ASCENSION_TIERS,
+    EX_TIERS: EX_TIERS,
     SIDES: SIDES,
     FACTION_BONUS_TIERS: FACTION_BONUS_TIERS,
     tileKey: tileKey,
@@ -601,6 +720,16 @@
     hexPointsAttr: hexPointsAttr,
     axialDistance: axialDistance,
     computeMapLayout: computeMapLayout,
+    getAscensionTier: getAscensionTier,
+    getExTier: getExTier,
+    ascensionShortLabel: ascensionShortLabel,
+    exShortLabel: exShortLabel,
+    hasModes: hasModes,
+    getDefaultModeId: getDefaultModeId,
+    getModeLabel: getModeLabel,
+    modeShortLabel: modeShortLabel,
+    formatPlacementBadge: formatPlacementBadge,
+    createPlacement: createPlacement,
     createDefaultPlacement: createDefaultPlacement,
     clonePlacement: clonePlacement,
     createDefaultMixSides: createDefaultMixSides,
@@ -619,6 +748,7 @@
     moveOrSwapHero: moveOrSwapHero,
     removeHeroAtTile: removeHeroAtTile,
     replaceHeroAtTile: replaceHeroAtTile,
+    updatePlacementConfig: updatePlacementConfig,
     updateHeroPlacementConfig: updateHeroPlacementConfig,
     remapSidesToMap: remapSidesToMap,
     clearSide: clearSide,

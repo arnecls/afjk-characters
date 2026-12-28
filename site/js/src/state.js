@@ -45,6 +45,7 @@ window.AFKJ.state = {
     defense: { placements: {}, artifactId: "awakening" },
   },
   mixMapsData: null,
+  mixTargetingData: null,
   mixArtifacts: [],
   mixFocus: {
     cc: false,
