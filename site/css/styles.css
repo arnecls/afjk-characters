@@ -4603,10 +4603,13 @@ a.chip-filter-link:focus-visible .chip {
 }
 
 @keyframes mixHexSelectPulse {
-  0%, 100% {
+
+  0%,
+  100% {
     stroke-width: 6.5;
     opacity: 0.95;
   }
+
   50% {
     stroke-width: 8.5;
     opacity: 0.65;
@@ -4616,6 +4619,25 @@ a.chip-filter-link:focus-visible .chip {
 .mix-hex-tile:focus,
 .mix-hex-tile:focus-visible {
   outline: none;
+}
+
+.mix-hex-tile:focus-visible,
+.mix-hex-tile.is-selected {
+  filter: drop-shadow(0 5px 10px rgba(15, 23, 42, 0.58));
+}
+
+.mix-hex-tile--attacker:focus-visible .mix-hex-poly,
+.mix-hex-tile--attacker.is-selected .mix-hex-poly {
+  fill: #255391;
+  stroke: #143666;
+  stroke-width: 3.5;
+}
+
+.mix-hex-tile--defender:focus-visible .mix-hex-poly,
+.mix-hex-tile--defender.is-selected .mix-hex-poly {
+  fill: #5521a8;
+  stroke: #3b0f82;
+  stroke-width: 3.5;
 }
 
 .mix-hex-tile:focus-visible .mix-hex-select-outer,
@@ -4628,14 +4650,15 @@ a.chip-filter-link:focus-visible .chip {
 
 .mix-hex-tile:focus-visible .mix-hex-ring,
 .mix-hex-tile.is-selected .mix-hex-ring {
-  stroke: #ffffff !important;
-  stroke-width: 3.4;
-  filter: drop-shadow(0 0 4px rgba(15, 23, 42, 0.65));
+  stroke: #111827 !important;
+  stroke-width: 5.2;
 }
 
-.mix-hex-tile:focus-visible .mix-hex-poly,
-.mix-hex-tile.is-selected .mix-hex-poly {
-  stroke-width: 3.2;
+.mix-hero-grid .hero-card,
+.mix-hero-grid .hero-card img {
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .mix-hex-tile.is-marked .mix-hex-ring {
@@ -5078,6 +5101,24 @@ a.chip-filter-link:focus-visible .chip {
   stroke-dasharray: 5 3;
 }
 
+:root[data-theme="dark"] .mix-hex-tile--attacker:focus-visible .mix-hex-poly,
+:root[data-theme="dark"] .mix-hex-tile--attacker.is-selected .mix-hex-poly {
+  fill: #102645;
+  stroke: #93c5fd;
+}
+
+:root[data-theme="dark"] .mix-hex-tile--defender:focus-visible .mix-hex-poly,
+:root[data-theme="dark"] .mix-hex-tile--defender.is-selected .mix-hex-poly {
+  fill: #241142;
+  stroke: #ddd6fe;
+}
+
+:root[data-theme="dark"] .mix-hex-tile:focus-visible .mix-hex-ring,
+:root[data-theme="dark"] .mix-hex-tile.is-selected .mix-hex-ring {
+  stroke: #f8fafc !important;
+  stroke-width: 5.2;
+}
+
 :root[data-theme="dark"] .mix-hex-tile:focus-visible .mix-hex-select-outer,
 :root[data-theme="dark"] .mix-hex-tile.is-selected .mix-hex-select-outer {
   stroke: #fbbf24;
@@ -5200,6 +5241,24 @@ a.chip-filter-link:focus-visible .chip {
     fill: #3d4654;
     stroke: #6e7b8f;
     stroke-dasharray: 5 3;
+  }
+
+  :root:not([data-theme="light"]) .mix-hex-tile--attacker:focus-visible .mix-hex-poly,
+  :root:not([data-theme="light"]) .mix-hex-tile--attacker.is-selected .mix-hex-poly {
+    fill: #102645;
+    stroke: #93c5fd;
+  }
+
+  :root:not([data-theme="light"]) .mix-hex-tile--defender:focus-visible .mix-hex-poly,
+  :root:not([data-theme="light"]) .mix-hex-tile--defender.is-selected .mix-hex-poly {
+    fill: #241142;
+    stroke: #ddd6fe;
+  }
+
+  :root:not([data-theme="light"]) .mix-hex-tile:focus-visible .mix-hex-ring,
+  :root:not([data-theme="light"]) .mix-hex-tile.is-selected .mix-hex-ring {
+    stroke: #f8fafc !important;
+    stroke-width: 5.2;
   }
 
   :root:not([data-theme="light"]) .mix-hex-tile:focus-visible .mix-hex-select-outer,

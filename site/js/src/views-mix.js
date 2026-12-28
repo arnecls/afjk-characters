@@ -1960,15 +1960,15 @@ window.AFKJ = window.AFKJ || {};
 
   function syncSelectedHexTileClass() {
     const dom = window.AFKJ.state.dom;
-    if (!dom || !dom.mixHexMap) {
+    if (!dom || !dom.mixMapContainer) {
       return;
     }
     const activeOpen = !!(mixContextMenuEl && !mixContextMenuEl.hidden && mixContextSide && mixContextTileKey);
-    dom.mixHexMap.querySelectorAll(".mix-hex-tile.is-selected").forEach(function (el) {
+    dom.mixMapContainer.querySelectorAll(".mix-hex-tile.is-selected").forEach(function (el) {
       el.classList.remove("is-selected");
     });
     if (activeOpen) {
-      const sel = dom.mixHexMap.querySelector(
+      const sel = dom.mixMapContainer.querySelector(
         '.mix-hex-tile[data-side="' + mixContextSide + '"][data-tile-key="' + mixContextTileKey + '"]'
       );
       if (sel) {
@@ -2009,6 +2009,30 @@ window.AFKJ = window.AFKJ || {};
     if (typeof fn === "function") {
       mixContextMenuExtensions.push(fn);
     }
+  }
+
+  function positionMixContextMenuLeftOfMap(menu) {
+    const dom = window.AFKJ.state.dom;
+    menu.hidden = false;
+    menu.style.left = "8px";
+    menu.style.top = "8px";
+    const rect = menu.getBoundingClientRect();
+    const container = dom && dom.mixMapContainer;
+    if (!container) {
+      return;
+    }
+    const containerRect = container.getBoundingClientRect();
+    const tilesEl = container.querySelector(".mix-hex-tiles");
+    const hexRect = tilesEl ? tilesEl.getBoundingClientRect() : containerRect;
+    let left = hexRect.left - rect.width - 14;
+    if (left < 8) {
+      left = containerRect.left - rect.width - 12;
+    }
+    let top = containerRect.top + 8;
+    const maxLeft = Math.max(8, window.innerWidth - rect.width - 8);
+    const maxTop = Math.max(8, window.innerHeight - rect.height - 8);
+    menu.style.left = Math.min(Math.max(8, left), maxLeft) + "px";
+    menu.style.top = Math.min(Math.max(8, top), maxTop) + "px";
   }
 
   function positionMixContextMenu(menu, clientX, clientY) {
@@ -2155,7 +2179,7 @@ window.AFKJ = window.AFKJ || {};
         /* ignore extension error */
       }
     });
-    positionMixContextMenu(menu, clientX, clientY);
+    positionMixContextMenuLeftOfMap(menu);
     syncSelectedHexTileClass();
     emitContextOpen(side, tileKey, placement);
   }
@@ -2538,9 +2562,13 @@ window.AFKJ = window.AFKJ || {};
       });
     }
 
-    // HTML5 drag from hero grid onto hex map tiles
+    // Prevent native HTML5 image/card drag inside hero grid so pointer-based morphing drag never cancels
     dom.mixView.addEventListener("dragstart", function (e) {
       if (state.viewMode !== "mix") {
+        return;
+      }
+      if (e.target && e.target.closest && e.target.closest("#mix-hero-grid")) {
+        e.preventDefault();
         return;
       }
       const card = e.target.closest("#mix-hero-grid .hero-card[data-slug]");
@@ -2649,6 +2677,7 @@ window.AFKJ = window.AFKJ || {};
         mixGridPointer = null;
         return;
       }
+      e.preventDefault();
       mixGridPointer = {
         slug: card.dataset.slug,
         el: card,
