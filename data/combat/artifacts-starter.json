@@ -4,14 +4,14 @@
   "game_build": "1.8.31",
   "level": 10,
   "sources": [
-    "igame.pkg (device-data, 1.8.31): Fairy_15149337.lua",
-    "igame.pkg (device-data, 1.8.31): FairySkill_17987417.lua",
-    "igame.pkg (device-data, 1.8.31): FairyLevel_34116767.lua",
-    "igame.pkg (device-data, 1.8.31): Skill_607_10028432.lua (Skill_607Table[4009])",
-    "igame.pkg (device-data, 1.8.31): SkillBuff_50505045.lua (SkillBuffTable[4009120, 4009130, 4009170, 4009190, 4009191])",
-    "igame.pkg (device-data, 1.8.31): Array_12586684.lua (FairyTable.CasterID = 102682 -> {4009, 4009, 4009})",
-    "igame.pkg (device-data, 1.8.31): holylight_32072567.lua, slownova_10394771.lua, windbless_61734253.lua, fireball_15605752.lua, imprison_43838946.lua, defensebless_70322809.lua",
-    "BinaryAssets/assets/Config/AutoGenConfigBytes/LanguageDbEN.bytes (1.8.31)"
+    "game build 1.8.31: Fairy_15149337.lua",
+    "game build 1.8.31: FairySkill_17987417.lua",
+    "game build 1.8.31: FairyLevel_34116767.lua",
+    "game build 1.8.31: Skill_607_10028432.lua (Skill_607Table[4009])",
+    "game build 1.8.31: SkillBuff_50505045.lua (SkillBuffTable[4009120, 4009130, 4009170, 4009190, 4009191])",
+    "game build 1.8.31: Array_12586684.lua (FairyTable.CasterID = 102682 -> {4009, 4009, 4009})",
+    "game build 1.8.31: holylight_32072567.lua, slownova_10394771.lua, windbless_61734253.lua, fireball_15605752.lua, imprison_43838946.lua, defensebless_70322809.lua",
+    "game build 1.8.31: LanguageDbEN"
   ],
   "artifacts": [
     {

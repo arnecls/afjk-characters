@@ -176,12 +176,12 @@
         "target": { "type": "string", "enum": ["enemy", "ally", "self"] },
         "area": { "type": "string", "enum": ["single", "aoe", "line", "cone", "self", "global"] },
         "target_count": { "type": "integer", "minimum": 1 },
-        "damage_mult": { "type": "number", "minimum": 0 },
+        "damage_mult": { "type": "number", "minimum": 0, "maximum": 8 },
         "damage_type": { "type": "string", "enum": ["physical", "magic", "true", "none"] },
-        "heal_mult": { "type": "number", "minimum": 0 },
-        "shield_mult": { "type": "number", "minimum": 0 },
+        "heal_mult": { "type": "number", "minimum": 0, "maximum": 6 },
+        "shield_mult": { "type": "number", "minimum": 0, "maximum": 6 },
         "cc_type": { "type": ["string", "null"] },
-        "cc_duration_s": { "type": "number", "minimum": 0 },
+        "cc_duration_s": { "type": "number", "minimum": 0, "maximum": 6 },
         "buff_summary": { "type": "string" },
         "debuff_summary": { "type": "string" },
         "is_summon": { "type": "boolean" },
@@ -222,7 +222,16 @@
         "max_energy": { "type": "number", "exclusiveMinimum": 0 },
         "modes": {
           "type": "array",
-          "items": { "type": "string" }
+          "items": {
+            "type": "object",
+            "required": ["id", "label", "default"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "label": { "type": "string", "minLength": 1 },
+              "default": { "type": "boolean" }
+            }
+          }
         },
         "fallback": { "type": "boolean" },
         "skills": {

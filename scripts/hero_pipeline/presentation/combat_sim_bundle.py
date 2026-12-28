@@ -44,8 +44,14 @@ _DEFAULT_HEAL_MULT: dict[str, float] = {"ultimate": 2.2, "active": 1.4}
 _DEFAULT_SHIELD_MULT: dict[str, float] = {"ultimate": 2.4, "active": 1.5}
 _DEFAULT_CC_DURATION_S: float = 1.5
 
+# Guard single-cast ceilings against outlier multi-hit/stacked text percentages.
+MAX_DAMAGE_MULT: float = 8.0
+MAX_HEAL_MULT: float = 6.0
+MAX_SHIELD_MULT: float = 6.0
+MAX_CC_DURATION_S: float = 6.0
+
 _DURATION_RE = re.compile(r"(\d+(?:\.\d+)?)\s*s\b", re.IGNORECASE)
-_SUMMON_RE = re.compile(r"\bsummon(?:s|ed|ing)?\b", re.IGNORECASE)
+_SUMMON_RE = re.compile(r"(?<!non-)\bsummon(?:s|ed|ing)?\b", re.IGNORECASE)
 _PCT_RE = re.compile(r"(\d+(?:\.\d+)?)\s*%")
 
 _AREA_MAP: dict[str, str] = {
@@ -54,10 +60,19 @@ _AREA_MAP: dict[str, str] = {
     "aoe": "aoe",
     "area": "aoe",
     "multi": "aoe",
+    "radius": "aoe",
+    "zone": "aoe",
     "all": "global",
+    "all_enemies": "global",
+    "all_allies": "global",
+    "all_units": "global",
+    "whole_map": "global",
     "global": "global",
     "line": "line",
+    "path": "line",
+    "rectangle": "line",
     "cone": "cone",
+    "arc": "cone",
     "self": "self",
 }
 
@@ -284,6 +299,15 @@ def _source_section_for_slot(slot_key: str) -> str:
     return ""
 
 
+def _is_hot_effect(eff: Mapping[str, Any]) -> bool:
+    etype = str(eff.get("type") or "").strip().lower()
+    if etype != "dot":
+        return False
+    eff_target = _norm_target(eff.get("target"), "enemy")
+    name = str(eff.get("name") or "").lower()
+    return eff_target == "ally" or "heal" in name
+
+
 def _build_skill_profile(
     raw_timing: Mapping[str, Any] | None,
     *,
@@ -325,28 +349,30 @@ def _build_skill_profile(
 
     for eff in effects:
         etype = str(eff.get("type") or "").strip().lower()
+        is_hot = _is_hot_effect(eff)
         if target_count is None and isinstance(eff.get("target_count"), int) and eff["target_count"] >= 1:
             target_count = eff["target_count"]
         if area == "single" and eff.get("area"):
             area = _norm_area(eff.get("area"))
         if eff.get("target") and skill_type != "passive":
-            eff_target = _norm_target(eff.get("target"), target)
-            if etype in ("damage", "dot", "crowd_control", "debuff"):
+            eff_target = _norm_target(eff.get("target"), "ally" if is_hot else target)
+            if is_hot or etype in ("heal", "shield", "buff"):
+                if damage_mult == 0.0:
+                    target = eff_target
+            elif etype in ("damage", "dot", "crowd_control", "debuff"):
                 target = "enemy"
-            elif etype in ("heal", "shield", "buff") and damage_mult == 0.0:
-                target = eff_target
 
         pct = _extract_first_pct(eff.get("value"))
-        if etype in ("damage", "dot"):
+        if is_hot or etype == "heal":
+            mult = pct / 100.0 if pct is not None else 0.0
+            if mult > heal_mult:
+                heal_mult = mult
+        elif etype in ("damage", "dot"):
             mult = pct / 100.0 if pct is not None else 0.0
             if mult > damage_mult:
                 damage_mult = mult
             if damage_type == "none":
                 damage_type = _norm_damage_type(eff.get("damage_type"), hero_damage_type)
-        elif etype == "heal":
-            mult = pct / 100.0 if pct is not None else 0.0
-            if mult > heal_mult:
-                heal_mult = mult
         elif etype == "shield":
             mult = pct / 100.0 if pct is not None else 0.0
             if mult > shield_mult:
@@ -368,7 +394,7 @@ def _build_skill_profile(
         has_any_numeric = damage_mult > 0.0 or heal_mult > 0.0 or shield_mult > 0.0
         if not has_any_numeric:
             text_pct = _extract_pct_from_text(raw_text)
-            if any(e.get("type") == "heal" for e in effects):
+            if any(e.get("type") == "heal" or _is_hot_effect(e) for e in effects):
                 heal_mult = (text_pct / 100.0) if text_pct else _DEFAULT_HEAL_MULT[skill_type]
                 if not text_pct:
                     estimated = True
@@ -376,7 +402,7 @@ def _build_skill_profile(
                 shield_mult = (text_pct / 100.0) if text_pct else _DEFAULT_SHIELD_MULT[skill_type]
                 if not text_pct:
                     estimated = True
-            elif any(e.get("type") in ("damage", "dot") for e in effects):
+            elif any(e.get("type") in ("damage", "dot") and not _is_hot_effect(e) for e in effects):
                 defaults = _DEFAULT_DAMAGE_MULT[skill_type]
                 damage_mult = (text_pct / 100.0) if text_pct else defaults.get(cls_key, defaults["default"])
                 damage_type = hero_damage_type
@@ -391,6 +417,11 @@ def _build_skill_profile(
     if damage_mult > 0.0 and damage_type == "none":
         damage_type = hero_damage_type
 
+    damage_mult = min(MAX_DAMAGE_MULT, max(0.0, damage_mult))
+    heal_mult = min(MAX_HEAL_MULT, max(0.0, heal_mult))
+    shield_mult = min(MAX_SHIELD_MULT, max(0.0, shield_mult))
+    cc_duration_s = min(MAX_CC_DURATION_S, max(0.0, cc_duration_s))
+
     profile: dict[str, Any] = {
         "slot": slot_key,
         "name": skill_name or slot_key,
@@ -402,17 +433,17 @@ def _build_skill_profile(
         "range": _round_num(max(0.0, skill_range), 1),
         "target": target,
         "area": area,
-        "damage_mult": _round_num(max(0.0, damage_mult), 3),
+        "damage_mult": _round_num(damage_mult, 3),
         "damage_type": damage_type,
-        "heal_mult": _round_num(max(0.0, heal_mult), 3),
-        "shield_mult": _round_num(max(0.0, shield_mult), 3),
+        "heal_mult": _round_num(heal_mult, 3),
+        "shield_mult": _round_num(shield_mult, 3),
         "is_summon": is_summon,
     }
     if target_count is not None:
         profile["target_count"] = target_count
     if cc_type is not None:
         profile["cc_type"] = cc_type
-        profile["cc_duration_s"] = _round_num(max(0.0, cc_duration_s), 2)
+        profile["cc_duration_s"] = _round_num(cc_duration_s, 2)
     buff_summary = _summarize_labels(effects, "buff")
     if buff_summary:
         profile["buff_summary"] = buff_summary
@@ -450,17 +481,25 @@ def _compact_upgrade_tiers(upgrade_doc: Mapping[str, Any]) -> dict[str, Any]:
     }
 
 
-def _extract_modes(source_doc: Mapping[str, Any], analysis_local: Mapping[str, Any]) -> list[str]:
-    modes: list[str] = []
-    source = source_doc.get("source")
-    if isinstance(source, Mapping):
-        prydwen_tiers = source.get("prydwen_tiers")
-        if isinstance(prydwen_tiers, Mapping):
-            modes.extend(str(k) for k in prydwen_tiers.keys() if k)
-    if not modes:
-        raw_modes = analysis_local.get("modes")
-        if isinstance(raw_modes, list):
-            modes.extend(str(m) for m in raw_modes if m)
+def _extract_modes(ai_doc: Mapping[str, Any]) -> list[dict[str, Any]]:
+    raw_modes = ai_doc.get("modes")
+    if not isinstance(raw_modes, list):
+        return []
+    modes: list[dict[str, Any]] = []
+    for item in raw_modes:
+        if not isinstance(item, Mapping):
+            continue
+        mode_id = str(item.get("id") or "").strip()
+        label = str(item.get("label") or "").strip()
+        if not mode_id or not label:
+            continue
+        modes.append(
+            {
+                "id": mode_id,
+                "label": label,
+                "default": bool(item.get("default", False)),
+            }
+        )
     return modes
 
 
@@ -496,6 +535,7 @@ def build_combat_sim_bundle(
         slug = str(entry["id"])
         bundle = bundles.get(slug) or {}
         source_doc = bundle.get("source") or {}
+        ai_doc = bundle.get("ai") or {}
         analysis_doc = bundle.get("analysis") or {}
         analysis_local = analysis_doc.get("local") or {}
         source_inner = source_doc.get("source") or {}
@@ -559,11 +599,27 @@ def build_combat_sim_bundle(
 
         skills_out: list[dict[str, Any]] = []
         if raw_skills:
+            used_slots: set[str] = set()
+            passive_idx = 0
             for raw_timing in raw_skills:
                 slot_idx = int(_finite(raw_timing.get("slot"), 0.0))
                 active_type = str(raw_timing.get("active_type") or "active").strip().lower()
                 slot_key, skill_type = _slot_label(slot_idx, active_type)
                 sec_key = _source_section_for_slot(slot_key)
+                if skill_type == "passive":
+                    passive_idx += 1
+                    slot_key = f"passive{passive_idx}"
+                    while slot_key in used_slots:
+                        passive_idx += 1
+                        slot_key = f"passive{passive_idx}"
+                elif slot_key in used_slots:
+                    suffix = 2
+                    candidate = f"{slot_key}_{suffix}"
+                    while candidate in used_slots:
+                        suffix += 1
+                        candidate = f"{slot_key}_{suffix}"
+                    slot_key = candidate
+                used_slots.add(slot_key)
                 s_skill = source_skills.get(sec_key) if sec_key else None
                 a_pair = analysis_skills.get(sec_key) if sec_key else None
                 a_name = a_pair[0] if a_pair else ""
@@ -648,7 +704,7 @@ def build_combat_sim_bundle(
             "attack_range": _round_num(attack_range, 1),
             "initial_energy": _round_num(initial_energy, 0),
             "max_energy": _round_num(max_energy, 0),
-            "modes": _extract_modes(source_doc, analysis_local),
+            "modes": _extract_modes(ai_doc),
             "skills": skills_out,
         }
         if used_fallback:

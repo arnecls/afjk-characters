@@ -5,7 +5,7 @@
     "docs_build": "1.7.22",
     "tables_build": "1.8.31",
     "generated_at": "2026-12-27",
-    "notes": "Synthesizes game_module1 1.7.22 combat docs (combat-damage-pvp.md, combat-cc-pvp.md, character-stat-formulas.md, faq-pvp.md) with 1.8.31 Unit/Skill metadata (tables-v2.json, walking_speed.md). Non-extracted engine constants are marked calibrated_approx."
+    "notes": "Synthesizes game build 1.7.22 PVP combat formulas with 1.8.31 unit and skill metadata. Non-extracted engine constants are marked calibrated_approx."
   },
   "sim_profile": {
     "name": "fast-pvp-0.25s-deterministic",
@@ -49,7 +49,7 @@
       "affected_by_mp_p": false,
       "affected_by_pvp_mp_d": false,
       "confidence": "verified_apk",
-      "source": "Median GainMP across 138/139 non-zero playable *_atk rows in 1.8.31 tables-v2.json (median 80, mean 84.28, range 23-250; gargoyle_atk has GainMP=0; across all 139 rows median 80, mean 83.67). Heroes with non-standard basic-attack GainMP should override per hero."
+      "source": "Median GainMP across 138/139 non-zero playable *_atk rows in build 1.8.31 skill tables (median 80, mean 84.28, range 23-250; gargoyle_atk has GainMP=0; across all 139 rows median 80, mean 83.67). Heroes with non-standard basic-attack GainMP should override per hero."
     },
     "damage_taken_gain": {
       "energy_per_full_max_hp_lost": 500,
@@ -91,61 +91,61 @@
         "hero": "Shakir",
         "ult_cost_override": 0,
         "reason": "1.8.31 wolf_ult has CostMP=0 (StartMP=400, BaseMP=1000).",
-        "source": "tmp/hero-skill-texts-1.8.31-device-data/tables-v2.json"
+        "source": "game build 1.8.31 skill tables"
       },
       {
         "hero": "Pang",
         "ult_cost_override": 0,
         "reason": "1.8.31 panda_ult has CostMP=0 (StartMP=500, BaseMP=1000).",
-        "source": "tmp/hero-skill-texts-1.8.31-device-data/tables-v2.json"
+        "source": "game build 1.8.31 skill tables"
       },
       {
         "hero": "Zorya",
         "ult_cost_override": 0,
         "reason": "1.8.31 gargoyle_ult has CostMP=0 (StartMP=0, BaseMP=1000).",
-        "source": "tmp/hero-skill-texts-1.8.31-device-data/tables-v2.json"
+        "source": "game build 1.8.31 skill tables"
       },
       {
         "hero": "Marcille",
         "ult_cost_override": 0,
         "reason": "1.8.31 aabb2_ult has CostMP=0 (StartMP=400, BaseMP=1000).",
-        "source": "tmp/hero-skill-texts-1.8.31-device-data/tables-v2.json"
+        "source": "game build 1.8.31 skill tables"
       },
       {
         "hero": "Valka",
         "ult_cost_override": 100,
         "reason": "1.8.31 swordswoman_ult has CostMP=100 (StartMP=1000, BaseMP=1000).",
-        "source": "tmp/hero-skill-texts-1.8.31-device-data/tables-v2.json"
+        "source": "game build 1.8.31 skill tables"
       },
       {
         "hero": "Velara",
         "ult_cost_override": 200,
         "reason": "1.8.31 priestess_ult has CostMP=200 (StartMP=400, BaseMP=1000).",
-        "source": "tmp/hero-skill-texts-1.8.31-device-data/tables-v2.json"
+        "source": "game build 1.8.31 skill tables"
       },
       {
         "hero": "Senea",
         "ult_cost_override": 200,
         "reason": "1.8.31 opera_ult has CostMP=200 (StartMP=500, BaseMP=1000).",
-        "source": "tmp/hero-skill-texts-1.8.31-device-data/tables-v2.json"
+        "source": "game build 1.8.31 skill tables"
       },
       {
         "hero": "Faramor",
         "ult_cost_override": 250,
         "reason": "1.8.31 whitewolf_ult has CostMP=250 (StartMP=300, BaseMP=1000).",
-        "source": "tmp/hero-skill-texts-1.8.31-device-data/tables-v2.json"
+        "source": "game build 1.8.31 skill tables"
       },
       {
         "hero": "Galahad",
         "ult_cost_override": 400,
         "reason": "1.8.31 gala_ult has CostMP=400 (StartMP=400, BaseMP=1000).",
-        "source": "tmp/hero-skill-texts-1.8.31-device-data/tables-v2.json"
+        "source": "game build 1.8.31 skill tables"
       },
       {
         "hero": "Aster",
         "ult_cost_override": 600,
         "reason": "1.8.31 nebula_ult has CostMP=600 (StartMP=200, BaseMP=1000).",
-        "source": "tmp/hero-skill-texts-1.8.31-device-data/tables-v2.json"
+        "source": "game build 1.8.31 skill tables"
       }
     ]
   },
@@ -283,7 +283,7 @@
         "replacement": "Normalized event rules"
       }
     ],
-    "source": "docs/faq-pvp.md (UnitFaction 1.7.22) and .cursor/skills/analyse-data/search-recipes.md (UnitRace IDs)"
+    "source": "UnitFaction (1.7.22) and UnitRace IDs"
   },
   "damage": {
     "formula_id": "pvp_damage_v1",
@@ -328,7 +328,7 @@
       "pct_per_point": 0.01,
       "min_mult": 0.1,
       "max_mult": 3.0,
-      "exact_soft_curve_ref": "docs/combat-damage-pvp.md#dmg_boost_multiplier"
+      "exact_soft_curve_ref": "combat_damage_pvp#dmg_boost_multiplier"
     },
     "level_and_ep_suppress": {
       "level_suppress_floor": -0.8,
@@ -439,7 +439,7 @@
     {
       "id": "approx_crit_expected_value",
       "area": "damage.crit",
-      "exact_source": "docs/combat-damage-pvp.md#crit_after",
+      "exact_source": "combat_damage_pvp#crit_after",
       "sim_rule": "Replace per-hit Bernoulli crit roll with expected value: 1 + crit_rate * (crit_coef - 1).",
       "accuracy_tradeoff": "Preserves exact average DPS with zero RNG noise; smooths out high-variance burst crits and crit-triggered edge effects.",
       "confidence": "verified_docs"
@@ -447,15 +447,15 @@
     {
       "id": "approx_dmg_boost_linear",
       "area": "damage.dmg_boost_reduction",
-      "exact_source": "docs/combat-damage-pvp.md#dmg_boost_multiplier",
+      "exact_source": "combat_damage_pvp#dmg_boost_multiplier",
       "sim_rule": "Use monotonic clamp(1 + (DmgP - DmgD)/100, 0.1, 3.0) instead of disassembled soft curve.",
-      "accuracy_tradeoff": "Matches AGENTS.md ±1%/point rule and avoids the diff=-40 singularity in the disasm note; slightly diverges at extreme DmgP-DmgD gaps.",
+      "accuracy_tradeoff": "Matches ±1%/point rule and avoids the diff=-40 singularity in the disasm note; slightly diverges at extreme DmgP-DmgD gaps.",
       "confidence": "verified_docs"
     },
     {
       "id": "approx_zero_variance",
       "area": "damage.variance",
-      "exact_source": "docs/combat-damage-pvp.md#caldmguprule",
+      "exact_source": "combat_damage_pvp#caldmguprule",
       "sim_rule": "Drop ±2.5% uniform hit variance in deterministic mode.",
       "accuracy_tradeoff": "Zero bias on average damage; eliminates run-to-run jitter so matchups are reproducible.",
       "confidence": "verified_docs"
@@ -463,7 +463,7 @@
     {
       "id": "approx_energy_gain_model",
       "area": "energy",
-      "exact_source": "1.8.31 tables-v2.json *_atk GainMP (median 80, mean 84.28 across 138/139 non-zero rows) and native Unit:TakeDamage MP gain hook (not in extracted tables)",
+      "exact_source": "build 1.8.31 skill tables *_atk GainMP (median 80, mean 84.28 across 138/139 non-zero rows) and native Unit:TakeDamage MP gain hook (not in extracted tables)",
       "sim_rule": "80 energy/basic attack (median GainMP), 500*(hp_lost/max_hp)*clamp(1+(defender.MpP+defender.PVPMpP)/100,0,3.0)*(1-clamp(attacker.PVPMpD/100,0,0.9)) on damage taken (capped 250/hit, 300/tick), 200 on kill, plus explicit skill grants.",
       "accuracy_tradeoff": "Captures battery, hit-sponge, and kill-snowball tempo cleanly; individual heroes with non-standard basic-attack GainMP can override base_energy.",
       "confidence": "calibrated_approx"
@@ -471,7 +471,7 @@
     {
       "id": "approx_haste_atk_spd_interval",
       "area": "haste_and_atk_spd",
-      "exact_source": "docs/character-stat-formulas.md & .cursor/AGENTS.md (HAST / ATKHAST)",
+      "exact_source": "character_stat_formulas (HAST / ATKHAST)",
       "sim_rule": "interval = max(0.25, base_interval / clamp(1 + (HAST + ATKHAST)/100, 0.25, 4.0)); skill CD divides by clamp(1 + HAST/100, 0.25, 4.0).",
       "accuracy_tradeoff": "Ignores animation frame quantization and projectile travel time; matches long-run attack/cast frequency within ~5-10%.",
       "confidence": "calibrated_approx"
@@ -479,7 +479,7 @@
     {
       "id": "approx_proficiency_duration_mult",
       "area": "cc.proficiency_resistance",
-      "exact_source": "docs/combat-cc-pvp.md#check_resistance",
+      "exact_source": "combat_cc_pvp#check_resistance",
       "sim_rule": "For pierce-tagged CC when PRFC < target_level, scale duration by max(0, 1 - abs(PRFC - level)*0.2) instead of rolling resist.",
       "accuracy_tradeoff": "Avoids per-tick RNG while preserving exact expected CC uptime across level deficits.",
       "confidence": "verified_docs"
@@ -487,7 +487,7 @@
     {
       "id": "approx_skip_thump_knockdown",
       "area": "cc.thump_knockdown",
-      "exact_source": "docs/combat-cc-pvp.md#check_thump",
+      "exact_source": "combat_cc_pvp#check_thump",
       "sim_rule": "Disable hit-damage Thump knockdown RNG in the base 0.25s sim (explicit skill knockups remain modeled).",
       "accuracy_tradeoff": "Removes micro-stutter RNG from heavy hits; minor underestimate of interrupt pressure against units without Steadfast/Unaffected.",
       "confidence": "verified_docs"

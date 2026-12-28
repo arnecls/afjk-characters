@@ -10,11 +10,11 @@
     "level": 240
   },
   "sources": {
-    "unit_quality": "tmp/character-stats-tables-1.8.31+202612261111/luac_tmp/UnitQuality_55775051.lua",
-    "unit_quality_level": "igame.pkg (1.8.31): UnitQualityLevel_12855705.lua",
-    "exclusive_hero_level": "tmp/character-stats-tables-1.8.31+202612261111/luac_tmp/ExclusiveHeroLevel_13401506.lua",
-    "exclusive_common_level": "igame.pkg (1.8.31): ExclusiveCommonLevel_14178149.lua",
-    "unit": "tmp/character-stats-tables-1.8.31+202612261111/luac_tmp/Unit_16560920.lua",
+    "unit_quality": "game build 1.8.31: UnitQuality_55775051.lua",
+    "unit_quality_level": "game build 1.8.31: UnitQualityLevel_12855705.lua",
+    "exclusive_hero_level": "game build 1.8.31: ExclusiveHeroLevel_13401506.lua",
+    "exclusive_common_level": "game build 1.8.31: ExclusiveCommonLevel_14178149.lua",
+    "unit": "game build 1.8.31: Unit_16560920.lua",
     "total_units": 1004,
     "total_ex_heroes": 140,
     "cele_hypo_units": 44

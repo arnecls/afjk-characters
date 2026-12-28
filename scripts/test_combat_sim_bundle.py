@@ -117,8 +117,9 @@ def test_rendered_bundle_valid_and_complete() -> None:
         f"missing={sorted(roster_ids - bundle_ids)} extra={sorted(bundle_ids - roster_ids)}"
     )
 
-    # No NaN/Inf/null/zero-HP stats
+    # No NaN/Inf/null/zero-HP stats; unique slots; outlier ceilings
     _assert_no_nonfinite_numbers(bundle)
+    aoe_skills = 0
     for slug, hero in bundle["heroes"].items():
         stats = hero["stats"]
         assert stats["hp"] > 0, f"{slug} has non-positive hp"
@@ -126,6 +127,69 @@ def test_rendered_bundle_valid_and_complete() -> None:
         for k, v in stats.items():
             assert v is not None, f"{slug}.stats.{k} is null"
         assert hero["skills"], f"{slug} has no skills"
+        slots = [s["slot"] for s in hero["skills"]]
+        assert len(slots) == len(set(slots)), f"{slug} has duplicate skill slots: {slots}"
+        for skill in hero["skills"]:
+            if skill["area"] in ("aoe", "global", "line", "cone"):
+                aoe_skills += 1
+            assert skill["damage_mult"] <= 8.0, f"{slug}.{skill['slot']} damage_mult={skill['damage_mult']}"
+            assert skill["heal_mult"] <= 6.0, f"{slug}.{skill['slot']} heal_mult={skill['heal_mult']}"
+            assert skill["shield_mult"] <= 6.0, f"{slug}.{skill['slot']} shield_mult={skill['shield_mult']}"
+            assert skill.get("cc_duration_s", 0.0) <= 6.0, f"{slug}.{skill['slot']} cc_duration_s={skill.get('cc_duration_s')}"
+
+    assert aoe_skills > 0, "Expected non-empty AoE/line/cone/global area coverage"
+
+    def _skill(hero_slug: str, slot: str) -> dict[str, Any]:
+        for s in bundle["heroes"][hero_slug]["skills"]:
+            if s["slot"] == slot:
+                return s
+        raise AssertionError(f"Missing skill {hero_slug}.{slot}")
+
+    # AoE area mapping (radius/zone/path/arc/rectangle)
+    assert _skill("eironn", "ultimate")["area"] in ("aoe", "global")
+    assert _skill("frieren", "ultimate")["area"] in ("aoe", "global")
+
+    # WI-08 prep-phase modes
+    dunlingr_modes = bundle["heroes"]["dunlingr"]["modes"]
+    assert dunlingr_modes == [
+        {"id": "spellbind", "label": "Spellbind", "default": True},
+        {"id": "curelock", "label": "Curelock", "default": False},
+    ]
+
+    # HoT routing (not inverted into damage_mult)
+    for hero_slug, slot in (
+        ("hewynn", "ultimate"),
+        ("ludovic", "ultimate"),
+        ("smokey-meerky", "ultimate"),
+        ("fay", "skill1"),
+    ):
+        s = _skill(hero_slug, slot)
+        assert s["heal_mult"] > 0, f"{hero_slug}.{slot} expected heal_mult > 0, got {s}"
+        assert s["damage_mult"] == 0, f"{hero_slug}.{slot} expected damage_mult == 0, got {s}"
+
+    # Summon regex false-positive guards
+    assert _skill("reinier", "ultimate")["is_summon"] is False
+    assert _skill("lily-may", "ultimate")["is_summon"] is False
+
+    # Zero external-repo provenance path leaks
+    forbidden_substrings = (
+        "afkj-data",
+        "analyse-data",
+        "tmp/hero-skill-texts",
+        "tmp/character-stats-tables",
+        "docs/combat-damage-pvp",
+        "docs/faq-pvp",
+        "device-data",
+        "game_module1",
+        ".cursor/AGENTS.md",
+    )
+    bundle_text = raw_bytes.decode("utf-8")
+    for token in forbidden_substrings:
+        assert token not in bundle_text, f"Forbidden provenance string {token!r} leaked into combat-sim.json"
+    for data_name, _schema_name in SCHEMA_PAIRS:
+        src_text = (COMBAT_DIR / data_name).read_text(encoding="utf-8")
+        for token in forbidden_substrings:
+            assert token not in src_text, f"Forbidden provenance string {token!r} leaked into data/combat/{data_name}"
 
     # Artifacts
     artifact_ids = {a["id"] for a in bundle["artifacts"]}
