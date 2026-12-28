@@ -177,9 +177,17 @@ test('faction bonus: 5-same-faction gets +22% bonus and beats 0-bonus in equal-s
   assert.equal(res.winner, 'attack', '5-same-faction (+22%) should beat mixed 0-bonus with identical base stats');
 });
 
-test('all 6 starter story artifacts trigger and record events', () => {
+test('all 6 starter story artifacts trigger, record events, and change combat metrics vs null', () => {
   const allArtifacts = ['awakening', 'starshard', 'enlightening', 'blazing', 'confining', 'ironwall'];
   const nonSpellbindDef = ['thoran', 'eironn', 'vala', 'cecia', 'damian'];
+  const baselineRes = combatSim.simulate({
+    bundle,
+    mapPreset: arena1,
+    attack: makeTeam(SAMPLE_TEAM_A, ATK_TILES, { artifact: null }),
+    defense: makeTeam(nonSpellbindDef, DEF_TILES, { artifact: null })
+  });
+  assertNoNaN(baselineRes, 'artifact-null');
+
   for (const artId of allArtifacts) {
     const res = combatSim.simulate({
       bundle,
@@ -190,6 +198,16 @@ test('all 6 starter story artifacts trigger and record events', () => {
     assertNoNaN(res, `artifact-${artId}`);
     const artEvents = res.events.filter((ev) => ev.type === 'artifact' && ev.side === 'attack' && ev.actor === artId);
     assert.ok(artEvents.length > 0, `Expected artifact event for ${artId}, got 0`);
+
+    const changed =
+      res.duration_s !== baselineRes.duration_s ||
+      res.winner !== baselineRes.winner ||
+      res.sides.attack.total_damage !== baselineRes.sides.attack.total_damage ||
+      res.sides.attack.total_healing !== baselineRes.sides.attack.total_healing ||
+      res.sides.defense.total_damage !== baselineRes.sides.defense.total_damage ||
+      hpRatioRemaining(res.sides.attack) !== hpRatioRemaining(baselineRes.sides.attack) ||
+      hpRatioRemaining(res.sides.defense) !== hpRatioRemaining(baselineRes.sides.defense);
+    assert.ok(changed, `Artifact ${artId} should demonstrably change combat metrics vs artifact: null`);
   }
 });
 
@@ -274,6 +292,8 @@ test('empty-side handling returns immediately with duration_s 0 and zero NaN', (
     defense: makeTeam(['thoran'], ['0,-2'])
   });
   assertNoNaN(noAtk, 'noAtk');
+  assert.equal(noAtk.valid, false);
+  assert.equal(noAtk.emptySide, true);
   assert.equal(noAtk.winner, 'defense');
   assert.equal(noAtk.duration_s, 0);
 
@@ -284,6 +304,8 @@ test('empty-side handling returns immediately with duration_s 0 and zero NaN', (
     defense: { heroes: [] }
   });
   assertNoNaN(noDef, 'noDef');
+  assert.equal(noDef.valid, false);
+  assert.equal(noDef.emptySide, true);
   assert.equal(noDef.winner, 'attack');
   assert.equal(noDef.duration_s, 0);
 });
@@ -354,4 +376,194 @@ test('seasonalModifiers hook is invoked when provided', () => {
   assert.equal(initCalled, 1);
   assert.ok(tickCalls > 0);
   assert.equal(endCalled, 1);
+});
+
+test('numeric exTier: 0 matches string "0" and does not fall back to "10"', () => {
+  const numRes = combatSim.simulate({
+    bundle,
+    mapPreset: arena1,
+    attack: makeTeam(['thoran'], ['0,2'], { ascension: 'supreme_plus', exTier: 0 }),
+    defense: makeTeam(['thoran'], ['0,-2'], { ascension: 'supreme_plus', exTier: '10' })
+  });
+  const strRes = combatSim.simulate({
+    bundle,
+    mapPreset: arena1,
+    attack: makeTeam(['thoran'], ['0,2'], { ascension: 'supreme_plus', exTier: '0' }),
+    defense: makeTeam(['thoran'], ['0,-2'], { ascension: 'supreme_plus', exTier: '10' })
+  });
+  assert.equal(JSON.stringify(numRes), JSON.stringify(strRes));
+  assert.ok(
+    numRes.sides.attack.heroes[0].hp_max < numRes.sides.defense.heroes[0].hp_max,
+    `exTier: 0 HP (${numRes.sides.attack.heroes[0].hp_max}) should be lower than exTier: 10 (${numRes.sides.defense.heroes[0].hp_max})`
+  );
+  assert.equal(numRes.winner, 'defense', 'EX 10 should beat numeric exTier: 0');
+});
+
+test('zero-cost ultimates (pang, shakir, marcille, zorya) respect cooldown and do not spam every tick', () => {
+  const zeroCostSlugs = ['pang', 'shakir', 'marcille', 'zorya'];
+  for (const slug of zeroCostSlugs) {
+    assert.ok(bundle.heroes[slug], `Expected hero ${slug} in bundle`);
+    const dummyTank = Object.assign({}, bundle.heroes.thoran, {
+      display_name: 'Punching Bag',
+      stats: Object.assign({}, bundle.heroes.thoran.stats, { hp: 50000000, atk: 10 }),
+      skills: bundle.heroes.thoran.skills.filter((s) => s.type === 'basic')
+    });
+    const synBundle = Object.assign({}, bundle, {
+      heroes: Object.assign({}, bundle.heroes, { 'punching-bag': dummyTank })
+    });
+    const res = combatSim.simulate({
+      bundle: synBundle,
+      mapPreset: arena1,
+      attack: { heroes: [{ slug, tileKey: '0,2' }] },
+      defense: { heroes: [{ slug: 'punching-bag', tileKey: '0,-2' }] },
+      options: { maxDurationS: 30 }
+    });
+    assertNoNaN(res, `zero-cost-${slug}`);
+    const ultEvents = res.events.filter((e) => e.type === 'ultimate' && e.side === 'attack' && e.actor === slug);
+    // Over 30s at 0.25s ticks there are 120 ticks; cooldown should prevent tick-spamming
+    assert.ok(ultEvents.length <= 20, `${slug} cast ${ultEvents.length} ults in 30s (possible tick spam)`);
+    for (let i = 1; i < ultEvents.length; i++) {
+      const gap = ultEvents[i].time_s - ultEvents[i - 1].time_s;
+      assert.ok(gap >= 1.0, `${slug} ultimate gap ${gap}s is too short (${ultEvents[i - 1].time_s}s -> ${ultEvents[i].time_s}s)`);
+    }
+  }
+});
+
+test('adjacent-tier mirror monotonicity across EX tiers including EX 20 > EX 15', () => {
+  const stableTeam = ['lucius', 'rowan', 'cecia', 'eironn', 'vala'];
+  const exOrder = ['0', '5', '10', '15', '20', '25', 'r1', 'r2', 'r3', 'r4'];
+  for (let i = 1; i < exOrder.length; i++) {
+    const hi = exOrder[i];
+    const lo = exOrder[i - 1];
+    const res = combatSim.simulate({
+      bundle,
+      mapPreset: arena1,
+      attack: makeTeam(stableTeam, ATK_TILES, { ascension: 'supreme_plus', exTier: hi }),
+      defense: makeTeam(stableTeam, DEF_TILES, { ascension: 'supreme_plus', exTier: lo })
+    });
+    assertNoNaN(res, `ex-${hi}-vs-${lo}`);
+    assert.equal(res.winner, 'attack', `EX ${hi} should beat EX ${lo} in mirror match`);
+  }
+
+  // Verify the original burst mirror comp specifically preserves EX 20 > EX 15 symmetrically
+  const burstTeam = ['thoran', 'eironn', 'vala', 'lily-may', 'cecia'];
+  const atk20 = combatSim.simulate({
+    bundle,
+    mapPreset: arena1,
+    attack: makeTeam(burstTeam, ATK_TILES, { ascension: 'supreme_plus', exTier: '20' }),
+    defense: makeTeam(burstTeam, DEF_TILES, { ascension: 'supreme_plus', exTier: '15' })
+  });
+  const def20 = combatSim.simulate({
+    bundle,
+    mapPreset: arena1,
+    attack: makeTeam(burstTeam, ATK_TILES, { ascension: 'supreme_plus', exTier: '15' }),
+    defense: makeTeam(burstTeam, DEF_TILES, { ascension: 'supreme_plus', exTier: '20' })
+  });
+  assert.equal(atk20.winner, 'attack', 'Burst mirror: EX 20 attack should beat EX 15 defense');
+  assert.equal(def20.winner, 'defense', 'Burst mirror: EX 20 defense should beat EX 15 attack');
+});
+
+test('faction bonus combines Celestial+Hypogean and keeps Dimensional separate', () => {
+  const celeHypoTeam = [
+    { faction: 'celestial' },
+    { faction: 'hypogean' },
+    { faction: 'celestial' },
+    { faction: 'wilder' },
+    { faction: 'lightbearer' }
+  ];
+  const chBonus = combatSim.computeFactionBonus(celeHypoTeam, bundle);
+  assert.equal(chBonus.id, 'faction_3', '2 Celestial + 1 Hypogean should combine to faction_3');
+  assert.equal(chBonus.counts.celestial_hypogean, 3);
+
+  const dimSeparated = [
+    { faction: 'celestial' },
+    { faction: 'hypogean' },
+    { faction: 'dimensional' },
+    { faction: 'wilder' },
+    { faction: 'lightbearer' }
+  ];
+  const dimBonus = combatSim.computeFactionBonus(dimSeparated, bundle);
+  assert.equal(dimBonus.id, 'none', 'Dimensional must NOT combine with Celestial/Hypogean');
+  assert.equal(dimBonus.counts.celestial_hypogean, 2);
+  assert.equal(dimBonus.counts.dimensional, 1);
+});
+
+test('artifact passive_stats apply percentage-point multipliers and flat stats', () => {
+  const hero = bundle.heroes.thoran;
+  const awakening = bundle.artifacts.find((a) => a.id === 'awakening');
+  const starshard = bundle.artifacts.find((a) => a.id === 'starshard');
+  assert.ok(awakening && starshard);
+
+  const baseStats = combatSim.computeUnitStats(hero, 'supreme_plus', '10', null, null, bundle);
+  const awkStats = combatSim.computeUnitStats(hero, 'supreme_plus', '10', null, awakening, bundle);
+  const ssStats = combatSim.computeUnitStats(hero, 'supreme_plus', '10', null, starshard, bundle);
+
+  // Awakening has ATK_PR: 4.2, ARM_PR: 26.4, MR_PR: 26.4
+  assert.ok(Math.abs(awkStats.atk / baseStats.atk - (1 + awakening.passive_stats.ATK_PR / 100)) < 1e-6);
+  assert.ok(Math.abs(awkStats.phys_def / baseStats.phys_def - (1 + awakening.passive_stats.ARM_PR / 100)) < 1e-6);
+  assert.ok(Math.abs(awkStats.magic_def / baseStats.magic_def - (1 + awakening.passive_stats.MR_PR / 100)) < 1e-6);
+
+  // Starshard has HAST: 4.8, HP_PR: 10.2
+  assert.ok(Math.abs(ssStats.hp / baseStats.hp - (1 + starshard.passive_stats.HP_PR / 100)) < 1e-6);
+  assert.ok(Math.abs((ssStats.haste - baseStats.haste) - starshard.passive_stats.HAST) < 1e-6);
+});
+
+test('reinier swap executes once on mirrored positions and mirrors do not cancel out', () => {
+  const singleRes = combatSim.simulate({
+    bundle,
+    mapPreset: arena1,
+    attack: { heroes: [{ slug: 'reinier', tileKey: '0,2' }] },
+    defense: { heroes: [{ slug: 'thoran', tileKey: '0,-2' }] }
+  });
+  const swapEventsSingle = singleRes.events.filter(
+    (e) => e.type === 'start_of_battle' && e.actor === 'reinier' && e.summary.includes('swapped')
+  );
+  assert.equal(swapEventsSingle.length, 1, 'Single Reinier should swap with mirrored enemy');
+
+  const mirrorRes = combatSim.simulate({
+    bundle,
+    mapPreset: arena1,
+    attack: { heroes: [{ slug: 'reinier', tileKey: '0,2' }] },
+    defense: { heroes: [{ slug: 'reinier', tileKey: '0,-2' }] }
+  });
+  const swapEventsMirror = mirrorRes.events.filter(
+    (e) => e.type === 'start_of_battle' && e.actor === 'reinier' && e.summary.includes('swapped')
+  );
+  assert.equal(swapEventsMirror.length, 1, 'Mirror Reinier vs Reinier should only swap once, not cancel out');
+});
+
+test('lily-may interrupts enemy opening ultimate', () => {
+  const res = combatSim.simulate({
+    bundle,
+    mapPreset: arena1,
+    attack: { heroes: [{ slug: 'vala', tileKey: '0,2', initialEnergy: 1000 }] },
+    defense: { heroes: [{ slug: 'lily-may', tileKey: '0,-2' }] }
+  });
+  assertNoNaN(res, 'lily-may-interrupt');
+  const interruptEvents = res.events.filter((e) => e.type === 'interrupt' && e.actor === 'lily-may');
+  assert.ok(interruptEvents.length >= 1, 'Expected Lily May interrupt event on enemy ultimate');
+});
+
+test('cheat-death triggers for thoran, brutus, and talene', () => {
+  const nukeHero = Object.assign({}, bundle.heroes.vala, {
+    display_name: 'One Shot Tester',
+    stats: Object.assign({}, bundle.heroes.vala.stats, { hp: 50000000, atk: 50000000 }),
+    skills: bundle.heroes.vala.skills.filter((s) => s.type === 'basic')
+  });
+  const synBundle = Object.assign({}, bundle, {
+    heroes: Object.assign({}, bundle.heroes, { 'nuke-tester': nukeHero })
+  });
+
+  for (const slug of ['thoran', 'brutus', 'talene']) {
+    const res = combatSim.simulate({
+      bundle: synBundle,
+      mapPreset: arena1,
+      attack: { heroes: [{ slug: 'nuke-tester', tileKey: '0,2' }] },
+      defense: { heroes: [{ slug, tileKey: '0,-2' }] },
+      options: { maxDurationS: 15 }
+    });
+    assertNoNaN(res, `cheat-death-${slug}`);
+    const cdEvents = res.events.filter((e) => e.type === 'cheat_death' && e.side === 'defense' && e.actor === slug);
+    assert.equal(cdEvents.length, 1, `Expected 1 cheat_death event for ${slug}, got ${cdEvents.length}`);
+  }
 });

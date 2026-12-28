@@ -35,7 +35,12 @@
     imprison: true,
     suppress: true,
     superstun: true,
-    charm: true
+    charm: true,
+    sleep: true,
+    knock_down: true,
+    knock_up: true,
+    frighten: true,
+    interrupt: true
   };
 
   var CC_NO_MOVE_TYPES = {
@@ -71,6 +76,14 @@
 
   function finite(val, fallback) {
     return typeof val === 'number' && Number.isFinite(val) ? val : (fallback === undefined ? 0 : fallback);
+  }
+
+  function pickDefined() {
+    for (var i = 0; i < arguments.length; i++) {
+      var v = arguments[i];
+      if (v !== undefined && v !== null && v !== '') return v;
+    }
+    return undefined;
   }
 
   function clamp(val, lo, hi) {
@@ -529,7 +542,13 @@
 
   function unitSortDeterministic(a, b) {
     if (a.side !== b.side) return a.side === 'attack' ? -1 : 1;
-    if (a.tileKey !== b.tileKey) return a.tileKey < b.tileKey ? -1 : 1;
+    var sign = a.side === 'attack' ? 1 : -1;
+    var aq = sign * a.q;
+    var bq = sign * b.q;
+    if (aq !== bq) return aq - bq;
+    var ar = sign * a.r;
+    var br = sign * b.r;
+    if (ar !== br) return ar - br;
     return a.unitId < b.unitId ? -1 : (a.unitId > b.unitId ? 1 : 0);
   }
 
@@ -609,7 +628,7 @@
     }
 
     var durMult = 1;
-    if (source && source.effStats) {
+    if (source) {
       var atkEff = getEffectiveStats(source);
       var defEff = getEffectiveStats(target);
       var debuffDelta = (atkEff.pvp_debuff_p - defEff.pvp_debuff_d) / 100;
@@ -624,6 +643,9 @@
       expiresAt: state.time_s + finalDur,
       sourceId: source ? source.unitId : null
     });
+    if (type === 'taunt' && source) {
+      target.tauntSourceId = source.unitId;
+    }
     return true;
   }
 
@@ -718,6 +740,7 @@
       mode: null,
       moveProgress: 0,
       basicCdRemaining: 0.25,
+      ultCdRemaining: 0,
       baseStats: baseStats,
       effStats: null,
       statsDirty: true,
@@ -1050,6 +1073,7 @@
 
     // 2. Hero signature SOB overrides (deterministic order)
     var units = state.units.slice().sort(unitSortDeterministic);
+    var reinierSwapped = Object.create(null);
     for (var i = 0; i < units.length; i++) {
       var u = units[i];
       if (!u.alive || u.isSummon) continue;
@@ -1067,6 +1091,9 @@
         }
       } else if (u.slug === 'reinier') {
         // Mirrored tile swap with enemy on mirrored coordinates (-q, -r) if present
+        if (reinierSwapped[u.unitId]) {
+          continue;
+        }
         var mirrorKey = tileKeyOf(-u.q, -u.r);
         var mirrored = null;
         for (var e = 0; e < enemies.length; e++) {
@@ -1075,7 +1102,9 @@
             break;
           }
         }
-        if (mirrored) {
+        if (mirrored && !reinierSwapped[mirrored.unitId]) {
+          reinierSwapped[u.unitId] = true;
+          reinierSwapped[mirrored.unitId] = true;
           var tmpKey = u.tileKey, tmpQ = u.q, tmpR = u.r;
           u.tileKey = mirrored.tileKey; u.q = mirrored.q; u.r = mirrored.r;
           mirrored.tileKey = tmpKey; mirrored.q = tmpQ; mirrored.r = tmpR;
@@ -1126,7 +1155,14 @@
 
     if (unit.tauntSourceId) {
       var taunter = state.unitById[unit.tauntSourceId];
-      if (taunter && taunter.alive) return taunter;
+      var stillTaunted = false;
+      for (var ti = 0; ti < unit.ccEffects.length; ti++) {
+        if (unit.ccEffects[ti].type === 'taunt' && unit.ccEffects[ti].sourceId === unit.tauntSourceId) {
+          stillTaunted = true;
+          break;
+        }
+      }
+      if (taunter && taunter.alive && stillTaunted) return taunter;
       unit.tauntSourceId = null;
     }
 
@@ -1235,14 +1271,18 @@
   function tryLilyMayInterrupt(state, caster) {
     var enemySide = getEnemySide(caster.side);
     var queue = state.auras[enemySide].lilyMayInterrupts;
-    while (queue.length > 0) {
-      var lmId = queue[0];
+    for (var i = 0; i < queue.length; ) {
+      var lmId = queue[i];
       var lm = state.unitById[lmId];
       if (!lm || !lm.alive) {
-        queue.shift();
+        queue.splice(i, 1);
         continue;
       }
-      queue.shift();
+      if (hasCc(lm, CC_HARD_TYPES)) {
+        i += 1;
+        continue;
+      }
+      queue.splice(i, 1);
       caster.energy = Math.floor(caster.energy * 0.5);
       applyDamage(state, lm, caster, getEffectiveStats(lm).atk * 1.6, lm.damageType, {});
       addEvent(state, 'interrupt', lm.side, lm.slug, 'Lily May interrupted ' + caster.displayName + ' ultimate');
@@ -1348,6 +1388,7 @@
       mode: rawHero.mode || defaultMode,
       moveProgress: 0,
       basicCdRemaining: 0,
+      ultCdRemaining: ultSkill ? Math.max(0, finite(ultSkill.initial_cooldown_s, 0)) : 0,
       baseStats: stats,
       effStats: null,
       statsDirty: true,
@@ -1506,8 +1547,8 @@
       var rh = atkRaw[a];
       var hd = rh && bundle.heroes[rh.slug];
       if (!hd) continue;
-      var asc = rh.ascension || rh.ascension_tier || attackInput.ascension || attackInput.ascension_tier || baselineAsc;
-      var ex = rh.exTier || rh.ex_tier || attackInput.exTier || attackInput.ex_tier || baselineEx;
+      var asc = pickDefined(rh.ascension, rh.ascension_tier, attackInput.ascension, attackInput.ascension_tier, baselineAsc);
+      var ex = pickDefined(rh.exTier, rh.ex_tier, attackInput.exTier, attackInput.ex_tier, baselineEx);
       var u = buildUnit(rh, a, 'attack', hd, asc, String(ex), atkFaction, atkArt, mapCache, bundle);
       state.units.push(u);
       state.unitById[u.unitId] = u;
@@ -1518,8 +1559,8 @@
       var dh = defRaw[d];
       var dhd = dh && bundle.heroes[dh.slug];
       if (!dhd) continue;
-      var dasc = dh.ascension || dh.ascension_tier || defenseInput.ascension || defenseInput.ascension_tier || baselineAsc;
-      var dex = dh.exTier || dh.ex_tier || defenseInput.exTier || defenseInput.ex_tier || baselineEx;
+      var dasc = pickDefined(dh.ascension, dh.ascension_tier, defenseInput.ascension, defenseInput.ascension_tier, baselineAsc);
+      var dex = pickDefined(dh.exTier, dh.ex_tier, defenseInput.exTier, defenseInput.ex_tier, baselineEx);
       var du = buildUnit(dh, d, 'defense', dhd, dasc, String(dex), defFaction, defArt, mapCache, bundle);
       state.units.push(du);
       state.unitById[du.unitId] = du;
@@ -1531,6 +1572,8 @@
     if (atkInitAlive === 0 || defInitAlive === 0) {
       var emptyWinner = atkInitAlive === 0 && defInitAlive === 0 ? opts.timeoutWinner : (defInitAlive === 0 ? 'attack' : 'defense');
       return {
+        valid: false,
+        emptySide: true,
         winner: emptyWinner,
         reason: 'elimination',
         duration_s: 0,
@@ -1661,6 +1704,7 @@
 
         // Cooldowns tick regardless of CC
         actor.basicCdRemaining = Math.max(0, actor.basicCdRemaining - tickS);
+        actor.ultCdRemaining = Math.max(0, actor.ultCdRemaining - tickS * hasteCdMult);
         for (var skIdx = 0; skIdx < actor.activeSkills.length; skIdx++) {
           actor.activeSkills[skIdx].cdRemaining = Math.max(0, actor.activeSkills[skIdx].cdRemaining - tickS * hasteCdMult);
         }
@@ -1681,6 +1725,7 @@
         // Ultimate
         if (
           actor.ultSkill &&
+          actor.ultCdRemaining <= 0 &&
           actor.energy >= actor.ultCost &&
           !hasCc(actor, CC_SILENCE_TYPES) &&
           !isSpellboundForUnit(state, actor)
@@ -1689,6 +1734,12 @@
             continue;
           }
           actor.energy = clamp(actor.energy - actor.ultCost, 0, actor.maxEnergy);
+          var ultCd = finite(actor.ultSkill.cooldown_s, 0);
+          if (ultCd > 0) {
+            actor.ultCdRemaining = ultCd;
+          } else if (actor.ultCost === 0) {
+            actor.ultCdRemaining = 6.0;
+          }
           actor.ultsCast += 1;
           addEvent(state, 'ultimate', actor.side, actor.slug, actor.displayName + ' cast ' + (actor.ultSkill.name || 'Ultimate'));
           executeSkill(state, actor, actor.ultSkill, target, true);
@@ -1729,7 +1780,10 @@
           var bType = (actor.basicSkill.damage_type && actor.basicSkill.damage_type !== 'none') ? actor.basicSkill.damage_type : actor.damageType;
           applyDamage(state, actor, target, eff.atk * bMult, bType, {});
           if (!actor.isSummon) {
-            grantEnergy(actor, basicEnergyGain, actor.maxEnergy);
+            var bEnergy = (actor.basicSkill && typeof actor.basicSkill.energy_gain === 'number' && Number.isFinite(actor.basicSkill.energy_gain) && actor.basicSkill.energy_gain > 0)
+              ? actor.basicSkill.energy_gain
+              : basicEnergyGain;
+            grantEnergy(actor, bEnergy, actor.maxEnergy);
           }
         }
       }
