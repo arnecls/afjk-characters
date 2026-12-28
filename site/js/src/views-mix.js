@@ -6,6 +6,7 @@ window.AFKJ = window.AFKJ || {};
   const chips = window.AFKJ.chips;
   const tiers = window.AFKJ.tiers;
   const mixMap = window.AFKJ.mixMap;
+  const mixTargeting = window.AFKJ.mixTargeting;
   const gridView = window.AFKJ.views.grid;
   const escapeHtml = utils.escapeHtml.bind(utils);
 
@@ -1358,7 +1359,7 @@ window.AFKJ = window.AFKJ || {};
     });
   }
 
-  function renderMixHexMap() {
+  function renderMixHexMap(opts) {
     const state = window.AFKJ.state;
     const container = state.dom.mixMapContainer;
     if (!container) return;
@@ -1568,7 +1569,54 @@ window.AFKJ = window.AFKJ || {};
       (defsParts.length ? "<defs>" + defsParts.join("") + "</defs>" : "") +
       tileParts.join("") +
       "</svg>";
+
+    if (!(opts && opts.skipSobOverlay)) {
+      refreshMixSobOverlay();
+    }
   }
+
+  function clearMixSobOverlay() {
+    if (!mixTargeting) return;
+    const container = window.AFKJ.state.dom.mixMapContainer;
+    const svg = container && container.querySelector(".mix-hex-svg");
+    if (svg) mixTargeting.clearOverlay(svg);
+  }
+
+  function refreshMixSobOverlay() {
+    if (!mixTargeting) return;
+    const state = window.AFKJ.state;
+    const container = state.dom.mixMapContainer;
+    const svg = container && container.querySelector(".mix-hex-svg");
+    if (!svg) return;
+    const ctx = getContextTarget();
+    if (!ctx || !mixContextMenuEl || mixContextMenuEl.hidden) {
+      mixTargeting.clearOverlay(svg);
+      return;
+    }
+    const mapDef = getActiveMapDef();
+    if (!mapDef) {
+      mixTargeting.clearOverlay(svg);
+      return;
+    }
+    mixTargeting.renderOverlay(
+      svg,
+      mapDef,
+      state.mixSides,
+      ctx.side,
+      ctx.tileKey,
+      state.mixTargetingData
+    );
+  }
+
+  onContextOpen(function () {
+    refreshMixSobOverlay();
+  });
+  onContextChange(function () {
+    refreshMixSobOverlay();
+  });
+  onContextClose(function () {
+    clearMixSobOverlay();
+  });
 
   function renderMixSidebar() {
     const state = window.AFKJ.state;
@@ -1810,7 +1858,7 @@ window.AFKJ = window.AFKJ || {};
         return;
       }
       state.mixSides = res.mixSides;
-      renderMixHexMap();
+      renderMixHexMap({ skipSobOverlay: true });
       emitContextChange(mixContextSide, mixContextTileKey, res.placement);
     });
     mixContextMenuEl.addEventListener("pointerdown", function (e) {
@@ -2082,6 +2130,7 @@ window.AFKJ = window.AFKJ || {};
     if (!slug) {
       return;
     }
+    closeMixContextMenu();
     removeSlugFromMixSlots(slug, state.mixPlayerSide);
     renderMix();
   }
@@ -2307,6 +2356,7 @@ window.AFKJ = window.AFKJ || {};
         const nextSide = btn.dataset.side;
         if (!mixMap.isValidSide(nextSide) || nextSide === state.mixPlayerSide) return;
         state.mixPlayerSide = nextSide;
+        closeMixContextMenu();
         clearMixAlternativeHighlights();
         syncSlotsFromActiveSide();
         showMixFeedback("", false);
@@ -2332,6 +2382,7 @@ window.AFKJ = window.AFKJ || {};
         state.mixSides = mixMap.clearSide(state.mixSides, side);
         if (mixMarkedBySide[side]) mixMarkedBySide[side].clear();
         if (mixHighlightSourceSide === side) clearMixAlternativeHighlights();
+        closeMixContextMenu();
         syncSlotsFromActiveSide();
         showMixFeedback("Cleared " + (side === "defense" ? "Defense" : "Attack") + " side.", false);
         renderMix();
@@ -2344,6 +2395,7 @@ window.AFKJ = window.AFKJ || {};
         mixMarkedBySide.attack.clear();
         mixMarkedBySide.defense.clear();
         clearMixAlternativeHighlights();
+        closeMixContextMenu();
         syncSlotsFromActiveSide();
         showMixFeedback("Cleared both sides.", false);
         renderMix();
