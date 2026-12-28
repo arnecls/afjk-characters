@@ -4678,6 +4678,14 @@ a.chip-filter-link:focus-visible .chip {
   box-shadow: 0 0 0 1px rgba(124, 58, 237, 0.35);
 }
 
+.mix-hero-grid .hero-card.hero-card--selected,
+.mix-hero-grid .hero-card:focus-visible {
+  outline: none;
+  border-color: #d4a017 !important;
+  border-width: 3px;
+  box-shadow: 0 0 0 2px rgba(212, 160, 23, 0.48) !important;
+}
+
 .mix-hero-grid .hero-card.is-dragging {
   opacity: 0.4;
 }
@@ -5135,6 +5143,12 @@ a.chip-filter-link:focus-visible .chip {
   box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.45);
 }
 
+:root[data-theme="dark"] .mix-hero-grid .hero-card.hero-card--selected,
+:root[data-theme="dark"] .mix-hero-grid .hero-card:focus-visible {
+  border-color: #f5c84c !important;
+  box-shadow: 0 0 0 2px rgba(245, 200, 76, 0.5) !important;
+}
+
 :root[data-theme="dark"] .mix-hex-tile.has-special .mix-hex-poly {
   stroke: #e0b341;
 }
@@ -5275,6 +5289,12 @@ a.chip-filter-link:focus-visible .chip {
   :root:not([data-theme="light"]) .mix-hero-grid .hero-card.hero-card--placed-defense {
     border-color: #a78bfa;
     box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.45);
+  }
+
+  :root:not([data-theme="light"]) .mix-hero-grid .hero-card.hero-card--selected,
+  :root:not([data-theme="light"]) .mix-hero-grid .hero-card:focus-visible {
+    border-color: #f5c84c !important;
+    box-shadow: 0 0 0 2px rgba(245, 200, 76, 0.5) !important;
   }
 
   :root:not([data-theme="light"]) .mix-hex-tile.has-special .mix-hex-poly {

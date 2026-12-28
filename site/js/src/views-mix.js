@@ -1959,22 +1959,46 @@ window.AFKJ = window.AFKJ || {};
   }
 
   function syncSelectedHexTileClass() {
-    const dom = window.AFKJ.state.dom;
-    if (!dom || !dom.mixMapContainer) {
-      return;
-    }
+    const state = window.AFKJ.state;
+    const dom = state.dom;
     const activeOpen = !!(mixContextMenuEl && !mixContextMenuEl.hidden && mixContextSide && mixContextTileKey);
-    dom.mixMapContainer.querySelectorAll(".mix-hex-tile.is-selected").forEach(function (el) {
-      el.classList.remove("is-selected");
-    });
+    let selectedSlug = null;
     if (activeOpen) {
-      const sel = dom.mixMapContainer.querySelector(
-        '.mix-hex-tile[data-side="' + mixContextSide + '"][data-tile-key="' + mixContextTileKey + '"]'
-      );
-      if (sel) {
-        sel.classList.add("is-selected");
-        if (sel.parentNode) {
-          sel.parentNode.appendChild(sel);
+      const placement =
+        state.mixSides &&
+        state.mixSides[mixContextSide] &&
+        state.mixSides[mixContextSide].placements &&
+        state.mixSides[mixContextSide].placements[mixContextTileKey];
+      selectedSlug = placement ? placement.slug : null;
+    }
+
+    if (dom && dom.mixMapContainer) {
+      dom.mixMapContainer.querySelectorAll(".mix-hex-tile.is-selected").forEach(function (el) {
+        el.classList.remove("is-selected");
+      });
+      if (activeOpen) {
+        const sel = dom.mixMapContainer.querySelector(
+          '.mix-hex-tile[data-side="' + mixContextSide + '"][data-tile-key="' + mixContextTileKey + '"]'
+        );
+        if (sel) {
+          sel.classList.add("is-selected");
+          if (sel.parentNode) {
+            sel.parentNode.appendChild(sel);
+          }
+        }
+      }
+    }
+
+    if (dom && dom.mixHeroGrid) {
+      dom.mixHeroGrid.querySelectorAll(".hero-card.hero-card--selected").forEach(function (el) {
+        el.classList.remove("hero-card--selected");
+      });
+      if (selectedSlug) {
+        const card = dom.mixHeroGrid.querySelector(
+          '.hero-card[data-slug="' + selectedSlug + '"]'
+        );
+        if (card) {
+          card.classList.add("hero-card--selected");
         }
       }
     }
@@ -2022,13 +2046,14 @@ window.AFKJ = window.AFKJ || {};
       return;
     }
     const containerRect = container.getBoundingClientRect();
-    const tilesEl = container.querySelector(".mix-hex-tiles");
-    const hexRect = tilesEl ? tilesEl.getBoundingClientRect() : containerRect;
-    let left = hexRect.left - rect.width - 14;
-    if (left < 8) {
-      left = containerRect.left - rect.width - 12;
+    const inset = 10;
+    const minLeft = containerRect.left + inset;
+    const maxContainerLeft = Math.max(minLeft, containerRect.right - rect.width - inset);
+    const left = Math.min(minLeft, maxContainerLeft);
+    let top = containerRect.top + inset;
+    if (top + rect.height > containerRect.bottom - inset) {
+      top = Math.max(containerRect.top + inset, containerRect.bottom - rect.height - inset);
     }
-    let top = containerRect.top + 8;
     const maxLeft = Math.max(8, window.innerWidth - rect.width - 8);
     const maxTop = Math.max(8, window.innerHeight - rect.height - 8);
     menu.style.left = Math.min(Math.max(8, left), maxLeft) + "px";
