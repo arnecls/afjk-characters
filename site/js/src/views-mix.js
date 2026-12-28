@@ -225,9 +225,11 @@ window.AFKJ = window.AFKJ || {};
       state.mixMapsData
         ? Promise.resolve(state.mixMapsData)
         : fetch(mapsUrl).then(function (r) { return r.json(); }),
-      state.mixArtifacts.length
-        ? Promise.resolve({ artifacts: state.mixArtifacts })
-        : fetch(combatUrl).then(function (r) { return r.json(); }),
+      state.mixCombatBundle
+        ? Promise.resolve(state.mixCombatBundle)
+        : fetch(combatUrl)
+            .then(function (r) { return r.ok ? r.json() : { artifacts: [] }; })
+            .catch(function () { return { artifacts: [] }; }),
       state.mixTargetingData
         ? Promise.resolve(state.mixTargetingData)
         : fetch(targetingUrl)
@@ -239,6 +241,9 @@ window.AFKJ = window.AFKJ || {};
       state.mixRoleProminence = results[2] || {};
       state.mixMapsData = results[3] || { maps: [] };
       const cs = results[4] || {};
+      if (cs && cs.heroes) {
+        state.mixCombatBundle = cs;
+      }
       state.mixArtifacts = Array.isArray(cs.artifacts) ? cs.artifacts : [];
       state.mixTargetingData = results[5] || { bySlug: {} };
       if (state.mixMapsData.maps && state.mixMapsData.maps.length) {
@@ -1766,6 +1771,9 @@ window.AFKJ = window.AFKJ || {};
     renderMixGrid();
     syncMixFocusButtons();
     syncMixModeButtons();
+    if (window.AFKJ.mixSimUi) {
+      window.AFKJ.mixSimUi.handleBoardChange();
+    }
   }
 
   function syncMixFocusButtons() {
@@ -1859,6 +1867,9 @@ window.AFKJ = window.AFKJ || {};
       }
       state.mixSides = res.mixSides;
       renderMixHexMap({ skipSobOverlay: true });
+      if (window.AFKJ.mixSimUi) {
+        window.AFKJ.mixSimUi.handleBoardChange();
+      }
       emitContextChange(mixContextSide, mixContextTileKey, res.placement);
     });
     mixContextMenuEl.addEventListener("pointerdown", function (e) {
@@ -2372,6 +2383,9 @@ window.AFKJ = window.AFKJ || {};
       if (!pair.el) return;
       pair.el.addEventListener("change", function () {
         state.mixSides = mixMap.setSideArtifact(state.mixSides, pair.side, pair.el.value);
+        if (window.AFKJ.mixSimUi) {
+          window.AFKJ.mixSimUi.handleBoardChange();
+        }
       });
     });
 
@@ -2667,6 +2681,9 @@ window.AFKJ = window.AFKJ || {};
     });
 
     ensureMixContextMenu();
+    if (window.AFKJ.mixSimUi) {
+      window.AFKJ.mixSimUi.init();
+    }
   }
 
   // Export module API to window.AFKJ.views.mix

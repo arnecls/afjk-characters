@@ -5727,3 +5727,640 @@ a.chip-filter-link:focus-visible .chip {
 .chip-tooltip--pinned {
   pointer-events: auto;
 }
+
+/* ============================================================================
+ * Mix mode Simulate button & Battle Result Summary Panel
+ * ============================================================================ */
+
+:root {
+  --sim-atk-accent: #2563eb;
+  --sim-atk-bg: #eff6ff;
+  --sim-atk-border: #93c5fd;
+  --sim-atk-badge-bg: #1d4ed8;
+  --sim-atk-badge-fg: #ffffff;
+  --sim-def-accent: #b91c1c;
+  --sim-def-bg: #fef2f2;
+  --sim-def-border: #fca5a5;
+  --sim-def-badge-bg: #b91c1c;
+  --sim-def-badge-fg: #ffffff;
+  --sim-dmg-bar: #e06d53;
+  --sim-heal-bar: #16a34a;
+  --sim-bonus-fg: #166534;
+  --sim-tank-bar: #3b82f6;
+  --sim-hp-bar: #22c55e;
+  --sim-track-bg: rgba(15, 23, 42, 0.08);
+  --sim-stale-bg: #fef3c7;
+  --sim-stale-border: #f59e0b;
+  --sim-stale-fg: #92400e;
+  --sim-err-bg: #fee2e2;
+  --sim-err-border: #f87171;
+  --sim-err-badge-bg: #b91c1c;
+  --sim-err-badge-fg: #ffffff;
+  --sim-err-fg: #991b1b;
+  --sim-pill-bg: rgba(15, 23, 42, 0.06);
+  --sim-badge-default-bg: #e2e8f0;
+  --sim-badge-default-fg: #334155;
+  --sim-badge-alt-bg: #fef3c7;
+  --sim-badge-alt-fg: #92400e;
+  --sim-badge-alt-border: #d97706;
+}
+
+:root[data-theme="dark"] {
+  --sim-atk-accent: #60a5fa;
+  --sim-atk-bg: rgba(30, 58, 138, 0.28);
+  --sim-atk-border: #3b82f6;
+  --sim-atk-badge-bg: #93c5fd;
+  --sim-atk-badge-fg: #0f172a;
+  --sim-def-accent: #f87171;
+  --sim-def-bg: rgba(127, 29, 29, 0.28);
+  --sim-def-border: #ef4444;
+  --sim-def-badge-bg: #fca5a5;
+  --sim-def-badge-fg: #0f172a;
+  --sim-dmg-bar: #f08a72;
+  --sim-heal-bar: #4ade80;
+  --sim-bonus-fg: #4ade80;
+  --sim-tank-bar: #60a5fa;
+  --sim-hp-bar: #4ade80;
+  --sim-track-bg: rgba(148, 163, 184, 0.16);
+  --sim-stale-bg: rgba(120, 53, 15, 0.35);
+  --sim-stale-border: #d97706;
+  --sim-stale-fg: #fde68a;
+  --sim-err-bg: rgba(127, 29, 29, 0.38);
+  --sim-err-border: #dc2626;
+  --sim-err-badge-bg: #b91c1c;
+  --sim-err-badge-fg: #ffffff;
+  --sim-err-fg: #fecaca;
+  --sim-pill-bg: rgba(148, 163, 184, 0.14);
+  --sim-badge-default-bg: rgba(148, 163, 184, 0.18);
+  --sim-badge-default-fg: #e2e8f0;
+  --sim-badge-alt-bg: rgba(146, 64, 14, 0.38);
+  --sim-badge-alt-fg: #fde68a;
+  --sim-badge-alt-border: #e0b341;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --sim-atk-accent: #60a5fa;
+    --sim-atk-bg: rgba(30, 58, 138, 0.28);
+    --sim-atk-border: #3b82f6;
+    --sim-atk-badge-bg: #93c5fd;
+    --sim-atk-badge-fg: #0f172a;
+    --sim-def-accent: #f87171;
+    --sim-def-bg: rgba(127, 29, 29, 0.28);
+    --sim-def-border: #ef4444;
+    --sim-def-badge-bg: #fca5a5;
+    --sim-def-badge-fg: #0f172a;
+    --sim-dmg-bar: #f08a72;
+    --sim-heal-bar: #4ade80;
+    --sim-bonus-fg: #4ade80;
+    --sim-tank-bar: #60a5fa;
+    --sim-hp-bar: #4ade80;
+    --sim-track-bg: rgba(148, 163, 184, 0.16);
+    --sim-stale-bg: rgba(120, 53, 15, 0.35);
+    --sim-stale-border: #d97706;
+    --sim-stale-fg: #fde68a;
+    --sim-err-bg: rgba(127, 29, 29, 0.38);
+    --sim-err-border: #dc2626;
+    --sim-err-badge-bg: #b91c1c;
+    --sim-err-badge-fg: #ffffff;
+    --sim-err-fg: #fecaca;
+    --sim-pill-bg: rgba(148, 163, 184, 0.14);
+    --sim-badge-default-bg: rgba(148, 163, 184, 0.18);
+    --sim-badge-default-fg: #e2e8f0;
+    --sim-badge-alt-bg: rgba(146, 64, 14, 0.38);
+    --sim-badge-alt-fg: #fde68a;
+    --sim-badge-alt-border: #e0b341;
+  }
+}
+
+.mix-simulate-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.36rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--on-accent, #ffffff);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: filter 0.12s ease, opacity 0.12s ease, transform 0.08s ease;
+  white-space: nowrap;
+}
+
+.mix-simulate-btn:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.mix-simulate-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.mix-simulate-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.mix-simulate-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  background: var(--surface-panel);
+  color: var(--text-muted);
+  border-color: var(--border);
+}
+
+.mix-simulate-icon {
+  flex-shrink: 0;
+}
+
+.mix-sim-result-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.mix-sim-result-panel.is-stale .mix-sim-sides {
+  opacity: 0.72;
+}
+
+.mix-sim-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-panel);
+  flex-wrap: wrap;
+}
+
+.mix-sim-header--attack {
+  background: var(--sim-atk-bg);
+  border-bottom-color: var(--sim-atk-border);
+}
+
+.mix-sim-header--defense {
+  background: var(--sim-def-bg);
+  border-bottom-color: var(--sim-def-border);
+}
+
+.mix-sim-header--error {
+  background: var(--sim-err-bg);
+  border-bottom: none;
+}
+
+.mix-sim-winner-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.mix-sim-winner-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.mix-sim-winner-badge--attack {
+  background: var(--sim-atk-badge-bg);
+  color: var(--sim-atk-badge-fg);
+}
+
+.mix-sim-winner-badge--defense {
+  background: var(--sim-def-badge-bg);
+  color: var(--sim-def-badge-fg);
+}
+
+.mix-sim-winner-badge--error {
+  background: var(--sim-err-badge-bg);
+  color: var(--sim-err-badge-fg);
+}
+
+.mix-sim-reason-pill,
+.mix-sim-duration-pill,
+.mix-sim-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  background: var(--sim-pill-bg);
+  color: var(--text);
+}
+
+.mix-sim-meta-pill--bonus {
+  color: var(--sim-bonus-fg);
+}
+
+.mix-sim-error-text {
+  font-size: 0.84rem;
+  color: var(--sim-err-fg);
+}
+
+.mix-sim-close-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 8px;
+  font-size: 1.15rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.mix-sim-close-btn:hover {
+  border-color: var(--accent);
+}
+
+.mix-sim-stale-banner {
+  padding: 0.45rem 1rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: var(--sim-stale-bg);
+  color: var(--sim-stale-fg);
+  border-bottom: 1px solid var(--sim-stale-border);
+}
+
+.mix-sim-sides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  padding: 0.9rem 1rem;
+  transition: opacity 0.15s ease;
+}
+
+.mix-sim-side-col {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.65rem 0.75rem;
+  background: color-mix(in srgb, var(--bg) 45%, var(--surface));
+}
+
+.mix-sim-side-col--attack.is-winner {
+  border-color: var(--sim-atk-border);
+}
+
+.mix-sim-side-col--defense.is-winner {
+  border-color: var(--sim-def-border);
+}
+
+.mix-sim-side-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.55rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.mix-sim-side-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.mix-sim-side-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.mix-sim-side-col--attack .mix-sim-side-title {
+  color: var(--sim-atk-accent);
+}
+
+.mix-sim-side-col--defense .mix-sim-side-title {
+  color: var(--sim-def-accent);
+}
+
+.mix-sim-win-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0.08rem 0.4rem;
+  border-radius: 999px;
+  background: var(--sim-pill-bg);
+  color: var(--text);
+}
+
+.mix-sim-alive-count {
+  margin-left: auto;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.mix-sim-side-totals {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem 0.7rem;
+  flex-wrap: wrap;
+  font-size: 0.73rem;
+  color: var(--text-muted);
+}
+
+.mix-sim-hero-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.mix-sim-hero-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.5rem 0.6rem;
+  background: var(--surface);
+}
+
+.mix-sim-hero-card.is-defeated {
+  opacity: 0.74;
+}
+
+.mix-sim-hero-head {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.45rem;
+}
+
+.mix-sim-hero-portrait {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  object-fit: cover;
+  object-position: top center;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  background: var(--surface-panel);
+}
+
+.mix-sim-hero-portrait--fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.mix-sim-hero-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.mix-sim-hero-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.mix-sim-hero-name {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mix-sim-ult-pill {
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.06rem 0.38rem;
+  border-radius: 999px;
+  background: var(--sim-pill-bg);
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.mix-sim-hero-badges {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+}
+
+.mix-sim-upgrade-badge {
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 0.05rem 0.35rem;
+  border-radius: 5px;
+  background: var(--sim-badge-default-bg);
+  color: var(--sim-badge-default-fg);
+}
+
+.mix-sim-upgrade-badge.is-non-default,
+.mix-sim-upgrade-badge--mode {
+  background: var(--sim-badge-alt-bg);
+  color: var(--sim-badge-alt-fg);
+  border: 1px solid var(--sim-badge-alt-border);
+}
+
+.mix-sim-hp-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.mix-sim-hp-track {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--sim-track-bg);
+  overflow: hidden;
+  min-width: 48px;
+}
+
+.mix-sim-hp-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--sim-hp-bar);
+  transition: width 0.2s ease;
+}
+
+.mix-sim-hp-fill.is-empty {
+  width: 0;
+}
+
+.mix-sim-hp-text {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.mix-sim-hp-text.is-defeated {
+  color: var(--sim-def-accent);
+  font-weight: 600;
+}
+
+.mix-sim-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.mix-sim-stat-row {
+  display: grid;
+  grid-template-columns: 2.3rem minmax(0, 1fr) 2.8rem;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.7rem;
+}
+
+.mix-sim-stat-label {
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.65rem;
+  letter-spacing: 0.02em;
+}
+
+.mix-sim-bar-track {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--sim-track-bg);
+  overflow: hidden;
+}
+
+.mix-sim-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.2s ease;
+}
+
+.mix-sim-bar-fill--dmg {
+  background: var(--sim-dmg-bar);
+}
+
+.mix-sim-bar-fill--heal {
+  background: var(--sim-heal-bar);
+}
+
+.mix-sim-bar-fill--tank {
+  background: var(--sim-tank-bar);
+}
+
+.mix-sim-stat-value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.mix-sim-events {
+  border-top: 1px solid var(--border);
+  padding: 0.55rem 1rem;
+}
+
+.mix-sim-events-summary {
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text);
+  user-select: none;
+}
+
+.mix-sim-event-list {
+  list-style: none;
+  margin: 0.55rem 0 0;
+  padding: 0;
+  max-height: 220px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.24rem;
+}
+
+.mix-sim-event {
+  display: grid;
+  grid-template-columns: 3.1rem 4.2rem 2.3rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.4rem;
+  font-size: 0.74rem;
+  padding: 0.2rem 0.35rem;
+  border-radius: 6px;
+  background: var(--surface-panel);
+}
+
+.mix-sim-event-time {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.mix-sim-event-type {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.mix-sim-event-side {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-align: center;
+  border-radius: 4px;
+  padding: 0.04rem 0.22rem;
+}
+
+.mix-sim-event--attack .mix-sim-event-side {
+  background: var(--sim-atk-bg);
+  color: var(--sim-atk-accent);
+}
+
+.mix-sim-event--defense .mix-sim-event-side {
+  background: var(--sim-def-bg);
+  color: var(--sim-def-accent);
+}
+
+.mix-sim-event-summary {
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.mix-sim-events-empty {
+  margin: 0.4rem 0 0;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.mix-sim-disclaimer {
+  margin: 0;
+  padding: 0.5rem 1rem 0.7rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 820px) {
+  .mix-sim-sides {
+    grid-template-columns: 1fr;
+  }
+
+  .mix-sim-event {
+    grid-template-columns: 2.8rem 3.8rem 2.1rem minmax(0, 1fr);
+    font-size: 0.7rem;
+  }
+}

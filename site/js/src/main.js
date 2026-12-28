@@ -328,6 +328,7 @@ window.AFKJ = window.AFKJ || {};
       mixDropZone: document.getElementById("mix-drop-zone"),
       mixMapContainer: document.getElementById("mix-map-container"),
       mixMapActionsLeft: document.getElementById("mix-map-actions-left"),
+      mixSimResultPanel: document.getElementById("mix-sim-result-panel"),
       mixMapPreset: document.getElementById("mix-map-preset"),
       mixMapFeedback: document.getElementById("mix-map-feedback"),
       mixArtifactAttack: document.getElementById("mix-artifact-attack"),
