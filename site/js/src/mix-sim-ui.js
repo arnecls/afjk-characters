@@ -256,6 +256,23 @@
       : null;
   }
 
+  function getMixViewEl() {
+    var state = getState();
+    if (state && state.dom && state.dom.mixView) {
+      return state.dom.mixView;
+    }
+    return typeof document !== "undefined"
+      ? document.getElementById("mix-view")
+      : null;
+  }
+
+  function setResultsOpenClass(isOpen) {
+    var mixView = getMixViewEl();
+    if (mixView && mixView.classList) {
+      mixView.classList.toggle("mix-sim-results-open", !!isOpen);
+    }
+  }
+
   function getActionsLeftEl() {
     var state = getState();
     if (state && state.dom && state.dom.mixMapActionsLeft) {
@@ -336,7 +353,7 @@
         '<path fill="currentColor" d="M6 4l14 8-14 8V4z"/>' +
         "</svg>" +
         '<span class="mix-simulate-label">Simulate</span>';
-      host.appendChild(btn);
+      host.insertBefore(btn, host.firstChild);
     }
     if (boundButton !== btn) {
       btn.addEventListener("click", function () {
@@ -401,6 +418,7 @@
     lastResultSignature = null;
     lastSimResult = null;
     lastSimError = null;
+    setResultsOpenClass(false);
     if (panel) {
       panel.classList.add("hidden");
       panel.classList.remove("is-stale", "is-error");
@@ -416,6 +434,7 @@
     lastSimError = message;
     panel.classList.remove("hidden", "is-stale");
     panel.classList.add("is-error");
+    setResultsOpenClass(true);
     panel.innerHTML =
       '<div class="mix-sim-header mix-sim-header--error">' +
       '<div class="mix-sim-winner-group">' +
@@ -673,6 +692,7 @@
     var durationLabel = formatDuration(result.duration_s);
 
     panel.classList.remove("hidden", "is-stale", "is-error");
+    setResultsOpenClass(true);
     panel.innerHTML =
       '<div class="mix-sim-header mix-sim-header--' +
       winner +

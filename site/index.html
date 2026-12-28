@@ -128,7 +128,11 @@
           <div class="mix-map-workspace">
             <div class="mix-map-stage">
               <div class="mix-map-stage-header">
-                <div class="mix-map-actions-left" id="mix-map-actions-left" aria-label="Battle actions"></div>
+                <div class="mix-map-actions-left" id="mix-map-actions-left" aria-label="Battle actions">
+                  <button type="button" class="mix-map-action-btn" id="mix-save-setup-btn" title="Save current PVP setup as JSON">Save</button>
+                  <button type="button" class="mix-map-action-btn" id="mix-load-setup-btn" title="Load a saved PVP setup JSON file">Load</button>
+                  <input type="file" id="mix-load-setup-input" accept=".json,application/json" hidden>
+                </div>
                 <div class="mix-map-legend" aria-label="Tile legend">
                   <span class="mix-legend-item"><span class="mix-legend-swatch mix-legend-swatch--attacker"></span>Attack</span>
                   <span class="mix-legend-item"><span class="mix-legend-swatch mix-legend-swatch--defender"></span>Defense</span>
@@ -158,8 +162,11 @@
                     <span class="mix-side-count" id="mix-side-count-attack">0/5</span>
                   </div>
                   <div class="mix-side-faction-bonus" id="mix-faction-bonus-attack">Faction bonus: 0%</div>
-                  <label class="mix-control-sublabel" for="mix-artifact-attack">Artifact</label>
-                  <select id="mix-artifact-attack" class="mix-select mix-select--sm" data-artifact-side="attack" aria-label="Attack side Starter Story Artifact"></select>
+                  <label class="mix-control-sublabel" for="mix-artifact-btn-attack">Artifact</label>
+                  <div class="mix-artifact-picker" data-artifact-picker="attack">
+                    <select id="mix-artifact-attack" class="mix-select mix-select--sm mix-artifact-native-select" data-artifact-side="attack" aria-hidden="true" tabindex="-1" hidden></select>
+                    <button type="button" id="mix-artifact-btn-attack" class="mix-artifact-btn" data-artifact-side="attack" aria-haspopup="listbox" aria-expanded="false" aria-label="Attack side Starter Story Artifact"></button>
+                  </div>
                 </div>
                 <div class="mix-side-card mix-side-card--defense" data-side-card="defense">
                   <div class="mix-side-card-head">
@@ -167,8 +174,11 @@
                     <span class="mix-side-count" id="mix-side-count-defense">0/5</span>
                   </div>
                   <div class="mix-side-faction-bonus" id="mix-faction-bonus-defense">Faction bonus: 0%</div>
-                  <label class="mix-control-sublabel" for="mix-artifact-defense">Artifact</label>
-                  <select id="mix-artifact-defense" class="mix-select mix-select--sm" data-artifact-side="defense" aria-label="Defense side Starter Story Artifact"></select>
+                  <label class="mix-control-sublabel" for="mix-artifact-btn-defense">Artifact</label>
+                  <div class="mix-artifact-picker" data-artifact-picker="defense">
+                    <select id="mix-artifact-defense" class="mix-select mix-select--sm mix-artifact-native-select" data-artifact-side="defense" aria-hidden="true" tabindex="-1" hidden></select>
+                    <button type="button" id="mix-artifact-btn-defense" class="mix-artifact-btn" data-artifact-side="defense" aria-haspopup="listbox" aria-expanded="false" aria-label="Defense side Starter Story Artifact"></button>
+                  </div>
                 </div>
               </div>
               <div class="mix-clear-actions">

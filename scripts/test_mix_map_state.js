@@ -285,3 +285,187 @@ test("map switch remapping keeps valid tiles, relocates invalid ones, preserves 
   assert.equal(mixMap.getSideSlugCount(clearedAll, "defense"), 0);
   assert.equal(clearedAll.attack.artifactId, "starshard");
 });
+
+test("serializeMapSetup and parseMapSetup round-trip full setup state", () => {
+  const atkTiles = mixMap.getDeployableTiles(ARENA_1, "attack");
+  const defTiles = mixMap.getDeployableTiles(ARENA_1, "defense");
+  const atkKey1 = mixMap.tileKey(atkTiles[0].q, atkTiles[0].r);
+  const atkKey2 = mixMap.tileKey(atkTiles[1].q, atkTiles[1].r);
+  const defKey1 = mixMap.tileKey(defTiles[0].q, defTiles[0].r);
+
+  let sides = mixMap.createDefaultMixSides();
+  sides = mixMap.setSideArtifact(sides, "attack", "starshard");
+  sides = mixMap.setSideArtifact(sides, "defense", "ironwall");
+  sides = mixMap.placeHeroOnSide(sides, ARENA_1, "attack", "eironn", atkKey1, {
+    ascension: "paragon_2",
+    ex: "20",
+    mode: "carry",
+  }).mixSides;
+  sides = mixMap.placeHeroOnSide(sides, ARENA_1, "attack", "arden", atkKey2, {
+    ascension: "supreme_plus",
+    ex: "10",
+    mode: null,
+  }).mixSides;
+  sides = mixMap.placeHeroOnSide(sides, ARENA_1, "defense", "thoran", defKey1, {
+    ascension: "mythic_plus",
+    ex: "5",
+    mode: "tank",
+  }).mixSides;
+
+  const serialized = mixMap.serializeMapSetup("arena-1", "defense", sides);
+  assert.equal(serialized.format, "afkj-pvp-setup:v1");
+  assert.equal(serialized.mapId, "arena-1");
+  assert.equal(serialized.playerSide, "defense");
+  assert.equal(serialized.sides.attack.artifactId, "starshard");
+  assert.equal(serialized.sides.defense.artifactId, "ironwall");
+
+  const json = JSON.stringify(serialized);
+  const parsed = mixMap.parseMapSetup(json, mapsData, ["eironn", "arden", "thoran"]);
+  assert.equal(parsed.ok, true);
+  assert.equal(parsed.mapId, "arena-1");
+  assert.equal(parsed.playerSide, "defense");
+  assert.equal(parsed.mixSides.attack.artifactId, "starshard");
+  assert.equal(parsed.mixSides.defense.artifactId, "ironwall");
+  assert.deepEqual(parsed.mixSides.attack.placements[atkKey1], {
+    slug: "eironn",
+    ascension: "paragon_2",
+    ex: "20",
+    mode: "carry",
+  });
+  assert.deepEqual(parsed.mixSides.attack.placements[atkKey2], {
+    slug: "arden",
+    ascension: "supreme_plus",
+    ex: "10",
+    mode: null,
+  });
+  assert.deepEqual(parsed.mixSides.defense.placements[defKey1], {
+    slug: "thoran",
+    ascension: "mythic_plus",
+    ex: "5",
+    mode: "tank",
+  });
+});
+
+test("parseMapSetup skips unknown hero slugs cleanly and sanitizes invalid optional fields", () => {
+  const atkTiles = mixMap.getDeployableTiles(ARENA_1, "attack");
+  const atkKey1 = mixMap.tileKey(atkTiles[0].q, atkTiles[0].r);
+  const atkKey2 = mixMap.tileKey(atkTiles[1].q, atkTiles[1].r);
+
+  const raw = {
+    format: "afkj-pvp-setup:v1",
+    mapId: "arena-1",
+    playerSide: "attack",
+    sides: {
+      attack: {
+        artifactId: "not-a-real-artifact",
+        placements: {
+          [atkKey1]: { slug: "eironn", ascension: "invalid", ex: "999", mode: "  " },
+          [atkKey2]: { slug: "deleted-hero", ascension: "supreme_plus", ex: "10" },
+        },
+      },
+      defense: { artifactId: "confining", placements: {} },
+    },
+  };
+
+  const parsed = mixMap.parseMapSetup(raw, mapsData, new Set(["eironn"]));
+  assert.equal(parsed.ok, true);
+  assert.equal(parsed.mixSides.attack.artifactId, mixMap.DEFAULT_ARTIFACT_ID);
+  assert.equal(parsed.mixSides.defense.artifactId, "confining");
+  assert.deepEqual(parsed.mixSides.attack.placements[atkKey1], {
+    slug: "eironn",
+    ascension: mixMap.DEFAULT_ASCENSION,
+    ex: mixMap.DEFAULT_EX,
+    mode: null,
+  });
+  assert.equal(parsed.mixSides.attack.placements[atkKey2], undefined);
+});
+
+test("parseMapSetup rejects invalid JSON, wrong format, bad mapId, bad side, bad tiles, duplicates, and >5 heroes", () => {
+  // Invalid JSON string
+  const badJson = mixMap.parseMapSetup("{not json", mapsData);
+  assert.equal(badJson.ok, false);
+  assert.ok(badJson.error);
+
+  // Wrong format
+  const badFormat = mixMap.parseMapSetup(
+    { format: "wrong:v0", mapId: "arena-1", playerSide: "attack", sides: { attack: {}, defense: {} } },
+    mapsData
+  );
+  assert.equal(badFormat.ok, false);
+
+  // Unknown mapId
+  const badMap = mixMap.parseMapSetup(
+    { format: "afkj-pvp-setup:v1", mapId: "no-such-map", playerSide: "attack", sides: { attack: {}, defense: {} } },
+    mapsData
+  );
+  assert.equal(badMap.ok, false);
+
+  // Invalid playerSide
+  const badSide = mixMap.parseMapSetup(
+    { format: "afkj-pvp-setup:v1", mapId: "arena-1", playerSide: "middle", sides: { attack: {}, defense: {} } },
+    mapsData
+  );
+  assert.equal(badSide.ok, false);
+
+  // Defense tile used on attack side
+  const defTile = mixMap.getDeployableTiles(ARENA_1, "defense")[0];
+  const defKey = mixMap.tileKey(defTile.q, defTile.r);
+  const badTile = mixMap.parseMapSetup(
+    {
+      format: "afkj-pvp-setup:v1",
+      mapId: "arena-1",
+      playerSide: "attack",
+      sides: {
+        attack: { artifactId: "awakening", placements: { [defKey]: { slug: "eironn" } } },
+        defense: { artifactId: "awakening", placements: {} },
+      },
+    },
+    mapsData
+  );
+  assert.equal(badTile.ok, false);
+
+  // Same-side duplicate slug
+  const atkTiles = mixMap.getDeployableTiles(ARENA_1, "attack");
+  const k1 = mixMap.tileKey(atkTiles[0].q, atkTiles[0].r);
+  const k2 = mixMap.tileKey(atkTiles[1].q, atkTiles[1].r);
+  const dupHero = mixMap.parseMapSetup(
+    {
+      format: "afkj-pvp-setup:v1",
+      mapId: "arena-1",
+      playerSide: "attack",
+      sides: {
+        attack: {
+          artifactId: "awakening",
+          placements: {
+            [k1]: { slug: "eironn" },
+            [k2]: { slug: "eironn" },
+          },
+        },
+        defense: { artifactId: "awakening", placements: {} },
+      },
+    },
+    mapsData
+  );
+  assert.equal(dupHero.ok, false);
+
+  // More than 5 heroes on one side
+  if (atkTiles.length >= 6) {
+    const placements = {};
+    for (let i = 0; i < 6; i++) {
+      placements[mixMap.tileKey(atkTiles[i].q, atkTiles[i].r)] = { slug: "hero-" + i };
+    }
+    const tooMany = mixMap.parseMapSetup(
+      {
+        format: "afkj-pvp-setup:v1",
+        mapId: "arena-1",
+        playerSide: "attack",
+        sides: {
+          attack: { artifactId: "awakening", placements: placements },
+          defense: { artifactId: "awakening", placements: {} },
+        },
+      },
+      mapsData
+    );
+    assert.equal(tooMany.ok, false);
+  }
+});

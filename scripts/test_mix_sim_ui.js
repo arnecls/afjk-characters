@@ -244,6 +244,9 @@ function withMockDom(fn) {
     classList: makeClassList(),
     textContent: "",
   };
+  const mixView = {
+    classList: makeClassList(),
+  };
   const panel = {
     classList: makeClassList(),
     innerHTML: "",
@@ -257,13 +260,14 @@ function withMockDom(fn) {
   global.document = {
     getElementById(id) {
       if (id === "mix-sim-result-panel") return panel;
+      if (id === "mix-view") return mixView;
       return null;
     },
   };
   global.window = {};
 
   try {
-    return fn({ panel, staleBanner });
+    return fn({ panel, staleBanner, mixView });
   } finally {
     global.document = prevDoc;
     global.window = prevWin;
@@ -620,5 +624,84 @@ test("handleBoardChange sets disabled stale banner text when a side becomes empt
       staleBanner.textContent,
       "Board changed — place at least 1 hero on each side to simulate again."
     );
+  });
+});
+
+test("mix-sim-results-open toggles on #mix-view when result/error panel opens and clears", () => {
+  withMockDom(({ panel, mixView }) => {
+    assert.equal(mixView.classList.contains("mix-sim-results-open"), false);
+
+    mixSimUi.renderResultPanel({
+      valid: true,
+      emptySide: false,
+      winner: "attack",
+      reason: "elimination",
+      duration_s: 12.0,
+      sides: {
+        attack: {
+          artifact: "awakening",
+          faction_bonus: "none",
+          total_damage: 1000,
+          total_healing: 0,
+          alive_count: 1,
+          heroes: [
+            {
+              slug: "thoran",
+              tileKey: "0,2",
+              alive: true,
+              hp_remaining: 500,
+              hp_max: 1000,
+              ults_cast: 1,
+              damage_dealt: 1000,
+              healing_done: 0,
+              damage_taken: 500,
+            },
+          ],
+        },
+        defense: {
+          artifact: "awakening",
+          faction_bonus: "none",
+          total_damage: 500,
+          total_healing: 0,
+          alive_count: 0,
+          heroes: [
+            {
+              slug: "eironn",
+              tileKey: "0,-2",
+              alive: false,
+              death_time_s: 12.0,
+              hp_remaining: 0,
+              hp_max: 1000,
+              ults_cast: 0,
+              damage_dealt: 500,
+              healing_done: 0,
+              damage_taken: 1000,
+            },
+          ],
+        },
+      },
+      events: [],
+    }, "sig-open-test");
+
+    assert.equal(panel.classList.contains("hidden"), false);
+    assert.equal(mixView.classList.contains("mix-sim-results-open"), true);
+
+    mixSimUi.clearResultPanel();
+
+    assert.equal(panel.classList.contains("hidden"), true);
+    assert.equal(mixView.classList.contains("mix-sim-results-open"), false);
+
+    mixSimUi.renderErrorPanel("Boom");
+    assert.equal(panel.classList.contains("is-error"), true);
+    assert.equal(mixView.classList.contains("mix-sim-results-open"), true);
+
+    mixSimUi.clearResultPanel();
+    assert.equal(mixView.classList.contains("mix-sim-results-open"), false);
+  });
+
+  // Missing document / #mix-view must not throw
+  assert.doesNotThrow(() => {
+    mixSimUi.clearResultPanel();
+    mixSimUi.renderErrorPanel("No DOM");
   });
 });

@@ -1226,7 +1226,7 @@
     },
     {
       "id": "preset-as1",
-      "name": "Preset AS1",
+      "name": "Special Arena I",
       "category": "special_arena",
       "description": "Asymmetric Special Arena layout with a compact attacker zone and flanked defender pockets.",
       "symmetric": false,
@@ -1468,7 +1468,7 @@
     },
     {
       "id": "preset-as2",
-      "name": "Preset AS2",
+      "name": "Special Arena II",
       "category": "special_arena",
       "description": "Asymmetric Special Arena layout with breakable backline barriers and midfield walls.",
       "symmetric": false,
@@ -1721,7 +1721,7 @@
     },
     {
       "id": "preset-as3",
-      "name": "Preset AS3",
+      "name": "Special Arena III",
       "category": "special_arena",
       "description": "Asymmetric Special Arena layout with scattered flank pockets and paired diagonal walls.",
       "symmetric": false,
@@ -1966,7 +1966,7 @@
     },
     {
       "id": "preset-as4",
-      "name": "Preset AS4",
+      "name": "Special Arena IV",
       "category": "special_arena",
       "description": "Asymmetric Special Arena encirclement layout with central attacker core and breakable gates.",
       "symmetric": false,
@@ -2220,7 +2220,7 @@
     },
     {
       "id": "preset-sr1",
-      "name": "Preset SR1",
+      "name": "Supreme Arena I",
       "category": "supreme_arena",
       "description": "Supreme Arena layout with symmetric breakable wall rows shielding each deploy zone.",
       "symmetric": true,
@@ -2475,7 +2475,7 @@
     },
     {
       "id": "preset-sr2",
-      "name": "Preset SR2",
+      "name": "Supreme Arena II",
       "category": "supreme_arena",
       "description": "Supreme Arena layout with side wall corridors and extended flank deploy tiles.",
       "symmetric": true,
@@ -2720,7 +2720,7 @@
     },
     {
       "id": "preset-sr3",
-      "name": "Preset SR3",
+      "name": "Supreme Arena III",
       "category": "supreme_arena",
       "description": "Supreme Arena layout with diagonal breakable wall barriers across the flanks.",
       "symmetric": true,
@@ -2975,7 +2975,7 @@
     },
     {
       "id": "preset-sr4",
-      "name": "Preset SR4",
+      "name": "Supreme Arena IV",
       "category": "supreme_arena",
       "description": "Open Supreme Arena layout with split forward flank pockets.",
       "symmetric": true,
@@ -3214,7 +3214,7 @@
     },
     {
       "id": "preset-sr5",
-      "name": "Preset SR5",
+      "name": "Supreme Arena V",
       "category": "supreme_arena",
       "description": "Supreme Arena layout with a central wall cluster and split wing deploy zones.",
       "symmetric": true,
@@ -3457,7 +3457,7 @@
     },
     {
       "id": "preset-sr6",
-      "name": "Preset SR6",
+      "name": "Supreme Arena VI",
       "category": "supreme_arena",
       "description": "Supreme Arena layout with wide 14-tile deploy zones and side wall barriers.",
       "symmetric": true,
@@ -3702,7 +3702,7 @@
     },
     {
       "id": "preset-sr7",
-      "name": "Preset SR7",
+      "name": "Supreme Arena VII",
       "category": "supreme_arena",
       "description": "Supreme Arena layout heavily fortified with symmetric breakable wall rows.",
       "symmetric": true,
@@ -3973,7 +3973,7 @@
     },
     {
       "id": "preset-sr8",
-      "name": "Preset SR8",
+      "name": "Supreme Arena VIII",
       "category": "supreme_arena",
       "description": "Supreme Arena layout with a central diagonal chain of breakable walls.",
       "symmetric": true,
@@ -4226,7 +4226,7 @@
     },
     {
       "id": "preset-sr9",
-      "name": "Preset SR9",
+      "name": "Supreme Arena IX",
       "category": "supreme_arena",
       "description": "Supreme Arena layout with paired backline-side wall pillars.",
       "symmetric": true,
@@ -4471,7 +4471,7 @@
     },
     {
       "id": "preset-sr10",
-      "name": "Preset SR10",
+      "name": "Supreme Arena X",
       "category": "supreme_arena",
       "description": "Supreme Arena fortress layout with outer permanent walls and breakable inner gates.",
       "symmetric": true,
@@ -4724,7 +4724,7 @@
     },
     {
       "id": "preset-sr11",
-      "name": "Preset SR11",
+      "name": "Supreme Arena XI",
       "category": "supreme_arena",
       "description": "Open Supreme Arena layout with extended mid-flank deploy pockets.",
       "symmetric": true,
@@ -4963,7 +4963,7 @@
     },
     {
       "id": "preset-sr12",
-      "name": "Preset SR12",
+      "name": "Supreme Arena XII",
       "category": "supreme_arena",
       "description": "Supreme Arena layout with symmetric corner and flank breakable barriers.",
       "symmetric": true,
@@ -5214,7 +5214,7 @@
     },
     {
       "id": "preset-sr13",
-      "name": "Preset SR13",
+      "name": "Supreme Arena XIII",
       "category": "supreme_arena",
       "description": "Supreme Arena layout with angled corner wall wedges shielding each deploy zone.",
       "symmetric": true,

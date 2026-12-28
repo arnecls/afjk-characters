@@ -19,30 +19,32 @@ MAPS_PATH = ROOT / "data" / "maps.json"
 SCHEMA_PATH = ROOT / "data" / "schema" / "maps.schema.json"
 SITE_MAPS_PATH = ROOT / "site" / "data" / "maps.json"
 
-REQUIRED_IDS = {
-    "arena-1",
-    "arena-2",
-    "arena-3",
-    "arena-4",
-    "arena-5",
-    "preset-as1",
-    "preset-as2",
-    "preset-as3",
-    "preset-as4",
-    "preset-sr1",
-    "preset-sr2",
-    "preset-sr3",
-    "preset-sr4",
-    "preset-sr5",
-    "preset-sr6",
-    "preset-sr7",
-    "preset-sr8",
-    "preset-sr9",
-    "preset-sr10",
-    "preset-sr11",
-    "preset-sr12",
-    "preset-sr13",
+EXPECTED_NAMES = {
+    "arena-1": "Arena I",
+    "arena-2": "Arena II",
+    "arena-3": "Arena III",
+    "arena-4": "Arena IV",
+    "arena-5": "Arena V",
+    "preset-as1": "Special Arena I",
+    "preset-as2": "Special Arena II",
+    "preset-as3": "Special Arena III",
+    "preset-as4": "Special Arena IV",
+    "preset-sr1": "Supreme Arena I",
+    "preset-sr2": "Supreme Arena II",
+    "preset-sr3": "Supreme Arena III",
+    "preset-sr4": "Supreme Arena IV",
+    "preset-sr5": "Supreme Arena V",
+    "preset-sr6": "Supreme Arena VI",
+    "preset-sr7": "Supreme Arena VII",
+    "preset-sr8": "Supreme Arena VIII",
+    "preset-sr9": "Supreme Arena IX",
+    "preset-sr10": "Supreme Arena X",
+    "preset-sr11": "Supreme Arena XI",
+    "preset-sr12": "Supreme Arena XII",
+    "preset-sr13": "Supreme Arena XIII",
 }
+
+REQUIRED_IDS = set(EXPECTED_NAMES)
 
 
 def _load_maps() -> dict:
@@ -73,6 +75,12 @@ def test_maps_contains_all_required_presets() -> None:
 
     categories = {m["category"] for m in doc["maps"]}
     assert {"arena", "special_arena", "supreme_arena"}.issubset(categories)
+
+
+def test_maps_have_expected_display_names() -> None:
+    doc = _load_maps()
+    names = {m["id"]: m["name"] for m in doc["maps"]}
+    assert names == EXPECTED_NAMES
 
 
 def test_each_preset_has_unique_coords_deploy_counts_and_symmetry() -> None:

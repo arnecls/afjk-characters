@@ -10,6 +10,15 @@
   const DEFAULT_ARTIFACT_ID = "awakening";
   const DEFAULT_ASCENSION = "supreme_plus";
   const DEFAULT_EX = "10";
+  const SETUP_FORMAT = "afkj-pvp-setup:v1";
+  const VALID_ARTIFACT_IDS = [
+    "awakening",
+    "starshard",
+    "enlightening",
+    "blazing",
+    "confining",
+    "ironwall",
+  ];
   const SIDES = ["attack", "defense"];
   const CELESTIAL_HYPOGEAN_KEY = "celestialhypogean";
 
@@ -700,6 +709,197 @@
     return groups;
   }
 
+  function serializeMapSetup(mapId, playerSide, mixSides) {
+    const src = cloneMixSides(mixSides);
+    const resolvedSide = isValidSide(playerSide) ? playerSide : DEFAULT_PLAYER_SIDE;
+    return {
+      format: SETUP_FORMAT,
+      mapId: mapId || DEFAULT_MAP_ID,
+      playerSide: resolvedSide,
+      sides: {
+        attack: {
+          artifactId: src.attack.artifactId || DEFAULT_ARTIFACT_ID,
+          placements: src.attack.placements,
+        },
+        defense: {
+          artifactId: src.defense.artifactId || DEFAULT_ARTIFACT_ID,
+          placements: src.defense.placements,
+        },
+      },
+    };
+  }
+
+  function isValidAscensionId(id) {
+    return ASCENSION_TIERS.some(function (t) {
+      return t.id === id;
+    });
+  }
+
+  function isValidExId(id) {
+    const key = String(id);
+    return EX_TIERS.some(function (t) {
+      return t.id === key;
+    });
+  }
+
+  function toKnownSlugSet(knownHeroSlugs) {
+    if (!knownHeroSlugs) return null;
+    if (knownHeroSlugs instanceof Set) return knownHeroSlugs;
+    if (Array.isArray(knownHeroSlugs)) return new Set(knownHeroSlugs);
+    if (typeof knownHeroSlugs === "object") {
+      return new Set(Object.keys(knownHeroSlugs));
+    }
+    return null;
+  }
+
+  function findExactMapById(mapsData, mapId) {
+    const list = (mapsData && mapsData.maps) || [];
+    if (!mapId || typeof mapId !== "string") return null;
+    for (let i = 0; i < list.length; i++) {
+      if (list[i] && list[i].id === mapId) return list[i];
+    }
+    return null;
+  }
+
+  function parseMapSetup(raw, mapsData, knownHeroSlugs) {
+    let data = raw;
+    if (typeof data === "string") {
+      try {
+        data = JSON.parse(data);
+      } catch (err) {
+        return { ok: false, error: "Invalid JSON file." };
+      }
+    }
+    if (!data || typeof data !== "object" || Array.isArray(data)) {
+      return { ok: false, error: "Setup file must contain a JSON object." };
+    }
+    if (data.format !== SETUP_FORMAT) {
+      return {
+        ok: false,
+        error: "Unsupported setup format. Expected " + SETUP_FORMAT + ".",
+      };
+    }
+
+    const mapDef = findExactMapById(mapsData, data.mapId);
+    if (!mapDef) {
+      return {
+        ok: false,
+        error: "Unknown map preset: " + String(data.mapId || "(missing)") + ".",
+      };
+    }
+
+    if (!isValidSide(data.playerSide)) {
+      return {
+        ok: false,
+        error: "Invalid player side: " + String(data.playerSide || "(missing)") + ".",
+      };
+    }
+
+    if (!data.sides || typeof data.sides !== "object" || Array.isArray(data.sides)) {
+      return { ok: false, error: "Missing or invalid sides object." };
+    }
+
+    const knownSet = toKnownSlugSet(knownHeroSlugs);
+    const out = createDefaultMixSides();
+
+    for (let sIdx = 0; sIdx < SIDES.length; sIdx++) {
+      const side = SIDES[sIdx];
+      const sideLabel = side === "defense" ? "Defense" : "Attack";
+      const rawSide = data.sides[side];
+      if (rawSide == null) continue;
+      if (typeof rawSide !== "object" || Array.isArray(rawSide)) {
+        return { ok: false, error: "Invalid " + sideLabel + " side data." };
+      }
+
+      if (
+        typeof rawSide.artifactId === "string" &&
+        VALID_ARTIFACT_IDS.indexOf(rawSide.artifactId) !== -1
+      ) {
+        out[side].artifactId = rawSide.artifactId;
+      } else {
+        out[side].artifactId = DEFAULT_ARTIFACT_ID;
+      }
+
+      const rawPlacements = rawSide.placements;
+      if (rawPlacements == null) continue;
+      if (typeof rawPlacements !== "object" || Array.isArray(rawPlacements)) {
+        return { ok: false, error: "Invalid " + sideLabel + " placements data." };
+      }
+
+      const expectedType = tileTypeForSide(side);
+      const seenSlugs = new Set();
+      const keys = Object.keys(rawPlacements);
+      let placedCount = 0;
+
+      for (let i = 0; i < keys.length; i++) {
+        const key = keys[i];
+        const tile = getTileByKey(mapDef, key);
+        if (!tile || tile.type !== expectedType) {
+          return {
+            ok: false,
+            error: "Invalid " + sideLabel + " tile key: " + key + ".",
+          };
+        }
+
+        const entry = rawPlacements[key];
+        if (!entry || typeof entry !== "object" || typeof entry.slug !== "string" || !entry.slug.trim()) {
+          return {
+            ok: false,
+            error: "Invalid hero placement on " + sideLabel + " tile " + key + ".",
+          };
+        }
+
+        const slug = entry.slug.trim();
+        if (seenSlugs.has(slug)) {
+          return {
+            ok: false,
+            error: "Duplicate hero \"" + slug + "\" on " + sideLabel + " side.",
+          };
+        }
+        seenSlugs.add(slug);
+
+        if (knownSet && !knownSet.has(slug)) {
+          continue;
+        }
+
+        placedCount += 1;
+        if (placedCount > MIX_MAX_PER_SIDE) {
+          return {
+            ok: false,
+            error: sideLabel + " side exceeds max " + MIX_MAX_PER_SIDE + " heroes.",
+          };
+        }
+
+        const asc =
+          typeof entry.ascension === "string" && isValidAscensionId(entry.ascension)
+            ? entry.ascension
+            : DEFAULT_ASCENSION;
+        const ex =
+          entry.ex != null && isValidExId(entry.ex)
+            ? String(entry.ex)
+            : DEFAULT_EX;
+        const mode =
+          typeof entry.mode === "string" && entry.mode.trim()
+            ? entry.mode.trim()
+            : null;
+
+        out[side].placements[key] = {
+          slug: slug,
+          ascension: asc,
+          ex: ex,
+          mode: mode,
+        };
+      }
+    }
+
+    return {
+      ok: true,
+      mapId: mapDef.id,
+      playerSide: data.playerSide,
+      mixSides: out,
+    };
+  }
+
   const api = {
     MIX_MAX_PER_SIDE: MIX_MAX_PER_SIDE,
     DEFAULT_MAP_ID: DEFAULT_MAP_ID,
@@ -707,6 +907,8 @@
     DEFAULT_ARTIFACT_ID: DEFAULT_ARTIFACT_ID,
     DEFAULT_ASCENSION: DEFAULT_ASCENSION,
     DEFAULT_EX: DEFAULT_EX,
+    SETUP_FORMAT: SETUP_FORMAT,
+    VALID_ARTIFACT_IDS: VALID_ARTIFACT_IDS,
     ASCENSION_TIERS: ASCENSION_TIERS,
     EX_TIERS: EX_TIERS,
     SIDES: SIDES,
@@ -759,6 +961,8 @@
     factionBonusGroupKey: factionBonusGroupKey,
     computeFactionBonus: computeFactionBonus,
     groupMapPresets: groupMapPresets,
+    serializeMapSetup: serializeMapSetup,
+    parseMapSetup: parseMapSetup,
   };
 
   if (root) {
