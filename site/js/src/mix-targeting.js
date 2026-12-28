@@ -251,7 +251,7 @@
     });
   }
 
-  function resolveMirroredEnemy(origin, enemies, mirrorAxis, entry) {
+  function resolveMirroredEnemy(origin, enemies, mirrorAxis, entry, originSlug) {
     if (!enemies.length) return [];
     var mc = getMirroredCoord(origin.q, origin.r, mirrorAxis);
     var mirrorKey = makeTileKey(mc.q, mc.r);
@@ -260,8 +260,15 @@
         return [enemies[i]];
       }
     }
-    // Swap requires an enemy directly on the mirrored tile
-    if (entry && entry.effect_badge === "swap") {
+    var slug = originSlug || (origin && origin.slug) || "";
+    var skillName = (entry && entry.skill_name) || "";
+    // Reinier (and swap / Dynamic Balance / Tuned Art) require an enemy directly on the mirrored tile
+    if (
+      slug === "reinier" ||
+      (entry && entry.effect_badge === "swap") ||
+      skillName === "Dynamic Balance" ||
+      skillName === "Tuned Art"
+    ) {
       return [];
     }
     return [sortByDistance(enemies, mc.q, mc.r, false)[0]];
@@ -281,8 +288,28 @@
         return enemies.slice().sort(sortDeterministic);
       case "all_units":
         return allies.concat(enemies).sort(sortDeterministic);
-      case "rearmost_enemy":
-        return sortByRearmost(enemies, enemySide).slice(0, count);
+      case "rearmost_enemy": {
+        var rearPool = enemies;
+        if (entry && entry.tile_zone === "column") {
+          var colKeys = resolveTileZoneKeys("column", mapPreset, origin, entry);
+          if (colKeys.length) {
+            var colKeySet = Object.create(null);
+            for (var ck = 0; ck < colKeys.length; ck++) {
+              colKeySet[colKeys[ck]] = true;
+            }
+            rearPool = enemies.filter(function (u) {
+              return Boolean(colKeySet[u.tileKey]);
+            });
+          } else {
+            var originColX = origin.q + origin.r / 2;
+            rearPool = enemies.filter(function (u) {
+              return Math.abs(u.q + u.r / 2 - originColX) <= 0.51;
+            });
+          }
+          if (!rearPool.length) return [];
+        }
+        return sortByRearmost(rearPool, enemySide).slice(0, count);
+      }
       case "frontmost_enemy":
         return sortByFrontmost(enemies, enemySide).slice(0, count);
       case "nearest_enemy":
@@ -290,7 +317,13 @@
       case "farthest_enemy":
         return sortByDistance(enemies, origin.q, origin.r, true).slice(0, count);
       case "mirrored_enemy":
-        return resolveMirroredEnemy(origin, enemies, mapPreset && mapPreset.mirror_axis, entry);
+        return resolveMirroredEnemy(
+          origin,
+          enemies,
+          mapPreset && mapPreset.mirror_axis,
+          entry,
+          origin.slug
+        );
       case "enemy_cluster":
         return resolveEnemyCluster(enemies);
       case "frontmost_ally": {
@@ -588,6 +621,11 @@
     for (var i = 0; i < old.length; i++) {
       if (old[i].parentNode) old[i].parentNode.removeChild(old[i]);
     }
+    var titles = svgEl.querySelectorAll(".mix-hex-tile > title[data-sob-base-title]");
+    for (var t = 0; t < titles.length; t++) {
+      titles[t].textContent = titles[t].getAttribute("data-sob-base-title");
+      titles[t].removeAttribute("data-sob-base-title");
+    }
   }
 
   function pickPrimaryTone(highlights) {
@@ -655,10 +693,20 @@
           var label = item.skill_name ? item.skill_name + " (" + item.zone + ")" : item.zone;
           if (label && tipParts.indexOf(label) === -1) tipParts.push(label);
         }
-        if (tipParts.length) {
-          var titleEl = createSvgEl("title");
-          titleEl.textContent = tipParts.join(" · ");
-          poly.appendChild(titleEl);
+        if (tipParts.length && svgEl.querySelector) {
+          var tileTitleEl = svgEl.querySelector(
+            '.mix-hex-tile[data-tile-key="' + hk + '"] > title'
+          );
+          if (tileTitleEl) {
+            var baseTitle = tileTitleEl.getAttribute("data-sob-base-title");
+            if (baseTitle === null) {
+              baseTitle = tileTitleEl.textContent || "";
+              tileTitleEl.setAttribute("data-sob-base-title", baseTitle);
+            }
+            tileTitleEl.textContent = baseTitle
+              ? baseTitle + " · " + tipParts.join(" · ")
+              : tipParts.join(" · ");
+          }
         }
         hlGroup.appendChild(poly);
       }
@@ -669,10 +717,10 @@
       var mkGroup = createSvgEl("g", {
         class: "mix-sob-markers",
       });
-      var pillH = 12;
+      var pillH = 10;
       var gapX = 2;
-      var gapY = 2;
-      var perRow = 2;
+      var gapY = 1.5;
+      var perRow = 3;
 
       for (var m = 0; m < mkKeys.length; m++) {
         var mk = mkKeys[m];
@@ -689,7 +737,7 @@
         var measured = [];
         for (var b = 0; b < badges.length; b++) {
           var bd = badges[b];
-          var w = Math.max(26, bd.label.length * 4.5 + 8);
+          var w = Math.max(22, bd.label.length * 4.0 + 7);
           measured.push({ badge: bd, width: w });
         }
 
@@ -699,7 +747,7 @@
           rows.push(measured.slice(idx, idx + perRow));
         }
 
-        var bottomY = mTile.cy - HEX_SIZE * 0.42;
+        var bottomY = mTile.cy - HEX_SIZE * 0.56;
         for (var rIdx = rows.length - 1; rIdx >= 0; rIdx--) {
           var row = rows[rIdx];
           var rowW = 0;
@@ -731,7 +779,7 @@
                 y: rowTop.toFixed(1),
                 width: pw.toFixed(1),
                 height: pillH,
-                rx: 4.5,
+                rx: 3.5,
               })
             );
             var textEl = createSvgEl("text", {

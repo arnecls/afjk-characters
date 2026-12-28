@@ -4930,7 +4930,7 @@ a.chip-filter-link:focus-visible .chip {
 }
 
 .mix-sob-badge-text {
-  font-size: 6.8px;
+  font-size: 6.2px;
   font-weight: 800;
   letter-spacing: 0.015em;
   font-family: inherit;
@@ -4955,7 +4955,7 @@ a.chip-filter-link:focus-visible .chip {
 }
 
 .mix-sob-badge.mix-sob-tone--special .mix-sob-badge-bg {
-  fill: #d97706;
+  fill: #b45309;
   stroke: #fffbeb;
 }
 

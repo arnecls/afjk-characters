@@ -1359,7 +1359,7 @@ window.AFKJ = window.AFKJ || {};
     });
   }
 
-  function renderMixHexMap() {
+  function renderMixHexMap(opts) {
     const state = window.AFKJ.state;
     const container = state.dom.mixMapContainer;
     if (!container) return;
@@ -1570,7 +1570,9 @@ window.AFKJ = window.AFKJ || {};
       tileParts.join("") +
       "</svg>";
 
-    refreshMixSobOverlay();
+    if (!(opts && opts.skipSobOverlay)) {
+      refreshMixSobOverlay();
+    }
   }
 
   function clearMixSobOverlay() {
@@ -1856,7 +1858,7 @@ window.AFKJ = window.AFKJ || {};
         return;
       }
       state.mixSides = res.mixSides;
-      renderMixHexMap();
+      renderMixHexMap({ skipSobOverlay: true });
       emitContextChange(mixContextSide, mixContextTileKey, res.placement);
     });
     mixContextMenuEl.addEventListener("pointerdown", function (e) {
@@ -2128,6 +2130,7 @@ window.AFKJ = window.AFKJ || {};
     if (!slug) {
       return;
     }
+    closeMixContextMenu();
     removeSlugFromMixSlots(slug, state.mixPlayerSide);
     renderMix();
   }
@@ -2353,6 +2356,7 @@ window.AFKJ = window.AFKJ || {};
         const nextSide = btn.dataset.side;
         if (!mixMap.isValidSide(nextSide) || nextSide === state.mixPlayerSide) return;
         state.mixPlayerSide = nextSide;
+        closeMixContextMenu();
         clearMixAlternativeHighlights();
         syncSlotsFromActiveSide();
         showMixFeedback("", false);
@@ -2378,6 +2382,7 @@ window.AFKJ = window.AFKJ || {};
         state.mixSides = mixMap.clearSide(state.mixSides, side);
         if (mixMarkedBySide[side]) mixMarkedBySide[side].clear();
         if (mixHighlightSourceSide === side) clearMixAlternativeHighlights();
+        closeMixContextMenu();
         syncSlotsFromActiveSide();
         showMixFeedback("Cleared " + (side === "defense" ? "Defense" : "Attack") + " side.", false);
         renderMix();
@@ -2390,6 +2395,7 @@ window.AFKJ = window.AFKJ || {};
         mixMarkedBySide.attack.clear();
         mixMarkedBySide.defense.clear();
         clearMixAlternativeHighlights();
+        closeMixContextMenu();
         syncSlotsFromActiveSide();
         showMixFeedback("Cleared both sides.", false);
         renderMix();
