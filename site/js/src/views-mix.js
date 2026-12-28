@@ -1398,6 +1398,7 @@ window.AFKJ = window.AFKJ || {};
       );
 
       const classes = ["mix-hex-tile", "mix-hex-tile--" + tile.type];
+      if (tile.type === "wall" && tile.breakable) classes.push("is-breakable");
       if (isPlayerSide) classes.push("is-player-side");
       if (isSpecial) classes.push("has-special");
       if (hero) classes.push("is-occupied");
@@ -1406,7 +1407,7 @@ window.AFKJ = window.AFKJ || {};
       const tooltipLines = [];
       if (tile.type === "attacker") tooltipLines.push("Attack tile (" + tile.q + ", " + tile.r + ")");
       else if (tile.type === "defender") tooltipLines.push("Defense tile (" + tile.q + ", " + tile.r + ")");
-      else if (tile.type === "wall") tooltipLines.push("Wall obstacle");
+      else if (tile.type === "wall") tooltipLines.push(tile.breakable ? "Breakable wall obstacle" : "Wall obstacle");
       else tooltipLines.push("Walkable tile (" + tile.q + ", " + tile.r + ")");
       if (isSpecial) tooltipLines.push("Special: " + tile.special.label);
       if (hero) {
@@ -1540,7 +1541,9 @@ window.AFKJ = window.AFKJ || {};
           tile.cx.toFixed(1) +
           '" y="' +
           (tile.cy + 1).toFixed(1) +
-          '" text-anchor="middle" dominant-baseline="central">✕</text>';
+          '" text-anchor="middle" dominant-baseline="central">' +
+          (tile.breakable ? "◇" : "✕") +
+          "</text>";
       }
 
       tileParts.push(

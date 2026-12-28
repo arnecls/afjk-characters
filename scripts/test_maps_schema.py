@@ -25,10 +25,23 @@ REQUIRED_IDS = {
     "arena-3",
     "arena-4",
     "arena-5",
-    "special-arena",
-    "supreme-arena-1",
-    "supreme-arena-2",
-    "supreme-arena-3",
+    "preset-as1",
+    "preset-as2",
+    "preset-as3",
+    "preset-as4",
+    "preset-sr1",
+    "preset-sr2",
+    "preset-sr3",
+    "preset-sr4",
+    "preset-sr5",
+    "preset-sr6",
+    "preset-sr7",
+    "preset-sr8",
+    "preset-sr9",
+    "preset-sr10",
+    "preset-sr11",
+    "preset-sr12",
+    "preset-sr13",
 }
 
 
@@ -81,7 +94,9 @@ def test_each_preset_has_unique_coords_deploy_counts_and_symmetry() -> None:
                 assert "special" not in tile
             else:
                 assert "blocks_los" not in tile
+                assert "breakable" not in tile
 
+        assert len(preset["tiles"]) == 45, f"{preset['id']}: expected 45-tile hex grid"
         assert counts["attacker"] >= 5, preset["id"]
         assert counts["defender"] >= 5, preset["id"]
 
@@ -89,22 +104,28 @@ def test_each_preset_has_unique_coords_deploy_counts_and_symmetry() -> None:
         assert mirror["type"] == "axial_point"
         qc, rc = mirror["q_center"], mirror["r_center"]
         pair = {"attacker": "defender", "defender": "attacker"}
+        is_symmetric = preset.get("symmetric", True)
         for (q, r), tile in tile_by_coord.items():
             mcoord = (int(2 * qc - q), int(2 * rc - r))
             assert mcoord in tile_by_coord, (
                 f"{preset['id']}: missing mirror for {(q, r)} -> {mcoord}"
             )
-            other = tile_by_coord[mcoord]
-            expected = pair.get(tile["type"], tile["type"])
-            assert other["type"] == expected, preset["id"]
+            if is_symmetric:
+                other = tile_by_coord[mcoord]
+                expected = pair.get(tile["type"], tile["type"])
+                assert other["type"] == expected, preset["id"]
 
 
-def test_special_and_supreme_arenas_have_special_tiles() -> None:
+def test_breakable_and_asymmetric_presets_are_represented() -> None:
     doc = _load_maps()
-    for preset in doc["maps"]:
-        if preset["category"] in ("special_arena", "supreme_arena"):
-            specials = [t for t in preset["tiles"] if "special" in t]
-            assert specials, f"{preset['id']}: expected at least one special tile"
+    asymmetric = [m["id"] for m in doc["maps"] if m.get("symmetric") is False]
+    assert set(asymmetric) == {"preset-as1", "preset-as2", "preset-as3", "preset-as4"}
+    breakable_maps = [
+        m["id"]
+        for m in doc["maps"]
+        if any(t.get("breakable") is True for t in m["tiles"])
+    ]
+    assert len(breakable_maps) >= 8
 
 
 def test_validate_maps_rejects_invalid_documents() -> None:
@@ -134,9 +155,17 @@ def test_validate_maps_rejects_invalid_documents() -> None:
             break
     assert validate_maps_document(bad_los)
 
-    # special on wall tile
+    # breakable on non-wall tile
+    bad_breakable = copy.deepcopy(base)
+    for tile in bad_breakable["maps"][0]["tiles"]:
+        if tile["type"] == "walkable":
+            tile["breakable"] = True
+            break
+    assert validate_maps_document(bad_breakable)
+
+    # special on wall tile (use Arena II which has permanent walls)
     bad_special = copy.deepcopy(base)
-    for tile in bad_special["maps"][0]["tiles"]:
+    for tile in bad_special["maps"][1]["tiles"]:
         if tile["type"] == "wall":
             tile["special"] = {
                 "type": "atk_boost",

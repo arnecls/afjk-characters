@@ -113,6 +113,10 @@
           "type": "boolean",
           "default": false
         },
+        "breakable": {
+          "type": "boolean",
+          "default": false
+        },
         "special": {
           "$ref": "#/$defs/specialTile"
         }
@@ -126,7 +130,7 @@
             "not": { "required": ["special"] }
           },
           "else": {
-            "not": { "required": ["blocks_los"] }
+            "not": { "anyOf": [{ "required": ["blocks_los"] }, { "required": ["breakable"] }] }
           }
         }
       ]
@@ -151,6 +155,10 @@
         "description": {
           "type": "string",
           "minLength": 1
+        },
+        "symmetric": {
+          "type": "boolean",
+          "default": true
         },
         "mirror_axis": {
           "$ref": "#/$defs/mirrorAxis"

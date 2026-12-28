@@ -30,8 +30,8 @@ function badgesAt(overlay, key) {
 }
 
 test("Reinier highlights mirrored tile even when empty and marks swap/link/debuff when occupied", () => {
-  const reinierKey = "0,2"; // mirrors to 0,-2 on arena-1 (axial_point 0,0)
-  const mirrorKey = "0,-2";
+  const reinierKey = "-1,2"; // mirrors to 1,-2 on arena-1 (axial_point 0,0)
+  const mirrorKey = "1,-2";
 
   // Empty opponent side: mirrored tile is still highlighted, no swap/link/debuff markers
   let sides = mixMap.createDefaultMixSides();
@@ -72,8 +72,8 @@ test("Reinier highlights mirrored tile even when empty and marks swap/link/debuf
 test("Vala marks farthest enemy and Silvina marks/damages mirrored enemy plus shields self", () => {
   let sides = mixMap.createDefaultMixSides();
   const valaKey = "-2,2";
-  const nearDef = "-1,-2";
-  const farDef = "4,-3";
+  const nearDef = "1,-1";
+  const farDef = "3,-4";
   sides = place(sides, ARENA_1, "attack", "vala", valaKey);
   sides = place(sides, ARENA_1, "defense", "thoran", nearDef);
   sides = place(sides, ARENA_1, "defense", "lily-may", farDef);
@@ -88,9 +88,9 @@ test("Vala marks farthest enemy and Silvina marks/damages mirrored enemy plus sh
   assert.deepEqual(badgesAt(valaOverlay, farDef), ["mark"]);
   assert.deepEqual(badgesAt(valaOverlay, nearDef), []);
 
-  // Silvina on 0,2 -> mirrored tile 0,-2 (nearest enemy if empty is nearDef -1,-2)
+  // Silvina on -1,2 -> mirrored tile 1,-2 (nearest enemy if empty is nearDef 1,-1)
   let sSides = mixMap.createDefaultMixSides();
-  const silvinaKey = "0,2";
+  const silvinaKey = "-1,2";
   sSides = place(sSides, ARENA_1, "attack", "silvina", silvinaKey);
   sSides = place(sSides, ARENA_1, "defense", "lily-may", nearDef);
   sSides = place(sSides, ARENA_1, "defense", "thoran", farDef);
@@ -102,7 +102,7 @@ test("Vala marks farthest enemy and Silvina marks/damages mirrored enemy plus sh
     silvinaKey,
     targetingData
   );
-  assert.ok(silvinaOverlay.tileHighlights["0,-2"], "Silvina should highlight mirrored tile");
+  assert.ok(silvinaOverlay.tileHighlights["1,-2"], "Silvina should highlight mirrored tile");
   assert.ok(badgesAt(silvinaOverlay, nearDef).includes("mark"));
   assert.ok(badgesAt(silvinaOverlay, nearDef).includes("damage"));
   assert.ok(badgesAt(silvinaOverlay, silvinaKey).includes("shield"));
@@ -110,9 +110,9 @@ test("Vala marks farthest enemy and Silvina marks/damages mirrored enemy plus sh
 
 test("Dunlingr switches between spellbind (cc) and curelock (debuff) and protects farthest ally", () => {
   let sides = mixMap.createDefaultMixSides();
-  const dunKey = "0,2";
-  const nearAlly = "0,3";
-  const farAlly = "-3,3";
+  const dunKey = "-1,2";
+  const nearAlly = "-1,3";
+  const farAlly = "-4,3";
   const defKey = "1,-2";
 
   sides = place(sides, ARENA_1, "attack", "dunlingr", dunKey, { mode: "spellbind" });
@@ -149,49 +149,36 @@ test("Dunlingr switches between spellbind (cc) and curelock (debuff) and protect
 });
 
 test("Eironn selects densest enemy cluster within 2 hexes", () => {
-  let sides = mixMap.createDefaultMixSides();
-  const eironnKey = "0,2";
-  const c1 = "1,-2";
-  const c2 = "2,-2";
-  const c3 = "1,-3";
-  const isolated = "-1,-2"; // wait, dist from 1,-2 to -1,-2 is 2; use far corner
-  const isolatedFar = "4,-3"; // dist from 1,-2 is 3
+  // Use Arena IV where defense has a backline pocket (2,-4, 3,-4, 3,-3) and a far right flank pocket (1,2)
+  const eironnKey = "-2,3";
 
-  sides = place(sides, ARENA_1, "attack", "eironn", eironnKey);
-  sides = place(sides, ARENA_1, "defense", "thoran", c1);
-  sides = place(sides, ARENA_1, "defense", "lily-may", c2);
-  sides = place(sides, ARENA_1, "defense", "rowan", c3);
-  sides = place(sides, ARENA_1, "defense", "vala", isolatedFar);
-
-  // Move isolated to left side (-1,-2) while cluster is on right (3,-2, 4,-3, 3,-3)
   let cSides = mixMap.createDefaultMixSides();
-  cSides = place(cSides, ARENA_1, "attack", "eironn", eironnKey);
-  cSides = place(cSides, ARENA_1, "defense", "thoran", "3,-2");
-  cSides = place(cSides, ARENA_1, "defense", "lily-may", "4,-3");
-  cSides = place(cSides, ARENA_1, "defense", "rowan", "3,-3");
-  cSides = place(cSides, ARENA_1, "defense", "vala", "-1,-2");
+  cSides = place(cSides, ARENA_4, "attack", "eironn", eironnKey);
+  cSides = place(cSides, ARENA_4, "defense", "thoran", "2,-4");
+  cSides = place(cSides, ARENA_4, "defense", "lily-may", "3,-4");
+  cSides = place(cSides, ARENA_4, "defense", "rowan", "3,-3");
+  cSides = place(cSides, ARENA_4, "defense", "vala", "1,2");
 
   const overlay = mixTargeting.resolveStartOfBattleOverlay(
-    ARENA_1,
+    ARENA_4,
     cSides,
     "attack",
     eironnKey,
     targetingData
   );
-  assert.ok(badgesAt(overlay, "3,-2").includes("cc"));
-  assert.ok(badgesAt(overlay, "4,-3").includes("cc"));
+  assert.ok(badgesAt(overlay, "2,-4").includes("cc"));
+  assert.ok(badgesAt(overlay, "3,-4").includes("cc"));
   assert.ok(badgesAt(overlay, "3,-3").includes("cc"));
-  assert.deepEqual(badgesAt(overlay, "-1,-2"), []);
+  assert.deepEqual(badgesAt(overlay, "1,2"), []);
 });
 
 test("Sonja and Rowan resolve adjacent_allies and adjacent_ring", () => {
   let sides = mixMap.createDefaultMixSides();
-  const sonjaKey = "0,2";
-  const adjFront1 = "0,1"; // invalid attack tile; use 0,2 -> adjacent attack tiles: -1,2, 1,2, 0,3, -1,3
-  const atk1 = "-1,2";
-  const atk2 = "1,2";
-  const atk3 = "0,3";
-  const farAtk = "-3,2"; // dist 3 from 0,2
+  const sonjaKey = "-1,2";
+  const atk1 = "-2,2";
+  const atk2 = "-1,1";
+  const atk3 = "-1,3";
+  const farAtk = "-4,2"; // dist 3 from -1,2
 
   sides = place(sides, ARENA_1, "attack", "sonja", sonjaKey);
   sides = place(sides, ARENA_1, "attack", "thoran", atk1);
@@ -233,8 +220,8 @@ test("Sonja and Rowan resolve adjacent_allies and adjacent_ring", () => {
 
 test("Evie targets self with immunity, highlights mirrored tile, and summons on rearmost ally", () => {
   let sides = mixMap.createDefaultMixSides();
-  const evieKey = "1,2";
-  const backAlly = "-2,3";
+  const evieKey = "-1,1";
+  const backAlly = "-2,4";
   sides = place(sides, ARENA_1, "attack", "evie", evieKey);
   sides = place(sides, ARENA_1, "attack", "rowan", backAlly);
 
@@ -246,13 +233,13 @@ test("Evie targets self with immunity, highlights mirrored tile, and summons on 
     targetingData
   );
   assert.ok(badgesAt(overlay, evieKey).includes("immunity"));
-  assert.ok(overlay.tileHighlights["-1,-2"], "Evie should highlight mirrored tile");
+  assert.ok(overlay.tileHighlights["1,-1"], "Evie should highlight mirrored tile");
   assert.ok(badgesAt(overlay, backAlly).includes("summon"));
 });
 
 test("Empty opponent side and hero without SOB rules do not crash", () => {
   let sides = mixMap.createDefaultMixSides();
-  const key = "0,2";
+  const key = "-1,2";
   sides = place(sides, ARENA_1, "attack", "vala", key);
 
   const emptyEnemyOverlay = mixTargeting.resolveStartOfBattleOverlay(
@@ -324,8 +311,8 @@ test("Wall and out-of-bounds tiles are filtered out of tile highlights", () => {
 });
 
 test("Reinier returns 0 badges when mirrored tile is empty even with an off-mirror enemy", () => {
-  const reinierKey = "0,2"; // mirrors to 0,-2 on arena-1
-  const mirrorKey = "0,-2";
+  const reinierKey = "-1,2"; // mirrors to 1,-2 on arena-1
+  const mirrorKey = "1,-2";
   const offMirrorEnemy = "2,-2";
 
   let sides = mixMap.createDefaultMixSides();
@@ -344,10 +331,10 @@ test("Reinier returns 0 badges when mirrored tile is empty even with an off-mirr
 });
 
 test("Thane filters rearmost_enemy to his column and ignores out-of-column enemies", () => {
-  const thaneKey = "0,2"; // x = 1.0
-  // On arena-1: 0,2 has x = 1.0; column covers x in [0.49, 1.51]
-  const inColEnemy = "2,-2"; // x = 1.0 (in column)
-  const inColRear = "2,-3"; // x = 0.5 (in column, rearmost)
+  const thaneKey = "-1,2"; // x = 0.0
+  // On arena-1: -1,2 has x = 0.0; column covers x in [-0.51, 0.51]
+  const inColEnemy = "1,-2"; // x = 0.0 (in column)
+  const inColRear = "2,-4"; // x = 0.0 (in column, rearmost)
   const outColRear = "4,-3"; // x = 2.5 (outside column)
 
   let sides = mixMap.createDefaultMixSides();
@@ -397,9 +384,9 @@ test("Thane filters rearmost_enemy to his column and ignores out-of-column enemi
 test("Remaining selectors and tile zones resolve as expected", () => {
   // ally_behind + behind_tiles (Thoran)
   let s1 = mixMap.createDefaultMixSides();
-  const thoranKey = "0,2";
-  const behindAlly = "0,3";
-  const sideAlly = "-1,2";
+  const thoranKey = "-1,2";
+  const behindAlly = "-1,3";
+  const sideAlly = "-2,2";
   s1 = place(s1, ARENA_1, "attack", "thoran", thoranKey);
   s1 = place(s1, ARENA_1, "attack", "rowan", behindAlly);
   s1 = place(s1, ARENA_1, "attack", "eironn", sideAlly);
@@ -410,20 +397,20 @@ test("Remaining selectors and tile zones resolve as expected", () => {
 
   // ally_in_front (Fay)
   let s2 = mixMap.createDefaultMixSides();
-  const fayKey = "0,3";
-  const frontAlly = "0,2";
+  const fayKey = "-1,3";
+  const frontAlly = "-1,2";
   s2 = place(s2, ARENA_1, "attack", "fay", fayKey);
   s2 = place(s2, ARENA_1, "attack", "thoran", frontAlly);
-  s2 = place(s2, ARENA_1, "attack", "rowan", "-1,3");
+  s2 = place(s2, ARENA_1, "attack", "rowan", "-2,3");
   const fayOverlay = mixTargeting.resolveStartOfBattleOverlay(ARENA_1, s2, "attack", fayKey, targetingData);
   assert.ok(badgesAt(fayOverlay, frontAlly).includes("buff"));
-  assert.deepEqual(badgesAt(fayOverlay, "-1,3"), []);
+  assert.deepEqual(badgesAt(fayOverlay, "-2,3"), []);
 
   // linked_ally (Twins)
   let s3 = mixMap.createDefaultMixSides();
-  const twinsKey = "0,2";
-  const sameRowAlly = "-1,2";
-  const otherRowAlly = "0,3";
+  const twinsKey = "-1,2";
+  const sameRowAlly = "-2,2";
+  const otherRowAlly = "-1,3";
   s3 = place(s3, ARENA_1, "attack", "twins", twinsKey);
   s3 = place(s3, ARENA_1, "attack", "rowan", sameRowAlly);
   s3 = place(s3, ARENA_1, "attack", "thoran", otherRowAlly);
@@ -434,8 +421,8 @@ test("Remaining selectors and tile zones resolve as expected", () => {
 
   // frontmost_enemy + front_cone (Baden)
   let s4 = mixMap.createDefaultMixSides();
-  const badenKey = "0,2";
-  const frontEnemy = "1,-2";
+  const badenKey = "-1,2";
+  const frontEnemy = "1,-1";
   const rearEnemy = "2,-3";
   s4 = place(s4, ARENA_1, "attack", "baden", badenKey);
   s4 = place(s4, ARENA_1, "defense", "thoran", frontEnemy);
@@ -447,47 +434,47 @@ test("Remaining selectors and tile zones resolve as expected", () => {
 
   // frontmost_ally (Frieren)
   let s5 = mixMap.createDefaultMixSides();
-  s5 = place(s5, ARENA_1, "attack", "frieren", "0,3");
-  s5 = place(s5, ARENA_1, "attack", "thoran", "0,2");
-  s5 = place(s5, ARENA_1, "attack", "rowan", "-1,3");
-  const frierenOverlay = mixTargeting.resolveStartOfBattleOverlay(ARENA_1, s5, "attack", "0,3", targetingData);
-  assert.ok(badgesAt(frierenOverlay, "0,2").includes("buff"));
-  assert.deepEqual(badgesAt(frierenOverlay, "-1,3"), []);
+  s5 = place(s5, ARENA_1, "attack", "frieren", "-1,3");
+  s5 = place(s5, ARENA_1, "attack", "thoran", "-1,2");
+  s5 = place(s5, ARENA_1, "attack", "rowan", "-2,3");
+  const frierenOverlay = mixTargeting.resolveStartOfBattleOverlay(ARENA_1, s5, "attack", "-1,3", targetingData);
+  assert.ok(badgesAt(frierenOverlay, "-1,2").includes("buff"));
+  assert.deepEqual(badgesAt(frierenOverlay, "-2,3"), []);
 
   // all_allies (Lyca), all_enemies (Eryndor), all_units (Alna), nearest_enemy (Lorsan)
   let s6 = mixMap.createDefaultMixSides();
-  s6 = place(s6, ARENA_1, "attack", "lyca", "0,2");
-  s6 = place(s6, ARENA_1, "attack", "eryndor", "-1,2");
-  s6 = place(s6, ARENA_1, "attack", "alna", "0,3");
-  s6 = place(s6, ARENA_1, "attack", "lorsan", "-1,3");
-  s6 = place(s6, ARENA_1, "defense", "thoran", "1,-2");
-  s6 = place(s6, ARENA_1, "defense", "lily-may", "4,-3");
+  s6 = place(s6, ARENA_1, "attack", "lyca", "-1,2");
+  s6 = place(s6, ARENA_1, "attack", "eryndor", "-2,2");
+  s6 = place(s6, ARENA_1, "attack", "alna", "-1,3");
+  s6 = place(s6, ARENA_1, "attack", "lorsan", "-2,3");
+  s6 = place(s6, ARENA_1, "defense", "thoran", "1,-1");
+  s6 = place(s6, ARENA_1, "defense", "lily-may", "3,-4");
 
-  const lycaOverlay = mixTargeting.resolveStartOfBattleOverlay(ARENA_1, s6, "attack", "0,2", targetingData);
-  assert.ok(badgesAt(lycaOverlay, "0,2").includes("buff"));
+  const lycaOverlay = mixTargeting.resolveStartOfBattleOverlay(ARENA_1, s6, "attack", "-1,2", targetingData);
   assert.ok(badgesAt(lycaOverlay, "-1,2").includes("buff"));
-  assert.ok(badgesAt(lycaOverlay, "0,3").includes("buff"));
+  assert.ok(badgesAt(lycaOverlay, "-2,2").includes("buff"));
   assert.ok(badgesAt(lycaOverlay, "-1,3").includes("buff"));
-  assert.deepEqual(badgesAt(lycaOverlay, "1,-2"), []);
+  assert.ok(badgesAt(lycaOverlay, "-2,3").includes("buff"));
+  assert.deepEqual(badgesAt(lycaOverlay, "1,-1"), []);
 
-  const eryndorOverlay = mixTargeting.resolveStartOfBattleOverlay(ARENA_1, s6, "attack", "-1,2", targetingData);
-  assert.ok(badgesAt(eryndorOverlay, "1,-2").includes("debuff"));
-  assert.ok(badgesAt(eryndorOverlay, "4,-3").includes("debuff"));
-  assert.deepEqual(badgesAt(eryndorOverlay, "0,2"), []);
+  const eryndorOverlay = mixTargeting.resolveStartOfBattleOverlay(ARENA_1, s6, "attack", "-2,2", targetingData);
+  assert.ok(badgesAt(eryndorOverlay, "1,-1").includes("debuff"));
+  assert.ok(badgesAt(eryndorOverlay, "3,-4").includes("debuff"));
+  assert.deepEqual(badgesAt(eryndorOverlay, "-1,2"), []);
 
-  const alnaOverlay = mixTargeting.resolveStartOfBattleOverlay(ARENA_1, s6, "attack", "0,3", targetingData);
-  assert.ok(badgesAt(alnaOverlay, "0,2").includes("debuff"));
-  assert.ok(badgesAt(alnaOverlay, "1,-2").includes("debuff"));
-  assert.ok(badgesAt(alnaOverlay, "0,3").includes("immunity"));
+  const alnaOverlay = mixTargeting.resolveStartOfBattleOverlay(ARENA_1, s6, "attack", "-1,3", targetingData);
+  assert.ok(badgesAt(alnaOverlay, "-1,2").includes("debuff"));
+  assert.ok(badgesAt(alnaOverlay, "1,-1").includes("debuff"));
+  assert.ok(badgesAt(alnaOverlay, "-1,3").includes("immunity"));
 
-  const lorsanOverlay = mixTargeting.resolveStartOfBattleOverlay(ARENA_1, s6, "attack", "-1,3", targetingData);
-  assert.ok(badgesAt(lorsanOverlay, "1,-2").includes("link"), "Lorsan should link nearest enemy");
-  assert.ok(badgesAt(lorsanOverlay, "4,-3").includes("link"), "Lorsan should link farthest enemy");
+  const lorsanOverlay = mixTargeting.resolveStartOfBattleOverlay(ARENA_1, s6, "attack", "-2,3", targetingData);
+  assert.ok(badgesAt(lorsanOverlay, "1,-1").includes("link"), "Lorsan should link nearest enemy");
+  assert.ok(badgesAt(lorsanOverlay, "3,-4").includes("link"), "Lorsan should link farthest enemy");
 
   // row tile_zone (Phraesto)
   let s7 = mixMap.createDefaultMixSides();
-  s7 = place(s7, ARENA_1, "attack", "phraesto", "0,2");
-  const phraestoOverlay = mixTargeting.resolveStartOfBattleOverlay(ARENA_1, s7, "attack", "0,2", targetingData);
+  s7 = place(s7, ARENA_1, "attack", "phraesto", "-1,2");
+  const phraestoOverlay = mixTargeting.resolveStartOfBattleOverlay(ARENA_1, s7, "attack", "-1,2", targetingData);
   const rowHighlights = Object.keys(phraestoOverlay.tileHighlights).filter((k) =>
     phraestoOverlay.tileHighlights[k].some((h) => h.zone === "row")
   );
@@ -497,8 +484,8 @@ test("Remaining selectors and tile zones resolve as expected", () => {
   }
 });
 
-test("All 9 Arena presets resolve overlays cleanly without out-of-bounds or wall highlights", () => {
-  assert.equal(mapsData.maps.length, 9, `Expected 9 Arena presets, got ${mapsData.maps.length}`);
+test("All 22 Arena presets resolve overlays cleanly without out-of-bounds or wall highlights", () => {
+  assert.equal(mapsData.maps.length, 22, `Expected 22 Arena presets, got ${mapsData.maps.length}`);
   const sampleHeroes = ["reinier", "thane", "dunlingr", "eironn", "phraesto", "baden", "lyca"];
 
   for (const mapDef of mapsData.maps) {

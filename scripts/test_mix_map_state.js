@@ -118,10 +118,11 @@ test("same-side move & swap preserve full HeroPlacement config", () => {
 });
 
 test("invalid drops: rejects opposite side, wall, and walkable tiles", () => {
-  const atkTile = mixMap.getDeployableTiles(ARENA_1, "attack")[0];
-  const defTile = mixMap.getDeployableTiles(ARENA_1, "defense")[0];
-  const wallTile = ARENA_1.tiles.find((t) => t.type === "wall");
-  const walkableTile = ARENA_1.tiles.find((t) => t.type === "walkable");
+  const arena2 = mixMap.getMapById(mapsData, "arena-2");
+  const atkTile = mixMap.getDeployableTiles(arena2, "attack")[0];
+  const defTile = mixMap.getDeployableTiles(arena2, "defense")[0];
+  const wallTile = arena2.tiles.find((t) => t.type === "wall");
+  const walkableTile = arena2.tiles.find((t) => t.type === "walkable");
 
   const tAtk = mixMap.tileKey(atkTile.q, atkTile.r);
   const tDef = mixMap.tileKey(defTile.q, defTile.r);
@@ -130,15 +131,15 @@ test("invalid drops: rejects opposite side, wall, and walkable tiles", () => {
 
   const sides = mixMap.placeHeroOnSide(
     mixMap.createDefaultMixSides(),
-    ARENA_1,
+    arena2,
     "attack",
     "thoran",
     tAtk
   ).mixSides;
 
-  assert.equal(mixMap.moveOrSwapHero(sides, ARENA_1, "attack", tAtk, tDef).ok, false);
-  assert.equal(mixMap.moveOrSwapHero(sides, ARENA_1, "attack", tAtk, tWall).ok, false);
-  assert.equal(mixMap.moveOrSwapHero(sides, ARENA_1, "attack", tAtk, tWalk).ok, false);
+  assert.equal(mixMap.moveOrSwapHero(sides, arena2, "attack", tAtk, tDef).ok, false);
+  assert.equal(mixMap.moveOrSwapHero(sides, arena2, "attack", tAtk, tWall).ok, false);
+  assert.equal(mixMap.moveOrSwapHero(sides, arena2, "attack", tAtk, tWalk).ok, false);
 });
 
 test("active-side slug extraction changes with Attack/Defense toggle", () => {

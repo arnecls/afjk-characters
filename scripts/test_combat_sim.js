@@ -15,10 +15,10 @@ const maps = JSON.parse(fs.readFileSync(path.join(ROOT, 'site', 'data', 'maps.js
 const mixTargeting = JSON.parse(fs.readFileSync(path.join(ROOT, 'site', 'data', 'mix-targeting.json'), 'utf8'));
 
 const arena1 = maps.maps.find((m) => m.id === 'arena-1') || maps.maps[0];
-const specialArena = maps.maps.find((m) => m.id === 'special-arena') || maps.maps[0];
+const specialArena = maps.maps.find((m) => m.id === 'preset-as1') || maps.maps[0];
 
-const ATK_TILES = ['-1,3', '0,3', '1,3', '-1,2', '0,2'];
-const DEF_TILES = ['1,-3', '0,-3', '-1,-3', '1,-2', '0,-2'];
+const ATK_TILES = ['-4,3', '-3,3', '-2,3', '-3,2', '-2,2'];
+const DEF_TILES = ['4,-3', '3,-3', '2,-3', '3,-2', '2,-2'];
 
 const SAMPLE_TEAM_A = ['thoran', 'eironn', 'lily-may', 'vala', 'damian'];
 const SAMPLE_TEAM_B = ['phraesto', 'dunlingr', 'reinier', 'silvina', 'talene'];

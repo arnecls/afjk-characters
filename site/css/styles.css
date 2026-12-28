@@ -4526,8 +4526,14 @@ a.chip-filter-link:focus-visible .chip {
 }
 
 .mix-hex-tile--wall .mix-hex-poly {
-  fill: #5a6573;
-  stroke: #3f4854;
+  fill: #7f8792;
+  stroke: #59626e;
+}
+
+.mix-hex-tile--wall.is-breakable .mix-hex-poly {
+  fill: #b8bfc9;
+  stroke: #7a8390;
+  stroke-dasharray: 5 3;
 }
 
 .mix-hex-tile.is-player-side .mix-hex-poly {
@@ -4979,8 +4985,14 @@ a.chip-filter-link:focus-visible .chip {
 }
 
 :root[data-theme="dark"] .mix-hex-tile--wall .mix-hex-poly {
-  fill: #151a22;
-  stroke: #2e3744;
+  fill: #2a313d;
+  stroke: #495466;
+}
+
+:root[data-theme="dark"] .mix-hex-tile--wall.is-breakable .mix-hex-poly {
+  fill: #3d4654;
+  stroke: #6e7b8f;
+  stroke-dasharray: 5 3;
 }
 
 :root[data-theme="dark"] .mix-hex-tile.has-special .mix-hex-poly {
@@ -5081,8 +5093,14 @@ a.chip-filter-link:focus-visible .chip {
   }
 
   :root:not([data-theme="light"]) .mix-hex-tile--wall .mix-hex-poly {
-    fill: #151a22;
-    stroke: #2e3744;
+    fill: #2a313d;
+    stroke: #495466;
+  }
+
+  :root:not([data-theme="light"]) .mix-hex-tile--wall.is-breakable .mix-hex-poly {
+    fill: #3d4654;
+    stroke: #6e7b8f;
+    stroke-dasharray: 5 3;
   }
 
   :root:not([data-theme="light"]) .mix-hex-tile.has-special .mix-hex-poly {

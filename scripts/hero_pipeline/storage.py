@@ -872,6 +872,7 @@ def validate_maps_document(
             )
 
         mirror = preset.get("mirror_axis")
+        is_symmetric = preset.get("symmetric", True)
         if mirror and mirror.get("type") == "axial_point":
             qc = mirror["q_center"]
             rc = mirror["r_center"]
@@ -891,6 +892,8 @@ def validate_maps_document(
                         f"maps/{map_id}: missing mirrored tile for {(q, r)} -> {mcoord}"
                     )
                     continue
+                if not is_symmetric:
+                    continue
                 expected_type = expected_pair.get(tile["type"], tile["type"])
                 if other["type"] != expected_type:
                     errors.append(
@@ -902,6 +905,12 @@ def validate_maps_document(
                 ):
                     errors.append(
                         f"maps/{map_id}: mirror blocks_los mismatch at {(q, r)} -> {mcoord}"
+                    )
+                if tile["type"] == "wall" and bool(tile.get("breakable", False)) != bool(
+                    other.get("breakable", False)
+                ):
+                    errors.append(
+                        f"maps/{map_id}: mirror breakable mismatch at {(q, r)} -> {mcoord}"
                     )
                 if tile.get("special") != other.get("special"):
                     errors.append(
