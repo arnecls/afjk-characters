@@ -183,13 +183,10 @@
   function getAdjacentDirectionalOffsets(side, isBehind) {
     var fwd = forwardDeltaForSide(side);
     var dr = isBehind ? -fwd : fwd;
-    // For pointy-top hexes:
-    // attack (fwd=-1): front = (0,-1),(+1,-1); behind = (0,+1),(-1,+1)
-    // defense (fwd=+1): front = (0,+1),(-1,+1); behind = (0,-1),(+1,-1)
-    return [
-      { dq: 0, dr: dr },
-      { dq: -dr, dr: dr },
-    ];
+    // On AFK Journey's diagonal hex battlefield (Attack bottom-left -> Defense top-right):
+    // attack (fwd=-1): 1 tile in front = (+1,-1); 1 tile directly behind = (-1,+1)
+    // defense (fwd=+1): 1 tile in front = (-1,+1); 1 tile directly behind = (+1,-1)
+    return [{ dq: -dr, dr: dr }];
   }
 
   function findDirectionalAlly(origin, allies, side, isBehind) {

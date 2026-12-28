@@ -496,6 +496,14 @@
       "tile_zone": "whole_map"
     },
     {
+      "skill_name": "Shared Resolve",
+      "selector": "linked_ally",
+      "effect_badge": "buff",
+      "effect_summary": "Designates an ally in the same row as the Winter Warrior, granting permanent Max HP boost and immunity to Winter Anthem's Haste reduction (plus Chilling Presence immunity at EX+15).",
+      "tone": "ally",
+      "tile_zone": "row"
+    },
+    {
       "skill_name": "Chilling Presence",
       "selector": "self",
       "effect_badge": "immunity",

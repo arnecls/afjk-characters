@@ -4458,8 +4458,8 @@ a.chip-filter-link:focus-visible .chip {
 }
 
 .mix-legend-swatch--defender {
-  background: #f9d4d4;
-  border-color: #c24b4b;
+  background: #e4d4fa;
+  border-color: #7c3aed;
 }
 
 .mix-legend-swatch--wall {
@@ -4521,8 +4521,8 @@ a.chip-filter-link:focus-visible .chip {
 }
 
 .mix-hex-tile--defender .mix-hex-poly {
-  fill: #fadada;
-  stroke: #c75b5b;
+  fill: #ece2fb;
+  stroke: #7c3aed;
 }
 
 .mix-hex-tile--wall .mix-hex-poly {
@@ -4592,7 +4592,25 @@ a.chip-filter-link:focus-visible .chip {
 }
 
 .mix-hex-tile--defender .mix-hex-ring {
-  stroke: #b83b3b;
+  stroke: #6d28d9;
+}
+
+.mix-hex-select-outer {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 0;
+  pointer-events: none;
+}
+
+@keyframes mixHexSelectPulse {
+  0%, 100% {
+    stroke-width: 6.5;
+    opacity: 0.95;
+  }
+  50% {
+    stroke-width: 8.5;
+    opacity: 0.65;
+  }
 }
 
 .mix-hex-tile:focus,
@@ -4600,22 +4618,19 @@ a.chip-filter-link:focus-visible .chip {
   outline: none;
 }
 
+.mix-hex-tile:focus-visible .mix-hex-select-outer,
+.mix-hex-tile.is-selected .mix-hex-select-outer {
+  stroke: #f59e0b;
+  stroke-width: 7;
+  filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.85));
+  animation: mixHexSelectPulse 1.6s ease-in-out infinite;
+}
+
 .mix-hex-tile:focus-visible .mix-hex-ring,
 .mix-hex-tile.is-selected .mix-hex-ring {
-  stroke-width: 4.2;
-  filter: drop-shadow(0 0 4px rgba(37, 99, 235, 0.55));
-}
-
-.mix-hex-tile--attacker:focus-visible .mix-hex-ring,
-.mix-hex-tile--attacker.is-selected .mix-hex-ring {
-  stroke: #1d4ed8;
-  filter: drop-shadow(0 0 5px rgba(37, 99, 235, 0.65));
-}
-
-.mix-hex-tile--defender:focus-visible .mix-hex-ring,
-.mix-hex-tile--defender.is-selected .mix-hex-ring {
-  stroke: #b91c1c;
-  filter: drop-shadow(0 0 5px rgba(220, 38, 38, 0.65));
+  stroke: #ffffff !important;
+  stroke-width: 3.4;
+  filter: drop-shadow(0 0 4px rgba(15, 23, 42, 0.65));
 }
 
 .mix-hex-tile:focus-visible .mix-hex-poly,
@@ -4635,9 +4650,13 @@ a.chip-filter-link:focus-visible .chip {
 }
 
 .mix-hero-grid .hero-card.hero-card--placed-defense {
-  border-color: #c75b5b;
+  border-color: #7c3aed;
   border-width: 3px;
-  box-shadow: 0 0 0 1px rgba(199, 91, 91, 0.35);
+  box-shadow: 0 0 0 1px rgba(124, 58, 237, 0.35);
+}
+
+.mix-hero-grid .hero-card.is-dragging {
+  opacity: 0.4;
 }
 
 .mix-hex-crown {
@@ -4659,21 +4678,45 @@ a.chip-filter-link:focus-visible .chip {
 
 .mix-hex-drag-ghost {
   position: fixed;
-  z-index: 200;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  overflow: hidden;
+  z-index: 9999;
   pointer-events: none;
   transform: translate(-50%, -50%);
-  border: 2.5px solid var(--accent);
-  background: var(--surface);
-  box-shadow: var(--shadow-md);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 700;
-  color: var(--text);
+}
+
+.mix-drag-ghost-hex {
+  display: none;
+  filter: drop-shadow(0 6px 14px rgba(15, 23, 42, 0.38));
+}
+
+.mix-drag-ghost-hex-bg {
+  fill: var(--surface);
+  stroke: var(--border);
+  stroke-width: 1.5;
+}
+
+.mix-drag-ghost-hex-ring {
+  fill: none;
+  stroke: #f59e0b;
+  stroke-width: 3;
+}
+
+.mix-drag-ghost-card {
+  display: none;
+  width: 120px;
+  opacity: 0.94;
+  transform: scale(0.92);
+  filter: drop-shadow(0 8px 18px rgba(15, 23, 42, 0.32));
+}
+
+.mix-hex-drag-ghost[data-ghost-mode="hex"] .mix-drag-ghost-hex {
+  display: block;
+}
+
+.mix-hex-drag-ghost[data-ghost-mode="card"] .mix-drag-ghost-card {
+  display: block;
 }
 
 .mix-hex-drag-ghost img {
@@ -4770,8 +4813,8 @@ a.chip-filter-link:focus-visible .chip {
 }
 
 .mix-side-btn--defense.active {
-  background: #b83b3b;
-  border-color: #b83b3b;
+  background: #6d28d9;
+  border-color: #6d28d9;
   color: #fff;
 }
 
@@ -4797,8 +4840,8 @@ a.chip-filter-link:focus-visible .chip {
 }
 
 .mix-side-card--defense.is-player-side {
-  border-color: #c24b4b;
-  box-shadow: 0 0 0 1px rgba(194, 75, 75, 0.3);
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 1px rgba(124, 58, 237, 0.3);
 }
 
 .mix-side-card-head {
@@ -5020,8 +5063,8 @@ a.chip-filter-link:focus-visible .chip {
 }
 
 :root[data-theme="dark"] .mix-hex-tile--defender .mix-hex-poly {
-  fill: #4f2529;
-  stroke: #cf5c5c;
+  fill: #382357;
+  stroke: #a78bfa;
 }
 
 :root[data-theme="dark"] .mix-hex-tile--wall .mix-hex-poly {
@@ -5035,16 +5078,10 @@ a.chip-filter-link:focus-visible .chip {
   stroke-dasharray: 5 3;
 }
 
-:root[data-theme="dark"] .mix-hex-tile--attacker:focus-visible .mix-hex-ring,
-:root[data-theme="dark"] .mix-hex-tile--attacker.is-selected .mix-hex-ring {
-  stroke: #60a5fa;
-  filter: drop-shadow(0 0 5px rgba(96, 165, 250, 0.7));
-}
-
-:root[data-theme="dark"] .mix-hex-tile--defender:focus-visible .mix-hex-ring,
-:root[data-theme="dark"] .mix-hex-tile--defender.is-selected .mix-hex-ring {
-  stroke: #f87171;
-  filter: drop-shadow(0 0 5px rgba(248, 113, 113, 0.7));
+:root[data-theme="dark"] .mix-hex-tile:focus-visible .mix-hex-select-outer,
+:root[data-theme="dark"] .mix-hex-tile.is-selected .mix-hex-select-outer {
+  stroke: #fbbf24;
+  filter: drop-shadow(0 0 9px rgba(251, 191, 36, 0.9));
 }
 
 :root[data-theme="dark"] .mix-hero-grid .hero-card.hero-card--placed-attack {
@@ -5053,8 +5090,8 @@ a.chip-filter-link:focus-visible .chip {
 }
 
 :root[data-theme="dark"] .mix-hero-grid .hero-card.hero-card--placed-defense {
-  border-color: #e06c6c;
-  box-shadow: 0 0 0 1px rgba(224, 108, 108, 0.4);
+  border-color: #a78bfa;
+  box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.45);
 }
 
 :root[data-theme="dark"] .mix-hex-tile.has-special .mix-hex-poly {
@@ -5067,8 +5104,8 @@ a.chip-filter-link:focus-visible .chip {
 }
 
 :root[data-theme="dark"] .mix-legend-swatch--defender {
-  background: #4f2529;
-  border-color: #cf5c5c;
+  background: #382357;
+  border-color: #a78bfa;
 }
 
 :root[data-theme="dark"] .mix-legend-swatch--wall {
@@ -5150,8 +5187,8 @@ a.chip-filter-link:focus-visible .chip {
   }
 
   :root:not([data-theme="light"]) .mix-hex-tile--defender .mix-hex-poly {
-    fill: #4f2529;
-    stroke: #cf5c5c;
+    fill: #382357;
+    stroke: #a78bfa;
   }
 
   :root:not([data-theme="light"]) .mix-hex-tile--wall .mix-hex-poly {
@@ -5165,16 +5202,10 @@ a.chip-filter-link:focus-visible .chip {
     stroke-dasharray: 5 3;
   }
 
-  :root:not([data-theme="light"]) .mix-hex-tile--attacker:focus-visible .mix-hex-ring,
-  :root:not([data-theme="light"]) .mix-hex-tile--attacker.is-selected .mix-hex-ring {
-    stroke: #60a5fa;
-    filter: drop-shadow(0 0 5px rgba(96, 165, 250, 0.7));
-  }
-
-  :root:not([data-theme="light"]) .mix-hex-tile--defender:focus-visible .mix-hex-ring,
-  :root:not([data-theme="light"]) .mix-hex-tile--defender.is-selected .mix-hex-ring {
-    stroke: #f87171;
-    filter: drop-shadow(0 0 5px rgba(248, 113, 113, 0.7));
+  :root:not([data-theme="light"]) .mix-hex-tile:focus-visible .mix-hex-select-outer,
+  :root:not([data-theme="light"]) .mix-hex-tile.is-selected .mix-hex-select-outer {
+    stroke: #fbbf24;
+    filter: drop-shadow(0 0 9px rgba(251, 191, 36, 0.9));
   }
 
   :root:not([data-theme="light"]) .mix-hero-grid .hero-card.hero-card--placed-attack {
@@ -5183,8 +5214,8 @@ a.chip-filter-link:focus-visible .chip {
   }
 
   :root:not([data-theme="light"]) .mix-hero-grid .hero-card.hero-card--placed-defense {
-    border-color: #e06c6c;
-    box-shadow: 0 0 0 1px rgba(224, 108, 108, 0.4);
+    border-color: #a78bfa;
+    box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.45);
   }
 
   :root:not([data-theme="light"]) .mix-hex-tile.has-special .mix-hex-poly {
@@ -5197,8 +5228,8 @@ a.chip-filter-link:focus-visible .chip {
   }
 
   :root:not([data-theme="light"]) .mix-legend-swatch--defender {
-    background: #4f2529;
-    border-color: #cf5c5c;
+    background: #382357;
+    border-color: #a78bfa;
   }
 
   :root:not([data-theme="light"]) .mix-legend-swatch--wall {
@@ -5826,6 +5857,7 @@ a.chip-filter-link:focus-visible .chip {
   background: #2a3868;
   color: #c0d8ff;
 }
+
 .chip-tooltip--pinned {
   pointer-events: auto;
 }
@@ -5840,10 +5872,10 @@ a.chip-filter-link:focus-visible .chip {
   --sim-atk-border: #93c5fd;
   --sim-atk-badge-bg: #1d4ed8;
   --sim-atk-badge-fg: #ffffff;
-  --sim-def-accent: #b91c1c;
-  --sim-def-bg: #fef2f2;
-  --sim-def-border: #fca5a5;
-  --sim-def-badge-bg: #b91c1c;
+  --sim-def-accent: #6d28d9;
+  --sim-def-bg: #f5f3ff;
+  --sim-def-border: #c4b5fd;
+  --sim-def-badge-bg: #6d28d9;
   --sim-def-badge-fg: #ffffff;
   --sim-dmg-bar: #e06d53;
   --sim-heal-bar: #16a34a;
@@ -5873,10 +5905,10 @@ a.chip-filter-link:focus-visible .chip {
   --sim-atk-border: #3b82f6;
   --sim-atk-badge-bg: #93c5fd;
   --sim-atk-badge-fg: #0f172a;
-  --sim-def-accent: #f87171;
-  --sim-def-bg: rgba(127, 29, 29, 0.28);
-  --sim-def-border: #ef4444;
-  --sim-def-badge-bg: #fca5a5;
+  --sim-def-accent: #c4b5fd;
+  --sim-def-bg: rgba(91, 33, 182, 0.28);
+  --sim-def-border: #8b5cf6;
+  --sim-def-badge-bg: #c4b5fd;
   --sim-def-badge-fg: #0f172a;
   --sim-dmg-bar: #f08a72;
   --sim-heal-bar: #4ade80;
@@ -5907,10 +5939,10 @@ a.chip-filter-link:focus-visible .chip {
     --sim-atk-border: #3b82f6;
     --sim-atk-badge-bg: #93c5fd;
     --sim-atk-badge-fg: #0f172a;
-    --sim-def-accent: #f87171;
-    --sim-def-bg: rgba(127, 29, 29, 0.28);
-    --sim-def-border: #ef4444;
-    --sim-def-badge-bg: #fca5a5;
+    --sim-def-accent: #c4b5fd;
+    --sim-def-bg: rgba(91, 33, 182, 0.28);
+    --sim-def-border: #8b5cf6;
+    --sim-def-badge-bg: #c4b5fd;
     --sim-def-badge-fg: #0f172a;
     --sim-dmg-bar: #f08a72;
     --sim-heal-bar: #4ade80;

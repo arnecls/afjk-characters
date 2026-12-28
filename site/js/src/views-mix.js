@@ -228,13 +228,13 @@ window.AFKJ = window.AFKJ || {};
       state.mixCombatBundle
         ? Promise.resolve(state.mixCombatBundle)
         : fetch(combatUrl)
-            .then(function (r) { return r.ok ? r.json() : { artifacts: [] }; })
-            .catch(function () { return { artifacts: [] }; }),
+          .then(function (r) { return r.ok ? r.json() : { artifacts: [] }; })
+          .catch(function () { return { artifacts: [] }; }),
       state.mixTargetingData
         ? Promise.resolve(state.mixTargetingData)
         : fetch(targetingUrl)
-            .then(function (r) { return r.ok ? r.json() : { bySlug: {} }; })
-            .catch(function () { return { bySlug: {} }; }),
+          .then(function (r) { return r.ok ? r.json() : { bySlug: {} }; })
+          .catch(function () { return { bySlug: {} }; }),
     ]).then(function (results) {
       state.mixSynergyIndex = results[0] || {};
       state.mixConfig = normalizeMixConfig(results[1]);
@@ -1295,7 +1295,7 @@ window.AFKJ = window.AFKJ || {};
         placedSideAttr = ' data-placed-side="defense"';
       }
     }
-    const draggable = opts.draggable !== false;
+    const draggable = opts.mixSource === "grid" ? false : opts.draggable !== false;
     const chromeHtml =
       (opts.marked || isHighlightSource ? MIX_CROWN_SVG : "") +
       (highlightCats.length && !opts.inSlot
@@ -1487,10 +1487,10 @@ window.AFKJ = window.AFKJ || {};
         const y = tile.cy - size * 1.25;
         defsParts.push(
           '<clipPath id="' +
-            safeId +
-            '"><polygon points="' +
-            tile.points +
-            '"/></clipPath>'
+          safeId +
+          '"><polygon points="' +
+          tile.points +
+          '"/></clipPath>'
         );
         if (portraitPath) {
           inner +=
@@ -1509,7 +1509,12 @@ window.AFKJ = window.AFKJ || {};
             ')"/>';
         }
         inner +=
-          '<polygon class="mix-hex-ring" points="' + tile.points + '"/>';
+          '<polygon class="mix-hex-select-outer" points="' +
+          tile.points +
+          '" pointer-events="none"/>' +
+          '<polygon class="mix-hex-ring" points="' +
+          tile.points +
+          '"/>';
         if (isSpecial) {
           const dotCx = tile.cx - size * 0.48;
           const dotCy = tile.cy - size * 0.48;
@@ -1589,23 +1594,23 @@ window.AFKJ = window.AFKJ || {};
 
       tileParts.push(
         '<g class="' +
-          classes.join(" ") +
-          '" data-tile-key="' +
-          escapeHtml(tile.key) +
-          '" data-tile-type="' +
-          escapeHtml(tile.type) +
-          '"' +
-          (side ? ' data-side="' + escapeHtml(side) + '"' : "") +
-          (hero ? ' data-slug="' + escapeHtml(hero.slug) + '"' : "") +
-          ' tabindex="' +
-          (hero ? "0" : "-1") +
-          '" role="' +
-          (hero ? "button" : "presentation") +
-          '" aria-label="' +
-          escapeHtml(tooltipLines[0] + (hero ? " - " + hero.name : "")) +
-          '">' +
-          inner +
-          "</g>"
+        classes.join(" ") +
+        '" data-tile-key="' +
+        escapeHtml(tile.key) +
+        '" data-tile-type="' +
+        escapeHtml(tile.type) +
+        '"' +
+        (side ? ' data-side="' + escapeHtml(side) + '"' : "") +
+        (hero ? ' data-slug="' + escapeHtml(hero.slug) + '"' : "") +
+        ' tabindex="' +
+        (hero ? "0" : "-1") +
+        '" role="' +
+        (hero ? "button" : "presentation") +
+        '" aria-label="' +
+        escapeHtml(tooltipLines[0] + (hero ? " - " + hero.name : "")) +
+        '">' +
+        inner +
+        "</g>"
       );
     });
 
@@ -1968,6 +1973,9 @@ window.AFKJ = window.AFKJ || {};
       );
       if (sel) {
         sel.classList.add("is-selected");
+        if (sel.parentNode) {
+          sel.parentNode.appendChild(sel);
+        }
       }
     }
   }
@@ -2356,25 +2364,72 @@ window.AFKJ = window.AFKJ || {};
     mixHexDragGhostEl = null;
   }
 
-  function showHexDragGhost(hero, x, y) {
+  function isPointOverMixMap(x, y) {
+    const dom = window.AFKJ.state.dom;
+    if (!dom || !dom.mixMapContainer) return false;
+    const rect = dom.mixMapContainer.getBoundingClientRect();
+    return x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
+  }
+
+  function showHexDragGhost(hero, x, y, initialMode, sourceCardEl) {
     clearHexDragGhost();
     if (!hero) return;
     const el = document.createElement("div");
     el.className = "mix-hex-drag-ghost";
+    el.dataset.ghostMode = initialMode || "hex";
     el.setAttribute("aria-hidden", "true");
+
+    // Hex-tile preview (pointy-top SVG matching board hex framing)
+    const hexWrap = document.createElement("div");
+    hexWrap.className = "mix-drag-ghost-hex";
     const portrait = utils.characterPortraitPath(hero);
+    const clipId = "mix-drag-hex-clip";
+    const hexPts = "36,2 68,20 68,56 36,74 4,56 4,20";
+    let svgHtml =
+      '<svg viewBox="0 0 72 76" width="72" height="76">' +
+      '<defs><clipPath id="' + clipId + '"><polygon points="' + hexPts + '"/></clipPath></defs>' +
+      '<polygon class="mix-drag-ghost-hex-bg" points="' + hexPts + '"/>';
     if (portrait) {
-      const img = document.createElement("img");
-      img.src = utils.assetUrl(portrait);
-      img.alt = "";
-      el.appendChild(img);
+      svgHtml +=
+        '<image href="' +
+        escapeHtml(utils.assetUrl(portrait)) +
+        '" x="4" y="-10" width="64" height="88" preserveAspectRatio="xMidYMin slice" clip-path="url(#' +
+        clipId +
+        ')"/>';
     } else {
-      el.textContent = hero.name.slice(0, 2);
+      svgHtml +=
+        '<text x="36" y="39" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="700" fill="currentColor">' +
+        escapeHtml(hero.name.slice(0, 2)) +
+        "</text>";
     }
+    svgHtml += '<polygon class="mix-drag-ghost-hex-ring" points="' + hexPts + '"/></svg>';
+    hexWrap.innerHTML = svgHtml;
+    el.appendChild(hexWrap);
+
+    // Card preview (compact hero card shown when cursor is over/near the grid)
+    const cardWrap = document.createElement("div");
+    cardWrap.className = "mix-drag-ghost-card";
+    if (sourceCardEl) {
+      const clone = sourceCardEl.cloneNode(true);
+      clone.removeAttribute("tabindex");
+      clone.style.margin = "0";
+      cardWrap.appendChild(clone);
+    } else {
+      cardWrap.innerHTML = renderMixHeroCard(hero, { mixSource: "ghost", draggable: false });
+    }
+    el.appendChild(cardWrap);
+
     el.style.left = x + "px";
     el.style.top = y + "px";
     document.body.appendChild(el);
     mixHexDragGhostEl = el;
+  }
+
+  function updateDragGhostPositionAndMode(x, y) {
+    if (!mixHexDragGhostEl) return;
+    mixHexDragGhostEl.style.left = x + "px";
+    mixHexDragGhostEl.style.top = y + "px";
+    mixHexDragGhostEl.dataset.ghostMode = isPointOverMixMap(x, y) ? "hex" : "card";
   }
 
   function clearHexDragHighlights(rootEl) {
@@ -2596,40 +2651,77 @@ window.AFKJ = window.AFKJ || {};
       }
       mixGridPointer = {
         slug: card.dataset.slug,
+        el: card,
         x: e.clientX,
         y: e.clientY,
+        dragging: false,
       };
     });
 
-    dom.mixView.addEventListener("pointermove", function (e) {
-      if (state.viewMode !== "mix" || !mixHexPointer) {
+    window.addEventListener("pointermove", function (e) {
+      if (state.viewMode !== "mix") {
         return;
       }
-      const dx = e.clientX - mixHexPointer.startX;
-      const dy = e.clientY - mixHexPointer.startY;
-      if (!mixHexPointer.dragging && dx * dx + dy * dy > 36) {
-        closeMixContextMenu();
-        mixHexPointer.dragging = true;
-        mixHexPointer.el.classList.add("is-dragging");
-        showHexDragGhost(state.heroBySlug[mixHexPointer.slug], e.clientX, e.clientY);
-      }
-      if (mixHexPointer.dragging) {
-        if (mixHexDragGhostEl) {
-          mixHexDragGhostEl.style.left = e.clientX + "px";
-          mixHexDragGhostEl.style.top = e.clientY + "px";
+      if (mixHexPointer) {
+        const dx = e.clientX - mixHexPointer.startX;
+        const dy = e.clientY - mixHexPointer.startY;
+        if (!mixHexPointer.dragging && dx * dx + dy * dy > 36) {
+          closeMixContextMenu();
+          mixHexPointer.dragging = true;
+          mixHexPointer.el.classList.add("is-dragging");
+          showHexDragGhost(
+            state.heroBySlug[mixHexPointer.slug],
+            e.clientX,
+            e.clientY,
+            isPointOverMixMap(e.clientX, e.clientY) ? "hex" : "card",
+            null
+          );
         }
-        clearHexDragHighlights(dom.mixMapContainer);
-        mixHexPointer.el.classList.add("is-dragging");
-        const under = document.elementFromPoint(e.clientX, e.clientY);
-        const destTile = under && under.closest ? under.closest(".mix-hex-tile") : null;
-        if (destTile && destTile !== mixHexPointer.el) {
-          const isValid = destTile.dataset.side === mixHexPointer.side;
-          destTile.classList.add(isValid ? "is-drop-valid" : "is-drop-invalid");
+        if (mixHexPointer.dragging) {
+          updateDragGhostPositionAndMode(e.clientX, e.clientY);
+          clearHexDragHighlights(dom.mixMapContainer);
+          mixHexPointer.el.classList.add("is-dragging");
+          const under = document.elementFromPoint(e.clientX, e.clientY);
+          const destTile = under && under.closest ? under.closest(".mix-hex-tile") : null;
+          if (destTile && destTile !== mixHexPointer.el) {
+            const isValid = destTile.dataset.side === mixHexPointer.side;
+            destTile.classList.add(isValid ? "is-drop-valid" : "is-drop-invalid");
+          }
+        }
+        return;
+      }
+
+      if (mixGridPointer) {
+        const gdx = e.clientX - mixGridPointer.x;
+        const gdy = e.clientY - mixGridPointer.y;
+        if (!mixGridPointer.dragging && gdx * gdx + gdy * gdy > 36) {
+          closeMixContextMenu();
+          mixGridPointer.dragging = true;
+          if (mixGridPointer.el) {
+            mixGridPointer.el.classList.add("is-dragging");
+          }
+          showHexDragGhost(
+            state.heroBySlug[mixGridPointer.slug],
+            e.clientX,
+            e.clientY,
+            isPointOverMixMap(e.clientX, e.clientY) ? "hex" : "card",
+            mixGridPointer.el
+          );
+        }
+        if (mixGridPointer.dragging) {
+          updateDragGhostPositionAndMode(e.clientX, e.clientY);
+          clearHexDragHighlights(dom.mixMapContainer);
+          const under = document.elementFromPoint(e.clientX, e.clientY);
+          const destTile = under && under.closest ? under.closest(".mix-hex-tile") : null;
+          if (destTile) {
+            const side = destTile.dataset.side;
+            destTile.classList.add(side ? "is-drop-valid" : "is-drop-invalid");
+          }
         }
       }
     });
 
-    dom.mixView.addEventListener("pointerup", function (e) {
+    window.addEventListener("pointerup", function (e) {
       if (state.viewMode !== "mix") {
         mixHexPointer = null;
         mixGridPointer = null;
@@ -2682,9 +2774,30 @@ window.AFKJ = window.AFKJ || {};
       if (!mixGridPointer) {
         return;
       }
-      const card = e.target.closest("#mix-hero-grid .hero-card");
       const pointer = mixGridPointer;
       mixGridPointer = null;
+      if (pointer.el) {
+        pointer.el.classList.remove("is-dragging");
+      }
+      clearHexDragGhost();
+      clearHexDragHighlights(dom.mixMapContainer);
+
+      if (pointer.dragging) {
+        const under = document.elementFromPoint(e.clientX, e.clientY);
+        const destTile = under && under.closest ? under.closest(".mix-hex-tile") : null;
+        if (destTile) {
+          const side = destTile.dataset.side;
+          const tileKey = destTile.dataset.tileKey;
+          if (side && tileKey) {
+            placeHeroOnMapTile(pointer.slug, side, tileKey);
+          } else {
+            showMixFeedback("Drop onto an Attack or Defense tile.", true);
+          }
+        }
+        return;
+      }
+
+      const card = e.target && e.target.closest ? e.target.closest("#mix-hero-grid .hero-card") : null;
       if (!card || card.dataset.slug !== pointer.slug) {
         return;
       }
@@ -2699,7 +2812,10 @@ window.AFKJ = window.AFKJ || {};
       }
     });
 
-    dom.mixView.addEventListener("pointercancel", function () {
+    window.addEventListener("pointercancel", function () {
+      if (mixGridPointer && mixGridPointer.el) {
+        mixGridPointer.el.classList.remove("is-dragging");
+      }
       mixHexPointer = null;
       mixGridPointer = null;
       clearHexDragGhost();

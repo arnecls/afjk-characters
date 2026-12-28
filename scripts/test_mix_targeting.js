@@ -382,29 +382,39 @@ test("Thane filters rearmost_enemy to his column and ignores out-of-column enemi
 });
 
 test("Remaining selectors and tile zones resolve as expected", () => {
-  // ally_behind + behind_tiles (Thoran)
+  // ally_behind + behind_tiles (Thoran & Thador: single tile (-1, +1) directly behind for Attack)
   let s1 = mixMap.createDefaultMixSides();
   const thoranKey = "-1,2";
-  const behindAlly = "-1,3";
-  const sideAlly = "-2,2";
+  const behindAlly = "-2,3";
+  const sideAlly = "-1,3";
   s1 = place(s1, ARENA_1, "attack", "thoran", thoranKey);
   s1 = place(s1, ARENA_1, "attack", "rowan", behindAlly);
   s1 = place(s1, ARENA_1, "attack", "eironn", sideAlly);
   const thoranOverlay = mixTargeting.resolveStartOfBattleOverlay(ARENA_1, s1, "attack", thoranKey, targetingData);
-  assert.ok(thoranOverlay.tileHighlights[behindAlly], "behind_tiles should include tile behind Thoran");
+  assert.deepEqual(Object.keys(thoranOverlay.tileHighlights), [behindAlly], "behind_tiles should highlight only the single tile behind Thoran");
   assert.ok(badgesAt(thoranOverlay, behindAlly).includes("link"));
   assert.deepEqual(badgesAt(thoranOverlay, sideAlly), []);
 
-  // ally_in_front (Fay)
+  // Thador buffs only the 1 tile directly behind him
+  let sThador = mixMap.createDefaultMixSides();
+  sThador = place(sThador, ARENA_1, "attack", "thador", thoranKey);
+  sThador = place(sThador, ARENA_1, "attack", "rowan", behindAlly);
+  sThador = place(sThador, ARENA_1, "attack", "eironn", sideAlly);
+  const thadorOverlay = mixTargeting.resolveStartOfBattleOverlay(ARENA_1, sThador, "attack", thoranKey, targetingData);
+  assert.deepEqual(Object.keys(thadorOverlay.tileHighlights), [behindAlly], "Thador must highlight only 1 tile behind him");
+  assert.ok(badgesAt(thadorOverlay, behindAlly).includes("link"));
+  assert.deepEqual(badgesAt(thadorOverlay, sideAlly), []);
+
+  // ally_in_front (Fay: single tile (+1, -1) directly in front for Attack)
   let s2 = mixMap.createDefaultMixSides();
-  const fayKey = "-1,3";
+  const fayKey = "-2,3";
   const frontAlly = "-1,2";
   s2 = place(s2, ARENA_1, "attack", "fay", fayKey);
   s2 = place(s2, ARENA_1, "attack", "thoran", frontAlly);
-  s2 = place(s2, ARENA_1, "attack", "rowan", "-2,3");
+  s2 = place(s2, ARENA_1, "attack", "rowan", "-1,3");
   const fayOverlay = mixTargeting.resolveStartOfBattleOverlay(ARENA_1, s2, "attack", fayKey, targetingData);
   assert.ok(badgesAt(fayOverlay, frontAlly).includes("buff"));
-  assert.deepEqual(badgesAt(fayOverlay, "-2,3"), []);
+  assert.deepEqual(badgesAt(fayOverlay, "-1,3"), []);
 
   // linked_ally (Twins)
   let s3 = mixMap.createDefaultMixSides();
@@ -466,6 +476,7 @@ test("Remaining selectors and tile zones resolve as expected", () => {
   assert.ok(badgesAt(alnaOverlay, "-1,2").includes("debuff"));
   assert.ok(badgesAt(alnaOverlay, "1,-1").includes("debuff"));
   assert.ok(badgesAt(alnaOverlay, "-1,3").includes("immunity"));
+  assert.ok(badgesAt(alnaOverlay, "-2,3").includes("buff"), "Alna should mark same-row blessed ally (Winter Warrior)");
 
   const lorsanOverlay = mixTargeting.resolveStartOfBattleOverlay(ARENA_1, s6, "attack", "-2,3", targetingData);
   assert.ok(badgesAt(lorsanOverlay, "1,-1").includes("link"), "Lorsan should link nearest enemy");
