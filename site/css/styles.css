@@ -4866,6 +4866,52 @@ a.chip-filter-link:focus-visible .chip {
   border-color: #e0b341;
 }
 
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .mix-hex-tile--walkable .mix-hex-poly {
+    fill: #27303d;
+    stroke: #404c5e;
+  }
+
+  :root:not([data-theme="light"]) .mix-hex-tile--attacker .mix-hex-poly {
+    fill: #1f3959;
+    stroke: #4d88cf;
+  }
+
+  :root:not([data-theme="light"]) .mix-hex-tile--defender .mix-hex-poly {
+    fill: #4f2529;
+    stroke: #cf5c5c;
+  }
+
+  :root:not([data-theme="light"]) .mix-hex-tile--wall .mix-hex-poly {
+    fill: #151a22;
+    stroke: #2e3744;
+  }
+
+  :root:not([data-theme="light"]) .mix-hex-tile.has-special .mix-hex-poly {
+    stroke: #e0b341;
+  }
+
+  :root:not([data-theme="light"]) .mix-legend-swatch--attacker {
+    background: #1f3959;
+    border-color: #4d88cf;
+  }
+
+  :root:not([data-theme="light"]) .mix-legend-swatch--defender {
+    background: #4f2529;
+    border-color: #cf5c5c;
+  }
+
+  :root:not([data-theme="light"]) .mix-legend-swatch--wall {
+    background: #151a22;
+    border-color: #2e3744;
+  }
+
+  :root:not([data-theme="light"]) .mix-legend-swatch--special {
+    background: #5a4617;
+    border-color: #e0b341;
+  }
+}
+
 @media (max-width: 1080px) {
   .mix-map-workspace {
     grid-template-columns: 1fr;

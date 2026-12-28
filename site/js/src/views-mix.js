@@ -71,6 +71,7 @@ window.AFKJ = window.AFKJ || {};
   let mixContextSide = null;
   let mixContextTileKey = null;
   let mixContextGridSlug = null;
+  let mixSuppressNextDocClick = false;
   let mixSlotLastTap = null;
   const mixMarkedBySide = { attack: new Set(), defense: new Set() };
   const mixContextMenuExtensions = [];
@@ -1656,6 +1657,10 @@ window.AFKJ = window.AFKJ || {};
       }
     });
     document.addEventListener("click", function (e) {
+      if (mixSuppressNextDocClick) {
+        mixSuppressNextDocClick = false;
+        return;
+      }
       if (
         mixContextMenuEl &&
         !mixContextMenuEl.hidden &&
@@ -1897,7 +1902,7 @@ window.AFKJ = window.AFKJ || {};
       }
       state.mixSides = res.mixSides;
       if (mixMarkedBySide[side]) mixMarkedBySide[side].delete(slug);
-      if (mixHighlightSource === slug) {
+      if (mixHighlightSource === slug && (!mixHighlightSourceSide || mixHighlightSourceSide === side)) {
         clearMixAlternativeHighlights();
       }
       syncSlotsFromActiveSide();
@@ -2271,6 +2276,10 @@ window.AFKJ = window.AFKJ || {};
         // Click/tap without dragging opens the hero context menu
         e.preventDefault();
         e.stopPropagation();
+        mixSuppressNextDocClick = true;
+        setTimeout(function () {
+          mixSuppressNextDocClick = false;
+        }, 0);
         openMixHexContextMenu(drag.side, drag.tileKey, e.clientX, e.clientY);
         return;
       }
@@ -2319,6 +2328,28 @@ window.AFKJ = window.AFKJ || {};
         e.stopPropagation();
         openMixGridContextMenu(gridCard.dataset.slug, e.clientX, e.clientY);
       }
+    });
+
+    dom.mixView.addEventListener("keydown", function (e) {
+      if (state.viewMode !== "mix") {
+        return;
+      }
+      if (e.key !== "Enter" && e.key !== " ") {
+        return;
+      }
+      const hexTile = e.target.closest(".mix-hex-tile.is-occupied");
+      if (!hexTile || !hexTile.dataset.side || !hexTile.dataset.tileKey) {
+        return;
+      }
+      e.preventDefault();
+      e.stopPropagation();
+      const rect = hexTile.getBoundingClientRect();
+      openMixHexContextMenu(
+        hexTile.dataset.side,
+        hexTile.dataset.tileKey,
+        rect.left + rect.width / 2,
+        rect.top + rect.height / 2
+      );
     });
 
     ensureMixContextMenu();
