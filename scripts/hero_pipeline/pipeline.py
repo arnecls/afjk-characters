@@ -135,12 +135,10 @@ def render_views(
             maps_source.read_text(encoding="utf-8"),
             encoding="utf-8",
         )
-    if repository.combat_dir.is_dir():
-        from .presentation.combat_sim_bundle import build_combat_sim_bundle
-
-        combat_sim = build_combat_sim_bundle(snapshot)
-        (site_data / "combat-sim.json").write_text(
-            json.dumps(combat_sim, ensure_ascii=False, separators=(",", ":")) + "\n",
+    artifacts_source = repository.data / "mix-artifacts.json"
+    if artifacts_source.is_file():
+        (site_data / artifacts_source.name).write_text(
+            artifacts_source.read_text(encoding="utf-8"),
             encoding="utf-8",
         )
 

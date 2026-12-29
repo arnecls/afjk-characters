@@ -1,0 +1,10 @@
+{
+  "artifacts": [
+    { "id": "awakening", "name": "Awakening Spell", "skill_name": "Radiant Life" },
+    { "id": "starshard", "name": "Starshard Spell", "skill_name": "Blazing Inferno" },
+    { "id": "enlightening", "name": "Enlightening Spell", "skill_name": "Booming Horn" },
+    { "id": "blazing", "name": "Blazing Spell", "skill_name": "Burning Wrath" },
+    { "id": "confining", "name": "Confining Spell", "skill_name": "Spatial Prison" },
+    { "id": "ironwall", "name": "Ironwall Spell", "skill_name": "Vanguard Armor" }
+  ]
+}

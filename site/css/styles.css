@@ -5394,7 +5394,29 @@ a.chip-filter-link:focus-visible .chip {
 .theme-toggle-wrap {
   display: flex;
   align-items: center;
+  gap: 0.5rem;
   flex-shrink: 0;
+}
+
+.sim-local-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.48rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  background: var(--chip-quality-high-bg);
+  color: var(--chip-quality-high-fg);
+  border: 1px solid color-mix(in srgb, var(--chip-quality-high-fg) 28%, transparent);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.sim-local-badge.hidden {
+  display: none;
 }
 
 .theme-toggle {

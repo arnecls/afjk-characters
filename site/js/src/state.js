@@ -46,7 +46,6 @@ window.AFKJ.state = {
   },
   mixMapsData: null,
   mixTargetingData: null,
-  mixCombatBundle: null,
   mixArtifacts: [],
   mixFocus: {
     cc: false,

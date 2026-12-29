@@ -213,7 +213,7 @@ window.AFKJ = window.AFKJ || {};
     const promUrl = mixDataUrl("data/mix-role-prominence.json");
     const mapsUrl = mixDataUrl("data/maps.json");
     const targetingUrl = mixDataUrl("data/mix-targeting.json");
-    const combatUrl = mixDataUrl("data/combat-sim.json");
+    const artifactsUrl = mixDataUrl("data/mix-artifacts.json");
 
     return Promise.all([
       Object.keys(state.mixSynergyIndex).length
@@ -228,9 +228,9 @@ window.AFKJ = window.AFKJ || {};
       state.mixMapsData
         ? Promise.resolve(state.mixMapsData)
         : fetch(mapsUrl).then(function (r) { return r.json(); }),
-      state.mixCombatBundle
-        ? Promise.resolve(state.mixCombatBundle)
-        : fetch(combatUrl)
+      state.mixArtifacts.length
+        ? Promise.resolve({ artifacts: state.mixArtifacts })
+        : fetch(artifactsUrl)
           .then(function (r) { return r.ok ? r.json() : { artifacts: [] }; })
           .catch(function () { return { artifacts: [] }; }),
       state.mixTargetingData
@@ -243,11 +243,8 @@ window.AFKJ = window.AFKJ || {};
       state.mixConfig = normalizeMixConfig(results[1]);
       state.mixRoleProminence = results[2] || {};
       state.mixMapsData = results[3] || { maps: [] };
-      const cs = results[4] || {};
-      if (cs && cs.heroes) {
-        state.mixCombatBundle = cs;
-      }
-      state.mixArtifacts = Array.isArray(cs.artifacts) ? cs.artifacts : [];
+      const artDoc = results[4] || {};
+      state.mixArtifacts = Array.isArray(artDoc.artifacts) ? artDoc.artifacts : [];
       state.mixTargetingData = results[5] || { bySlug: {} };
       if (state.mixMapsData.maps && state.mixMapsData.maps.length) {
         const chosen = mixMap.getMapById(state.mixMapsData, state.mixMapId);

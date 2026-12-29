@@ -1,5 +1,12 @@
 /* PVP Mix mode Simulate button & Battle Result Summary Panel UI.
  *
+ * Calls the remote or local combat simulator HTTP API:
+ * - On localhost/127.0.0.1, probes SIM_LOCAL_URL/healthz (400ms timeout) and
+ *   shows #sim-local-badge when reachable.
+ * - Falls back to SIM_PROD_URL when local is unavailable or fails at runtime.
+ * - When targeting a remote endpoint with Turnstile enabled, lazily exchanges
+ *   an invisible Turnstile token at POST /v1/session and caches the Bearer token.
+ *
  * Dual-export:
  * - Browser: attaches to window.AFKJ.mixSimUi
  * - Node:    exports pure helpers via module.exports
@@ -12,6 +19,15 @@
   var STALE_BANNER_TEXT = "Board changed since this simulation — click Simulate to refresh.";
   var STALE_BANNER_DISABLED_TEXT = "Board changed — place at least 1 hero on each side to simulate again.";
   var EMPTY_SIDE_ERROR_TEXT = "Simulation could not run because one side has no simulatable heroes.";
+  var NO_ENDPOINT_ERROR_TEXT = "Combat simulator endpoint is not configured yet. Start the local simulator on port 8008 or set SIM_PROD_URL.";
+  var RATE_LIMIT_ERROR_TEXT = "Too many simulation requests — please wait a moment and try again.";
+  var FORBIDDEN_ERROR_TEXT = "Simulation request was rejected (origin or verification error).";
+  var DEFAULT_LOCAL_URL = "http://127.0.0.1:8008";
+  var DEFAULT_PROBE_TIMEOUT_MS = 400;
+  var DEFAULT_OVERRIDE_KEY = "afjk-sim-api-url";
+  var TURNSTILE_SCRIPT_URL = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+  var SESSION_REFRESH_SKEW_MS = 30 * 1000;
+  var TURNSTILE_TIMEOUT_MS = 15 * 1000;
 
   var FACTION_BONUS_LABELS = {
     faction_5: "+22%",
@@ -34,6 +50,21 @@
   var lastSimError = null;
   var isSimulating = false;
   var boundButton = null;
+
+  var endpointState = {
+    probed: false,
+    activeUrl: "",
+    isLocal: false,
+    turnstileRequired: null,
+  };
+  var initProbePromise = null;
+  var sessionCache = {
+    url: "",
+    token: "",
+    expiresAtMs: 0,
+  };
+  var turnstileLoadPromise = null;
+  var turnstileWidgetId = null;
 
   /* ---------------- Pure, unit-testable helpers ---------------- */
 
@@ -64,21 +95,41 @@
     );
   }
 
+  function normalizeBaseUrl(raw) {
+    if (!raw || typeof raw !== "string") return "";
+    var trimmed = raw.trim().replace(/\/+$/, "");
+    if (!trimmed) return "";
+    if (!/^https?:\/\//i.test(trimmed)) return "";
+    return trimmed;
+  }
+
+  function isLocalHostname(hostname) {
+    if (!hostname) return false;
+    var h = String(hostname).toLowerCase();
+    return h === "localhost" || h === "127.0.0.1" || h === "[::1]";
+  }
+
   function resolveCombatHeroSlug(slug, combatBundle) {
-    if (!slug || !combatBundle || !combatBundle.heroes) {
+    if (!slug) {
       return slug;
     }
-    if (Object.prototype.hasOwnProperty.call(combatBundle.heroes, slug)) {
+    if (combatBundle && combatBundle.heroes) {
+      if (Object.prototype.hasOwnProperty.call(combatBundle.heroes, slug)) {
+        return slug;
+      }
+      var normalizedWithBundle = String(slug).replace(/-and-/g, "-");
+      if (
+        normalizedWithBundle !== slug &&
+        Object.prototype.hasOwnProperty.call(combatBundle.heroes, normalizedWithBundle)
+      ) {
+        return normalizedWithBundle;
+      }
       return slug;
     }
-    var normalized = String(slug).replace(/-and-/g, "-");
-    if (
-      normalized !== slug &&
-      Object.prototype.hasOwnProperty.call(combatBundle.heroes, normalized)
-    ) {
-      return normalized;
+    if (slug === "elijah-and-lailah") {
+      return "twins";
     }
-    return slug;
+    return String(slug).replace(/-and-/g, "-");
   }
 
   function normalizeSideInput(mixSides, side, baselineAsc, baselineEx, combatBundle) {
@@ -119,15 +170,11 @@
       (bundle && bundle.baseline && bundle.baseline.ex_tier) || "10";
 
     var input = {
-      bundle: bundle,
       mapPreset: mapPreset || null,
       attack: normalizeSideInput(mixSides, "attack", baselineAsc, baselineEx, bundle),
       defense: normalizeSideInput(mixSides, "defense", baselineAsc, baselineEx, bundle),
     };
 
-    if (opts && opts.mixTargeting) {
-      input.mixTargeting = opts.mixTargeting;
-    }
     if (opts && opts.options) {
       input.options = opts.options;
     }
@@ -220,6 +267,445 @@
     return previousSignature !== computeBoardSignature(mixMapId, mixSides);
   }
 
+  /* ---------------- Endpoint discovery & Turnstile ---------------- */
+
+  function getConfig() {
+    return (root && root.AFKJ && root.AFKJ.config) || {};
+  }
+
+  function getLocalUrl() {
+    return normalizeBaseUrl(getConfig().SIM_LOCAL_URL) || DEFAULT_LOCAL_URL;
+  }
+
+  function getProdUrl() {
+    return normalizeBaseUrl(getConfig().SIM_PROD_URL);
+  }
+
+  function getProbeTimeoutMs() {
+    var ms = getConfig().SIM_LOCAL_PROBE_TIMEOUT_MS;
+    return typeof ms === "number" && ms > 0 ? ms : DEFAULT_PROBE_TIMEOUT_MS;
+  }
+
+  function getTurnstileSiteKey() {
+    var key = getConfig().TURNSTILE_SITE_KEY;
+    return typeof key === "string" ? key.trim() : "";
+  }
+
+  function readApiOverride() {
+    var cfg = getConfig();
+    var storageKey = cfg.SIM_API_OVERRIDE_KEY || DEFAULT_OVERRIDE_KEY;
+    try {
+      if (root && root.location && root.location.search) {
+        var params = new URLSearchParams(root.location.search);
+        var fromQuery = normalizeBaseUrl(params.get("simApi"));
+        if (fromQuery) {
+          return fromQuery;
+        }
+      }
+    } catch (_err) {
+      /* ignore URLSearchParams errors */
+    }
+    try {
+      if (root && root.localStorage) {
+        var fromStorage = normalizeBaseUrl(root.localStorage.getItem(storageKey));
+        if (fromStorage) {
+          return fromStorage;
+        }
+      }
+    } catch (_err2) {
+      /* ignore storage access errors */
+    }
+    return "";
+  }
+
+  function isLocalPage() {
+    return !!(root && root.location && isLocalHostname(root.location.hostname));
+  }
+
+  function getLocalBadgeEl() {
+    if (typeof document === "undefined") return null;
+    return document.getElementById("sim-local-badge");
+  }
+
+  function setLocalBadgeVisible(visible) {
+    var badge = getLocalBadgeEl();
+    if (!badge || !badge.classList) return;
+    badge.classList.toggle("hidden", !visible);
+  }
+
+  function clearSessionToken() {
+    sessionCache = {
+      url: "",
+      token: "",
+      expiresAtMs: 0,
+    };
+  }
+
+  function resetEndpointState() {
+    endpointState = {
+      probed: false,
+      activeUrl: "",
+      isLocal: false,
+      turnstileRequired: null,
+    };
+    initProbePromise = null;
+    clearSessionToken();
+    setLocalBadgeVisible(false);
+  }
+
+  function getEndpointState() {
+    return {
+      probed: endpointState.probed,
+      activeUrl: endpointState.activeUrl,
+      isLocal: endpointState.isLocal,
+      turnstileRequired: endpointState.turnstileRequired,
+    };
+  }
+
+  function fetchWithTimeout(fetchFn, url, opts, timeoutMs) {
+    var controller = typeof AbortController === "function" ? new AbortController() : null;
+    var timer = null;
+    var reqOpts = Object.assign({}, opts || {});
+    if (controller) {
+      reqOpts.signal = controller.signal;
+    }
+    var promise = fetchFn(url, reqOpts);
+    if (!controller || !timeoutMs) {
+      return promise;
+    }
+    return new Promise(function (resolve, reject) {
+      timer = setTimeout(function () {
+        controller.abort();
+        reject(new Error("Request timed out"));
+      }, timeoutMs);
+      promise.then(
+        function (res) {
+          clearTimeout(timer);
+          resolve(res);
+        },
+        function (err) {
+          clearTimeout(timer);
+          reject(err);
+        }
+      );
+    });
+  }
+
+  function probeLocalSimulator(opts) {
+    var options = opts || {};
+    var fetchFn = options.fetch || (typeof fetch === "function" ? fetch : null);
+    var overrideUrl = options.overrideUrl !== undefined ? normalizeBaseUrl(options.overrideUrl) : readApiOverride();
+    var prodUrl = options.prodUrl !== undefined ? normalizeBaseUrl(options.prodUrl) : getProdUrl();
+    var localUrl = options.localUrl !== undefined ? normalizeBaseUrl(options.localUrl) : getLocalUrl();
+    var allowLocalProbe = options.forceLocalProbe != null ? !!options.forceLocalProbe : isLocalPage();
+    var timeoutMs = options.timeoutMs || getProbeTimeoutMs();
+
+    if (overrideUrl) {
+      var overrideIsLocal = false;
+      try {
+        overrideIsLocal = isLocalHostname(new URL(overrideUrl).hostname);
+      } catch (_err) {
+        overrideIsLocal = false;
+      }
+      endpointState = {
+        probed: true,
+        activeUrl: overrideUrl,
+        isLocal: overrideIsLocal,
+        turnstileRequired: overrideIsLocal ? false : null,
+      };
+      setLocalBadgeVisible(overrideIsLocal);
+      return Promise.resolve(getEndpointState());
+    }
+
+    if (!allowLocalProbe || !fetchFn || !localUrl) {
+      endpointState = {
+        probed: true,
+        activeUrl: prodUrl,
+        isLocal: false,
+        turnstileRequired: null,
+      };
+      setLocalBadgeVisible(false);
+      return Promise.resolve(getEndpointState());
+    }
+
+    return fetchWithTimeout(
+      fetchFn,
+      localUrl + "/healthz",
+      { method: "GET", headers: { Accept: "application/json" } },
+      timeoutMs
+    )
+      .then(function (res) {
+        if (!res || !res.ok) {
+          throw new Error("Local simulator unavailable");
+        }
+        return res.json().catch(function () {
+          return {};
+        });
+      })
+      .then(function (body) {
+        endpointState = {
+          probed: true,
+          activeUrl: localUrl,
+          isLocal: true,
+          turnstileRequired: !!(body && body.turnstile_required),
+        };
+        setLocalBadgeVisible(true);
+        return getEndpointState();
+      })
+      .catch(function () {
+        endpointState = {
+          probed: true,
+          activeUrl: prodUrl,
+          isLocal: false,
+          turnstileRequired: null,
+        };
+        setLocalBadgeVisible(false);
+        return getEndpointState();
+      });
+  }
+
+  function ensureEndpointReady() {
+    if (endpointState.probed) {
+      return Promise.resolve(getEndpointState());
+    }
+    if (!initProbePromise) {
+      initProbePromise = probeLocalSimulator();
+    }
+    return initProbePromise;
+  }
+
+  function loadTurnstileScript() {
+    if (root && root.turnstile && typeof root.turnstile.render === "function") {
+      return Promise.resolve(root.turnstile);
+    }
+    if (turnstileLoadPromise) {
+      return turnstileLoadPromise;
+    }
+    if (typeof document === "undefined" || !document.head) {
+      return Promise.reject(new Error("Turnstile requires a browser document."));
+    }
+    turnstileLoadPromise = new Promise(function (resolve, reject) {
+      var existing = document.querySelector('script[data-afkj-turnstile="1"]');
+      if (existing) {
+        existing.addEventListener("load", function () {
+          if (root && root.turnstile) resolve(root.turnstile);
+          else reject(new Error("Turnstile script loaded without API."));
+        });
+        existing.addEventListener("error", function () {
+          turnstileLoadPromise = null;
+          reject(new Error("Failed to load Cloudflare Turnstile."));
+        });
+        return;
+      }
+      var script = document.createElement("script");
+      script.src = TURNSTILE_SCRIPT_URL;
+      script.async = true;
+      script.defer = true;
+      script.setAttribute("data-afkj-turnstile", "1");
+      script.onload = function () {
+        if (root && root.turnstile) {
+          resolve(root.turnstile);
+        } else {
+          turnstileLoadPromise = null;
+          reject(new Error("Turnstile script loaded without API."));
+        }
+      };
+      script.onerror = function () {
+        turnstileLoadPromise = null;
+        reject(new Error("Failed to load Cloudflare Turnstile."));
+      };
+      document.head.appendChild(script);
+    });
+    return turnstileLoadPromise;
+  }
+
+  function getTurnstileContainer() {
+    var id = "afkj-turnstile-container";
+    var el = document.getElementById(id);
+    if (!el) {
+      el = document.createElement("div");
+      el.id = id;
+      el.className = "hidden";
+      el.setAttribute("aria-hidden", "true");
+      document.body.appendChild(el);
+    }
+    return el;
+  }
+
+  function executeTurnstileChallenge(siteKey) {
+    return loadTurnstileScript().then(function (turnstile) {
+      return new Promise(function (resolve, reject) {
+        var settled = false;
+        var timer = setTimeout(function () {
+          if (settled) return;
+          settled = true;
+          reject(new Error("Human verification timed out. Please try again."));
+        }, TURNSTILE_TIMEOUT_MS);
+
+        function finishOk(token) {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          resolve(token);
+        }
+
+        function finishErr(msg) {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          reject(new Error(msg || "Human verification failed. Please try again."));
+        }
+
+        try {
+          if (turnstileWidgetId !== null) {
+            turnstile.remove(turnstileWidgetId);
+            turnstileWidgetId = null;
+          }
+          turnstileWidgetId = turnstile.render(getTurnstileContainer(), {
+            sitekey: siteKey,
+            size: "invisible",
+            execution: "execute",
+            callback: function (token) {
+              finishOk(token);
+            },
+            "error-callback": function () {
+              finishErr("Human verification failed. Please try again.");
+            },
+            "expired-callback": function () {
+              finishErr("Human verification expired. Please try again.");
+            },
+          });
+          turnstile.execute(turnstileWidgetId);
+        } catch (err) {
+          finishErr(err && err.message ? err.message : "Human verification error.");
+        }
+      });
+    });
+  }
+
+  function ensureSessionToken(baseUrl, opts) {
+    var options = opts || {};
+    var fetchFn = options.fetch || (typeof fetch === "function" ? fetch : null);
+    var nowMs = typeof options.nowMs === "number" ? options.nowMs : Date.now();
+    var siteKey = options.siteKey !== undefined ? String(options.siteKey || "").trim() : getTurnstileSiteKey();
+    var getTurnstileTokenFn = options.getTurnstileToken || executeTurnstileChallenge;
+
+    if (!siteKey) {
+      return Promise.resolve("");
+    }
+    if (
+      sessionCache.url === baseUrl &&
+      sessionCache.token &&
+      sessionCache.expiresAtMs - SESSION_REFRESH_SKEW_MS > nowMs
+    ) {
+      return Promise.resolve(sessionCache.token);
+    }
+
+    return getTurnstileTokenFn(siteKey).then(function (turnstileToken) {
+      if (!turnstileToken) {
+        throw new Error("Human verification returned an empty token.");
+      }
+      return fetchFn(baseUrl + "/v1/session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ turnstileToken: turnstileToken }),
+      });
+    }).then(function (res) {
+      if (!res || !res.ok) {
+        if (res && res.status === 429) {
+          throw new Error(RATE_LIMIT_ERROR_TEXT);
+        }
+        if (res && res.status === 403) {
+          throw new Error(FORBIDDEN_ERROR_TEXT);
+        }
+        throw new Error("Failed to establish simulator session (HTTP " + (res ? res.status : "?") + ").");
+      }
+      return res.json();
+    }).then(function (data) {
+      var token = data && data.token ? String(data.token) : "";
+      var ttlS = data && typeof data.expiresInS === "number" ? data.expiresInS : 900;
+      if (!token) {
+        throw new Error("Simulator session response was missing a token.");
+      }
+      sessionCache = {
+        url: baseUrl,
+        token: token,
+        expiresAtMs: nowMs + ttlS * 1000,
+      };
+      return token;
+    });
+  }
+
+  function isNetworkError(err) {
+    if (!err) return false;
+    if (err.name === "TypeError") return true;
+    var msg = String(err.message || "");
+    return /failed to fetch|networkerror|load failed|connection refused|econnrefused/i.test(msg);
+  }
+
+  function readHttpErrorMessage(res) {
+    if (res.status === 429) {
+      return Promise.resolve(RATE_LIMIT_ERROR_TEXT);
+    }
+    if (res.status === 403) {
+      return Promise.resolve(FORBIDDEN_ERROR_TEXT);
+    }
+    return res
+      .json()
+      .then(function (body) {
+        if (body && body.error) {
+          return String(body.error);
+        }
+        return "Simulator returned HTTP " + res.status + ".";
+      })
+      .catch(function () {
+        return "Simulator returned HTTP " + res.status + ".";
+      });
+  }
+
+  function postSimulate(baseUrl, isLocal, payload, opts) {
+    var options = opts || {};
+    var fetchFn = options.fetch || (typeof fetch === "function" ? fetch : null);
+    if (!fetchFn) {
+      return Promise.reject(new Error("Fetch API is unavailable in this environment."));
+    }
+
+    var shouldUseSession = !isLocal || endpointState.turnstileRequired === true;
+    var tokenPromise = shouldUseSession
+      ? ensureSessionToken(baseUrl, options)
+      : Promise.resolve("");
+
+    return tokenPromise.then(function (bearerToken) {
+      var headers = { "Content-Type": "application/json" };
+      if (bearerToken) {
+        headers.Authorization = "Bearer " + bearerToken;
+      }
+      return fetchFn(baseUrl + "/v1/simulate", {
+        method: "POST",
+        headers: headers,
+        body: JSON.stringify(payload),
+      }).then(function (res) {
+        if (res.status === 401 && bearerToken && !options._retriedAuth) {
+          clearSessionToken();
+          return postSimulate(
+            baseUrl,
+            isLocal,
+            payload,
+            Object.assign({}, options, { _retriedAuth: true })
+          );
+        }
+        if (!res.ok) {
+          return readHttpErrorMessage(res).then(function (msg) {
+            var err = new Error(msg);
+            err.status = res.status;
+            throw err;
+          });
+        }
+        return res.json();
+      });
+    });
+  }
+
   /* ---------------- Browser DOM wiring & rendering ---------------- */
 
   function escHtml(str) {
@@ -240,10 +726,6 @@
 
   function getMixMap() {
     return (root && root.AFKJ && root.AFKJ.mixMap) || null;
-  }
-
-  function getCombatSim() {
-    return (root && root.AFKJ && root.AFKJ.combatSim) || null;
   }
 
   function getResultPanelEl() {
@@ -377,7 +859,10 @@
       tip = "Running simulation…";
     }
     btn.title = tip;
-    btn.setAttribute("aria-label", isSimulating ? "Simulating battle" : ready ? "Simulate battle" : DISABLED_TOOLTIP);
+    btn.setAttribute(
+      "aria-label",
+      isSimulating ? "Simulating battle" : ready ? "Simulate battle" : DISABLED_TOOLTIP
+    );
     var labelEl = btn.querySelector(".mix-simulate-label");
     if (labelEl) {
       labelEl.textContent = isSimulating ? "Simulating…" : "Simulate";
@@ -725,104 +1210,83 @@
     bindCloseButton(panel);
   }
 
-  function combatBundleUrl() {
+  function runSimulation(opts) {
     var state = getState();
-    var utils = root && root.AFKJ && root.AFKJ.utils;
-    var base = utils && utils.assetUrl ? utils.assetUrl("data/combat-sim.json") : "data/combat-sim.json";
-    var bust =
-      state && state.heroesMeta && state.heroesMeta.generated
-        ? "?v=" + encodeURIComponent(state.heroesMeta.generated)
-        : "";
-    return base + bust;
-  }
-
-  function ensureCombatBundle() {
-    var state = getState();
-    if (state && state.mixCombatBundle && state.mixCombatBundle.heroes) {
-      return Promise.resolve(state.mixCombatBundle);
-    }
-    return fetch(combatBundleUrl()).then(function (r) {
-      if (!r.ok) {
-        throw new Error("Could not load combat-sim.json (HTTP " + r.status + ").");
-      }
-      return r.json();
-    }).then(function (data) {
-      if (!data || !data.heroes) {
-        throw new Error("Invalid combat-sim.json data.");
-      }
-      if (state) {
-        state.mixCombatBundle = data;
-        if ((!state.mixArtifacts || !state.mixArtifacts.length) && Array.isArray(data.artifacts)) {
-          state.mixArtifacts = data.artifacts;
-        }
-      }
-      return data;
-    });
-  }
-
-  function runSimulation() {
-    var state = getState();
+    var options = opts || {};
     if (!state || isSimulating) return Promise.resolve(null);
     if (!canSimulate(state.mixSides)) {
       syncSimulateButton();
       return Promise.resolve(null);
     }
 
-    var sim = getCombatSim();
-    if (!sim || typeof sim.simulate !== "function") {
-      renderErrorPanel("Combat simulator module is not loaded.");
-      return Promise.resolve(null);
-    }
-
     isSimulating = true;
     syncSimulateButton();
 
-    return new Promise(function (resolve) {
-      var schedule =
-        typeof requestAnimationFrame === "function"
-          ? requestAnimationFrame
-          : function (fn) {
-              return setTimeout(fn, 0);
+    var mixMap = getMixMap();
+    var mapPreset =
+      mixMap && state.mixMapsData
+        ? mixMap.getMapById(state.mixMapsData, state.mixMapId)
+        : null;
+    var signature = computeBoardSignature(state.mixMapId, state.mixSides);
+    var payload = buildSimInput(mapPreset, state.mixSides, null);
+    var prodUrl = options.prodUrl !== undefined ? normalizeBaseUrl(options.prodUrl) : getProdUrl();
+
+    return ensureEndpointReady()
+      .then(function (ep) {
+        if (!ep.activeUrl) {
+          throw new Error(NO_ENDPOINT_ERROR_TEXT);
+        }
+        return postSimulate(ep.activeUrl, ep.isLocal, payload, options).catch(function (err) {
+          if (ep.isLocal && isNetworkError(err)) {
+            setLocalBadgeVisible(false);
+            endpointState = {
+              probed: true,
+              activeUrl: prodUrl,
+              isLocal: false,
+              turnstileRequired: null,
             };
-      schedule(function () {
-        ensureCombatBundle()
-          .then(function (bundle) {
-            var mixMap = getMixMap();
-            var mapPreset =
-              mixMap && state.mixMapsData
-                ? mixMap.getMapById(state.mixMapsData, state.mixMapId)
-                : null;
-            var signature = computeBoardSignature(state.mixMapId, state.mixSides);
-            var input = buildSimInput(mapPreset, state.mixSides, bundle, {
-              mixTargeting: state.mixTargetingData || null,
-            });
-            var result = sim.simulate(input);
-            if (!result || result.valid === false || result.emptySide === true) {
-              renderErrorPanel(EMPTY_SIDE_ERROR_TEXT);
-            } else {
-              renderResultPanel(result, signature);
+            if (!prodUrl) {
+              throw new Error(
+                "Local simulator on port 8008 became unreachable and no remote simulator URL is configured."
+              );
             }
-            resolve(result);
-          })
-          .catch(function (err) {
-            var msg =
-              err && err.message
-                ? err.message
-                : "Failed to run combat simulation.";
-            renderErrorPanel(msg);
-            resolve(null);
-          })
-          .finally(function () {
-            isSimulating = false;
-            syncSimulateButton();
-          });
+            return postSimulate(prodUrl, false, payload, options);
+          }
+          throw err;
+        });
+      })
+      .then(function (result) {
+        if (!result || result.valid === false || result.emptySide === true) {
+          renderErrorPanel(EMPTY_SIDE_ERROR_TEXT);
+        } else {
+          renderResultPanel(result, signature);
+        }
+        return result;
+      })
+      .catch(function (err) {
+        var msg =
+          err && err.message
+            ? err.message
+            : "Failed to run combat simulation.";
+        if (isNetworkError(err)) {
+          msg = "Could not reach the combat simulator service. Please check your connection or local server.";
+        }
+        renderErrorPanel(msg);
+        return null;
+      })
+      .finally(function () {
+        isSimulating = false;
+        syncSimulateButton();
       });
-    });
   }
 
   function init() {
     ensureSimulateButton();
     syncSimulateButton();
+    if (!initProbePromise) {
+      initProbePromise = probeLocalSimulator();
+    }
+    return initProbePromise;
   }
 
   var api = {
@@ -835,6 +1299,10 @@
     formatFactionBonusLabel: formatFactionBonusLabel,
     computeBoardSignature: computeBoardSignature,
     isResultStale: isResultStale,
+    probeLocalSimulator: probeLocalSimulator,
+    getEndpointState: getEndpointState,
+    resetEndpointState: resetEndpointState,
+    ensureSessionToken: ensureSessionToken,
     init: init,
     syncSimulateButton: syncSimulateButton,
     handleBoardChange: handleBoardChange,

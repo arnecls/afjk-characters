@@ -47,10 +47,6 @@ class Repository:
         return self.data / "maps.json"
 
     @property
-    def combat_dir(self) -> Path:
-        return self.data / "combat"
-
-    @property
     def tmp_dir(self) -> Path:
         return self.root / "tmp"
 

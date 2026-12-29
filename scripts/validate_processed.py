@@ -810,13 +810,6 @@ def check_maps() -> list[str]:
     return validate_maps_document()
 
 
-def check_combat_data() -> list[str]:
-    """Validate data/combat/*.json against their combat JSON Schemas."""
-    from hero_pipeline.storage import validate_combat_documents
-
-    return validate_combat_documents()
-
-
 def check_per_hero_layout() -> list[str]:
     """Validate the manifest, four-file bundles, and freshness hashes."""
     from hero_pipeline.storage import (
@@ -862,7 +855,6 @@ def main() -> int:
             "counter_overview",
             "per_hero",
             "maps",
-            "combat",
         ],
         help="Check groups that cause a non-zero exit when failing",
     )
@@ -895,15 +887,6 @@ def main() -> int:
             print("OK: PVP arena maps are valid")
     elif map_errors:
         warnings["maps"] = map_errors
-
-    combat_errors = check_combat_data()
-    if "combat" in fail_on:
-        if combat_errors:
-            errors.extend(combat_errors)
-        else:
-            print("OK: combat simulation data files are valid")
-    elif combat_errors:
-        warnings["combat"] = combat_errors
 
     if "md_parity" in fail_on:
         md_errors = check_md_parity()

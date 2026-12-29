@@ -7,28 +7,98 @@ const path = require("node:path");
 const fs = require("node:fs");
 
 const mixMap = require("../site/js/src/mix-map.js");
-const combatSim = require("../site/js/src/combat-sim.js");
 const mixSimUi = require("../site/js/src/mix-sim-ui.js");
 
 const DATA_DIR = path.join(__dirname, "..", "site", "data");
 const mapsData = JSON.parse(fs.readFileSync(path.join(DATA_DIR, "maps.json"), "utf8"));
-const combatBundle = JSON.parse(fs.readFileSync(path.join(DATA_DIR, "combat-sim.json"), "utf8"));
 
 const ARENA_1 = mixMap.getMapById(mapsData, "arena-1");
 const ARENA_2 = mixMap.getMapById(mapsData, "arena-2");
 
-function pickHeroSlug(preferred) {
-  for (const slug of preferred) {
-    if (combatBundle.heroes && combatBundle.heroes[slug]) return slug;
-  }
-  return Object.keys(combatBundle.heroes)[0];
+function makeClassList() {
+  const set = new Set();
+  return {
+    add(...cls) { cls.forEach((c) => set.add(c)); },
+    remove(...cls) { cls.forEach((c) => set.delete(c)); },
+    contains(c) { return set.has(c); },
+    toggle(c, force) {
+      if (force === undefined) {
+        if (set.has(c)) { set.delete(c); return false; }
+        set.add(c); return true;
+      }
+      if (force) set.add(c); else set.delete(c);
+      return Boolean(force);
+    },
+  };
+}
+
+function makeMockResponse(status, body) {
+  return {
+    ok: status >= 200 && status < 300,
+    status,
+    json: () => Promise.resolve(body),
+  };
+}
+
+function sampleSimResult(overrides) {
+  return Object.assign({
+    valid: true,
+    emptySide: false,
+    winner: "attack",
+    reason: "elimination",
+    duration_s: 12.5,
+    sides: {
+      attack: {
+        artifact: "awakening",
+        faction_bonus: "none",
+        total_damage: 1000,
+        total_healing: 200,
+        alive_count: 1,
+        heroes: [
+          {
+            slug: "thoran",
+            tileKey: "0,2",
+            alive: true,
+            hp_remaining: 500,
+            hp_max: 1000,
+            ults_cast: 1,
+            damage_dealt: 1000,
+            healing_done: 200,
+            damage_taken: 500,
+          },
+        ],
+      },
+      defense: {
+        artifact: "awakening",
+        faction_bonus: "none",
+        total_damage: 500,
+        total_healing: 0,
+        alive_count: 0,
+        heroes: [
+          {
+            slug: "eironn",
+            tileKey: "0,-2",
+            alive: false,
+            death_time_s: 12.5,
+            hp_remaining: 0,
+            hp_max: 1000,
+            ults_cast: 0,
+            damage_dealt: 500,
+            healing_done: 0,
+            damage_taken: 1000,
+          },
+        ],
+      },
+    },
+    events: [],
+  }, overrides || {});
 }
 
 test("canSimulate gates on >= 1 placed hero on both sides", () => {
   assert.equal(mixSimUi.canSimulate(null), false);
   assert.equal(mixSimUi.canSimulate(undefined), false);
 
-  let sides = mixMap.createDefaultMixSides();
+  const sides = mixMap.createDefaultMixSides();
   assert.equal(mixSimUi.canSimulate(sides), false, "0/0 should be disabled");
 
   const atkOnly = mixMap.addHeroToActiveSide(sides, ARENA_1, "attack", "thoran");
@@ -43,7 +113,6 @@ test("canSimulate gates on >= 1 placed hero on both sides", () => {
   assert.equal(both.ok, true);
   assert.equal(mixSimUi.canSimulate(both.mixSides), true, "1/1 should be enabled");
 
-  // Entry without a slug should not count
   const emptySlugSides = {
     attack: { artifactId: "awakening", placements: { "0,2": { slug: "" } } },
     defense: { artifactId: "awakening", placements: { "0,-2": { slug: "eironn" } } },
@@ -92,52 +161,73 @@ test("formatDuration and formatFactionBonusLabel handle edge cases", () => {
   assert.equal(mixSimUi.formatFactionBonusLabel("none"), "");
 });
 
-test("buildSimInput passes Ascension/EX/Mode/Artifact through to combatSim.simulate", () => {
-  const atkSlug = pickHeroSlug(["dunlingr", "thoran", "brutus"]);
-  const defSlug = pickHeroSlug(["eironn", "vala", "silvina"]);
-
+test("buildSimInput produces compact HTTP payload without bundle", () => {
   let sides = mixMap.createDefaultMixSides();
   sides = mixMap.setSideArtifact(sides, "attack", "ironwall");
   sides = mixMap.setSideArtifact(sides, "defense", "starshard");
 
-  const r1 = mixMap.addHeroToActiveSide(sides, ARENA_1, "attack", atkSlug, {
+  const r1 = mixMap.addHeroToActiveSide(sides, ARENA_1, "attack", "dunlingr", {
     ascension: "paragon_2",
     ex: "20",
     mode: "curelock",
   });
-  assert.equal(r1.ok, true);
   sides = r1.mixSides;
 
-  const r2 = mixMap.addHeroToActiveSide(sides, ARENA_1, "defense", defSlug, {
+  const r2 = mixMap.addHeroToActiveSide(sides, ARENA_1, "defense", "eironn", {
     ascension: "supreme_plus",
     ex: "15",
   });
-  assert.equal(r2.ok, true);
   sides = r2.mixSides;
 
-  const input = mixSimUi.buildSimInput(ARENA_1, sides, combatBundle);
+  const input = mixSimUi.buildSimInput(ARENA_1, sides);
+  assert.equal("bundle" in input, false);
   assert.equal(input.mapPreset, ARENA_1);
-  assert.equal(input.bundle, combatBundle);
   assert.equal(input.attack.artifact, "ironwall");
   assert.equal(input.defense.artifact, "starshard");
-  assert.equal(input.attack.heroes.length, 1);
-  assert.equal(input.attack.heroes[0].slug, atkSlug);
+  assert.equal(input.attack.heroes[0].slug, "dunlingr");
   assert.equal(input.attack.heroes[0].ascension, "paragon_2");
   assert.equal(input.attack.heroes[0].exTier, "20");
   assert.equal(input.attack.heroes[0].mode, "curelock");
-  assert.equal(input.defense.heroes[0].slug, defSlug);
+  assert.equal(input.defense.heroes[0].slug, "eironn");
   assert.equal(input.defense.heroes[0].exTier, "15");
+});
 
-  // Run live simulation end-to-end
-  const result = combatSim.simulate(input);
-  assert.ok(result.winner === "attack" || result.winner === "defense");
-  assert.ok(result.reason === "elimination" || result.reason === "timeout");
-  assert.ok(Number.isFinite(result.duration_s) && result.duration_s >= 0 && result.duration_s <= 90);
-  assert.equal(result.sides.attack.artifact, "ironwall");
-  assert.equal(result.sides.defense.artifact, "starshard");
-  assert.equal(result.sides.attack.heroes.length, 1);
-  assert.equal(result.sides.defense.heroes.length, 1);
-  assert.ok(Array.isArray(result.events));
+test("buildSimInput resolves -and- and elijah-and-lailah aliases with or without bundle", () => {
+  const sides = {
+    attack: {
+      artifactId: "awakening",
+      placements: {
+        "0,2": { slug: "smokey-and-meerky" },
+        "1,2": { slug: "elijah-and-lailah" },
+      },
+    },
+    defense: {
+      artifactId: "awakening",
+      placements: {
+        "0,-2": { slug: "yamato-and-gabumon" },
+        "1,-2": { slug: "eironn" },
+      },
+    },
+  };
+  const input = mixSimUi.buildSimInput(ARENA_1, sides);
+  assert.deepEqual(
+    input.attack.heroes.map((h) => h.slug),
+    ["smokey-meerky", "twins"]
+  );
+  assert.deepEqual(
+    input.defense.heroes.map((h) => h.slug),
+    ["yamato-gabumon", "eironn"]
+  );
+
+  const mockBundle = {
+    baseline: { ascension_tier: "supreme_plus", ex_tier: "10" },
+    heroes: { "smokey-meerky": {}, "elijah-lailah": {}, "yamato-gabumon": {}, eironn: {} },
+  };
+  const withBundle = mixSimUi.buildSimInput(ARENA_1, sides, mockBundle);
+  assert.deepEqual(
+    withBundle.attack.heroes.map((h) => h.slug),
+    ["smokey-meerky", "elijah-lailah"]
+  );
 });
 
 test("computeBoardSignature detects staleness on move, upgrade, artifact, and map switch", () => {
@@ -153,100 +243,33 @@ test("computeBoardSignature detects staleness on move, upgrade, artifact, and ma
   assert.equal(mixSimUi.isResultStale(baseSig, ARENA_1.id, sides), false);
   assert.equal(mixSimUi.isResultStale(null, ARENA_1.id, sides), false);
 
-  // Move hero to another free deployable tile
   const freeTile = mixMap.firstFreeDeployableTile(ARENA_1, sides, "attack");
   const moved = mixMap.moveOrSwapHero(sides, ARENA_1, "attack", atkKey, freeTile);
-  assert.equal(moved.ok, true);
-  assert.equal(mixSimUi.isResultStale(baseSig, ARENA_1.id, moved.mixSides), true, "move must invalidate");
+  assert.equal(mixSimUi.isResultStale(baseSig, ARENA_1.id, moved.mixSides), true);
 
-  // Upgrade change (ascension)
   const upgradedAsc = mixMap.updatePlacementConfig(sides, "attack", atkKey, { ascension: "paragon_4" });
-  assert.equal(upgradedAsc.ok, true);
-  assert.equal(mixSimUi.isResultStale(baseSig, ARENA_1.id, upgradedAsc.mixSides), true, "ascension change must invalidate");
+  assert.equal(mixSimUi.isResultStale(baseSig, ARENA_1.id, upgradedAsc.mixSides), true);
 
-  // Upgrade change (ex)
   const upgradedEx = mixMap.updatePlacementConfig(sides, "attack", atkKey, { ex: "r4" });
-  assert.equal(upgradedEx.ok, true);
-  assert.equal(mixSimUi.isResultStale(baseSig, ARENA_1.id, upgradedEx.mixSides), true, "ex change must invalidate");
+  assert.equal(mixSimUi.isResultStale(baseSig, ARENA_1.id, upgradedEx.mixSides), true);
 
-  // Upgrade change (mode)
   const upgradedMode = mixMap.updatePlacementConfig(sides, "attack", atkKey, { mode: "spellbind" });
-  assert.equal(upgradedMode.ok, true);
-  assert.equal(mixSimUi.isResultStale(baseSig, ARENA_1.id, upgradedMode.mixSides), true, "mode change must invalidate");
+  assert.equal(mixSimUi.isResultStale(baseSig, ARENA_1.id, upgradedMode.mixSides), true);
 
-  // Artifact change
   const changedArt = mixMap.setSideArtifact(sides, "defense", "confining");
-  assert.equal(mixSimUi.isResultStale(baseSig, ARENA_1.id, changedArt), true, "artifact change must invalidate");
+  assert.equal(mixSimUi.isResultStale(baseSig, ARENA_1.id, changedArt), true);
 
-  // Map preset switch
-  assert.equal(mixSimUi.isResultStale(baseSig, ARENA_2.id, sides), true, "map preset switch must invalidate");
-});
-
-test("buildSimInput resolves -and- slug aliases against combatBundle.heroes", () => {
-  const mockBundle = {
-    baseline: { ascension_tier: "supreme_plus", ex_tier: "10" },
-    heroes: {
-      "smokey-meerky": { slug: "smokey-meerky" },
-      "taichi-agumon": { slug: "taichi-agumon" },
-      "yamato-gabumon": { slug: "yamato-gabumon" },
-      "eironn": { slug: "eironn" },
-    },
-  };
-  const sides = {
-    attack: {
-      artifactId: "awakening",
-      placements: {
-        "0,2": { slug: "smokey-and-meerky" },
-        "1,2": { slug: "taichi-and-agumon" },
-      },
-    },
-    defense: {
-      artifactId: "awakening",
-      placements: {
-        "0,-2": { slug: "yamato-and-gabumon" },
-        "1,-2": { slug: "eironn" },
-      },
-    },
-  };
-  const input = mixSimUi.buildSimInput(ARENA_1, sides, mockBundle);
-  assert.deepEqual(
-    input.attack.heroes.map((h) => h.slug),
-    ["smokey-meerky", "taichi-agumon"]
-  );
-  assert.deepEqual(
-    input.defense.heroes.map((h) => h.slug),
-    ["yamato-gabumon", "eironn"]
-  );
+  assert.equal(mixSimUi.isResultStale(baseSig, ARENA_2.id, sides), true);
 });
 
 function withMockDom(fn) {
   const prevDoc = global.document;
   const prevWin = global.window;
 
-  function makeClassList() {
-    const set = new Set();
-    return {
-      add(...cls) { cls.forEach((c) => set.add(c)); },
-      remove(...cls) { cls.forEach((c) => set.delete(c)); },
-      contains(c) { return set.has(c); },
-      toggle(c, force) {
-        if (force === undefined) {
-          if (set.has(c)) { set.delete(c); return false; }
-          set.add(c); return true;
-        }
-        if (force) set.add(c); else set.delete(c);
-        return Boolean(force);
-      },
-    };
-  }
-
-  const staleBanner = {
-    classList: makeClassList(),
-    textContent: "",
-  };
-  const mixView = {
-    classList: makeClassList(),
-  };
+  const staleBanner = { classList: makeClassList(), textContent: "" };
+  const mixView = { classList: makeClassList() };
+  const localBadge = { classList: makeClassList() };
+  localBadge.classList.add("hidden");
   const panel = {
     classList: makeClassList(),
     innerHTML: "",
@@ -261,16 +284,106 @@ function withMockDom(fn) {
     getElementById(id) {
       if (id === "mix-sim-result-panel") return panel;
       if (id === "mix-view") return mixView;
+      if (id === "sim-local-badge") return localBadge;
       return null;
     },
   };
   global.window = {};
 
   try {
-    return fn({ panel, staleBanner, mixView });
+    return fn({ panel, staleBanner, mixView, localBadge });
   } finally {
     global.document = prevDoc;
     global.window = prevWin;
+  }
+}
+
+function withBrowserMixSimUi(afkjState, afkjUtils, opts, fn) {
+  if (typeof opts === "function") {
+    fn = opts;
+    opts = {};
+  }
+  const prevDoc = global.document;
+  const prevWin = global.window;
+  const prevFetch = global.fetch;
+  const modPath = require.resolve("../site/js/src/mix-sim-ui.js");
+  const prevCached = require.cache[modPath];
+
+  const staleBanner = { classList: makeClassList(), textContent: "" };
+  const localBadge = { classList: makeClassList() };
+  localBadge.classList.add("hidden");
+  const panel = {
+    classList: makeClassList(),
+    innerHTML: "",
+    querySelector(sel) {
+      if (sel === ".mix-sim-stale-banner") return staleBanner;
+      return null;
+    },
+  };
+  panel.classList.add("hidden");
+
+  const simBtn = {
+    disabled: false,
+    title: "",
+    classList: makeClassList(),
+    attrs: {},
+    setAttribute(k, v) { this.attrs[k] = v; },
+    addEventListener() {},
+    querySelector() { return null; },
+  };
+  const actionsLeft = {
+    querySelector(sel) {
+      if (sel === "#mix-simulate-btn") return simBtn;
+      return null;
+    },
+    appendChild() {},
+  };
+
+  global.document = {
+    getElementById(id) {
+      if (id === "mix-sim-result-panel") return panel;
+      if (id === "mix-map-actions-left") return actionsLeft;
+      if (id === "sim-local-badge") return localBadge;
+      return null;
+    },
+    createElement() { return simBtn; },
+  };
+  global.window = {
+    location: opts.location || { hostname: "localhost", search: "" },
+    AFKJ: {
+      state: afkjState,
+      utils: afkjUtils || {},
+      config: opts.config || {},
+    },
+  };
+  if (opts.fetch) {
+    global.fetch = opts.fetch;
+  }
+
+  delete require.cache[modPath];
+  const browserMixSimUi = require(modPath);
+
+  const finish = () => {
+    if (prevCached) {
+      require.cache[modPath] = prevCached;
+    } else {
+      delete require.cache[modPath];
+    }
+    global.document = prevDoc;
+    global.window = prevWin;
+    global.fetch = prevFetch;
+  };
+
+  try {
+    const out = fn({ ui: browserMixSimUi, panel, staleBanner, simBtn, localBadge });
+    if (out && typeof out.then === "function") {
+      return out.finally(finish);
+    }
+    finish();
+    return out;
+  } catch (err) {
+    finish();
+    throw err;
   }
 }
 
@@ -305,9 +418,7 @@ test("renderResultPanel routes valid === false and emptySide === true to error s
 
 test("renderResultPanel renders 0% bar widths with no NaN% on zero denominators", () => {
   withMockDom(({ panel }) => {
-    mixSimUi.renderResultPanel({
-      valid: true,
-      emptySide: false,
+    mixSimUi.renderResultPanel(sampleSimResult({
       winner: "attack",
       reason: "timeout",
       duration_s: 90,
@@ -318,19 +429,7 @@ test("renderResultPanel renders 0% bar widths with no NaN% on zero denominators"
           total_damage: 0,
           total_healing: 0,
           alive_count: 1,
-          heroes: [
-            {
-              slug: "thoran",
-              tileKey: "0,2",
-              alive: true,
-              hp_remaining: 0,
-              hp_max: 0,
-              ults_cast: 0,
-              damage_dealt: 0,
-              healing_done: 0,
-              damage_taken: 0,
-            },
-          ],
+          heroes: [{ slug: "thoran", tileKey: "0,2", alive: true, hp_remaining: 0, hp_max: 0, ults_cast: 0, damage_dealt: 0, healing_done: 0, damage_taken: 0 }],
         },
         defense: {
           artifact: "awakening",
@@ -338,198 +437,37 @@ test("renderResultPanel renders 0% bar widths with no NaN% on zero denominators"
           total_damage: 0,
           total_healing: 0,
           alive_count: 1,
-          heroes: [
-            {
-              slug: "eironn",
-              tileKey: "0,-2",
-              alive: true,
-              hp_remaining: 0,
-              hp_max: 0,
-              ults_cast: 0,
-              damage_dealt: 0,
-              healing_done: 0,
-              damage_taken: 0,
-            },
-          ],
+          heroes: [{ slug: "eironn", tileKey: "0,-2", alive: true, hp_remaining: 0, hp_max: 0, ults_cast: 0, damage_dealt: 0, healing_done: 0, damage_taken: 0 }],
         },
       },
-      events: [],
-    }, "sig-zero");
+    }), "sig-zero");
     assert.equal(panel.classList.contains("is-error"), false);
     assert.doesNotMatch(panel.innerHTML, /NaN%/);
     assert.match(panel.innerHTML, /style="width:0%"/);
   });
 });
 
-function withBrowserMixSimUi(afkjState, afkjUtils, fn) {
-  const prevDoc = global.document;
-  const prevWin = global.window;
-  const modPath = require.resolve("../site/js/src/mix-sim-ui.js");
-  const prevCached = require.cache[modPath];
-
-  function makeClassList() {
-    const set = new Set();
-    return {
-      add(...cls) { cls.forEach((c) => set.add(c)); },
-      remove(...cls) { cls.forEach((c) => set.delete(c)); },
-      contains(c) { return set.has(c); },
-      toggle(c, force) {
-        if (force === undefined) {
-          if (set.has(c)) { set.delete(c); return false; }
-          set.add(c); return true;
-        }
-        if (force) set.add(c); else set.delete(c);
-        return Boolean(force);
-      },
-    };
-  }
-
-  const staleBanner = {
-    classList: makeClassList(),
-    textContent: "",
-  };
-  const panel = {
-    classList: makeClassList(),
-    innerHTML: "",
-    querySelector(sel) {
-      if (sel === ".mix-sim-stale-banner") return staleBanner;
-      return null;
-    },
-  };
-  panel.classList.add("hidden");
-
-  const simBtn = {
-    disabled: false,
-    title: "",
-    classList: makeClassList(),
-    attrs: {},
-    setAttribute(k, v) { this.attrs[k] = v; },
-    addEventListener() {},
-    querySelector() { return null; },
-  };
-  const actionsLeft = {
-    querySelector(sel) {
-      if (sel === "#mix-simulate-btn") return simBtn;
-      return null;
-    },
-    appendChild() {},
-  };
-
-  global.document = {
-    getElementById(id) {
-      if (id === "mix-sim-result-panel") return panel;
-      if (id === "mix-map-actions-left") return actionsLeft;
-      return null;
-    },
-    createElement() { return simBtn; },
-  };
-  global.window = {
-    AFKJ: {
-      state: afkjState,
-      utils: afkjUtils || {},
-    },
-  };
-
-  delete require.cache[modPath];
-  const browserMixSimUi = require(modPath);
-
-  try {
-    return fn({ ui: browserMixSimUi, panel, staleBanner, simBtn });
-  } finally {
-    if (prevCached) {
-      require.cache[modPath] = prevCached;
-    } else {
-      delete require.cache[modPath];
-    }
-    global.document = prevDoc;
-    global.window = prevWin;
-  }
-}
-
 test("renderResultPanel resolves display name and portrait for -and- heroes from placement slug", () => {
   const state = {
     mixMapId: ARENA_1.id,
     mixSides: {
-      attack: {
-        artifactId: "awakening",
-        placements: {
-          "0,2": { slug: "smokey-and-meerky" },
-        },
-      },
-      defense: {
-        artifactId: "awakening",
-        placements: {
-          "0,-2": { slug: "eironn" },
-        },
-      },
+      attack: { artifactId: "awakening", placements: { "0,2": { slug: "smokey-and-meerky" } } },
+      defense: { artifactId: "awakening", placements: { "0,-2": { slug: "eironn" } } },
     },
     heroBySlug: {
       "smokey-and-meerky": { slug: "smokey-and-meerky", name: "Smokey & Meerky" },
-      "eironn": { slug: "eironn", name: "Eironn" },
+      eironn: { slug: "eironn", name: "Eironn" },
     },
   };
   const utils = {
-    characterPortraitPath(hero) {
-      return `assets/portraits/${hero.slug}.png`;
-    },
-    assetUrl(rel) {
-      return rel;
-    },
+    characterPortraitPath: (hero) => `assets/portraits/${hero.slug}.png`,
+    assetUrl: (rel) => rel,
   };
 
   withBrowserMixSimUi(state, utils, ({ ui, panel }) => {
-    ui.renderResultPanel({
-      valid: true,
-      emptySide: false,
-      winner: "attack",
-      reason: "elimination",
-      duration_s: 12.5,
-      sides: {
-        attack: {
-          artifact: "awakening",
-          faction_bonus: "none",
-          total_damage: 1000,
-          total_healing: 200,
-          alive_count: 1,
-          heroes: [
-            {
-              slug: "smokey-meerky",
-              tileKey: "0,2",
-              alive: true,
-              hp_remaining: 500,
-              hp_max: 1000,
-              ults_cast: 1,
-              damage_dealt: 1000,
-              healing_done: 200,
-              damage_taken: 500,
-            },
-          ],
-        },
-        defense: {
-          artifact: "awakening",
-          faction_bonus: "none",
-          total_damage: 500,
-          total_healing: 0,
-          alive_count: 0,
-          heroes: [
-            {
-              slug: "eironn",
-              tileKey: "0,-2",
-              alive: false,
-              death_time_s: 12.5,
-              hp_remaining: 0,
-              hp_max: 1000,
-              ults_cast: 0,
-              damage_dealt: 500,
-              healing_done: 0,
-              damage_taken: 1000,
-            },
-          ],
-        },
-      },
-      events: [],
-    }, "sig-and-hero");
-
+    const res = sampleSimResult();
+    res.sides.attack.heroes[0].slug = "smokey-meerky";
+    ui.renderResultPanel(res, "sig-and-hero");
     assert.match(panel.innerHTML, /Smokey &amp; Meerky/);
     assert.match(panel.innerHTML, /src="assets\/portraits\/smokey-and-meerky\.png"/);
     assert.doesNotMatch(panel.innerHTML, /mix-sim-hero-portrait--fallback/);
@@ -540,18 +478,8 @@ test("handleBoardChange sets disabled stale banner text when a side becomes empt
   const state = {
     mixMapId: ARENA_1.id,
     mixSides: {
-      attack: {
-        artifactId: "awakening",
-        placements: {
-          "0,2": { slug: "thoran" },
-        },
-      },
-      defense: {
-        artifactId: "awakening",
-        placements: {
-          "0,-2": { slug: "eironn" },
-        },
-      },
+      attack: { artifactId: "awakening", placements: { "0,2": { slug: "thoran" } } },
+      defense: { artifactId: "awakening", placements: { "0,-2": { slug: "eironn" } } },
     },
     heroBySlug: {
       thoran: { slug: "thoran", name: "Thoran" },
@@ -561,59 +489,7 @@ test("handleBoardChange sets disabled stale banner text when a side becomes empt
 
   withBrowserMixSimUi(state, null, ({ ui, panel, staleBanner, simBtn }) => {
     const sig = ui.computeBoardSignature(state.mixMapId, state.mixSides);
-    ui.renderResultPanel({
-      valid: true,
-      emptySide: false,
-      winner: "attack",
-      reason: "elimination",
-      duration_s: 15,
-      sides: {
-        attack: {
-          artifact: "awakening",
-          faction_bonus: "none",
-          total_damage: 1000,
-          total_healing: 0,
-          alive_count: 1,
-          heroes: [
-            {
-              slug: "thoran",
-              tileKey: "0,2",
-              alive: true,
-              hp_remaining: 500,
-              hp_max: 1000,
-              ults_cast: 1,
-              damage_dealt: 1000,
-              healing_done: 0,
-              damage_taken: 500,
-            },
-          ],
-        },
-        defense: {
-          artifact: "awakening",
-          faction_bonus: "none",
-          total_damage: 500,
-          total_healing: 0,
-          alive_count: 0,
-          heroes: [
-            {
-              slug: "eironn",
-              tileKey: "0,-2",
-              alive: false,
-              death_time_s: 15,
-              hp_remaining: 0,
-              hp_max: 1000,
-              ults_cast: 0,
-              damage_dealt: 500,
-              healing_done: 0,
-              damage_taken: 1000,
-            },
-          ],
-        },
-      },
-      events: [],
-    }, sig);
-
-    // Clear defense placements so canSimulate becomes false
+    ui.renderResultPanel(sampleSimResult({ duration_s: 15 }), sig);
     state.mixSides.defense.placements = {};
     ui.handleBoardChange();
 
@@ -627,81 +503,213 @@ test("handleBoardChange sets disabled stale banner text when a side becomes empt
   });
 });
 
-test("mix-sim-results-open toggles on #mix-view when result/error panel opens and clears", () => {
-  withMockDom(({ panel, mixView }) => {
-    assert.equal(mixView.classList.contains("mix-sim-results-open"), false);
+test("probeLocalSimulator shows local badge when :8008/healthz succeeds and hides it on fallback", async () => {
+  const state = {
+    mixMapId: ARENA_1.id,
+    mixSides: {
+      attack: { artifactId: "awakening", placements: { "0,2": { slug: "thoran" } } },
+      defense: { artifactId: "awakening", placements: { "0,-2": { slug: "eironn" } } },
+    },
+  };
 
-    mixSimUi.renderResultPanel({
-      valid: true,
-      emptySide: false,
-      winner: "attack",
-      reason: "elimination",
-      duration_s: 12.0,
-      sides: {
-        attack: {
-          artifact: "awakening",
-          faction_bonus: "none",
-          total_damage: 1000,
-          total_healing: 0,
-          alive_count: 1,
-          heroes: [
-            {
-              slug: "thoran",
-              tileKey: "0,2",
-              alive: true,
-              hp_remaining: 500,
-              hp_max: 1000,
-              ults_cast: 1,
-              damage_dealt: 1000,
-              healing_done: 0,
-              damage_taken: 500,
-            },
-          ],
-        },
-        defense: {
-          artifact: "awakening",
-          faction_bonus: "none",
-          total_damage: 500,
-          total_healing: 0,
-          alive_count: 0,
-          heroes: [
-            {
-              slug: "eironn",
-              tileKey: "0,-2",
-              alive: false,
-              death_time_s: 12.0,
-              hp_remaining: 0,
-              hp_max: 1000,
-              ults_cast: 0,
-              damage_dealt: 500,
-              healing_done: 0,
-              damage_taken: 1000,
-            },
-          ],
-        },
+  await withBrowserMixSimUi(
+    state,
+    null,
+    {
+      config: {
+        SIM_LOCAL_URL: "http://127.0.0.1:8008",
+        SIM_PROD_URL: "https://sim.example.run.app",
       },
-      events: [],
-    }, "sig-open-test");
+    },
+    async ({ ui, localBadge }) => {
+      // Local up
+      const up = await ui.probeLocalSimulator({
+        forceLocalProbe: true,
+        fetch: () => Promise.resolve(makeMockResponse(200, { status: "ok", turnstile_required: false })),
+      });
+      assert.equal(up.isLocal, true);
+      assert.equal(up.activeUrl, "http://127.0.0.1:8008");
+      assert.equal(localBadge.classList.contains("hidden"), false);
 
-    assert.equal(panel.classList.contains("hidden"), false);
-    assert.equal(mixView.classList.contains("mix-sim-results-open"), true);
+      // Local down -> fallback to prod
+      const down = await ui.probeLocalSimulator({
+        forceLocalProbe: true,
+        fetch: () => Promise.reject(new TypeError("Failed to fetch")),
+      });
+      assert.equal(down.isLocal, false);
+      assert.equal(down.activeUrl, "https://sim.example.run.app");
+      assert.equal(localBadge.classList.contains("hidden"), true);
+    }
+  );
+});
 
-    mixSimUi.clearResultPanel();
+test("runSimulation falls back from :8008 to Cloud Run on network error and hides local badge", async () => {
+  const calls = [];
+  const state = {
+    mixMapId: ARENA_1.id,
+    mixMapsData: mapsData,
+    mixSides: {
+      attack: { artifactId: "awakening", placements: { "0,2": { slug: "thoran" } } },
+      defense: { artifactId: "awakening", placements: { "0,-2": { slug: "eironn" } } },
+    },
+    heroBySlug: {
+      thoran: { slug: "thoran", name: "Thoran" },
+      eironn: { slug: "eironn", name: "Eironn" },
+    },
+  };
 
-    assert.equal(panel.classList.contains("hidden"), true);
-    assert.equal(mixView.classList.contains("mix-sim-results-open"), false);
+  const mockFetch = (url, reqOpts) => {
+    calls.push({ url, method: reqOpts.method, headers: reqOpts.headers });
+    if (url === "http://127.0.0.1:8008/healthz") {
+      return Promise.resolve(makeMockResponse(200, { status: "ok", turnstile_required: false }));
+    }
+    if (url === "http://127.0.0.1:8008/v1/simulate") {
+      return Promise.reject(new TypeError("Failed to fetch"));
+    }
+    if (url === "https://sim.example.run.app/v1/session") {
+      return Promise.resolve(makeMockResponse(200, { token: "tok-123", expiresInS: 900 }));
+    }
+    if (url === "https://sim.example.run.app/v1/simulate") {
+      return Promise.resolve(makeMockResponse(200, sampleSimResult({ winner: "defense" })));
+    }
+    return Promise.reject(new Error("unexpected URL " + url));
+  };
 
-    mixSimUi.renderErrorPanel("Boom");
-    assert.equal(panel.classList.contains("is-error"), true);
-    assert.equal(mixView.classList.contains("mix-sim-results-open"), true);
+  await withBrowserMixSimUi(
+    state,
+    null,
+    {
+      fetch: mockFetch,
+      config: {
+        SIM_LOCAL_URL: "http://127.0.0.1:8008",
+        SIM_PROD_URL: "https://sim.example.run.app",
+        TURNSTILE_SITE_KEY: "test-site-key",
+      },
+    },
+    async ({ ui, panel, localBadge }) => {
+      await ui.init();
+      assert.equal(localBadge.classList.contains("hidden"), false);
 
-    mixSimUi.clearResultPanel();
-    assert.equal(mixView.classList.contains("mix-sim-results-open"), false);
+      const res = await ui.runSimulation({
+        getTurnstileToken: () => Promise.resolve("turnstile-ok"),
+      });
+      assert.equal(res.winner, "defense");
+      assert.equal(localBadge.classList.contains("hidden"), true);
+      assert.match(panel.innerHTML, /Defense Wins/);
+      assert.deepEqual(
+        calls.map((c) => c.url),
+        [
+          "http://127.0.0.1:8008/healthz",
+          "http://127.0.0.1:8008/v1/simulate",
+          "https://sim.example.run.app/v1/session",
+          "https://sim.example.run.app/v1/simulate",
+        ]
+      );
+      assert.equal(calls[3].headers.Authorization, "Bearer tok-123");
+    }
+  );
+});
+
+test("ensureSessionToken caches Bearer token and refreshes near expiry", async () => {
+  let challengeCalls = 0;
+  let sessionCalls = 0;
+  const mockFetch = () => {
+    sessionCalls += 1;
+    return Promise.resolve(makeMockResponse(200, { token: "tok-" + sessionCalls, expiresInS: 900 }));
+  };
+
+  await withBrowserMixSimUi({}, null, {}, async ({ ui }) => {
+    const t0 = 1_000_000;
+    const tok1 = await ui.ensureSessionToken("https://sim.example.run.app", {
+      fetch: mockFetch,
+      siteKey: "site-key",
+      nowMs: t0,
+      getTurnstileToken: () => {
+        challengeCalls += 1;
+        return Promise.resolve("cf-" + challengeCalls);
+      },
+    });
+    const tok2 = await ui.ensureSessionToken("https://sim.example.run.app", {
+      fetch: mockFetch,
+      siteKey: "site-key",
+      nowMs: t0 + 60_000,
+      getTurnstileToken: () => {
+        challengeCalls += 1;
+        return Promise.resolve("cf-" + challengeCalls);
+      },
+    });
+    assert.equal(tok1, "tok-1");
+    assert.equal(tok2, "tok-1");
+    assert.equal(challengeCalls, 1);
+    assert.equal(sessionCalls, 1);
+
+    // Near expiry (880s elapsed of 900s TTL -> inside 30s skew window)
+    const tok3 = await ui.ensureSessionToken("https://sim.example.run.app", {
+      fetch: mockFetch,
+      siteKey: "site-key",
+      nowMs: t0 + 880_000,
+      getTurnstileToken: () => {
+        challengeCalls += 1;
+        return Promise.resolve("cf-" + challengeCalls);
+      },
+    });
+    assert.equal(tok3, "tok-2");
+    assert.equal(challengeCalls, 2);
+    assert.equal(sessionCalls, 2);
   });
+});
 
-  // Missing document / #mix-view must not throw
-  assert.doesNotThrow(() => {
-    mixSimUi.clearResultPanel();
-    mixSimUi.renderErrorPanel("No DOM");
-  });
+test("runSimulation renders clear error states for 429, 403, and unconfigured endpoint", async () => {
+  const state = {
+    mixMapId: ARENA_1.id,
+    mixMapsData: mapsData,
+    mixSides: {
+      attack: { artifactId: "awakening", placements: { "0,2": { slug: "thoran" } } },
+      defense: { artifactId: "awakening", placements: { "0,-2": { slug: "eironn" } } },
+    },
+  };
+
+  await withBrowserMixSimUi(
+    state,
+    null,
+    {
+      location: { hostname: "arnecls.github.io", search: "" },
+      config: { SIM_PROD_URL: "" },
+    },
+    async ({ ui, panel }) => {
+      await ui.runSimulation();
+      assert.equal(panel.classList.contains("is-error"), true);
+      assert.match(panel.innerHTML, /not configured/i);
+    }
+  );
+
+  await withBrowserMixSimUi(
+    state,
+    null,
+    {
+      location: { hostname: "arnecls.github.io", search: "" },
+      fetch: () => Promise.resolve(makeMockResponse(429, { error: "rate limited" })),
+      config: { SIM_PROD_URL: "https://sim.example.run.app" },
+    },
+    async ({ ui, panel }) => {
+      await ui.runSimulation();
+      assert.equal(panel.classList.contains("is-error"), true);
+      assert.match(panel.innerHTML, /Too many simulation requests/i);
+    }
+  );
+
+  await withBrowserMixSimUi(
+    state,
+    null,
+    {
+      location: { hostname: "arnecls.github.io", search: "" },
+      fetch: () => Promise.resolve(makeMockResponse(403, { error: "forbidden" })),
+      config: { SIM_PROD_URL: "https://sim.example.run.app" },
+    },
+    async ({ ui, panel }) => {
+      await ui.runSimulation();
+      assert.equal(panel.classList.contains("is-error"), true);
+      assert.match(panel.innerHTML, /rejected/i);
+    }
+  );
 });

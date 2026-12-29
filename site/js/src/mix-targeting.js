@@ -135,7 +135,7 @@
     return out;
   }
 
-  // Deterministic symmetric axial ordering matching combat-sim.js
+  // Deterministic symmetric axial ordering matching the combat simulator
   function sortDeterministic(a, b) {
     if (a.side !== b.side) return a.side === "attack" ? -1 : 1;
     var sign = a.side === "attack" ? 1 : -1;

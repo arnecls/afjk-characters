@@ -1,5 +1,31 @@
 # Changelog
 
+## 2026-12-29
+
+### New Features
+
+- Mix mode now runs simulations through a remote simulator service.
+- Local development shows a "local" badge beside the theme switch when the
+  local simulator runs on port 8008.
+- Mix mode falls back to the remote simulator if the local simulator stops.
+
+### Implementation changes
+
+- Removed `site/js/src/combat-sim.js`, `site/data/combat-sim.json`,
+  `data/combat/`, combat JSON Schemas,
+  `scripts/hero_pipeline/presentation/combat_sim_bundle.py`,
+  `scripts/test_combat_sim.js`, and `scripts/test_combat_sim_bundle.py`.
+- Added `data/mix-artifacts.json` and `site/data/mix-artifacts.json` for the
+  Starter Story Artifact picker.
+- Updated `scripts/bundle_js.py`, `scripts/hero_pipeline/pipeline.py`,
+  `scripts/hero_pipeline/repository.py`, `scripts/hero_pipeline/storage.py`,
+  and `scripts/validate_processed.py` to drop combat bundle checks.
+- Updated `site/js/src/config.js`, `site/index.html`, `site/css/styles.css`,
+  `site/js/src/state.js`, `site/js/src/views-mix.js`, and
+  `site/js/src/mix-sim-ui.js` for HTTP simulation with Turnstile sessions.
+- Updated `scripts/test_mix_sim_ui.js` to test endpoint probing, fallback,
+  session caching, and HTTP error states.
+
 ## 2026-12-26
 
 ### New Features
