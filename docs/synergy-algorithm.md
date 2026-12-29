@@ -176,7 +176,7 @@ Score = `PROTECTION_BASE_MULT` × tier × carry weight × fragility multiplier
   get 0.
 - **Fragility**: `1 - mean(HP percentile, mean(Phys DEF, Magic DEF
   percentile))`, using roster-wide percentiles from `source.json`
-  `external.stat_ranks.roster_percentiles` (exported by afkj-data). The
+  `external.stat_ranks.roster_percentiles` (from game data). The
   multiplier runs linearly from 0.7× (tankiest) to 1.3× (most fragile) and is
   neutral when the data is missing.
 - **Movement**: providers with the `static-tile-buffer` tag (Gunnar) give no

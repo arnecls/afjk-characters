@@ -40,13 +40,16 @@ window.AFKJ.state = {
   mixMarked: [false, false, false, false, false],
   mixMapId: "arena-1",
   mixPlayerSide: "attack",
+  mixArenaMode: "classic",
+  mixEquipmentLevel: 900,
   mixSides: {
-    attack: { placements: {}, artifactId: "awakening" },
-    defense: { placements: {}, artifactId: "awakening" },
+    attack: { placements: {}, starterArtifactId: "awakening", seasonalArtifactId: null },
+    defense: { placements: {}, starterArtifactId: "awakening", seasonalArtifactId: null },
   },
   mixMapsData: null,
   mixTargetingData: null,
   mixArtifacts: [],
+  mixPhantimals: [],
   mixFocus: {
     cc: false,
     ccImmunity: false,

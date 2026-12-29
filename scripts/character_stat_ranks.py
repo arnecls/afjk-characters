@@ -61,7 +61,7 @@ def load_character_stat_ranks(path: Path | None = None) -> dict:
                 "category_method": "mean_within_class_percentile_rank",
                 "bucket_method": "within_class_tertile",
                 "stat_catalog": "data/stat_catalog.json",
-                "source": "afkj-data",
+                "source": "game-data",
             },
             "characters": characters,
         }

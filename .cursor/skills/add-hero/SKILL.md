@@ -130,8 +130,7 @@ Inspect `data/heroes/<hero-id>/source.json` and confirm:
   as a release-source limitation;
 - `external.walk_speed` is one of `zero`, `slow`, `normal`, `fast`, or
   `veryfast`; and
-- `external.stat_ranks` is populated from the sibling `afkj-data` game-data
-  documentation when available.
+- `external.stat_ranks` contains verified game-data ranks when available.
 
 Do not invent walk speed, stat ranks, a missing skill, or a missing tier.
 If the game data table has no walk-speed row, regenerate that table or report

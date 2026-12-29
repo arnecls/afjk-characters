@@ -522,6 +522,9 @@
     var effectiveMode = placement.mode || getDefaultMode(heroData.modes);
     var allies = buildUnits(sidesState, selectedSide);
     var enemies = buildUnits(sidesState, getOppositeSide(selectedSide));
+    var isTwins = placement.slug === "twins" || placement.slug === "elijah-and-lailah";
+    var partner = isTwins ? findSupplementalTile(sideObj, placement.slug, "lailah") : null;
+    var bondTiles = isTwins ? exactHexLineBetween(selectedTileKey, partner) || [] : [];
 
     function pushBadge(tileKey, badgeObj) {
       if (!heroMarkers[tileKey]) heroMarkers[tileKey] = [];
@@ -558,6 +561,15 @@
       var entry = entries[i];
       if (!entry) continue;
       if (entry.mode && entry.mode !== effectiveMode) continue;
+      if (placement.slug === "phraesto") {
+        // The two actual contracts use exact directional positions, rendered
+        // from the formation rather than the generic selector's fallback.
+        if (entry.skill_name === "Crimson Contract") continue;
+        if (entry.skill_name === "Enhance Force") {
+          var illusion = findSupplementalTile(sideObj, placement.slug, "illusion");
+          if (!illusion || parseKey(illusion).r !== origin.r) continue;
+        }
+      }
 
       var tone = normalizeTone(entry.tone);
       var skillName = entry.skill_name || "";
@@ -576,7 +588,9 @@
       }
 
       if (entry.selector) {
-        var targets = resolveSelectorUnits(
+        var targets = isTwins && entry.selector === "linked_ally"
+          ? allies.filter((unit) => bondTiles.includes(unit.tileKey))
+          : resolveSelectorUnits(
           entry.selector,
           entry,
           origin,
@@ -597,6 +611,75 @@
     }
 
     return { heroMarkers: heroMarkers, tileHighlights: tileHighlights };
+  }
+
+  // Exact formation lines have no rounding or alternative shortest paths.
+  function exactHexLineBetween(aKey, bKey) {
+    if (!aKey || !bKey || aKey === bKey) return null;
+    var a = parseKey(aKey);
+    var b = parseKey(bKey);
+    var dq = b.q - a.q;
+    var dr = b.r - a.r;
+    if (dq && dr && dq + dr) return null;
+    var steps = hexDist(a.q, a.r, b.q, b.r);
+    var interior = [];
+    for (var i = 1; i < steps; i++) {
+      interior.push(makeTileKey(a.q + i * Math.sign(dq), a.r + i * Math.sign(dr)));
+    }
+    return interior;
+  }
+
+  function findSupplementalTile(board, owner, kind) {
+    return (board.supplementals || []).find((unit) => unit.owner === owner && unit.kind === kind)?.tileKey;
+  }
+
+  function resolveFormationOverlay(sidesState, phantimals) {
+    var links = [];
+    var directions = [];
+    var linkedTiles = new Set();
+    for (var side of ["attack", "defense"]) {
+      var board = sidesState[side] || {};
+      var placements = board.placements || {};
+      var addDirection = function (source, direction, label, ownerKey) {
+        var origin = parseKey(source);
+        var offset = getAdjacentDirectionalOffsets(side, direction === "behind")[0];
+        var target = makeTileKey(origin.q + offset.dq, origin.r + offset.dr);
+        directions.push({ source, target, offset, side, direction, label, ownerKey, active: !!placements[target] });
+      };
+      for (var [key, hero] of Object.entries(placements)) {
+        var findExtra = (kind) => findSupplementalTile(board, hero.slug, kind);
+        if (hero.slug === "twins" || hero.slug === "elijah-and-lailah") {
+          var lailah = findExtra("lailah");
+          var between = exactHexLineBetween(key, lailah);
+          if (between) {
+            links.push({ kind: "stellar-bond", from: key, to: lailah });
+            between.filter((tile) => placements[tile]).forEach((tile) => linkedTiles.add(tile));
+          }
+        } else if (hero.slug === "zanie") {
+          var a = findExtra("laser-turret-1");
+          var b = findExtra("laser-turret-2");
+          if (a && b) {
+            var ac = parseKey(a);
+            var bc = parseKey(b);
+            if (hexDist(ac.q, ac.r, bc.q, bc.r) <= 2) links.push({ kind: "turret-beam", from: a, to: b });
+          }
+        } else if (hero.slug === "phraesto") {
+          addDirection(key, "behind", "Energy Contract", key);
+          var illusion = findExtra("illusion");
+          if (illusion) addDirection(illusion, "behind", "Defense Contract", key);
+        }
+      }
+      if (board.phantimalActive && board.phantimal?.tileKey) {
+        var meta = (phantimals || []).find((entry) => entry.id === board.phantimal.id);
+        if (meta) {
+          addDirection(board.phantimal.tileKey, meta.spiritMark, "Spirit Mark", board.phantimal.tileKey);
+          if (board.phantimalSub?.tileKey && meta.supplemental) {
+            addDirection(board.phantimalSub.tileKey, meta.supplemental.spiritMark, "Spirit Mark", board.phantimalSub.tileKey);
+          }
+        }
+      }
+    }
+    return { links, directions, linkedTiles };
   }
 
   /* ---------------- SVG overlay DOM helpers ---------------- */
@@ -645,7 +728,8 @@
     sidesState,
     selectedSide,
     selectedTileKey,
-    targetingData
+    targetingData,
+    phantimals
   ) {
     clearOverlay(svgEl);
     if (!svgEl || !mapPreset || !mixMap || typeof document === "undefined") {
@@ -659,6 +743,19 @@
       selectedTileKey,
       targetingData
     );
+    if (selectedSide && selectedTileKey) {
+      resolveFormationOverlay(sidesState, phantimals).directions
+        .filter((marker) => marker.side === selectedSide && marker.active &&
+          (marker.ownerKey === selectedTileKey || marker.source === selectedTileKey))
+        .forEach((marker) => {
+          (overlay.heroMarkers[marker.target] ||= []).push({
+            label: marker.label,
+            skill_name: marker.label,
+            effect_summary: "Ally one tile " + marker.direction,
+            tone: "ally",
+          });
+        });
+    }
 
     var hlKeys = Object.keys(overlay.tileHighlights);
     var mkKeys = Object.keys(overlay.heroMarkers);
@@ -806,6 +903,8 @@
   var api = {
     BADGE_LABELS: BADGE_LABELS,
     getMirroredCoord: getMirroredCoord,
+    exactHexLineBetween: exactHexLineBetween,
+    resolveFormationOverlay: resolveFormationOverlay,
     resolveStartOfBattleOverlay: resolveStartOfBattleOverlay,
     renderOverlay: renderOverlay,
     clearOverlay: clearOverlay,

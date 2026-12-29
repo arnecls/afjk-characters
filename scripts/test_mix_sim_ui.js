@@ -328,7 +328,7 @@ function withBrowserMixSimUi(afkjState, afkjUtils, opts, fn) {
     classList: makeClassList(),
     attrs: {},
     setAttribute(k, v) { this.attrs[k] = v; },
-    addEventListener() {},
+    addEventListener() { },
     querySelector() { return null; },
   };
   const actionsLeft = {
@@ -336,7 +336,7 @@ function withBrowserMixSimUi(afkjState, afkjUtils, opts, fn) {
       if (sel === "#mix-simulate-btn") return simBtn;
       return null;
     },
-    appendChild() {},
+    appendChild() { },
   };
 
   global.document = {
@@ -471,6 +471,37 @@ test("renderResultPanel resolves display name and portrait for -and- heroes from
     assert.match(panel.innerHTML, /Smokey &amp; Meerky/);
     assert.match(panel.innerHTML, /src="assets\/portraits\/smokey-and-meerky\.png"/);
     assert.doesNotMatch(panel.innerHTML, /mix-sim-hero-portrait--fallback/);
+  });
+});
+
+test("renderResultPanel renders optional Phantimal separately and includes it in stat scales", () => {
+  const state = {
+    mixMapId: ARENA_1.id,
+    mixArenaMode: "seasonal",
+    mixEquipmentLevel: 1200,
+    mixSides: mixMap.createDefaultMixSides(),
+    mixPhantimals: require("../site/data/mix-phantimals.json").phantimals,
+  };
+  withBrowserMixSimUi(state, { assetUrl: (path) => path }, ({ ui, panel }) => {
+    const result = sampleSimResult();
+    result.sides.attack.heroes[0].damage_dealt = 100;
+    result.sides.attack.phantimal = {
+      ...result.sides.attack.heroes[0],
+      slug: "gervan",
+      damage_dealt: 10000,
+    };
+    const options = { mode: "seasonal", equipmentLevel: 1200 };
+    ui.renderResultPanel(result, ui.computeBoardSignature(state.mixMapId, state.mixSides, options), options);
+    assert.match(panel.innerHTML, /mix-sim-hero-card--phantimal/);
+    assert.match(panel.innerHTML, /gervan\.webp/);
+    assert.match(panel.innerHTML, /Gervan/);
+    assert.match(panel.innerHTML, />Phantimal</);
+    assert.match(panel.innerHTML, /style="width:1%"/);
+    assert.match(panel.innerHTML, /Season 8 · Equipment Level 1200/);
+
+    result.sides.attack.phantimal.slug = "wedge-of-matter";
+    ui.renderResultPanel(result, ui.computeBoardSignature(state.mixMapId, state.mixSides, options), options);
+    assert.match(panel.innerHTML, /wedge-of-matter-hex\.webp/);
   });
 });
 

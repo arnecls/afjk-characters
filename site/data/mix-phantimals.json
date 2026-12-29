@@ -1,0 +1,54 @@
+{
+  "phantimals": [
+    {
+      "id": "gervan",
+      "name": "Gervan",
+      "season": 8,
+      "faction": "lightbearer",
+      "spiritMark": "front",
+      "portrait": "assets/portraits/phantimals/gervan.webp",
+      "boardIcon": "assets/portraits/phantimals/gervan-hex.webp"
+    },
+    {
+      "id": "seralyth",
+      "name": "Seralyth",
+      "season": 8,
+      "faction": "wilder",
+      "spiritMark": "behind",
+      "portrait": "assets/portraits/phantimals/seralyth.webp",
+      "boardIcon": "assets/portraits/phantimals/seralyth-hex.webp"
+    },
+    {
+      "id": "crystal-beetle",
+      "name": "Crystal Beetle",
+      "season": 8,
+      "faction": "mauler",
+      "spiritMark": "front",
+      "portrait": "assets/portraits/phantimals/crystal-beetle.webp",
+      "boardIcon": "assets/portraits/phantimals/crystal-beetle-hex.webp"
+    },
+    {
+      "id": "plague-creeper",
+      "name": "Plague Creeper",
+      "season": 8,
+      "faction": "graveborn",
+      "spiritMark": "front",
+      "portrait": "assets/portraits/phantimals/plague-creeper.webp",
+      "boardIcon": "assets/portraits/phantimals/plague-creeper-hex.webp"
+    },
+    {
+      "id": "wedge-of-matter",
+      "name": "Wedge of Matter",
+      "season": 8,
+      "faction": "celestialhypogean",
+      "spiritMark": "front",
+      "boardIcon": "assets/portraits/phantimals/wedge-of-matter-hex.webp",
+      "supplemental": {
+        "id": "wedge-of-power",
+        "name": "Wedge of Power",
+        "spiritMark": "behind",
+        "boardIcon": "assets/portraits/phantimals/wedge-of-power-hex.webp"
+      }
+    }
+  ]
+}

@@ -92,8 +92,7 @@ When creating new tags, try to build groups of tags over single-use tags.
 ### Content
 
 Maps each hero display name to a qualitative base walk-speed tier from game data
-`Unit.WalkSpeed`: `zero`, `slow`, `normal`, `fast`, or `veryfast`. Source
-table: sibling `afkj-data/docs/walking_speed.md`.
+`Unit.WalkSpeed`: `zero`, `slow`, `normal`, `fast`, or `veryfast`.
 
 ### Purpose
 
@@ -104,10 +103,9 @@ only — does not affect synergy scoring (tactical movement still does).
 ### Prompt to Update
 
 ```markdown
-Copy textual WalkSpeed values from @../afkj-data/docs/walking_speed.md into
-@data/hero_walk_speeds.json for any new or changed heroes. Keys must match
-overview display names (Twins, not Elijah & Lailah). Do not invent values;
-regenerate the afkj-data/docs/walking_speed.md first when a hero is missing.
+Copy verified `Unit.WalkSpeed` tiers into `data/heroes/<hero-id>/source.json`
+for new or changed heroes. If a hero is missing, verify the game data before
+you update the entry.
 ```
 
 ---
@@ -191,7 +189,7 @@ Shown in the behavior section as **Counter proposal** (immediately after **Play 
 ### Prompt to Update
 
 ```markdown
-Regenerate entries in @data/hero_counter_overviews.json using hero skill data from @data/heroes_data_processed.json and @data/heroes_data_skill_summary.json. Use player-facing combat knowledge from afkj-data docs (faq-pvp, combat-*-pvp) but do NOT copy internal engine terms or implementation jargon into public text. Follow `.cursor/skills/counter/SKILL.md` for gates, Explicit counters, and naming.
+Regenerate entries in @data/hero_counter_overviews.json using hero skill data from @data/heroes_data_processed.json and @data/heroes_data_skill_summary.json. Use player-facing PVP combat terms in public text. Follow `.cursor/skills/counter/SKILL.md` for gates, Explicit counters, and naming.
 
 RULES:
 1. Three to five sentences per hero; one idea per sentence. Keep under ~900 characters.

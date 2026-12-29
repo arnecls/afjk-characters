@@ -132,7 +132,7 @@
     return String(slug).replace(/-and-/g, "-");
   }
 
-  function normalizeSideInput(mixSides, side, baselineAsc, baselineEx, combatBundle) {
+  function normalizeSideInput(mixSides, side, baselineAsc, baselineEx, combatBundle, mode) {
     var sideObj = (mixSides && mixSides[side]) || {};
     var placements = sideObj.placements || {};
     var tileKeys = Object.keys(placements).sort();
@@ -152,13 +152,36 @@
       if (p.mode != null && p.mode !== "") {
         entry.mode = p.mode;
       }
+      var extras = (sideObj.supplementals || [])
+        .filter((unit) => unit.owner === p.slug)
+        .map(({ kind, tileKey }) => ({ kind, tileKey }))
+        .sort((a, b) => a.kind.localeCompare(b.kind));
+      if (extras.length) entry.supplementalTiles = extras;
       heroes.push(entry);
     }
 
-    return {
-      artifact: sideObj.artifactId || "awakening",
+    var input = {
+      artifact: getMixMap().activeArtifactId(sideObj, mode),
       heroes: heroes,
     };
+    if (mode === "seasonal" && sideObj.phantimalActive !== false && sideObj.phantimal?.tileKey) {
+      input.phantimal = { id: sideObj.phantimal.id, tileKey: sideObj.phantimal.tileKey };
+      if (sideObj.phantimalSub?.tileKey) input.phantimal.subTileKey = sideObj.phantimalSub.tileKey;
+    }
+    return input;
+  }
+
+  function arenaOptions(options) {
+    var map = getMixMap();
+    return {
+      ...options,
+      mode: map.normalizeArenaMode(options?.mode),
+      equipmentLevel: map.clampEquipmentLevel(options?.equipmentLevel),
+    };
+  }
+
+  function stateArenaOptions(state) {
+    return arenaOptions({ mode: state?.mixArenaMode, equipmentLevel: state?.mixEquipmentLevel });
   }
 
   function buildSimInput(mapPreset, mixSides, combatBundle, opts) {
@@ -169,16 +192,13 @@
     var baselineEx =
       (bundle && bundle.baseline && bundle.baseline.ex_tier) || "10";
 
-    var input = {
+    var options = arenaOptions(opts?.options);
+    return {
       mapPreset: mapPreset || null,
-      attack: normalizeSideInput(mixSides, "attack", baselineAsc, baselineEx, bundle),
-      defense: normalizeSideInput(mixSides, "defense", baselineAsc, baselineEx, bundle),
+      attack: normalizeSideInput(mixSides, "attack", baselineAsc, baselineEx, bundle, options.mode),
+      defense: normalizeSideInput(mixSides, "defense", baselineAsc, baselineEx, bundle, options.mode),
+      options: options,
     };
-
-    if (opts && opts.options) {
-      input.options = opts.options;
-    }
-    return input;
   }
 
   function computeBarWidthPct(value, maxValue) {
@@ -225,46 +245,17 @@
     return FACTION_BONUS_LABELS[bonusId] || "";
   }
 
-  function sideSignature(mixSides, side) {
-    var sideObj = (mixSides && mixSides[side]) || {};
-    var art = sideObj.artifactId || "";
-    var placements = sideObj.placements || {};
-    var keys = Object.keys(placements).sort();
-    var parts = [];
-    for (var i = 0; i < keys.length; i++) {
-      var k = keys[i];
-      var p = placements[k];
-      if (!p || !p.slug) continue;
-      parts.push(
-        k +
-          ":" +
-          p.slug +
-          ":" +
-          (p.ascension != null ? p.ascension : "") +
-          ":" +
-          (p.ex != null ? String(p.ex) : "") +
-          ":" +
-          (p.mode != null ? String(p.mode) : "")
-      );
-    }
-    return side + "[" + art + "]{" + parts.join(";") + "}";
+  function computeBoardSignature(mixMapId, mixSides, options) {
+    var input = buildSimInput(mixMapId, mixSides, null, { options });
+    if (input.options.mode === "classic") delete input.options.equipmentLevel;
+    return JSON.stringify(input);
   }
 
-  function computeBoardSignature(mixMapId, mixSides) {
-    return (
-      String(mixMapId || "") +
-      "|" +
-      sideSignature(mixSides, "attack") +
-      "|" +
-      sideSignature(mixSides, "defense")
-    );
-  }
-
-  function isResultStale(previousSignature, mixMapId, mixSides) {
+  function isResultStale(previousSignature, mixMapId, mixSides, options) {
     if (previousSignature == null || previousSignature === "") {
       return false;
     }
-    return previousSignature !== computeBoardSignature(mixMapId, mixSides);
+    return previousSignature !== computeBoardSignature(mixMapId, mixSides, options);
   }
 
   /* ---------------- Endpoint discovery & Turnstile ---------------- */
@@ -725,7 +716,7 @@
   }
 
   function getMixMap() {
-    return (root && root.AFKJ && root.AFKJ.mixMap) || null;
+    return root?.AFKJ?.mixMap || (typeof module !== "undefined" ? require("./mix-map.js") : null);
   }
 
   function getResultPanelEl() {
@@ -787,15 +778,12 @@
     return entry && Array.isArray(entry.modes) ? entry.modes : [];
   }
 
-  function formatHeroBadgeText(side, heroResult) {
-    var state = getState();
+  function formatHeroBadgeText(placement, slug) {
     var mixMap = getMixMap();
-    var placements = getSidePlacementsSafe(state && state.mixSides, side);
-    var placement = placements[heroResult.tileKey] || null;
     if (mixMap && mixMap.formatPlacementBadge) {
       var badge = mixMap.formatPlacementBadge(
         placement,
-        getHeroModesSafe(heroResult.slug)
+        getHeroModesSafe(slug)
       );
       return {
         combined: badge.combined,
@@ -879,7 +867,8 @@
     var stale = isResultStale(
       lastResultSignature,
       state && state.mixMapId,
-      state && state.mixSides
+      state && state.mixSides,
+      stateArenaOptions(state)
     );
     panel.classList.toggle("is-stale", stale);
     var staleBanner = panel.querySelector(".mix-sim-stale-banner");
@@ -963,13 +952,22 @@
     );
   }
 
-  function renderHeroRow(side, heroRes, maxValues) {
+  function renderHeroRow(side, heroRes, maxValues, isPhantimal, submittedSides) {
     var state = getState();
-    var placements = getSidePlacementsSafe(state && state.mixSides, side);
+    var placements = getSidePlacementsSafe(submittedSides || state?.mixSides, side);
     var placement = placements[heroRes.tileKey] || null;
     var displaySlug = (placement && placement.slug) || heroRes.slug;
     var info = heroDisplayInfo(displaySlug);
-    var badge = formatHeroBadgeText(side, heroRes);
+    if (isPhantimal) {
+      var metadata = (state?.mixPhantimals || []).find((pet) => pet.id === heroRes.slug);
+      var utils = root?.AFKJ?.utils;
+      var portraitPath = metadata?.portrait || metadata?.boardIcon;
+      info = {
+        name: metadata?.name || heroRes.slug || "Phantimal",
+        portrait: portraitPath && utils?.assetUrl ? utils.assetUrl(portraitPath) : portraitPath,
+      };
+    }
+    var badge = isPhantimal ? { combined: "Phantimal", isDefault: true } : formatHeroBadgeText(placement, displaySlug);
     var hpPct = computeBarWidthPct(heroRes.hp_remaining, heroRes.hp_max);
     var alive = !!heroRes.alive;
     var statusText = alive
@@ -978,16 +976,16 @@
 
     var portraitHtml = info.portrait
       ? '<img class="mix-sim-hero-portrait" src="' +
-        escHtml(info.portrait) +
-        '" alt="" loading="lazy">'
+      escHtml(info.portrait) +
+      '" alt="" loading="lazy">'
       : '<span class="mix-sim-hero-portrait mix-sim-hero-portrait--fallback" aria-hidden="true">' +
-        escHtml(info.name.slice(0, 2)) +
-        "</span>";
+      escHtml(info.name.slice(0, 2)) +
+      "</span>";
 
     var modeHtml = badge.modeLabel
       ? '<span class="mix-sim-upgrade-badge mix-sim-upgrade-badge--mode" title="Mode">' +
-        escHtml(badge.modeLabel) +
-        "</span>"
+      escHtml(badge.modeLabel) +
+      "</span>"
       : "";
 
     var ultsCount = Number.isFinite(heroRes.ults_cast) ? heroRes.ults_cast : 0;
@@ -995,6 +993,7 @@
     return (
       '<div class="mix-sim-hero-card' +
       (alive ? "" : " is-defeated") +
+      (isPhantimal ? " mix-sim-hero-card--phantimal" : "") +
       '">' +
       '<div class="mix-sim-hero-head">' +
       portraitHtml +
@@ -1009,6 +1008,7 @@
       "</div>" +
       '<div class="mix-sim-hero-badges">' +
       '<span class="mix-sim-upgrade-badge' +
+      (isPhantimal ? " mix-sim-upgrade-badge--phantimal" : "") +
       (badge.isDefault ? "" : " is-non-default") +
       '">' +
       escHtml(badge.combined) +
@@ -1040,7 +1040,7 @@
     );
   }
 
-  function renderSideColumn(side, sideResult, isWinner, maxValues) {
+  function renderSideColumn(side, sideResult, isWinner, maxValues, submittedSides) {
     var sideLabel = side === "defense" ? "Defense" : "Attack";
     var bonusLabel = formatFactionBonusLabel(sideResult.faction_bonus);
     var artName = getArtifactDisplayName(sideResult.artifact);
@@ -1055,16 +1055,17 @@
     if (bonusLabel) {
       metaPills.push(
         '<span class="mix-sim-meta-pill mix-sim-meta-pill--bonus">Faction ' +
-          escHtml(bonusLabel) +
-          "</span>"
+        escHtml(bonusLabel) +
+        "</span>"
       );
     }
 
     var rowsHtml = heroes
       .map(function (h) {
-        return renderHeroRow(side, h, maxValues);
+        return renderHeroRow(side, h, maxValues, false, submittedSides);
       })
       .join("");
+    if (sideResult.phantimal) rowsHtml += renderHeroRow(side, sideResult.phantimal, maxValues, true);
 
     return (
       '<div class="mix-sim-side-col mix-sim-side-col--' +
@@ -1142,7 +1143,7 @@
     );
   }
 
-  function renderResultPanel(result, signature) {
+  function renderResultPanel(result, signature, options, submittedSides) {
     var panel = getResultPanelEl();
     if (!panel || !result) return;
     if (result.valid === false || result.emptySide === true) {
@@ -1159,6 +1160,8 @@
     var defense = result.sides.defense || { heroes: [], total_damage: 0, total_healing: 0, alive_count: 0 };
 
     var allHeroes = (attack.heroes || []).concat(defense.heroes || []);
+    if (attack.phantimal) allHeroes.push(attack.phantimal);
+    if (defense.phantimal) allHeroes.push(defense.phantimal);
     var maxValues = {
       damageDealt: 0,
       healingDone: 0,
@@ -1201,13 +1204,16 @@
       escHtml(STALE_BANNER_TEXT) +
       "</div>" +
       '<div class="mix-sim-sides">' +
-      renderSideColumn("attack", attack, winner === "attack", maxValues) +
-      renderSideColumn("defense", defense, winner === "defense", maxValues) +
+      renderSideColumn("attack", attack, winner === "attack", maxValues, submittedSides) +
+      renderSideColumn("defense", defense, winner === "defense", maxValues, submittedSides) +
       "</div>" +
       renderEventsTimeline(result.events) +
-      '<p class="mix-sim-disclaimer">Fast PVP approximation (Level 240, Starter Story, no seasonal charms/phantimals).</p>';
+      '<p class="mix-sim-disclaimer">Fast PVP approximation · ' +
+      (options?.mode === "seasonal" ? "Season 8 · Equipment Level " + options.equipmentLevel
+        : "Classic · Level 240 · Starter Story") + ".</p>";
 
     bindCloseButton(panel);
+    updateStaleState();
   }
 
   function runSimulation(opts) {
@@ -1227,8 +1233,10 @@
       mixMap && state.mixMapsData
         ? mixMap.getMapById(state.mixMapsData, state.mixMapId)
         : null;
-    var signature = computeBoardSignature(state.mixMapId, state.mixSides);
-    var payload = buildSimInput(mapPreset, state.mixSides, null);
+    var arena = stateArenaOptions(state);
+    var submittedSides = state.mixSides;
+    var signature = computeBoardSignature(state.mixMapId, submittedSides, arena);
+    var payload = buildSimInput(mapPreset, submittedSides, null, { options: arena });
     var prodUrl = options.prodUrl !== undefined ? normalizeBaseUrl(options.prodUrl) : getProdUrl();
 
     return ensureEndpointReady()
@@ -1259,7 +1267,7 @@
         if (!result || result.valid === false || result.emptySide === true) {
           renderErrorPanel(EMPTY_SIDE_ERROR_TEXT);
         } else {
-          renderResultPanel(result, signature);
+          renderResultPanel(result, signature, arena, submittedSides);
         }
         return result;
       })

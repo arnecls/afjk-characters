@@ -55,7 +55,7 @@ royal marksman volleys; **spell-form** damage (Mehira voidlings, Shemira
 ghosts); counters or zones with effects but no battle unit (Senea's
 spectral spectators, Aster's Stars). In build 1.8.11 their scripts have no
 `AddSummonUnit` or `is_summoned`, so summon buffs cannot target them
-(see `afkj-data/docs/summons.md`).
+(check against documented summon behavior).
 
 Curated roster: each hero's `ai.json` `summon_profile` field.
 

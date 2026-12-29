@@ -8,6 +8,10 @@
 - Local development shows a "local" badge beside the theme switch when the
   local simulator runs on port 8008.
 - Mix mode falls back to the remote simulator if the local simulator stops.
+- Arena supports Classic and Season 8, with Equipment Levels, seasonal
+  artifacts, and faction Phantimals.
+- Move supplemental units independently and preview their formation effects.
+- Save and restore seasonal settings and supplemental unit positions.
 
 ### Implementation changes
 
@@ -398,7 +402,7 @@ minimum of 0.5. She has no DoT.
   score (`BUFF_ZONE_REACH_WEIGHT`). A presence credit covers buffs that the
   stat path did not credit.
 - The code reads the persistence of a buff from the skill text.
-- The afkj-data exporter now writes `roster_percentiles` into `source.json`.
+- The game-data exporter writes `roster_percentiles` into `source.json`.
 - Added the per-hero override `battlefield_position` (frontline, ally
   backline or roaming).
 - Added the fields `zone_anchor` and `distinct_allies` to `ai.json` and to

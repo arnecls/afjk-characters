@@ -245,8 +245,8 @@ test("map switch remapping keeps valid tiles, relocates invalid ones, preserves 
   }).mixSides;
 
   const remapped = mixMap.remapSidesToMap(sides, ARENA_4);
-  assert.equal(remapped.attack.artifactId, "starshard");
-  assert.equal(remapped.defense.artifactId, "ironwall");
+  assert.equal(remapped.attack.starterArtifactId, "starshard");
+  assert.equal(remapped.defense.starterArtifactId, "ironwall");
 
   // Valid tile kept in place with config
   assert.deepEqual(remapped.attack.placements[kValid], {
@@ -283,7 +283,7 @@ test("map switch remapping keeps valid tiles, relocates invalid ones, preserves 
   const clearedAll = mixMap.clearAllSides(remapped);
   assert.equal(mixMap.getSideSlugCount(clearedAll, "attack"), 0);
   assert.equal(mixMap.getSideSlugCount(clearedAll, "defense"), 0);
-  assert.equal(clearedAll.attack.artifactId, "starshard");
+  assert.equal(clearedAll.attack.starterArtifactId, "starshard");
 });
 
 test("serializeMapSetup and parseMapSetup round-trip full setup state", () => {
@@ -313,7 +313,7 @@ test("serializeMapSetup and parseMapSetup round-trip full setup state", () => {
   }).mixSides;
 
   const serialized = mixMap.serializeMapSetup("arena-1", "defense", sides);
-  assert.equal(serialized.format, "afkj-pvp-setup:v1");
+  assert.equal(serialized.format, "afkj-pvp-setup:v2");
   assert.equal(serialized.mapId, "arena-1");
   assert.equal(serialized.playerSide, "defense");
   assert.equal(serialized.sides.attack.artifactId, "starshard");
@@ -324,8 +324,8 @@ test("serializeMapSetup and parseMapSetup round-trip full setup state", () => {
   assert.equal(parsed.ok, true);
   assert.equal(parsed.mapId, "arena-1");
   assert.equal(parsed.playerSide, "defense");
-  assert.equal(parsed.mixSides.attack.artifactId, "starshard");
-  assert.equal(parsed.mixSides.defense.artifactId, "ironwall");
+  assert.equal(parsed.mixSides.attack.starterArtifactId, "starshard");
+  assert.equal(parsed.mixSides.defense.starterArtifactId, "ironwall");
   assert.deepEqual(parsed.mixSides.attack.placements[atkKey1], {
     slug: "eironn",
     ascension: "paragon_2",
@@ -369,8 +369,10 @@ test("parseMapSetup skips unknown hero slugs cleanly and sanitizes invalid optio
 
   const parsed = mixMap.parseMapSetup(raw, mapsData, new Set(["eironn"]));
   assert.equal(parsed.ok, true);
-  assert.equal(parsed.mixSides.attack.artifactId, mixMap.DEFAULT_ARTIFACT_ID);
-  assert.equal(parsed.mixSides.defense.artifactId, "confining");
+  assert.equal(parsed.mode, "classic");
+  assert.equal(parsed.equipmentLevel, 900);
+  assert.equal(parsed.mixSides.attack.starterArtifactId, mixMap.DEFAULT_ARTIFACT_ID);
+  assert.equal(parsed.mixSides.defense.starterArtifactId, "confining");
   assert.deepEqual(parsed.mixSides.attack.placements[atkKey1], {
     slug: "eironn",
     ascension: mixMap.DEFAULT_ASCENSION,

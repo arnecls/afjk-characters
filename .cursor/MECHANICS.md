@@ -17,10 +17,9 @@ opposing team, regardless of which side they stand on.
 ### Deployment tiles and numbering
 
 Each map defines which tiles can be used for deployment; obstacles (walls,
-blocked tiles) and the deployment layout differ per map. See
-[numbered standard layout](../../afkj-data/docs/battle-tile-positions-numbered.webp)
-and [other maps](../../afkj-data/docs/maps.webp) (Arena V shows a ring of
-deployment tiles around walls; Arena I–IV thumbnails show other layouts).
+blocked tiles) and the deployment layout differ per map. See the [map
+presets](../site/data/maps.json). Arena V has a ring of deployment tiles
+around walls. Arena I–IV use other layouts.
 
 The usable deployment tiles of a map are numbered **1 to N per side** by the
 same rule on every map:
@@ -198,8 +197,7 @@ hit. Unlike the two above damage sources, think of pure damage as the enemy
 damaging himself like poison and not the unit damaging the enemy. Pure damage
 will go through all shields and Phys/Magic DEF. It skips normal crit
 processing and damage-taken modifiers, but HP-loss modifiers
-apply. See the
-[four damage categories FAQ](../../afkj-data/docs/faq-general.md#what-are-the-four-damage-categories-commonly-called-true-damage).
+apply.
 
 ### Pure Damage Dealers
 

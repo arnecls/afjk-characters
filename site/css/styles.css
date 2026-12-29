@@ -4423,9 +4423,17 @@ a.chip-filter-link:focus-visible .chip {
   flex-wrap: wrap;
 }
 
+.mix-map-action-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+
 .mix-map-actions-left {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.5rem;
   min-height: 2rem;
 }
@@ -4433,8 +4441,10 @@ a.chip-filter-link:focus-visible .chip {
 .mix-map-legend {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   flex-wrap: wrap;
   gap: 0.5rem 0.85rem;
+  padding: 0 0.5rem 0.5rem;
   font-size: 0.72rem;
   color: var(--text-muted);
 }
@@ -4472,6 +4482,13 @@ a.chip-filter-link:focus-visible .chip {
   border-color: #c9971c;
 }
 
+.mix-map-frame {
+  background: color-mix(in srgb, var(--bg) 72%, var(--surface));
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
 .mix-map-container {
   width: 100%;
   min-height: 220px;
@@ -4479,9 +4496,6 @@ a.chip-filter-link:focus-visible .chip {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: color-mix(in srgb, var(--bg) 72%, var(--surface));
-  border: 1px solid var(--border);
-  border-radius: 12px;
   padding: 0.5rem;
   overflow: hidden;
   user-select: none;
@@ -6699,9 +6713,20 @@ a.chip-filter-link:focus-visible .chip {
   width: 20px;
   height: 20px;
   border-radius: 4px;
-  object-fit: cover;
+  overflow: hidden;
   flex-shrink: 0;
   background: color-mix(in srgb, var(--bg) 70%, transparent);
+}
+
+.mix-artifact-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mix-artifact-icon--seasonal img {
+  transform: scale(1.8) translate(3.1%, -8%);
 }
 
 .mix-artifact-name {
@@ -6727,6 +6752,8 @@ a.chip-filter-link:focus-visible .chip {
   z-index: 120;
   min-width: 12.5rem;
   max-width: calc(100vw - 16px);
+  max-height: min(28rem, calc(100dvh - 16px));
+  overflow: auto;
   padding: 0.3rem;
   background: var(--surface);
   border: 1px solid var(--border);
@@ -6769,6 +6796,217 @@ a.chip-filter-link:focus-visible .chip {
   background: color-mix(in srgb, var(--accent) 16%, transparent);
   color: var(--accent);
   font-weight: 600;
+}
+
+.mix-artifact-menu-item:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: transparent;
+}
+
+.mix-artifact-menu-label {
+  padding: 0.3rem 0.55rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.mix-artifact-season {
+  margin-block-start: 0.25rem;
+  border-block-start: 1px solid var(--border);
+  padding-block-start: 0.25rem;
+}
+
+.mix-arena-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.45rem;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.mix-arena-switch-track {
+  display: flex;
+  align-items: center;
+  inline-size: 2rem;
+  block-size: 1.15rem;
+  padding-inline: 0.15rem;
+  border-radius: 999px;
+  background: var(--text-muted);
+}
+
+.mix-arena-switch-track::before {
+  content: "";
+  inline-size: 0.85rem;
+  block-size: 0.85rem;
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.mix-arena-switch[aria-checked="true"] .mix-arena-switch-track {
+  justify-content: flex-end;
+  background: var(--accent);
+}
+
+.mix-arena-switch[aria-checked="false"] .mix-arena-switch-classic,
+.mix-arena-switch[aria-checked="true"] .mix-arena-switch-seasonal {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.mix-equipment {
+  flex: 1 1 17rem;
+  max-inline-size: 25rem;
+  min-inline-size: 0;
+  margin: 0;
+  margin-inline-start: auto;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  font-size: 0.8rem;
+}
+
+.mix-equipment legend {
+  padding-inline: 0.25rem;
+  font-weight: 700;
+}
+
+.mix-equipment:disabled :is(input, button) {
+  opacity: 0.55;
+}
+
+.mix-equipment-inputs {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.mix-equipment-inputs input {
+  font: inherit;
+}
+
+.mix-equipment-inputs input[type="range"] {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  accent-color: var(--accent);
+}
+
+.mix-equipment-inputs input[type="number"] {
+  inline-size: 5rem;
+  padding: 0.2rem 0.35rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.25rem;
+}
+
+.mix-equipment-ticks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.25rem;
+}
+
+.mix-equipment-ticks button {
+  flex: 1 1 auto;
+  min-block-size: 1.5rem;
+  padding: 0.15rem 0.25rem;
+  color: var(--text);
+  background: transparent;
+  border: 0;
+  border-radius: 0.25rem;
+  font: inherit;
+  font-size: 0.75rem;
+}
+
+.mix-equipment-ticks button:enabled:hover {
+  background: var(--accent-soft);
+}
+
+.mix-arena-switch:focus-visible,
+.mix-equipment :is(button, input):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.mix-equipment output {
+  display: block;
+  margin-block-start: 0.2rem;
+  text-align: center;
+}
+
+.mix-hex-unit-tint,
+.mix-direction-pip,
+.mix-formation-links {
+  pointer-events: none;
+}
+
+.mix-hex-unit-tint {
+  fill: var(--mix-unit-tint);
+  opacity: 0.26;
+}
+
+.mix-hex-unit--elijah {
+  --mix-unit-tint: #37e0ec;
+}
+
+.mix-hex-unit--lailah {
+  --mix-unit-tint: #fa7ec8;
+}
+
+.mix-hex-unit--illusion {
+  --mix-unit-tint: #f04e50;
+}
+
+.mix-hex-tile.mix-hex-unit--phantimal .mix-hex-ring {
+  stroke: #f4c854;
+  stroke-width: 3;
+}
+
+.mix-hex-tile.is-stellar-linked .mix-hex-ring {
+  stroke: #a7ffef;
+  stroke-width: 4;
+  filter: drop-shadow(0 0 3px #027d73);
+}
+
+.mix-hex-tile.is-move-target .mix-hex-poly {
+  stroke-dasharray: 4 2;
+  cursor: pointer;
+}
+
+.mix-formation-link {
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
+.mix-formation-link--stellar-bond {
+  stroke: #a7ffef;
+  filter: drop-shadow(0 0 3px #027d73);
+}
+
+.mix-formation-link--turret-beam {
+  stroke: #ff9acf;
+  filter: drop-shadow(0 0 3px #99265d);
+}
+
+.mix-direction-pip {
+  fill: #bfd0dd;
+  stroke: #182b3a;
+  stroke-width: 1.5;
+}
+
+.mix-direction-pip.is-active {
+  fill: #ffe490;
+}
+
+.mix-sim-upgrade-badge.mix-sim-upgrade-badge--phantimal {
+  color: #382805;
+  background: #ffe490;
 }
 
 :root[data-theme="dark"] .mix-artifact-menu {

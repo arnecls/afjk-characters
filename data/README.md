@@ -61,7 +61,7 @@ Edit these when tuning scoring, fixing edge cases, or extending validation:
 - **`heroes/<hero-id>/overrides.json`** — typed signature, placement, movement,
   and melee/range corrections.
 - **`heroes/<hero-id>/source.json`** — downloaded skill text plus external
-  walk-speed and stat-rank facts from afkj-data.
+  walk-speed and stat-rank facts from game data.
 - **`schema/`** — contracts for hero bundles, generated analysis, effects, and
   allowed behavior-tag values.
   Update when adding new effect labels, tags, or processed fields.

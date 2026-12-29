@@ -27,8 +27,8 @@ Phase C.
 6. `data/heroes/<hero-id>/source.json` — `prydwen_tiers` + `damage_type`
 7. each hero's generated `external.stat_ranks` — Phys DEF / Magic DEF ranks (`low` /
    `average` / `high`) for Gate 2 damage-type bias
-9. `afkj-data/docs` (faq-pvp, combat-*-pvp) — private grounding only; never copy
-   implementation jargon into public counter text
+8. Player-facing PVP combat guides for mechanics. Use plain combat terms in
+   public counter text.
 
 ## Workflow
 

@@ -1231,7 +1231,7 @@ Also see:
 
 ## walk speed
 
-Qualitative base walking-speed tier from afkj-data `Unit.WalkSpeed`: `zero`,
+Qualitative base walking-speed tier from the game table `Unit.WalkSpeed`: `zero`,
 `slow`, `normal`, `fast`, or `veryfast`. Stored in
 `data/hero_walk_speeds.json` and copied onto `behavior.walk_speed`. It is
 shown on the existing Movement line as a merged pill

@@ -212,7 +212,7 @@ Each hero in `heroes-overview.md` starts with `### <name>'s behavior`:
   Twins → Elijah & Lailah).
   Each Movement bullet also includes **base walk speed** from
   `source.json` `external.walk_speed` (`zero` / `slow` / `normal` / `fast` /
-  `veryfast`), sourced from afkj-data `Unit.WalkSpeed`. Stored as
+  `veryfast`), sourced from the game table `Unit.WalkSpeed`. Stored as
   `behavior.walk_speed`. Markdown form:
   `Movement: {label} ({note}); walk speed {tier}`. Site and list view
   render a merged pill `{label} | {tier}`. Walk speed is informational
@@ -479,7 +479,7 @@ minor skill effect.
   Timed or untargetable fighters qualify; transient attacks/effects (e.g.
   Marcille Sky Fish) do not. Counters or zones without a battle unit
   (Senea spectators, Aster Stars) do not qualify; evidence in
-  `afkj-data/docs/summons.md`. Curated roster and source skills live in
+  game combat documentation. Curated roster and source skills live in
   each hero's `ai.json` `summon_profile`.
 - taunt: Forces enemies to attack the hero or redirects enemy focus onto them.
 - temporary-stat-buffer: Grants at least one **temporary** ally stat buff

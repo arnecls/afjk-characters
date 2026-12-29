@@ -10,7 +10,18 @@
   const DEFAULT_ARTIFACT_ID = "awakening";
   const DEFAULT_ASCENSION = "supreme_plus";
   const DEFAULT_EX = "10";
-  const SETUP_FORMAT = "afkj-pvp-setup:v1";
+  const SETUP_FORMAT = "afkj-pvp-setup:v2";
+  const LEGACY_SETUP_FORMAT = "afkj-pvp-setup:v1";
+  const DEFAULT_EQUIPMENT_LEVEL = 900;
+  const SEASONAL_ARTIFACT_IDS = [
+    "candleflame", "tidesurge", "soulshock", "meteorfall", "healwind", "thundermight",
+    "bladesummon", "soulbound", "bladestorm", "hurricane", "synergy", "coreforge",
+  ];
+  const SUPPLEMENTAL_KINDS = {
+    phraesto: ["illusion"],
+    twins: ["lailah"],
+    zanie: ["laser-turret-1", "laser-turret-2"],
+  };
   const VALID_ARTIFACT_IDS = [
     "awakening",
     "starshard",
@@ -21,6 +32,37 @@
   ];
   const SIDES = ["attack", "defense"];
   const CELESTIAL_HYPOGEAN_KEY = "celestialhypogean";
+
+  function normalizeArenaMode(mode) {
+    return mode === "seasonal" ? "seasonal" : "classic";
+  }
+
+  function clampEquipmentLevel(value) {
+    if (typeof value !== "number" && (typeof value !== "string" || !value.trim())) {
+      return DEFAULT_EQUIPMENT_LEVEL;
+    }
+    const level = Number(value);
+    return Number.isFinite(level) ? Math.max(0, Math.min(1200, Math.round(level))) : DEFAULT_EQUIPMENT_LEVEL;
+  }
+
+  function equipmentPhase(value) {
+    const level = clampEquipmentLevel(value);
+    if (level === 0) return { label: "Base", artifact: 1, phantimal: 1 };
+    if (level <= 600) return { label: "Phase 1", artifact: 10, phantimal: 60 };
+    if (level <= 900) return { label: "Phase 2", artifact: 20, phantimal: 90 };
+    return { label: "Phase 3", artifact: 30, phantimal: 120 };
+  }
+
+  function supplementalKinds(slug) {
+    const id = slug === "elijah-and-lailah" ? "twins" : slug;
+    return Object.hasOwn(SUPPLEMENTAL_KINDS, id) ? SUPPLEMENTAL_KINDS[id] : [];
+  }
+
+  function activeArtifactId(sideState, mode) {
+    const s = sideState || {};
+    return (mode === "seasonal" && s.seasonalArtifactId) ||
+      s.starterArtifactId || s.artifactId || DEFAULT_ARTIFACT_ID;
+  }
 
   const ASCENSION_TIERS = [
     { id: "epic", label: "Epic", short: "E" },
@@ -302,8 +344,15 @@
 
   function createDefaultMixSides() {
     return {
-      attack: { placements: {}, artifactId: DEFAULT_ARTIFACT_ID },
-      defense: { placements: {}, artifactId: DEFAULT_ARTIFACT_ID },
+      attack: createSide(),
+      defense: createSide(),
+    };
+  }
+
+  function createSide() {
+    return {
+      placements: {}, starterArtifactId: DEFAULT_ARTIFACT_ID, seasonalArtifactId: null,
+      supplementals: [], phantimal: null, phantimalSub: null, phantimalActive: false,
     };
   }
 
@@ -312,7 +361,12 @@
     const out = createDefaultMixSides();
     SIDES.forEach(function (side) {
       const s = src[side] || {};
-      out[side].artifactId = s.artifactId || DEFAULT_ARTIFACT_ID;
+      out[side].starterArtifactId = activeArtifactId(s, "classic");
+      out[side].seasonalArtifactId = s.seasonalArtifactId || null;
+      out[side].supplementals = (s.supplementals || []).map((unit) => ({ ...unit }));
+      out[side].phantimal = s.phantimal ? { ...s.phantimal } : null;
+      out[side].phantimalSub = s.phantimalSub ? { ...s.phantimalSub } : null;
+      out[side].phantimalActive = !!s.phantimalActive;
       const placements = s.placements || {};
       Object.keys(placements).forEach(function (k) {
         if (placements[k] && placements[k].slug) {
@@ -364,6 +418,114 @@
     return mixSides[side].placements;
   }
 
+  function getTileOccupant(sideState, key) {
+    if (!sideState) return null;
+    const hero = (sideState.placements || {})[key];
+    if (hero) return { type: "hero", unit: hero };
+    const extra = (sideState.supplementals || []).find((unit) => unit.tileKey === key);
+    if (extra) return { type: "supplemental", unit: extra };
+    if (sideState.phantimalActive) {
+      for (const unit of [sideState.phantimal, sideState.phantimalSub]) {
+        if (unit && unit.tileKey === key) return { type: "phantimal", unit: unit };
+      }
+    }
+    return null;
+  }
+
+  function findNearestFreeDeployableTile(mapDef, side, originTileKey, occupiedSet) {
+    const origin = parseTileKey(originTileKey);
+    let bestKey = null;
+    let bestDistance = Infinity;
+    for (const tile of getDeployableTiles(mapDef, side)) {
+      const key = tileKey(tile.q, tile.r);
+      if (occupiedSet.has(key)) continue;
+      // Distance on an unbounded axial grid is the breadth-first search depth.
+      const distance = originTileKey ? axialDistance(origin.q, origin.r, tile.q, tile.r) : 0;
+      if (distance < bestDistance) {
+        bestDistance = distance;
+        bestKey = key;
+      }
+    }
+    return bestKey;
+  }
+
+  function occupiedTiles(sideState) {
+    const keys = new Set(Object.keys(sideState.placements || {}));
+    for (const unit of sideState.supplementals || []) keys.add(unit.tileKey);
+    if (sideState.phantimalActive) {
+      for (const unit of [sideState.phantimal, sideState.phantimalSub]) {
+        if (unit && unit.tileKey) keys.add(unit.tileKey);
+      }
+    }
+    return keys;
+  }
+
+  function reconcileSupplementals(sideState, mapDef, side) {
+    const valid = new Set(getDeployableTiles(mapDef, side).map((tile) => tileKey(tile.q, tile.r)));
+    const previous = sideState.supplementals;
+    sideState.supplementals = [];
+    const used = occupiedTiles(sideState);
+    const pending = [];
+    for (const [origin, hero] of Object.entries(sideState.placements)) {
+      for (const kind of supplementalKinds(hero.slug)) {
+        const saved = previous.find((unit) => unit.owner === hero.slug && unit.kind === kind);
+        const key = saved && saved.tileKey;
+        if (valid.has(key) && !used.has(key)) {
+          used.add(key);
+          sideState.supplementals.push(saved);
+        } else {
+          pending.push({ owner: hero.slug, kind, origin: key || origin });
+        }
+      }
+    }
+    for (const { owner, kind, origin } of pending) {
+      const key = findNearestFreeDeployableTile(mapDef, side, origin, used);
+      if (!key) continue;
+      used.add(key);
+      sideState.supplementals.push({ owner, kind, tileKey: key });
+    }
+  }
+
+  function reconcileBoardUnits(mixSides, mapDef, mode, heroBySlug = {}, phantimals = []) {
+    const next = cloneMixSides(mixSides);
+    if (!mapDef) return next;
+    for (const side of SIDES) {
+      const s = next[side];
+      const heroes = Object.entries(s.placements);
+      const factionOf = (hero) => factionBonusGroupKey(heroBySlug[hero.slug]?.faction);
+      const bonus = computeFactionBonus(s.placements, heroBySlug);
+      const pet = phantimals.find((entry) => bonus.counts[entry.faction] >= 3);
+      if (!pet || s.phantimal?.id !== pet.id) {
+        s.phantimal = null;
+        s.phantimalSub = null;
+      }
+      s.phantimalActive = false;
+      reconcileSupplementals(s, mapDef, side);
+      if (!pet || mode !== "seasonal") continue;
+      const occupied = occupiedTiles(s);
+      const anchor = getDeployableTiles(mapDef, side)
+        .map((tile) => tileKey(tile.q, tile.r))
+        .find((key) => s.placements[key] && factionOf(s.placements[key]) === pet.faction) || heroes[0]?.[0];
+      const resolveTile = (saved, origin) => {
+        const key = saved?.tileKey;
+        if (key && !occupied.has(key) && getTileByKey(mapDef, key)?.type === tileTypeForSide(side)) return key;
+        return findNearestFreeDeployableTile(mapDef, side, key || origin, occupied);
+      };
+      const petKey = resolveTile(s.phantimal, anchor);
+      if (!petKey) continue;
+      s.phantimal = { id: pet.id, tileKey: petKey };
+      s.phantimalActive = true;
+      if (pet.supplemental) {
+        occupied.add(petKey);
+        const subKey = resolveTile(s.phantimalSub, petKey);
+        s.phantimalSub = subKey ? { id: pet.supplemental.id, tileKey: subKey } : null;
+      } else {
+        s.phantimalSub = null;
+      }
+    }
+    return next;
+  }
+
   function getSideSlugs(mixSides, side) {
     const placements = getSidePlacements(mixSides, side);
     return Object.keys(placements)
@@ -396,10 +558,9 @@
 
   function firstFreeDeployableTile(mapDef, mixSides, side) {
     const tiles = getDeployableTiles(mapDef, side);
-    const placements = getSidePlacements(mixSides, side);
     for (let i = 0; i < tiles.length; i++) {
       const key = tileKey(tiles[i].q, tiles[i].r);
-      if (!placements[key]) {
+      if (!getTileOccupant(mixSides?.[side], key)) {
         return key;
       }
     }
@@ -424,7 +585,7 @@
       if (!tile || tile.type !== expectedType) {
         return { ok: false, reason: "invalid_tile", mixSides: next };
       }
-      if (placements[key]) {
+      if (getTileOccupant(next[side], key)) {
         return { ok: false, reason: "occupied", mixSides: next };
       }
     } else {
@@ -442,6 +603,7 @@
     }
 
     placements[key] = createDefaultPlacement(slug, overrides);
+    reconcileSupplementals(next[side], mapDef, side);
     return { ok: true, tileKey: key, side: side, mixSides: next };
   }
 
@@ -456,7 +618,7 @@
       return { ok: false, reason: "invalid_args", mixSides: next };
     }
     const placements = next[side].placements;
-    const moving = placements[fromKey];
+    const moving = getTileOccupant(next[side], fromKey);
     if (!moving) {
       return { ok: false, reason: "empty_source", mixSides: next };
     }
@@ -468,15 +630,17 @@
     if (fromKey === toKey) {
       return { ok: true, action: "noop", mixSides: next };
     }
-    const target = placements[toKey];
-    if (target) {
-      placements[toKey] = moving;
-      placements[fromKey] = target;
-      return { ok: true, action: "swap", mixSides: next };
-    }
-    placements[toKey] = moving;
+    const target = getTileOccupant(next[side], toKey);
     delete placements[fromKey];
-    return { ok: true, action: "move", mixSides: next };
+    delete placements[toKey];
+    function assign(occupant, key) {
+      if (!occupant) return;
+      if (occupant.type === "hero") placements[key] = occupant.unit;
+      else occupant.unit.tileKey = key;
+    }
+    assign(moving, toKey);
+    assign(target, fromKey);
+    return { ok: true, action: target ? "swap" : "move", mixSides: next };
   }
 
   function removeHeroAtTile(mixSides, side, key) {
@@ -489,6 +653,7 @@
       return { ok: false, removed: null, mixSides: next };
     }
     delete next[side].placements[key];
+    next[side].supplementals = next[side].supplementals.filter((unit) => unit.owner !== existing.slug);
     return { ok: true, removed: existing, mixSides: next };
   }
 
@@ -506,10 +671,14 @@
       return { ok: false, reason: "duplicate", mixSides: next };
     }
     const prev = next[side].placements[key];
+    if (!prev && getTileOccupant(next[side], key)) {
+      return { ok: false, reason: "occupied", mixSides: next };
+    }
     if (!prev && Object.keys(next[side].placements).length >= MIX_MAX_PER_SIDE) {
       return { ok: false, reason: "cap", mixSides: next };
     }
     next[side].placements[key] = createDefaultPlacement(newSlug, overrides);
+    reconcileSupplementals(next[side], mapDef, side);
     return { ok: true, replaced: prev || null, mixSides: next };
   }
 
@@ -535,7 +704,7 @@
     if (!newMapDef) return src;
 
     SIDES.forEach(function (side) {
-      out[side].artifactId = src[side].artifactId || DEFAULT_ARTIFACT_ID;
+      Object.assign(out[side], src[side], { placements: {}, phantimalActive: false });
       const validTiles = getDeployableTiles(newMapDef, side);
       const validByKey = {};
       validTiles.forEach(function (t) {
@@ -576,6 +745,7 @@
           used[targetKey] = true;
         }
       });
+      reconcileSupplementals(out[side], newMapDef, side);
     });
 
     return out;
@@ -585,22 +755,24 @@
     const next = cloneMixSides(mixSides);
     if (isValidSide(side)) {
       next[side].placements = {};
+      next[side].supplementals = [];
+      next[side].phantimal = next[side].phantimalSub = null;
+      next[side].phantimalActive = false;
     }
     return next;
   }
 
   function clearAllSides(mixSides) {
-    const next = cloneMixSides(mixSides);
-    SIDES.forEach(function (side) {
-      next[side].placements = {};
-    });
-    return next;
+    return clearSide(clearSide(mixSides, "attack"), "defense");
   }
 
-  function setSideArtifact(mixSides, side, artifactId) {
+  function setSideArtifact(mixSides, side, artifactId, mode) {
     const next = cloneMixSides(mixSides);
-    if (isValidSide(side) && artifactId) {
-      next[side].artifactId = artifactId;
+    if (isValidSide(side) && VALID_ARTIFACT_IDS.includes(artifactId)) {
+      next[side].starterArtifactId = artifactId;
+      if (mode === "seasonal") next[side].seasonalArtifactId = null;
+    } else if (isValidSide(side) && mode === "seasonal" && SEASONAL_ARTIFACT_IDS.includes(artifactId)) {
+      next[side].seasonalArtifactId = artifactId;
     }
     return next;
   }
@@ -709,23 +881,28 @@
     return groups;
   }
 
-  function serializeMapSetup(mapId, playerSide, mixSides) {
+  function serializeMapSetup(mapId, playerSide, mixSides, options = {}) {
     const src = cloneMixSides(mixSides);
     const resolvedSide = isValidSide(playerSide) ? playerSide : DEFAULT_PLAYER_SIDE;
     return {
       format: SETUP_FORMAT,
       mapId: mapId || DEFAULT_MAP_ID,
       playerSide: resolvedSide,
-      sides: {
-        attack: {
-          artifactId: src.attack.artifactId || DEFAULT_ARTIFACT_ID,
-          placements: src.attack.placements,
-        },
-        defense: {
-          artifactId: src.defense.artifactId || DEFAULT_ARTIFACT_ID,
-          placements: src.defense.placements,
-        },
-      },
+      mode: normalizeArenaMode(options.mode),
+      equipmentLevel: clampEquipmentLevel(options.equipmentLevel),
+      sides: Object.fromEntries(SIDES.map((side) => {
+        const s = src[side];
+        return [side, {
+          artifactId: s.starterArtifactId,
+          seasonalArtifact: s.seasonalArtifactId,
+          placements: s.placements,
+          supplementals: s.supplementals,
+          phantimal: s.phantimal ? {
+            ...s.phantimal,
+            ...(s.phantimalSub ? { subTileKey: s.phantimalSub.tileKey } : {}),
+          } : null,
+        }];
+      })),
     };
   }
 
@@ -773,7 +950,8 @@
     if (!data || typeof data !== "object" || Array.isArray(data)) {
       return { ok: false, error: "Setup file must contain a JSON object." };
     }
-    if (data.format !== SETUP_FORMAT) {
+    const isLegacy = data.format === LEGACY_SETUP_FORMAT;
+    if (data.format !== SETUP_FORMAT && !isLegacy) {
       return {
         ok: false,
         error: "Unsupported setup format. Expected " + SETUP_FORMAT + ".",
@@ -815,9 +993,10 @@
         typeof rawSide.artifactId === "string" &&
         VALID_ARTIFACT_IDS.indexOf(rawSide.artifactId) !== -1
       ) {
-        out[side].artifactId = rawSide.artifactId;
-      } else {
-        out[side].artifactId = DEFAULT_ARTIFACT_ID;
+        out[side].starterArtifactId = rawSide.artifactId;
+      }
+      if (!isLegacy && SEASONAL_ARTIFACT_IDS.includes(rawSide.seasonalArtifact)) {
+        out[side].seasonalArtifactId = rawSide.seasonalArtifact;
       }
 
       const rawPlacements = rawSide.placements;
@@ -890,12 +1069,32 @@
           mode: mode,
         };
       }
+      if (!isLegacy) {
+        const s = out[side];
+        const valid = (key) => getTileByKey(mapDef, key)?.type === expectedType;
+        const owners = new Set(getSideSlugs(out, side));
+        if (Array.isArray(rawSide.supplementals)) {
+          s.supplementals = rawSide.supplementals.filter((unit) =>
+            unit && owners.has(unit.owner) && supplementalKinds(unit.owner).includes(unit.kind) && valid(unit.tileKey)
+          ).map(({ owner, kind, tileKey }) => ({ owner, kind, tileKey }));
+        }
+        const pet = rawSide.phantimal;
+        if (pet && typeof pet.id === "string" && valid(pet.tileKey)) {
+          s.phantimal = { id: pet.id, tileKey: pet.tileKey };
+          if (pet.id === "wedge-of-matter" && valid(pet.subTileKey)) {
+            s.phantimalSub = { id: "wedge-of-power", tileKey: pet.subTileKey };
+          }
+        }
+      }
+      reconcileSupplementals(out[side], mapDef, side);
     }
 
     return {
       ok: true,
       mapId: mapDef.id,
       playerSide: data.playerSide,
+      mode: isLegacy ? "classic" : normalizeArenaMode(data.mode),
+      equipmentLevel: isLegacy ? DEFAULT_EQUIPMENT_LEVEL : clampEquipmentLevel(data.equipmentLevel),
       mixSides: out,
     };
   }
@@ -908,6 +1107,12 @@
     DEFAULT_ASCENSION: DEFAULT_ASCENSION,
     DEFAULT_EX: DEFAULT_EX,
     SETUP_FORMAT: SETUP_FORMAT,
+    DEFAULT_EQUIPMENT_LEVEL: DEFAULT_EQUIPMENT_LEVEL,
+    normalizeArenaMode: normalizeArenaMode,
+    clampEquipmentLevel: clampEquipmentLevel,
+    equipmentPhase: equipmentPhase,
+    supplementalKinds: supplementalKinds,
+    activeArtifactId: activeArtifactId,
     VALID_ARTIFACT_IDS: VALID_ARTIFACT_IDS,
     ASCENSION_TIERS: ASCENSION_TIERS,
     EX_TIERS: EX_TIERS,
@@ -942,6 +1147,9 @@
     getTileByKey: getTileByKey,
     getDeployableTiles: getDeployableTiles,
     getSidePlacements: getSidePlacements,
+    getTileOccupant: getTileOccupant,
+    findNearestFreeDeployableTile: findNearestFreeDeployableTile,
+    reconcileBoardUnits: reconcileBoardUnits,
     getSideSlugs: getSideSlugs,
     getActiveSideSlugs: getActiveSideSlugs,
     getSideSlugCount: getSideSlugCount,

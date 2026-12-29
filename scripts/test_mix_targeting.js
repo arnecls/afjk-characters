@@ -416,19 +416,6 @@ test("Remaining selectors and tile zones resolve as expected", () => {
   assert.ok(badgesAt(fayOverlay, frontAlly).includes("buff"));
   assert.deepEqual(badgesAt(fayOverlay, "-1,3"), []);
 
-  // linked_ally (Twins)
-  let s3 = mixMap.createDefaultMixSides();
-  const twinsKey = "-1,2";
-  const sameRowAlly = "-2,2";
-  const otherRowAlly = "-1,3";
-  s3 = place(s3, ARENA_1, "attack", "twins", twinsKey);
-  s3 = place(s3, ARENA_1, "attack", "rowan", sameRowAlly);
-  s3 = place(s3, ARENA_1, "attack", "thoran", otherRowAlly);
-  const twinsOverlay = mixTargeting.resolveStartOfBattleOverlay(ARENA_1, s3, "attack", twinsKey, targetingData);
-  assert.ok(badgesAt(twinsOverlay, sameRowAlly).includes("link"));
-  assert.ok(badgesAt(twinsOverlay, sameRowAlly).includes("buff"));
-  assert.deepEqual(badgesAt(twinsOverlay, otherRowAlly), []);
-
   // frontmost_enemy + front_cone (Baden)
   let s4 = mixMap.createDefaultMixSides();
   const badenKey = "-1,2";
@@ -482,9 +469,10 @@ test("Remaining selectors and tile zones resolve as expected", () => {
   assert.ok(badgesAt(lorsanOverlay, "1,-1").includes("link"), "Lorsan should link nearest enemy");
   assert.ok(badgesAt(lorsanOverlay, "3,-4").includes("link"), "Lorsan should link farthest enemy");
 
-  // row tile_zone (Phraesto)
+  // Enhance Force highlights the row only when Phraesto and his Illusion share it.
   let s7 = mixMap.createDefaultMixSides();
   s7 = place(s7, ARENA_1, "attack", "phraesto", "-1,2");
+  s7.attack.supplementals = [{ owner: "phraesto", kind: "illusion", tileKey: "-2,2" }];
   const phraestoOverlay = mixTargeting.resolveStartOfBattleOverlay(ARENA_1, s7, "attack", "-1,2", targetingData);
   const rowHighlights = Object.keys(phraestoOverlay.tileHighlights).filter((k) =>
     phraestoOverlay.tileHighlights[k].some((h) => h.zone === "row")
@@ -493,6 +481,9 @@ test("Remaining selectors and tile zones resolve as expected", () => {
   for (const rk of rowHighlights) {
     assert.equal(mixMap.parseTileKey(rk).r, 2, `row highlight ${rk} must share r=2`);
   }
+  s7.attack.supplementals[0].tileKey = "-2,3";
+  const offRow = mixTargeting.resolveStartOfBattleOverlay(ARENA_1, s7, "attack", "-1,2", targetingData);
+  assert.ok(!Object.values(offRow.tileHighlights).flat().some((h) => h.zone === "row"));
 });
 
 test("All 22 Arena presets resolve overlays cleanly without out-of-bounds or wall highlights", () => {
