@@ -369,14 +369,20 @@
           return u.tileKey !== origin.tileKey;
         });
         if (!linkOthers.length) return [];
+        var sameBattlefieldRow = linkOthers.filter(function (u) {
+          return u.q - u.r === origin.q - origin.r;
+        });
+        if (sameBattlefieldRow.length) {
+          return sortByDistance(sameBattlefieldRow, origin.q, origin.r, false);
+        }
         var sameRow = linkOthers.filter(function (u) {
           return u.r === origin.r;
         });
-        if (sameRow.length) return sameRow.sort(sortDeterministic);
+        if (sameRow.length) return sortByDistance(sameRow, origin.q, origin.r, false);
         var sameCol = linkOthers.filter(function (u) {
           return Math.abs(u.q + u.r / 2 - (origin.q + origin.r / 2)) <= 0.51;
         });
-        if (sameCol.length) return sameCol.sort(sortDeterministic);
+        if (sameCol.length) return sortByDistance(sameCol, origin.q, origin.r, false);
         return [sortByDistance(linkOthers, origin.q, origin.r, false)[0]];
       }
       default:
@@ -444,7 +450,7 @@
         for (var rIdx = 0; rIdx < rowTiles.length; rIdx++) {
           var rt = rowTiles[rIdx];
           if (!isTileUsable(rt, includeWalls)) continue;
-          if (rt.r === origin.r) {
+          if (rt.q - rt.r === origin.q - origin.r) {
             keys.push(makeTileKey(rt.q, rt.r));
           }
         }
@@ -591,13 +597,13 @@
         var targets = isTwins && entry.selector === "linked_ally"
           ? allies.filter((unit) => bondTiles.includes(unit.tileKey))
           : resolveSelectorUnits(
-          entry.selector,
-          entry,
-          origin,
-          allies,
-          enemies,
-          mapPreset
-        );
+            entry.selector,
+            entry,
+            origin,
+            allies,
+            enemies,
+            mapPreset
+          );
         for (var t = 0; t < targets.length; t++) {
           pushBadge(targets[t].tileKey, {
             badge: badgeKey,
