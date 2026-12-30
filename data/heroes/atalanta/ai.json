@@ -1,5 +1,12 @@
 {
   "schema_version": 1,
+  "suggested_counters": [
+    "callan",
+    "igor",
+    "lily-may",
+    "shemira",
+    "frieren"
+  ],
   "skill_effects": {
     "title": "Atalanta - Fortune Finder",
     "skills": {

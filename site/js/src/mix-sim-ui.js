@@ -592,7 +592,9 @@
       return Promise.resolve(sessionCache.token);
     }
 
+    checkRequestActive(options);
     return getTurnstileTokenFn(siteKey).then(function (turnstileToken) {
+      checkRequestActive(options);
       if (!turnstileToken) {
         throw new Error("Human verification returned an empty token.");
       }
@@ -600,8 +602,10 @@
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ turnstileToken: turnstileToken }),
+        signal: options.signal,
       });
     }).then(function (res) {
+      checkRequestActive(options);
       if (!res || !res.ok) {
         if (res && res.status === 429) {
           throw new Error(RATE_LIMIT_ERROR_TEXT);
@@ -613,6 +617,7 @@
       }
       return res.json();
     }).then(function (data) {
+      checkRequestActive(options);
       var token = data && data.token ? String(data.token) : "";
       var ttlS = data && typeof data.expiresInS === "number" ? data.expiresInS : 900;
       if (!token) {
@@ -654,31 +659,44 @@
       });
   }
 
-  function postSimulate(baseUrl, isLocal, payload, opts) {
+  function checkRequestActive(options) {
+    if (options.signal?.aborted || options.isCurrent?.() === false) {
+      const error = new Error("Combat request canceled.");
+      error.name = "AbortError";
+      throw error;
+    }
+  }
+
+  function postCombatRequest(path, baseUrl, isLocal, payload, opts) {
     var options = opts || {};
     var fetchFn = options.fetch || (typeof fetch === "function" ? fetch : null);
     if (!fetchFn) {
       return Promise.reject(new Error("Fetch API is unavailable in this environment."));
     }
 
+    checkRequestActive(options);
     var shouldUseSession = !isLocal || endpointState.turnstileRequired === true;
     var tokenPromise = shouldUseSession
       ? ensureSessionToken(baseUrl, options)
       : Promise.resolve("");
 
     return tokenPromise.then(function (bearerToken) {
+      checkRequestActive(options);
       var headers = { "Content-Type": "application/json" };
       if (bearerToken) {
         headers.Authorization = "Bearer " + bearerToken;
       }
-      return fetchFn(baseUrl + "/v1/simulate", {
+      return fetchFn(baseUrl + path, {
         method: "POST",
         headers: headers,
         body: JSON.stringify(payload),
+        signal: options.signal,
       }).then(function (res) {
+        checkRequestActive(options);
         if (res.status === 401 && bearerToken && !options._retriedAuth) {
-          clearSessionToken();
-          return postSimulate(
+          if (sessionCache.token === bearerToken) clearSessionToken();
+          return postCombatRequest(
+            path,
             baseUrl,
             isLocal,
             payload,
@@ -695,6 +713,33 @@
         return res.json();
       });
     });
+  }
+
+  async function requestCombat(path, payload, options = {}) {
+    checkRequestActive(options);
+    const ep = await ensureEndpointReady();
+    checkRequestActive(options);
+    if (!ep.activeUrl) throw new Error(NO_ENDPOINT_ERROR_TEXT);
+    let result;
+    try {
+      result = await postCombatRequest(path, ep.activeUrl, ep.isLocal, payload, options);
+    } catch (error) {
+      checkRequestActive(options);
+      if (!ep.isLocal || !isNetworkError(error)) throw error;
+      const prodUrl = options.prodUrl !== undefined ? normalizeBaseUrl(options.prodUrl) : getProdUrl();
+      setLocalBadgeVisible(false);
+      endpointState = { probed: true, activeUrl: prodUrl, isLocal: false, turnstileRequired: null };
+      if (!prodUrl) {
+        throw new Error("Local simulator on port 8008 became unreachable and no remote simulator URL is configured.");
+      }
+      result = await postCombatRequest(path, prodUrl, false, payload, options);
+    }
+    checkRequestActive(options);
+    return result;
+  }
+
+  function requestSuggestion(payload, options) {
+    return requestCombat("/v1/suggest", payload, options);
   }
 
   /* ---------------- Browser DOM wiring & rendering ---------------- */
@@ -1237,32 +1282,7 @@
     var submittedSides = state.mixSides;
     var signature = computeBoardSignature(state.mixMapId, submittedSides, arena);
     var payload = buildSimInput(mapPreset, submittedSides, null, { options: arena });
-    var prodUrl = options.prodUrl !== undefined ? normalizeBaseUrl(options.prodUrl) : getProdUrl();
-
-    return ensureEndpointReady()
-      .then(function (ep) {
-        if (!ep.activeUrl) {
-          throw new Error(NO_ENDPOINT_ERROR_TEXT);
-        }
-        return postSimulate(ep.activeUrl, ep.isLocal, payload, options).catch(function (err) {
-          if (ep.isLocal && isNetworkError(err)) {
-            setLocalBadgeVisible(false);
-            endpointState = {
-              probed: true,
-              activeUrl: prodUrl,
-              isLocal: false,
-              turnstileRequired: null,
-            };
-            if (!prodUrl) {
-              throw new Error(
-                "Local simulator on port 8008 became unreachable and no remote simulator URL is configured."
-              );
-            }
-            return postSimulate(prodUrl, false, payload, options);
-          }
-          throw err;
-        });
-      })
+    return requestCombat("/v1/simulate", payload, options)
       .then(function (result) {
         if (!result || result.valid === false || result.emptySide === true) {
           renderErrorPanel(EMPTY_SIDE_ERROR_TEXT);
@@ -1299,8 +1319,11 @@
 
   var api = {
     DISABLED_TOOLTIP: DISABLED_TOOLTIP,
+    countPlacedHeroes: countPlacedHeroes,
     canSimulate: canSimulate,
     buildSimInput: buildSimInput,
+    resolveCombatHeroSlug: resolveCombatHeroSlug,
+    stateArenaOptions: stateArenaOptions,
     computeBarWidthPct: computeBarWidthPct,
     formatCompactNumber: formatCompactNumber,
     formatDuration: formatDuration,
@@ -1315,6 +1338,7 @@
     syncSimulateButton: syncSimulateButton,
     handleBoardChange: handleBoardChange,
     runSimulation: runSimulation,
+    requestSuggestion: requestSuggestion,
     clearResultPanel: clearResultPanel,
     renderResultPanel: renderResultPanel,
     renderErrorPanel: renderErrorPanel,

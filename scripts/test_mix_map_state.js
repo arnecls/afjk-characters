@@ -5,6 +5,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const path = require("node:path");
 const fs = require("node:fs");
+const vm = require("node:vm");
 
 const mixMap = require("../site/js/src/mix-map.js");
 const mapsData = JSON.parse(
@@ -67,6 +68,55 @@ test("duplicate rules: rejects same-side duplicate, allows opposite-side duplica
   assert.equal(dupOpposite.ok, true);
   assert.deepEqual(mixMap.getSideSlugs(dupOpposite.mixSides, "attack"), ["eironn"]);
   assert.deepEqual(mixMap.getSideSlugs(dupOpposite.mixSides, "defense"), ["eironn"]);
+});
+
+test("counter mentions count each opposing hero once and switch with the active side", () => {
+  const sides = {
+    attack: { placements: { "0,1": { slug: "alna" } } },
+    defense: { placements: { "0,-1": { slug: "tasi" }, "1,-1": { slug: "saida" } } },
+  };
+  const suggestions = {
+    alna: ["eironn"],
+    tasi: ["lily-may", "lily-may", "shemira"],
+    saida: ["shemira", "frieren"],
+  };
+  assert.deepEqual({ ...mixMap.computeEnemyCounterCounts(sides, "attack", suggestions) }, {
+    "lily-may": 1, shemira: 2, frieren: 1,
+  });
+  assert.deepEqual({ ...mixMap.computeEnemyCounterCounts(sides, "defense", suggestions) }, { eironn: 1 });
+  assert.deepEqual({ ...mixMap.computeEnemyCounterCounts(sides, "attack") }, {});
+});
+
+test("map grid adds weighted mentions to existing tier scores without bypassing the filter", () => {
+  const heroes = [
+    { slug: "tier-pick", name: "Tier pick", tier: 3 },
+    { slug: "counter-pick", name: "Counter pick", tier: 1 },
+  ];
+  const state = {
+    mixSides: {
+      attack: { placements: {} },
+      defense: { placements: { "0,-1": { slug: "tasi" }, "1,-1": { slug: "saida" } } },
+    },
+    mixPlayerSide: "attack",
+    mixFocus: {},
+    mixConfig: { counterBonusWeight: 6 },
+    mixSynergyIndex: { suggestedCounters: {
+      tasi: ["counter-pick", "filtered-out"],
+      saida: ["counter-pick"],
+    } },
+    heroBySlug: Object.fromEntries(heroes.map((hero) => [hero.slug, hero])),
+  };
+  const AFKJ = {
+    state, mixMap, views: {}, utils: { escapeHtml: String },
+    tiers: { getHeroPrydwenTiers: (hero) => ({ pvp: hero.tier }), prydwenTierRank: Number },
+    router: { filteredHeroes: () => heroes },
+  };
+  const source = fs.readFileSync(path.join(__dirname, "../site/js/src/views-mix.js"), "utf8");
+  vm.runInNewContext(source, { window: { AFKJ, matchMedia: () => ({}) } });
+  const order = () => AFKJ.views.mix.mixSortedPoolHeroes().map((hero) => hero.slug).join(",");
+  assert.equal(order(), "counter-pick,tier-pick");
+  delete state.mixSides.defense.placements["1,-1"];
+  assert.equal(order(), "tier-pick,counter-pick");
 });
 
 test("same-side move & swap preserve full HeroPlacement config", () => {

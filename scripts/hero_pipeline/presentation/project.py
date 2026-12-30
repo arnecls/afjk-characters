@@ -679,6 +679,11 @@ def project_roster(
                     ),
                     "play_overview": bundle["ai"].get("play_overview"),
                     "counter_overview": bundle["ai"].get("counter_overview"),
+                    "suggested_counters": [
+                        slug_by_id[counter_id]
+                        for counter_id in bundle["ai"].get("suggested_counters", [])
+                        if counter_id in slug_by_id
+                    ],
                     "modes": copy.deepcopy(
                         bundle["ai"].get("modes") or []
                     ),

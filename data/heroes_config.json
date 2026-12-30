@@ -128,6 +128,7 @@
   },
   "mix_mode": {
     "faction_bonus": 10.0,
+    "counter_bonus_weight": 12.0,
     "mark_synergy_multiplier": 5.0,
     "role_prominence_tier_weight": 7.0,
     "focus_tags": {

@@ -24,7 +24,7 @@ Related skills:
 - [extract-skill-effects](../extract-skill-effects/SKILL.md) — authoritative
   per-tier skill-effect sidecar extraction
 - [behavior-tags](../behavior-tags/SKILL.md) — curated combat-role tags
-- [counter](../counter/SKILL.md) — PVP counter overview and validation gates
+- [counter](../counter/SKILL.md) — PVP counter overview, suggested counters, and validation gates
 - [hero-data](../hero-data/SKILL.md) — manual source-versus-analysis audit
 - [web-ui](../web-ui/SKILL.md) — display-only site problems
 
@@ -209,13 +209,15 @@ the Prydwen review. Follow the AI data rules: explain setup, strengths, and
 failure conditions without game modes, class/faction/rarity, investment
 advice, or copied source prose.
 
-### 4.4 Counter overview
+### 4.4 Counter overview and suggestions
 
 Invoke [counter](../counter/SKILL.md) after the analysis data and play
 overview are available. Apply all validation gates: hittability, role and
 damage type, protected allies, threat/delete timing, high mobility, and
-mid-fight placement. Follow the intro rule: the counter intro must not repeat
-the play overview. Resolve every named hero and filter marker.
+mid-fight placement. In `ai.json`, write `counter_overview` without repeating
+the play overview and resolve every hero and filter marker. Fill
+`suggested_counters` with unique, best-first manifest IDs for other heroes.
+Apply the counter skill's same-lever faction alternatives.
 
 ### 4.5 Signature and sparse corrections
 
@@ -226,8 +228,9 @@ when generated behavior is demonstrably wrong. Base walk speed belongs in
 `source.json.external`, not in an override.
 
 **Completion criterion:** `ai.json` has valid effects, tags, conditional
-summon data, all summaries, play overview, and counter overview; any
-override has an observed reason.
+summon data, all summaries, play overview, counter overview, and a non-empty
+`suggested_counters` list that passes roster validation. Any override has an
+observed reason.
 
 ## 5. Analyze and manually audit
 
@@ -342,8 +345,8 @@ Report:
 
 1. hero ID, source name, display name, aliases, and source status;
 2. files changed in the hero bundle and any shared code/regression test;
-3. sidecar effects, tags, summaries, play overview, counter overview, and
-   overrides completed;
+3. sidecar effects, tags, summaries, play overview, counter overview,
+   suggested counters, and overrides completed;
 4. local analysis, generated views, portrait, and validation evidence; and
 5. open items such as missing source pages, unavailable Prydwen tiers,
    missing game-data facts, deferred mechanics, or blocked portraits.

@@ -45,6 +45,7 @@ SRC_FILES = [
     "mix-map.js",
     "mix-targeting.js",
     "mix-sim-ui.js",
+    "mix-suggest-ui.js",
     "views-mix.js",
     "views-detail.js",
     "router.js",

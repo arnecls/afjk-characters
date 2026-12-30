@@ -503,5 +503,12 @@
       "tone": "enemy",
       "tile_zone": "whole_map"
     }
+  ],
+  "suggested_counters": [
+    "nerion",
+    "lily-may",
+    "thador",
+    "evie",
+    "rowan"
   ]
 }

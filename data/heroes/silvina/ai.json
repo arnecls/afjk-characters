@@ -367,5 +367,11 @@
       "effect_summary": "Gains a shield after casting First Strike.",
       "tone": "ally"
     }
+  ],
+  "suggested_counters": [
+    "callan",
+    "himmel",
+    "zandrok",
+    "lily-may"
   ]
 }

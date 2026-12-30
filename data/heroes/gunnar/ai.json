@@ -487,5 +487,11 @@
       "tone": "ally",
       "tile_zone": "behind_tiles"
     }
+  ],
+  "suggested_counters": [
+    "ravion",
+    "thane",
+    "evie",
+    "lily-may"
   ]
 }

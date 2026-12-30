@@ -629,5 +629,11 @@
       "tone": "enemy",
       "tile_zone": "mirrored_tile"
     }
+  ],
+  "suggested_counters": [
+    "ravion",
+    "callan",
+    "frieren",
+    "shemira"
   ]
 }

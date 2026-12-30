@@ -399,6 +399,14 @@
     "temporary-stat-buffer"
   ],
   "summon_profile": null,
+  "suggested_counters": [
+    "himmel",
+    "zorya",
+    "zandrok",
+    "gwyneth",
+    "hugin",
+    "shemira"
+  ],
   "skill_summaries": {
     "ultimate": "Passive: gain auto-regenerating shield; Active: repeated frontal greatsword attacks",
     "skill1": "powerful strike that also restores shield value",

@@ -290,13 +290,14 @@ def build_site_payload(
 
 
 def build_mix_synergy_index(view: Mapping[str, Any]) -> dict[str, Any]:
-    """Return provider scores keyed by resolved receiver/provider slugs."""
+    """Return Mix scores and counter suggestions keyed by site slugs."""
     by_receiver: dict[str, dict[str, float]] = {}
     grouping_uplift: dict[str, dict[str, float]] = {}
     temp_buff: dict[str, dict[str, float]] = {}
     protection: dict[str, dict[str, float]] = {}
     tile_buff: dict[str, dict[str, float]] = {}
     distinct_allies: dict[str, int] = {}
+    suggested_counters: dict[str, list[str]] = {}
     groupers: list[str] = []
     tile_buffers: list[str] = []
     for hero in view["heroes"]:
@@ -346,7 +347,9 @@ def build_mix_synergy_index(view: Mapping[str, Any]) -> dict[str, Any]:
         )
         if needed >= 2:
             distinct_allies[slug] = needed
-        tags = hero["curated"].get("behavior_tags") or []
+        curated = hero["curated"]
+        suggested_counters[slug] = list(curated.get("suggested_counters") or [])
+        tags = curated.get("behavior_tags") or []
         if "enemy-grouping" in tags:
             groupers.append(slug)
         if "static-tile-buffer" in tags:
@@ -360,6 +363,7 @@ def build_mix_synergy_index(view: Mapping[str, Any]) -> dict[str, Any]:
         "distinctAllies": distinct_allies,
         "groupers": sorted(groupers),
         "tileBuffers": sorted(tile_buffers),
+        "suggestedCounters": suggested_counters,
     }
 
 
@@ -371,6 +375,7 @@ def build_mix_config(view: Mapping[str, Any]) -> dict[str, Any]:
     composition = mix.get("composition_scoring") or {}
     return {
         "factionBonus": mix.get("faction_bonus", 3.0),
+        "counterBonusWeight": mix.get("counter_bonus_weight", 12.0),
         "focusTags": mix.get("focus_tags", {}),
         "ccTargetingWeight": mix.get(
             "cc_targeting_weight", synergy.get("targeting_weight", {})

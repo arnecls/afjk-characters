@@ -158,8 +158,9 @@ def validate(*, hero_id: str | None = None) -> list[str]:
     if hero_id:
         bundle = snapshot["bundles"][hero_id]
         errors = validate_schema_documents(
-            {"schema_version": 1, "heroes": [bundle["manifest"]]},
-            {hero_id: bundle},
+            snapshot["manifest"],
+            snapshot["bundles"],
+            hero_id=hero_id,
         )
         from .analysis.local import algorithm_hash
         from .storage import analysis_is_fresh

@@ -380,6 +380,14 @@
     "cheat-death"
   ],
   "summon_profile": null,
+  "suggested_counters": [
+    "igor",
+    "shakir",
+    "himmel",
+    "gwyneth",
+    "shemira",
+    "zandrok"
+  ],
   "skill_summaries": {
     "ultimate": "Passive: retreat to initial tile and take root when HP is low; Active: knock up target and adjacent enemies",
     "skill1": "gain shield that damages surrounding enemies when it breaks; after rooting, grant shield to frontmost ally instead",

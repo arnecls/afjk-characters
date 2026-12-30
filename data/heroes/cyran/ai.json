@@ -1,5 +1,14 @@
 {
   "schema_version": 1,
+  "suggested_counters": [
+    "igor",
+    "shakir",
+    "callan",
+    "nerion",
+    "shemira",
+    "lily-may",
+    "gwyneth"
+  ],
   "skill_effects": {
     "title": "Cyran - Umbral Weaver",
     "skills": {

@@ -1,7 +1,7 @@
 ---
 name: counter
 description: >-
-  Writes or refreshes PVP counter overviews in each hero's ai.json
+  Writes or refreshes PVP counter overviews and suggested counters in each hero's ai.json
   for one hero, a named subset, or the full roster. Use when a new hero is added,
   when counter text needs updating, or when following docs/ai-generated-data.md
   section 5. Maintains the Explicit counters list in this skill.
@@ -10,22 +10,22 @@ description: >-
 # Counter proposal
 
 Author short PVP counter advice per hero for the site viewer **Counter proposal**
-section (after Play overview). Output: the `counter_overview` field in
-`data/heroes/<hero-id>/ai.json`.
+section (after Play overview) and curate Map View counter candidates. Save
+`counter_overview` and `suggested_counters` in `data/heroes/<hero-id>/ai.json`.
 
 **Scope:** one hero, a named subset, heroes missing an entry, or a full roster
 refresh. For new heroes, run after play overview in [add-hero](../add-hero/SKILL.md)
-Phase C.
+section 4.4.
 
 ## Source files (read in this order)
 
 1. `docs/ai-generated-data.md` section 5 — authoring rules
 2. This skill — **Validation gates** and **Explicit counters** below
-3. each hero's `ai.json` — current counter entries and play overviews
+3. `data/roster.json` — stable `id` and `display_name` for each candidate
 4. each hero's `analysis.json` — analyzed skills
-5. each hero's `ai.json` — behavior tags and skill summaries
+5. each hero's `ai.json` — current counter entries, play overview, behavior tags, and skill summaries
 6. `data/heroes/<hero-id>/source.json` — `prydwen_tiers` + `damage_type`
-7. each hero's generated `external.stat_ranks` — Phys DEF / Magic DEF ranks (`low` /
+7. each hero's `source.json` → `external.stat_ranks` — Phys DEF / Magic DEF ranks (`low` /
    `average` / `high`) for Gate 2 damage-type bias
 8. Player-facing PVP combat guides for mechanics. Use plain combat terms in
    public counter text.
@@ -39,7 +39,7 @@ Task progress:
 - [ ] 3. Run validation gates 1–6
 - [ ] 4. Apply Explicit counters + high-PVP naming for [[pills]]
 - [ ] 5. Write 3–5 sentences with [[Display Name]] markers; intro follows the Intro rule (no repeat of play_overview)
-- [ ] 6. Update hero_counter_overviews.json
+- [ ] 6. Save both counter fields in each scoped hero's ai.json
 - [ ] 7. Extend Explicit counters if a reusable named combo was confirmed
 - [ ] 8. Run just render-site; spot-check character pills on site
 ```
@@ -48,13 +48,13 @@ Task progress:
 
 | Request | Action |
 | --- | --- |
-| Single hero | One key in `hero_counter_overviews.json` |
+| Single hero | Both counter fields in one hero-local `ai.json` |
 | Named subset | Only listed display names |
 | New hero (add-hero) | One entry for the new hero |
-| Missing | All roster heroes without a counter entry |
+| Missing | All roster heroes missing either field or with empty suggestions |
 | Full refresh | Every hero (confirm with user if large) |
 
-Keys use display names from `heroes-overview.md` (e.g. Twins, Lily May).
+Use manifest display names for prose pills and manifest IDs for suggestions.
 
 ### 2. Content shape
 
@@ -183,7 +183,7 @@ Then apply **kit-fit** (Naming rules §4) — name **1–2** best-fit units, nev
 stock [[Athalia]] / [[Evie]] / [[Nerion]] trio as a default list.
 
 **DEF skew + true damage (variance):** after the role pool is set, read the
-target’s Phys DEF and Magic DEF ranks in `data/character_stat_ranks.json`. Any
+target’s Phys DEF and Magic DEF ranks from `source.json`. Any
 asymmetry biases `damage_type` among tagged assassins:
 
 - Phys DEF **lower** than Magic DEF → prefer **Physical** assassins
@@ -524,9 +524,17 @@ zone block (see kit-fit cheat sheet and Explicit rows above).
 
 ### 7. Write and render
 
-Edit the affected hero's `data/heroes/<hero-id>/ai.json`. Pipeline injects
-`#### Counter proposal`
-after Play overview via `format_behavior_section()` in local analysis.
+Save both fields in the affected hero's `data/heroes/<hero-id>/ai.json`:
+
+- `counter_overview`: prose for **Counter proposal** after Play overview.
+- `suggested_counters`: best-first list of roughly 4–8 stable IDs from
+  `data/roster.json` (1–12 allowed). Use gates 1–6 to select playable
+  counters consistent with the overview. Add kit-fit alternatives as
+  warranted; skip enemy lineup examples and the subject hero. For every
+  Celestial or Hypogean pick, include a non-Celestial, non-Hypogean counter
+  for the same lever in the list. Use IDs exactly as written in the
+  manifest (e.g. `smokey-meerky`, not the site slug `smokey-and-meerky`),
+  once per candidate.
 
 ```bash
 just render-site
@@ -544,7 +552,11 @@ Display: `[[Hero]]` → character pills; `[[filter:id]]` → linked filter chips
 - All `[[Hero]]` markers resolve to roster names; all `[[filter:id]]` resolve
   to `data/counter_filter_combos.json` (`just validate` counter overview)
 - Example heroes after `like` must match the combo’s filter set
-- Pilot / partial roster: missing keys are OK (warning only)
+- `just validate` accepts the ordered suggestions: non-empty, unique,
+  known roster IDs, and no self-reference. Check the same-lever faction
+  alternatives and confirm best-first order.
+- Map data: the source hero and its suggestions resolve to site slugs in
+  `site/data/mix-synergy-index.json` → `suggestedCounters`.
 - Site: `#hero/<slug>` — Counter proposal under Play overview; pills link correctly
 - Spot-check: gates 1–6 applied (no unhittable burst, no tier-only “burst”,
   exempt carry if relevant, channel/chant maintenance — control CC only when
@@ -558,6 +570,6 @@ Display: `[[Hero]]` → character pills; `[[filter:id]]` → linked filter chips
 
 ## Related skills
 
-- [add-hero](../add-hero/SKILL.md) — run counter overview after C4 play overview
+- [add-hero](../add-hero/SKILL.md) — run after play overview in section 4
 - [behavior-tags](../behavior-tags/SKILL.md) — tag definitions for counter picks
 - [web-ui](../web-ui/SKILL.md) — character pill display issues only

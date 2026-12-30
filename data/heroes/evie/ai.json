@@ -409,5 +409,11 @@
       "effect_summary": "Summons a quill to follow the rearmost ally at battle start.",
       "tone": "ally"
     }
+  ],
+  "suggested_counters": [
+    "shemira",
+    "frieren",
+    "gwyneth",
+    "thador"
   ]
 }

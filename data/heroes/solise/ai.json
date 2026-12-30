@@ -303,5 +303,13 @@
       "tone": "ally",
       "tile_zone": "whole_map"
     }
+  ],
+  "suggested_counters": [
+    "ravion",
+    "himmel",
+    "frieren",
+    "gwyneth",
+    "dunlingr",
+    "thador"
   ]
 }

@@ -1,5 +1,12 @@
 {
   "schema_version": 1,
+  "suggested_counters": [
+    "himmel",
+    "ravion",
+    "bonnie",
+    "gwyneth",
+    "shemira"
+  ],
   "skill_effects": {
     "title": "Cecia - Requiem of Thorns",
     "skills": {

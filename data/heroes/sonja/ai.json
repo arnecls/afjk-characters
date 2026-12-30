@@ -338,5 +338,13 @@
       "count": 2,
       "tile_zone": "adjacent_ring"
     }
+  ],
+  "suggested_counters": [
+    "himmel",
+    "zandrok",
+    "bonnie",
+    "evie",
+    "thador",
+    "hugin"
   ]
 }

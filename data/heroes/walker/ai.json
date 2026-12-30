@@ -439,6 +439,13 @@
     "non-ult-utility"
   ],
   "summon_profile": null,
+  "suggested_counters": [
+    "callan",
+    "shakir",
+    "himmel",
+    "lily-may",
+    "hugin"
+  ],
   "skill_summaries": {
     "ultimate": "fire sequential shots at frontal enemies, stunning each",
     "skill1": "normal attacks deal AoE damage",

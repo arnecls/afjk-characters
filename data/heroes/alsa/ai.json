@@ -1,5 +1,12 @@
 {
   "schema_version": 1,
+  "suggested_counters": [
+    "callan",
+    "thador",
+    "hugin",
+    "shemira",
+    "frieren"
+  ],
   "skill_effects": {
     "title": "Alsa - Desert Flare",
     "skills": {

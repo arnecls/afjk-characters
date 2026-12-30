@@ -325,6 +325,13 @@
     "temporary-stat-buffer"
   ],
   "summon_profile": null,
+  "suggested_counters": [
+    "ravion",
+    "nerion",
+    "thador",
+    "hugin",
+    "dunlingr"
+  ],
   "skill_summaries": {
     "ultimate": "summon magic circles that awaken to affect nearby units; all circles awakened extends effects to entire battlefield",
     "skill1": "immobilize the highest cumulative damage dealer and reduce their stats",

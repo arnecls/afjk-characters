@@ -13,6 +13,7 @@ ROOT = SCRIPTS.parent
 sys.path.insert(0, str(SCRIPTS))
 
 import heroes_io as io  # noqa: E402
+from hero_pipeline.storage import check_suggested_counters  # noqa: E402
 
 
 def _load_vp():
@@ -55,6 +56,25 @@ class CounterOverviewFilterTests(unittest.TestCase):
         errors, warnings = vp.check_counter_overviews(processed)
         self.assertEqual(errors, [], msg=errors[:10])
         self.assertEqual(warnings, [], msg=warnings[:10])
+
+
+class SuggestedCounterReferenceTests(unittest.TestCase):
+    def test_suggested_counters_use_other_heroes_stable_ids(self) -> None:
+        roster_ids = {"twins", "smokey-meerky"}
+        self.assertEqual(
+            check_suggested_counters("twins", ["smokey-meerky"], roster_ids), []
+        )
+        for counters, message in (
+            ([], "at least one counter is required"),
+            (["twins"], "hero cannot counter itself"),
+            (["not-a-hero"], "unknown roster hero ID 'not-a-hero'"),
+            (["smokey-and-meerky"], "unknown roster hero ID 'smokey-and-meerky'"),
+        ):
+            with self.subTest(counters=counters):
+                self.assertEqual(
+                    check_suggested_counters("twins", counters, roster_ids),
+                    [f"twins/ai at suggested_counters: {message}"],
+                )
 
 
 if __name__ == "__main__":

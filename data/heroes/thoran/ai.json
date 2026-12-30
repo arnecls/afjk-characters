@@ -408,6 +408,14 @@
     "life-drain"
   ],
   "summon_profile": null,
+  "suggested_counters": [
+    "gwyneth",
+    "frieren",
+    "ravion",
+    "bonnie",
+    "himmel",
+    "zandrok"
+  ],
   "skill_summaries": {
     "ultimate": "charge up, slash in range for damage plus a portion of damage taken during charge, gaining life drain",
     "skill1": "drain HP from highest HP enemy, increasing own HP",

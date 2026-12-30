@@ -1,5 +1,12 @@
 {
   "schema_version": 1,
+  "suggested_counters": [
+    "frieren",
+    "gwyneth",
+    "shemira",
+    "satrana",
+    "igor"
+  ],
   "skill_effects": {
     "title": "Brutus - Blood Claw",
     "skills": {

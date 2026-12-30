@@ -1,5 +1,13 @@
 {
   "schema_version": 1,
+  "suggested_counters": [
+    "eironn",
+    "pandora",
+    "zorya",
+    "ravion",
+    "gwyneth",
+    "frieren"
+  ],
   "skill_effects": {
     "title": "Alna - Frozen Mother",
     "skills": {

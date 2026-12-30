@@ -329,5 +329,12 @@
     "skill5": "extend burn DoT duration"
   },
   "play_overview": "[[Mirael]] lays a **wide frontal burn line** that hits harder on already burning foes, then maintains **sustained single-target burn** between ultimates to keep pressure on priority marks. Magic burst adds **adjacent splash**, battle attack speed rises, and after the first ultimate her **normal attacks become area fireballs** permanently for the rest of the fight. She also **extends burn DoT duration** so flames linger longer on targets her team keeps controlled. Her kit rewards **grouped enemies** where splash, fireball normals, and burn bonuses chain together every cycle. Against **spread or cleanse-heavy lines**, burns fail to stack and her transformed attack pattern underdelivers for much of the fight.",
+  "suggested_counters": [
+    "ravion",
+    "lily-may",
+    "evie",
+    "himmel",
+    "hewynn"
+  ],
   "counter_overview": "In PVP, [[Mirael]]'s first ultimate is the turning point, so the matchup is decided by whether you stop her before it resolves. Grouped lines feed splash and burn bonuses every cycle. Delete her early with [[filter:backline-assassin]] like [[Ravion]] or [[Evie]], blunt the ultimate wind-up with [[Lily May]], and use ally cleanse from [[Hewynn]] before burns stack. Spread so her splash and fireball payoff starve."
 }

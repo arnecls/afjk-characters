@@ -428,5 +428,12 @@
       "effect_summary": "Drains HP from the ally 1 tile in front to empower Shadewing.",
       "tone": "ally"
     }
+  ],
+  "suggested_counters": [
+    "bonnie",
+    "himmel",
+    "evie",
+    "thador",
+    "hugin"
   ]
 }

@@ -413,5 +413,12 @@
     "skill5": "ally fed by heal gains temporary vitality boost"
   },
   "play_overview": "[[Koko]] feeds allies or herself to **recover HP and raise stats**, then inspires everyone with **damage reduction and buffs** on ultimate. Her strike skill deals heavy damage with debuffs, and fed allies gain a **temporary Vitality boost** after each meal. Ultimate also grants her an **extra shield**, and battle Haste keeps casts flowing. She blends **healing, buffing, and soft offense** in one slot. Healing is **modest compared to top supports**. Fights that **burst her before ultimate** see little team-wide value. She needs fight length for her ultimate to matter.",
+  "suggested_counters": [
+    "ravion",
+    "himmel",
+    "lily-may",
+    "rowan",
+    "thador"
+  ],
   "counter_overview": "[[Koko]] is mainly a slow-ultimate timing question, with her feast sustaining the weakest ally until it lands. Burst her **before Full Energy** lands \u2014 once the damage-reduction window is up, attrition favours her line and recorded damage pays back as true damage. Delete early with [[filter:assassin-delete]] like [[Ravion]] or [[Himmel]], blunt the ultimate with [[Lily May]], or race a sped-up carry with [[filter:energy-provider]] like [[Thador]] or [[Rowan]]."
 }

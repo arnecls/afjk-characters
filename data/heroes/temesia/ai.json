@@ -450,6 +450,13 @@
     "self-repositioner"
   ],
   "summon_profile": null,
+  "suggested_counters": [
+    "shemira",
+    "frieren",
+    "lily-may",
+    "igor",
+    "shakir"
+  ],
   "skill_summaries": {
     "ultimate": "Passive: charge path damage; Active: mount leap knock down and charge speed boost",
     "skill1": "kick interrupts and weakens when charge direction changes",

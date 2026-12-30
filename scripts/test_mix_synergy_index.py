@@ -18,8 +18,9 @@ sys.path.insert(0, str(SCRIPTS))
 from hero_pipeline import pipeline
 from hero_pipeline.presentation.project import project_roster
 from hero_pipeline.presentation.site_payload import build_mix_synergy_index
+from hero_pipeline.render.site import render_site_outputs
 from hero_pipeline.relationships import scoring
-from hero_pipeline.storage import load_config
+from hero_pipeline.storage import load_config, load_roster_inputs
 
 _CACHE: dict = {}
 
@@ -42,6 +43,33 @@ def index() -> dict:
 
 
 class MixSynergyIndexTests(unittest.TestCase):
+    def test_suggested_counters_render_with_site_slugs_in_best_first_order(self) -> None:
+        snapshot = load_roster_inputs()
+        suggestions: dict[str, list[str]] = {
+            "smokey-meerky": ["taichi-agumon", "twins"],
+            "taichi-agumon": ["smokey-meerky"],
+            "twins": [],
+        }
+        snapshot["manifest"]["heroes"] = [
+            hero for hero in snapshot["manifest"]["heroes"] if hero["id"] in suggestions
+        ]
+        for hero_id, counters in suggestions.items():
+            snapshot["bundles"][hero_id]["ai"]["suggested_counters"] = counters
+
+        analyses = {
+            hero["id"]: {"long_name": hero["title"], "skills": {}}
+            for hero in snapshot["manifest"]["heroes"]
+        }
+        payloads = render_site_outputs(project_roster(snapshot, analyses=analyses))
+        self.assertEqual(payloads["mix_synergy_index"]["suggestedCounters"], {
+            "smokey-and-meerky": ["taichi-and-agumon", "twins"],
+            "taichi-and-agumon": ["smokey-and-meerky"],
+            "twins": [],
+        })
+        for hero in payloads["heroes"]["heroes"]:
+            self.assertNotIn("suggested_counters", hero)
+            self.assertNotIn("suggestedCounters", hero["sections"])
+
     def test_existing_key_kept(self) -> None:
         self.assertIn("perseus", index()["byReceiver"])
 

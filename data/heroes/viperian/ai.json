@@ -396,6 +396,13 @@
     "life-drain"
   ],
   "summon_profile": null,
+  "suggested_counters": [
+    "gwyneth",
+    "frieren",
+    "nerion",
+    "shemira",
+    "ravion"
+  ],
   "skill_summaries": {
     "ultimate": "spend HP to send possessing summons onto all enemies",
     "skill1": "drain HP from the healthiest enemy",

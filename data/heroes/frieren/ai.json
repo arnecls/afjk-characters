@@ -399,5 +399,12 @@
       "effect_summary": "Casts defensive magic on herself and the frontmost ally to mitigate burst damage.",
       "tone": "ally"
     }
+  ],
+  "suggested_counters": [
+    "ravion",
+    "himmel",
+    "lily-may",
+    "thador",
+    "hugin"
   ]
 }

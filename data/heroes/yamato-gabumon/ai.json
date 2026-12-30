@@ -390,6 +390,14 @@
     "self-repositioner"
   ],
   "summon_profile": null,
+  "suggested_counters": [
+    "lily-may",
+    "himmel",
+    "hewynn",
+    "thador",
+    "hugin",
+    "dunlingr"
+  ],
   "skill_summaries": {
     "ultimate": "Transform, then leap to an area that inflicts recurring HP-loss and bind.",
     "skill1": "Deal heavy single-target magic damage with smaller adjacent splash damage.",

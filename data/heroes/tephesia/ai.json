@@ -659,6 +659,15 @@
     "untargetable"
   ],
   "summon_profile": null,
+  "suggested_counters": [
+    "lily-may",
+    "eryndor",
+    "frieren",
+    "himmel",
+    "lumont",
+    "gwyneth",
+    "dunlingr"
+  ],
   "skill_summaries": {
     "ultimate": "Passive: empowers ally ahead with stats and shared heal; Active: AoE DoT zone, true-damage burst, Haste, and Life Drain",
     "skill1": "sacrifices HP to deal AoE magic damage and attach lingering DoT around the empowered ally",

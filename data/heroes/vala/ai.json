@@ -493,6 +493,13 @@
     "untargetable"
   ],
   "summon_profile": null,
+  "suggested_counters": [
+    "shemira",
+    "lily-may",
+    "hugin",
+    "nerion",
+    "frieren"
+  ],
   "skill_summaries": {
     "ultimate": "switch to ranged mode dealing damage and stun, or melee mode dealing true damage",
     "skill1": "mark an enemy, prioritizing attacks on them and absorbing their energy",

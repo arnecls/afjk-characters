@@ -376,6 +376,14 @@
       }
     ]
   },
+  "suggested_counters": [
+    "shemira",
+    "frieren",
+    "gwyneth",
+    "lily-may",
+    "himmel",
+    "thador"
+  ],
   "skill_summaries": {
     "ultimate": "Passive: reduce max HP to deploy laser turrets; Active: boost ATK and ATK speed for self and turrets",
     "skill1": "battle-start deploy gun turret that targets enemies near laser turrets",

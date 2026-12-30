@@ -1,5 +1,11 @@
 {
   "schema_version": 1,
+  "suggested_counters": [
+    "shemira",
+    "frieren",
+    "pandora",
+    "callan"
+  ],
   "skill_effects": {
     "title": "Berial - Sinister Jester",
     "skills": {

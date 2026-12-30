@@ -420,6 +420,13 @@
     "high-initial-energy"
   ],
   "summon_profile": null,
+  "suggested_counters": [
+    "himmel",
+    "zorya",
+    "lily-may",
+    "gwyneth",
+    "shemira"
+  ],
   "skill_summaries": {
     "ultimate": "Passive: normal attacks apply Panic stacks to target; Active: slash panicked target, dealing damage and self-healing",
     "skill1": "multiple sword techniques at appropriate range cost energy",

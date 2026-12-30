@@ -1,5 +1,12 @@
 {
   "schema_version": 1,
+  "suggested_counters": [
+    "cyran",
+    "frieren",
+    "ravion",
+    "hewynn",
+    "shemira"
+  ],
   "skill_effects": {
     "title": "Bonnie - Obsidian Claws",
     "skills": {

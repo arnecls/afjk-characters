@@ -370,6 +370,13 @@
     "temporary-stat-buffer"
   ],
   "summon_profile": null,
+  "suggested_counters": [
+    "himmel",
+    "perseus",
+    "gwyneth",
+    "frieren",
+    "ravion"
+  ],
   "skill_summaries": {
     "ultimate": "slam axe down, destroying all obstacles in the area",
     "skill1": "summon illusions that destroy obstacles in their path",

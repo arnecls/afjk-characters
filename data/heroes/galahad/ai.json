@@ -372,5 +372,11 @@
       "effect_summary": "Marks the nearest allied hero (prioritizing behind her) for Time Recast.",
       "tone": "ally"
     }
+  ],
+  "suggested_counters": [
+    "himmel",
+    "ravion",
+    "lily-may",
+    "sherlock-holmes"
   ]
 }

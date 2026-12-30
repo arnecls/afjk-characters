@@ -463,5 +463,12 @@
       "effect_summary": "Protects the farthest non-summoned ally from the Bell of Order.",
       "tone": "ally"
     }
+  ],
+  "suggested_counters": [
+    "gwyneth",
+    "ravion",
+    "bonnie",
+    "dionel",
+    "hepler"
   ]
 }

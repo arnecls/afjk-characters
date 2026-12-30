@@ -410,6 +410,13 @@
     "mass-cc"
   ],
   "summon_profile": null,
+  "suggested_counters": [
+    "lily-may",
+    "eironn",
+    "shemira",
+    "gwyneth",
+    "sylphira"
+  ],
   "skill_summaries": {
     "ultimate": "launch multiple strikes within range and gain Invigoration buff state",
     "skill1": "three-hit consecutive strikes; chain lightning to nearby during buff",

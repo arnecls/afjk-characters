@@ -265,6 +265,7 @@ def empty_ai_document() -> dict[str, Any]:
         "skill_summaries": {},
         "play_overview": None,
         "counter_overview": None,
+        "suggested_counters": [],
     }
 
 
@@ -751,63 +752,93 @@ def update_override_section(section: str, values: dict[str, Any]) -> None:
         publish_documents(documents)
 
 
+def check_suggested_counters(
+    hero_id: str, counters: Any, roster_ids: set[str]
+) -> list[str]:
+    """Check completeness and references; the JSON schema checks shape."""
+    location = f"{hero_id}/ai at suggested_counters"
+    if counters == []:
+        return [f"{location}: at least one counter is required"]
+    if not isinstance(counters, list):
+        return []
+    errors = []
+    for counter in counters:
+        if not isinstance(counter, str):
+            continue
+        if counter == hero_id:
+            errors.append(f"{location}: hero cannot counter itself")
+        elif counter not in roster_ids:
+            errors.append(f"{location}: unknown roster hero ID {counter!r}")
+    return errors
+
+
 def validate_bundle_documents(
     manifest: dict[str, Any] | None = None,
     bundles: dict[str, dict[str, Any]] | None = None,
+    *,
+    hero_id: str | None = None,
 ) -> list[str]:
     manifest = manifest or load_manifest()
     bundles = bundles or load_bundles(manifest)
     errors: list[str] = []
     expected_ids = {entry["id"] for entry in _manifest_entries(manifest)}
-    heroes_dir = _repo().heroes_dir
-    actual_ids = {
-        path.name for path in heroes_dir.iterdir() if path.is_dir()
-    } if heroes_dir.exists() else set()
-    for orphan in sorted(actual_ids - expected_ids):
-        errors.append(f"orphan hero directory: {orphan}")
-    for missing in sorted(expected_ids - actual_ids):
-        errors.append(f"missing hero directory: {missing}")
+    if hero_id is None:
+        heroes_dir = _repo().heroes_dir
+        actual_ids = {
+            path.name for path in heroes_dir.iterdir() if path.is_dir()
+        } if heroes_dir.exists() else set()
+        for orphan in sorted(actual_ids - expected_ids):
+            errors.append(f"orphan hero directory: {orphan}")
+        for missing in sorted(expected_ids - actual_ids):
+            errors.append(f"missing hero directory: {missing}")
     for entry in _manifest_entries(manifest):
-        hero_id = entry["id"]
-        bundle = bundles.get(hero_id)
+        entry_id = entry["id"]
+        if hero_id is not None and entry_id != hero_id:
+            continue
+        bundle = bundles.get(entry_id)
         if bundle is None:
-            errors.append(f"missing bundle: {hero_id}")
+            errors.append(f"missing bundle: {entry_id}")
             continue
         source_doc = bundle["source"]
         source = source_doc.get("source") or {}
         if source.get("title") != entry["title"]:
-            errors.append(f"title mismatch: {hero_id}")
+            errors.append(f"title mismatch: {entry_id}")
         try:
-            if resolve_hero_id(str(source.get("name") or ""), manifest) != hero_id:
-                errors.append(f"source name does not resolve to {hero_id}")
+            if resolve_hero_id(str(source.get("name") or ""), manifest) != entry_id:
+                errors.append(f"source name does not resolve to {entry_id}")
         except KeyError:
-            errors.append(f"unknown source name for {hero_id}")
+            errors.append(f"unknown source name for {entry_id}")
         if bundle["ai"].get("schema_version") != 1:
-            errors.append(f"unsupported ai schema: {hero_id}")
+            errors.append(f"unsupported ai schema: {entry_id}")
+        errors.extend(
+            check_suggested_counters(
+                entry_id, bundle["ai"].get("suggested_counters"), expected_ids
+            )
+        )
         if bundle["overrides"].get("schema_version") != 1:
-            errors.append(f"unsupported override schema: {hero_id}")
+            errors.append(f"unsupported override schema: {entry_id}")
         if source_doc.get("schema_version") != 1:
-            errors.append(f"unsupported source schema: {hero_id}")
+            errors.append(f"unsupported source schema: {entry_id}")
         if bundle["analysis"].get("schema_version") != ANALYSIS_SCHEMA_VERSION:
-            errors.append(f"unsupported analysis schema: {hero_id}")
-        if source_doc.get("id") != hero_id:
-            errors.append(f"source id mismatch: {hero_id}")
+            errors.append(f"unsupported analysis schema: {entry_id}")
+        if source_doc.get("id") != entry_id:
+            errors.append(f"source id mismatch: {entry_id}")
         if source_doc.get("display_name") != entry["display_name"]:
-            errors.append(f"source display-name mismatch: {hero_id}")
-        if bundle["analysis"].get("id") != hero_id:
-            errors.append(f"analysis id mismatch: {hero_id}")
+            errors.append(f"source display-name mismatch: {entry_id}")
+        if bundle["analysis"].get("id") != entry_id:
+            errors.append(f"analysis id mismatch: {entry_id}")
         provenance = bundle["analysis"].get("provenance") or {}
         local = bundle["analysis"].get("local")
-        if isinstance(local, dict) and local.get("id") != hero_id:
-            errors.append(f"local analysis id mismatch: {hero_id}")
+        if isinstance(local, dict) and local.get("id") != entry_id:
+            errors.append(f"local analysis id mismatch: {entry_id}")
         if local is not None:
             expected = analysis_inputs_hash(
                 source_doc, bundle["ai"], bundle["overrides"]
             )
             if provenance.get("inputs_hash") != expected:
-                errors.append(f"stale analysis inputs: {hero_id}")
+                errors.append(f"stale analysis inputs: {entry_id}")
             if not provenance.get("algorithm_hash"):
-                errors.append(f"missing analysis algorithm hash: {hero_id}")
+                errors.append(f"missing analysis algorithm hash: {entry_id}")
     return errors
 
 
@@ -922,6 +953,8 @@ def validate_maps_document(
 def validate_schema_documents(
     manifest: dict[str, Any] | None = None,
     bundles: dict[str, dict[str, Any]] | None = None,
+    *,
+    hero_id: str | None = None,
 ) -> list[str]:
     manifest = manifest or load_manifest()
     bundles = bundles or load_bundles(manifest)
@@ -955,6 +988,8 @@ def validate_schema_documents(
     errors: list[str] = []
     documents: list[tuple[str, Any, str]] = [("roster", manifest, "roster")]
     for entry in _manifest_entries(manifest):
+        if hero_id is not None and entry["id"] != hero_id:
+            continue
         bundle = bundles[entry["id"]]
         documents.extend(
             (
@@ -976,6 +1011,6 @@ def validate_schema_documents(
             location = ".".join(str(part) for part in error.absolute_path)
             suffix = f" at {location}" if location else ""
             errors.append(f"{label}{suffix}: {error.message}")
-    errors.extend(validate_bundle_documents(manifest, bundles))
+    errors.extend(validate_bundle_documents(manifest, bundles, hero_id=hero_id))
     errors.extend(validate_maps_document())
     return errors

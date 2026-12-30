@@ -356,5 +356,12 @@
     "skill5": "no nearby enemies reduces normal attack interval further"
   },
   "play_overview": "[[Gwyneth]] alternates **splash CC arrows** and **high-damage burn shots**, then fires both at once so every effect lands together on priority targets. Her ultimate rains arrows across range, and **empty nearby tiles** raise her attack speed while also tightening normal attack intervals when foes cannot close. Burn DoT and control stack on targets over time rather than in one burst, rewarding safe spacing throughout the fight. She peaks when **enemies cannot reach her** and she keeps casting from a protected rear tile without interruption. **Melee rush** or cleanse-heavy lines shut down her burn and CC chain before damage ramps meaningfully. Her kit relies on **sustained casting rhythm**, not a single opening burst window. Against **spread formations** her splash and rain cover too little area to justify the slot. She needs safe rear spacing to cycle both arrow types.",
-  "counter_overview": "The window to beat [[Gwyneth]] is before her burn and control stacks have time to build, since she has no single burst moment to answer. Melee that reaches her breaks the attack-speed bonus from empty nearby tiles and stalls the burn chain. Opening disarm, blind, or taunt shuts down her slow fixed attacks—pair [[Sherlock Holmes]] or [[Aneva]] on her mirrored column—or delete her with [[filter:backline-assassin]] like [[Himmel]] or [[Ravion]] and cancel her arrow rain with [[Lily May]]. Race a sped-up carry ([[filter:energy-provider]] like [[Thador]] or [[Rowan]]) so her sustained pressure never outlasts yours."
+  "counter_overview": "The window to beat [[Gwyneth]] is before her burn and control stacks have time to build, since she has no single burst moment to answer. Melee that reaches her breaks the attack-speed bonus from empty nearby tiles and stalls the burn chain. Opening disarm, blind, or taunt shuts down her slow fixed attacks—pair [[Sherlock Holmes]] or [[Aneva]] on her mirrored column—or delete her with [[filter:backline-assassin]] like [[Himmel]] or [[Ravion]] and cancel her arrow rain with [[Lily May]]. Race a sped-up carry ([[filter:energy-provider]] like [[Thador]] or [[Rowan]]) so her sustained pressure never outlasts yours.",
+  "suggested_counters": [
+    "sherlock-holmes",
+    "himmel",
+    "ravion",
+    "lily-may",
+    "thador"
+  ]
 }

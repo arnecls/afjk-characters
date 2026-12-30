@@ -476,6 +476,12 @@
     "life-drain"
   ],
   "summon_profile": null,
+  "suggested_counters": [
+    "gwyneth",
+    "shemira",
+    "frieren",
+    "satrana"
+  ],
   "skill_summaries": {
     "ultimate": "alternate dormant and awake states; each awakening jumps to nearby enemies, dealing damage",
     "skill1": "Passive: reduce damage taken on awaken; Active: knock down enemies in front",

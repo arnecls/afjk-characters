@@ -361,5 +361,12 @@
     "skill5": "cannon hits reduce target Phys DEF"
   },
   "play_overview": "[[Hodgkin]] phases **physically immune** with sustained regeneration, then fires cannons for **AoE damage** while ATK climbs during intangibility. Arc strikes **steal enemy Energy**, and defeated minions **explode for AoE** while draining more Energy from nearby foes. Cannon hits also **shave Phys DEF** on targets, softening them for follow-up physical damage from allies. Summoned bodies give him **extra detonation points** across the field when they fall in clusters. During intangible phase his ATK climbs higher, making cannon windows the main damage spike. He shines when enemies bunch for cannon fire and minion pops chain together. **Magic damage** or teams that kill minions before they explode blunt his energy drain and DEF shred loop.",
-  "counter_overview": "Damage type decides this matchup, because [[Hodgkin]] is physically immune for stretches of the fight and regenerates through them. Do not dump physical burst into the ethereal window — answer with **magic** lasting coverage like [[Shemira]] or [[Frieren]], and blunt his regeneration with [[filter:heal-inhibitor]] like [[Gwyneth]] or [[Satrana]]. Cancel Cannon Fire with [[Lily May]] once he is interruptible. Kill or scatter his summoned minions before they detonate so the energy-drain chain never snowballs."
+  "counter_overview": "Damage type decides this matchup, because [[Hodgkin]] is physically immune for stretches of the fight and regenerates through them. Do not dump physical burst into the ethereal window — answer with **magic** lasting coverage like [[Shemira]] or [[Frieren]], and blunt his regeneration with [[filter:heal-inhibitor]] like [[Gwyneth]] or [[Satrana]]. Cancel Cannon Fire with [[Lily May]] once he is interruptible. Kill or scatter his summoned minions before they detonate so the energy-drain chain never snowballs.",
+  "suggested_counters": [
+    "frieren",
+    "shemira",
+    "lily-may",
+    "satrana",
+    "gwyneth"
+  ]
 }

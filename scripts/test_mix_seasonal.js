@@ -7,6 +7,7 @@ const test = require("node:test");
 const map = require("../site/js/src/mix-map.js");
 const targeting = require("../site/js/src/mix-targeting.js");
 const sim = require("../site/js/src/mix-sim-ui.js");
+const { resolveWinningBoard } = require("../site/js/src/mix-suggest-ui.js");
 const maps = require("../site/data/maps.json");
 const { phantimals } = require("../site/data/mix-phantimals.json");
 const { artifacts } = require("../site/data/mix-artifacts.json");
@@ -113,6 +114,29 @@ test("each faction Phantimal triggers at three independently on both sides", () 
       assert.equal(sides[map.oppositeSide(side)].phantimalActive, false);
     }
   }
+});
+
+test("Seasonal suggestion keeps simulated supplemental and newly unlocked Phantimal tiles", () => {
+  const [a, b, c, illusion, lailah, pet, sub] = map.getDeployableTiles(arena, "attack")
+    .map(({ q, r }) => map.tileKey(q, r));
+  const winningSide = {
+    artifact: "hurricane",
+    heroes: [
+      { slug: "phraesto", tileKey: a, supplementalTiles: [{ kind: "illusion", tileKey: illusion }] },
+      { slug: "twins", tileKey: b, supplementalTiles: [{ kind: "lailah", tileKey: lailah }] },
+      { slug: "alna", tileKey: c },
+    ],
+    phantimal: { id: "wedge-of-matter", tileKey: pet, subTileKey: sub },
+  };
+  const sides = map.createDefaultMixSides();
+  const won = resolveWinningBoard(sides, "attack", arena, "seasonal", winningSide, roster, undefined, phantimals);
+  assert.ok(won);
+  const reconciled = map.reconcileBoardUnits(won, arena, "seasonal", roster, phantimals);
+  assert.deepEqual(reconciled.attack.phantimal, { id: "wedge-of-matter", tileKey: pet });
+  assert.deepEqual(reconciled.attack.phantimalSub, { id: "wedge-of-power", tileKey: sub });
+  assert.deepEqual(reconciled.attack.supplementals.map((placed) => placed.tileKey), [illusion, lailah]);
+  winningSide.phantimal.tileKey = a;
+  assert.equal(resolveWinningBoard(sides, "attack", arena, "seasonal", winningSide, roster, undefined, phantimals), null);
 });
 
 test("mixed occupancy swaps independently, preserves owner placement, and survives save/remap", () => {

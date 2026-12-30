@@ -1,5 +1,12 @@
 {
   "schema_version": 1,
+  "suggested_counters": [
+    "nerion",
+    "evie",
+    "gwyneth",
+    "shemira",
+    "thador"
+  ],
   "skill_effects": {
     "title": "Bryon - Evergreen Sentinel",
     "skills": {

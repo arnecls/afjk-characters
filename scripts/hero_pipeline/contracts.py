@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any, Mapping, NotRequired, Protocol, TypedDict
+from typing import Any, Mapping, NotRequired, Protocol, Required, TypedDict
 
 
 class HeroManifestEntry(TypedDict):
@@ -47,6 +47,7 @@ class HeroAI(TypedDict, total=False):
     skill_summaries: dict[str, str]
     play_overview: str | None
     counter_overview: str | None
+    suggested_counters: Required[list[str]]
     modes: list[dict[str, Any]]
     start_of_battle: list[dict[str, Any]]
 

@@ -811,7 +811,7 @@ def check_maps() -> list[str]:
 
 
 def check_per_hero_layout() -> list[str]:
-    """Validate the manifest, four-file bundles, and freshness hashes."""
+    """Validate bundles, including counter roster references and cache hashes."""
     from hero_pipeline.storage import (
         load_bundles,
         load_manifest,

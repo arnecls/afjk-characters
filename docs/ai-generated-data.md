@@ -176,20 +176,25 @@ RULES:
 
 ---
 
-## 5. `hero_counter_overviews.json`
+## 5. Counter proposals and suggested counters
 
 ### Content
 
-Maps each hero's display name to a short PVP counter summary (3–5 sentences, up to ~900 characters). Named units use `[[Display Name]]` markers (e.g. `[[Athalia]]`) for character pills. When kit-fit alternatives exist, use `[[filter:combo-id]] like [[Hero]]` so linked filter chips open list view with matching column filters (see `data/counter_filter_combos.json`).
+Store both fields in `data/heroes/<hero-id>/ai.json`:
+
+- `counter_overview`: a short PVP counter summary (3–5 sentences, up to ~900 characters). Use `[[Display Name]]` markers for character pills. When kit-fit alternatives exist, use `[[filter:combo-id]] like [[Hero]]` to link to matching list-view filters in `data/counter_filter_combos.json`.
+- `suggested_counters`: a best-first list of 1–12 distinct stable IDs from `data/roster.json`, excluding the subject hero. Use `smokey-meerky`, for example, rather than `smokey-and-meerky` (the site slug). The initializer writes `[]`; roster validation rejects missing or empty lists.
 
 ### Purpose
 
-Shown in the behavior section as **Counter proposal** (immediately after **Play overview**, before **Skill overview**) in `heroes-overview.md` and the site viewer. Explains what to watch for in PVP/Arena and suggests short counter-comp directions.
+Only the prose appears as **Counter proposal** after **Play overview** in `heroes-overview.md` and the hero detail sheet. The Map View reads `suggestedCounters` in `site/data/mix-synergy-index.json`, where the pipeline converts both the subject and candidate IDs to site slugs. Set the weight per opposing hero that suggests a candidate in `data/heroes_config.json` → `mix_mode.counter_bonus_weight`; the pipeline publishes it as `counterBonusWeight` in `site/data/mix-config.json`.
+
+Changing suggestions or their weight requires new site data, not a local analysis cache refresh.
 
 ### Prompt to Update
 
 ```markdown
-Regenerate entries in @data/hero_counter_overviews.json using hero skill data from @data/heroes_data_processed.json and @data/heroes_data_skill_summary.json. Use player-facing PVP combat terms in public text. Follow `.cursor/skills/counter/SKILL.md` for gates, Explicit counters, and naming.
+Update `counter_overview` and `suggested_counters` in each scoped hero's `ai.json` using its `analysis.json`, behavior tags, and skill summaries. Use player-facing PVP combat terms in public text. Follow `.cursor/skills/counter/SKILL.md` for gates, Explicit counters, and naming.
 
 RULES:
 1. Three to five sentences per hero; one idea per sentence. Keep under ~900 characters.
@@ -197,7 +202,7 @@ RULES:
 3. Use **bold markdown** sparingly for key threats and counter levers.
 4. PVP and Arena may be named; do NOT mention class, faction, rarity, level breakpoints, or investment/dupes.
 5. For single-ally buffers (Aliceth, Alna, Cassadee, etc.), assume they buff a hypercarry — often high-ultimate-damage dealers. Alna is more generic; typical partners include [[Sylphira]] and [[Frieren]].
-6. Keys use display names from heroes-overview.md. Every [[Name]] must match a roster display name exactly.
+6. Every [[Name]] must match a roster display name exactly. Suggestions use roster IDs, not display names or site slugs.
 7. Prefer Prydwen PVP tier **S+** and **S** heroes for named examples and counter units; use **A+** when needed, **A** only for matchup-specific picks (e.g. [[Lily May]] vs early-battle ultimates). Avoid B/C-tier names unless listed in Explicit counters or the user asks otherwise.
 8. Early-battle / battle-start ultimates are usually answered with [[Lily May]] on the opening beat (not [[Pandora]] — too slow); see `.cursor/skills/counter/SKILL.md` **Explicit counters** for wind-up high-damage ults (Lily May + [[Pandora]] vs catchers), hypercarry speed-race buffers ([[Thador]], [[Hugin]], [[Rowan]]), and [[Dunlingr]] (non-ult kits + backline assassin on the **exempt carry**). **`heal-inhibitor` (graded):** use `[[filter:heal-inhibitor]]` for Vitality / healing-received cut vs HP-recovery sustain; [[Dunlingr]] Curelock vs ally-heal snowball — do not conflate the two levers (see counter skill Explicit table).
 9. Against **ranged / backline hypercarries**, prefer `backline-assassin` or `backline-inhibit` tags — pick **1–2 kit-fit** names (see counter skill kit-fit cheat sheet), never a stock Athalia/Evie/Nerion list. Against **melee / frontline delete targets** (Warrior / Rogue / Tank melee floor), use the Explicit high-damage melee pool in Gate 2 — not `backline-assassin` on that hero. When alternatives exist, wrap as `[[filter:combo-id]] like [[Hero]]` (registry in `data/counter_filter_combos.json`); singleton picks with no alternative stay bare `[[Hero]]`; unfilterable levers use a free phrase with no link. Bias assassin `damage_type` by Phys DEF vs Magic DEF ranks in `data/character_stat_ranks.json` (any asymmetry); immunities override; both DEF high and/or heavy shields → prefer true-damage assassins (rotate — do not re-center on Athalia).

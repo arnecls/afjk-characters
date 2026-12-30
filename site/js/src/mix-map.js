@@ -540,6 +540,20 @@
     return getSideSlugs(mixSides, side);
   }
 
+  function computeEnemyCounterCounts(mixSides, playerSide, suggestedCountersBySlug) {
+    const side = isValidSide(playerSide) ? playerSide : DEFAULT_PLAYER_SIDE;
+    const counts = Object.create(null);
+    for (const enemy of new Set(getSideSlugs(mixSides, oppositeSide(side)))) {
+      if (!suggestedCountersBySlug || !Object.hasOwn(suggestedCountersBySlug, enemy)) continue;
+      const suggestions = suggestedCountersBySlug[enemy];
+      if (!Array.isArray(suggestions)) continue;
+      for (const slug of new Set(suggestions)) {
+        counts[slug] = (counts[slug] || 0) + 1;
+      }
+    }
+    return counts;
+  }
+
   function getSideSlugCount(mixSides, side) {
     return getSideSlugs(mixSides, side).length;
   }
@@ -1152,6 +1166,7 @@
     reconcileBoardUnits: reconcileBoardUnits,
     getSideSlugs: getSideSlugs,
     getActiveSideSlugs: getActiveSideSlugs,
+    computeEnemyCounterCounts: computeEnemyCounterCounts,
     getSideSlugCount: getSideSlugCount,
     findTileKeyForSlug: findTileKeyForSlug,
     firstFreeDeployableTile: firstFreeDeployableTile,

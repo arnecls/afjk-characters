@@ -244,6 +244,11 @@ class RenderSiteTests(unittest.TestCase):
         self.assertEqual(comp["urgencyPerFilledSlot"], 0.25)
         self.assertEqual(comp["maxHyperCarryPremium"], 0.5)
 
+    def test_build_mix_config_exposes_counter_bonus_weight(self) -> None:
+        mix_cfg = build_mix_config({"config": {"mix_mode": {"counter_bonus_weight": 4.5}}})
+        self.assertEqual(mix_cfg["counterBonusWeight"], 4.5)
+        self.assertEqual(build_mix_config({})["counterBonusWeight"], 12.0)
+
 
 if __name__ == "__main__":
     unittest.main()

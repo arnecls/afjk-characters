@@ -1,5 +1,12 @@
 {
   "schema_version": 1,
+  "suggested_counters": [
+    "gwyneth",
+    "frieren",
+    "himmel",
+    "shakir",
+    "shemira"
+  ],
   "skill_effects": {
     "title": "Baelran - Dawnblade",
     "skills": {

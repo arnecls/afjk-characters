@@ -480,6 +480,12 @@
     "self-repositioner"
   ],
   "summon_profile": null,
+  "suggested_counters": [
+    "himmel",
+    "shakir",
+    "callan",
+    "gwyneth"
+  ],
   "skill_summaries": {
     "ultimate": "invincible barrage of physical hits on random enemies that applies marks, then detonates them for AoE true damage; more hits per completed duel",
     "skill1": "battle-start teleport duels against the rearmost enemy in each column: taunt and silence, unaffected, with heal and permanent stat gain on success",

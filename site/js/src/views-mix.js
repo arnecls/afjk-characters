@@ -1220,6 +1220,10 @@ window.AFKJ = window.AFKJ || {};
 
     const modeTiers = computeNormalizedTierBonuses(pool);
     const roleTiers = state.activeRole ? computeNormalizedRoleBonuses(pool, state.activeRole) : {};
+    const counterCounts = mixMap.computeEnemyCounterCounts(
+      state.mixSides, state.mixPlayerSide, state.mixSynergyIndex?.suggestedCounters
+    );
+    const counterWeight = state.mixConfig?.counterBonusWeight ?? 0;
 
     pool.forEach(function (h) {
       const placed = getHeroPlacedSides(h.slug);
@@ -1237,7 +1241,7 @@ window.AFKJ = window.AFKJ || {};
         filledSlots,
         carryScores
       );
-      const finalScore = score + promBonus + compBonus;
+      const finalScore = score + promBonus + compBonus + (counterCounts[h.slug] || 0) * counterWeight;
       candidates.push({ hero: h, score: finalScore, placedOnce: isPlacedOnce ? 1 : 0 });
     });
 
@@ -1376,11 +1380,6 @@ window.AFKJ = window.AFKJ || {};
     sel.value = state.mixMapId;
   }
 
-  const MIX_ARTIFACT_CHEVRON_SVG =
-    '<svg class="mix-artifact-chevron" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">' +
-    '<path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 6l4 4 4-4"/>' +
-    "</svg>";
-
   function artifactIconUrl(artId) {
     return utils.assetUrl("assets/icons/artifacts/" + encodeURIComponent(artId) + ".webp");
   }
@@ -1431,7 +1430,7 @@ window.AFKJ = window.AFKJ || {};
       '<span class="mix-artifact-name">' +
       escapeHtml(name) +
       "</span></span>" +
-      MIX_ARTIFACT_CHEVRON_SVG;
+      '<span class="mix-picker-chevron" aria-hidden="true"></span>';
     btn.setAttribute("aria-label", sideLabel + " side artifact: " + name);
   }
 
@@ -1479,9 +1478,7 @@ window.AFKJ = window.AFKJ || {};
     if (!mixMap.isValidSide(side) || !artifactId) return;
     state.mixSides = mixMap.setSideArtifact(state.mixSides, side, artifactId, state.mixArenaMode);
     syncArtifactPickerButton(side);
-    if (window.AFKJ.mixSimUi) {
-      window.AFKJ.mixSimUi.handleBoardChange();
-    }
+    notifyMixBoardChange();
   }
 
   function ensureMixArtifactMenu() {
@@ -1679,7 +1676,7 @@ window.AFKJ = window.AFKJ || {};
     }
 
     const size = 38;
-    const layout = mixMap.computeMapLayout(mapDef, size, 16);
+    const layout = mixMap.computeMapLayout(mapDef, size, 5);
     const playerSide = state.mixPlayerSide || "attack";
     const defsParts = [];
     const tileParts = [];
@@ -1729,7 +1726,8 @@ window.AFKJ = window.AFKJ || {};
       if (hero) {
         const badge = mixMap.formatPlacementBadge(placement, getHeroModes(hero.slug));
         const badgeTip = badge.combined + (badge.modeLabel ? " · " + badge.modeLabel : "");
-        tooltipLines.push((isElijah ? "Elijah" : hero.name) + " · " + badgeTip + " (click/tap for options, drag to move/swap)");
+        tooltipLines.push((isElijah ? "Elijah" : hero.name) + " · " + badgeTip +
+          " (click/tap for options, double-click to remove, drag to move/swap)");
       }
       if (extra) tooltipLines.push(extra.name + " (click/tap for options, drag to move/swap)");
       const markers = formation.directions.filter((marker) => marker.source === tile.key);
@@ -1962,21 +1960,9 @@ window.AFKJ = window.AFKJ || {};
   function renderMixSidebar() {
     const state = window.AFKJ.state;
     const dom = state.dom;
-    const playerSide = state.mixPlayerSide || "attack";
 
     if (dom.mixMapPreset && state.mixMapId) {
       dom.mixMapPreset.value = state.mixMapId;
-    }
-
-    if (dom.mixView) {
-      dom.mixView.querySelectorAll(".mix-side-btn").forEach(function (btn) {
-        const active = btn.dataset.side === playerSide;
-        btn.classList.toggle("active", active);
-        btn.setAttribute("aria-pressed", active ? "true" : "false");
-      });
-      dom.mixView.querySelectorAll(".mix-side-card").forEach(function (card) {
-        card.classList.toggle("is-player-side", card.dataset.sideCard === playerSide);
-      });
     }
 
     ["attack", "defense"].forEach(function (side) {
@@ -2103,6 +2089,35 @@ window.AFKJ = window.AFKJ || {};
     applyMixGrid(false);
   }
 
+  function notifyMixBoardChange() {
+    window.AFKJ.mixSimUi?.handleBoardChange();
+    window.AFKJ.mixSuggestUi?.handleBoardChange();
+  }
+
+  function applySuggestedSide(side, winningSide, simulation) {
+    const state = window.AFKJ.state;
+    if (side !== state.mixPlayerSide) return false;
+    const options = window.AFKJ.mixSimUi.stateArenaOptions(state);
+    const next = window.AFKJ.mixSuggestUi.resolveWinningBoard(
+      state.mixSides, side, getActiveMapDef(), options.mode, winningSide, state.heroBySlug, getHeroModes,
+      state.mixPhantimals
+    );
+    if (!next) return false;
+
+    state.mixSides = next;
+    closeMixContextMenu();
+    closeMixArtifactMenu(false);
+    clearMixAlternativeHighlights();
+    const placed = new Set(mixMap.getSideSlugs(next, side));
+    for (const slug of mixMarkedBySide[side]) {
+      if (!placed.has(slug)) mixMarkedBySide[side].delete(slug);
+    }
+    renderMix();
+    const signature = window.AFKJ.mixSimUi.computeBoardSignature(state.mixMapId, state.mixSides, options);
+    window.AFKJ.mixSimUi.renderResultPanel(simulation, signature, options, state.mixSides);
+    return true;
+  }
+
   function renderMix() {
     mixMoveSelection = null;
     syncSlotsFromActiveSide();
@@ -2110,9 +2125,7 @@ window.AFKJ = window.AFKJ || {};
     renderMixGrid();
     syncMixFocusButtons();
     syncMixModeButtons();
-    if (window.AFKJ.mixSimUi) {
-      window.AFKJ.mixSimUi.handleBoardChange();
-    }
+    notifyMixBoardChange();
   }
 
   function syncMixFocusButtons() {
@@ -2206,9 +2219,7 @@ window.AFKJ = window.AFKJ || {};
       }
       state.mixSides = res.mixSides;
       renderMixHexMap({ skipSobOverlay: true });
-      if (window.AFKJ.mixSimUi) {
-        window.AFKJ.mixSimUi.handleBoardChange();
-      }
+      notifyMixBoardChange();
       emitContextChange(mixContextSide, mixContextTileKey, res.placement);
     });
     mixContextMenuEl.addEventListener("pointerdown", function (e) {
@@ -2588,6 +2599,15 @@ window.AFKJ = window.AFKJ || {};
     renderMix();
   }
 
+  function removePlacedMixHero(side, tileKey) {
+    const slug = window.AFKJ.state.mixSides[side]?.placements[tileKey]?.slug;
+    if (!slug) return;
+    closeMixContextMenu();
+    removeSlugFromMixSlots(slug, side);
+    renderMix();
+    focusMixTile(side, tileKey);
+  }
+
   function handleMixGridContextAction(action) {
     const slug = mixContextGridSlug;
     closeMixContextMenu();
@@ -2680,14 +2700,7 @@ window.AFKJ = window.AFKJ || {};
       return;
     }
     if (action === "remove") {
-      const res = mixMap.removeHeroAtTile(state.mixSides, side, key);
-      state.mixSides = res.mixSides;
-      if (mixMarkedBySide[side]) mixMarkedBySide[side].delete(slug);
-      if (mixHighlightSource === slug && (!mixHighlightSourceSide || mixHighlightSourceSide === side)) {
-        clearMixAlternativeHighlights();
-      }
-      syncSlotsFromActiveSide();
-      renderMix();
+      removePlacedMixHero(side, key);
     }
   }
 
@@ -2825,7 +2838,9 @@ window.AFKJ = window.AFKJ || {};
     equipment.disabled = !seasonal;
     const level = state.mixEquipmentLevel;
     document.getElementById("mix-equipment-slider").value = level;
-    if (!preserveNumericInput) document.getElementById("mix-equipment-number").value = level;
+    const numeric = document.getElementById("mix-equipment-number");
+    numeric.disabled = !seasonal;
+    if (!preserveNumericInput) numeric.value = level;
     const phase = mixMap.equipmentPhase(level);
     const output = document.getElementById("mix-equipment-phase");
     const message = phase.label + " · Artifact +" + phase.artifact + " · Phantimal Lv. " + phase.phantimal;
@@ -2863,7 +2878,7 @@ window.AFKJ = window.AFKJ || {};
       if (state.mixArenaMode !== "seasonal") return;
       state.mixEquipmentLevel = mixMap.clampEquipmentLevel(value);
       syncArenaControls(preserveNumericInput);
-      window.AFKJ.mixSimUi?.handleBoardChange();
+      notifyMixBoardChange();
     }
     arenaSwitch.addEventListener("click", () => {
       state.mixArenaMode = state.mixArenaMode === "seasonal" ? "classic" : "seasonal";
@@ -2923,24 +2938,6 @@ window.AFKJ = window.AFKJ || {};
         closeMixArtifactMenu(false);
         syncSlotsFromActiveSide();
         showMixFeedback("Switched to " + nextMap.name + ".", false);
-        renderMix();
-      });
-    }
-
-    // Attack / Defense player-side toggle
-    const sideToggle = dom.mixView.querySelector(".mix-side-toggle");
-    if (sideToggle) {
-      sideToggle.addEventListener("click", function (e) {
-        const btn = e.target.closest(".mix-side-btn");
-        if (!btn) return;
-        const nextSide = btn.dataset.side;
-        if (!mixMap.isValidSide(nextSide) || nextSide === state.mixPlayerSide) return;
-        state.mixPlayerSide = nextSide;
-        closeMixContextMenu();
-        closeMixArtifactMenu(false);
-        clearMixAlternativeHighlights();
-        syncSlotsFromActiveSide();
-        showMixFeedback("", false);
         renderMix();
       });
     }
@@ -3018,7 +3015,7 @@ window.AFKJ = window.AFKJ || {};
               return;
             }
             state.mixMapId = parsed.mapId;
-            state.mixPlayerSide = parsed.playerSide;
+            // Legacy saves may select Defense; keep both teams on their saved tiles.
             state.mixSides = parsed.mixSides;
             state.mixArenaMode = parsed.mode;
             state.mixEquipmentLevel = parsed.equipmentLevel;
@@ -3029,9 +3026,6 @@ window.AFKJ = window.AFKJ || {};
             closeMixArtifactMenu(false);
             syncSlotsFromActiveSide();
             renderMix();
-            if (window.AFKJ.mixSimUi) {
-              window.AFKJ.mixSimUi.handleBoardChange();
-            }
             const loadedMap = getActiveMapDef();
             showMixFeedback(
               "Loaded setup" + (loadedMap ? " (" + loadedMap.name + ")" : "") + ".",
@@ -3047,7 +3041,7 @@ window.AFKJ = window.AFKJ || {};
       });
     }
 
-    // Clear active side / Clear all
+    // Clear attack / Clear all
     if (dom.mixClearSideBtn) {
       dom.mixClearSideBtn.addEventListener("click", function () {
         const side = state.mixPlayerSide || "attack";
@@ -3056,7 +3050,7 @@ window.AFKJ = window.AFKJ || {};
         if (mixHighlightSourceSide === side) clearMixAlternativeHighlights();
         closeMixContextMenu();
         syncSlotsFromActiveSide();
-        showMixFeedback("Cleared " + (side === "defense" ? "Defense" : "Attack") + " side.", false);
+        showMixFeedback("Cleared Attack side.", false);
         renderMix();
       });
     }
@@ -3156,6 +3150,14 @@ window.AFKJ = window.AFKJ || {};
           showMixFeedback("Drop onto an Attack or Defense tile.", true);
         }
       }
+    });
+
+    dom.mixMapContainer?.addEventListener("dblclick", function (e) {
+      if (state.viewMode !== "mix" || mixMoveSelection) return;
+      const tile = e.target.closest(".mix-hex-tile[data-slug]");
+      if (!tile) return;
+      e.preventDefault();
+      removePlacedMixHero(tile.dataset.side, tile.dataset.tileKey);
     });
 
     // Click / tap-to-add from hero grid
@@ -3441,6 +3443,7 @@ window.AFKJ = window.AFKJ || {};
     if (window.AFKJ.mixSimUi) {
       window.AFKJ.mixSimUi.init();
     }
+    window.AFKJ.mixSuggestUi?.handleBoardChange();
   }
 
   // Export module API to window.AFKJ.views.mix
@@ -3490,6 +3493,7 @@ window.AFKJ = window.AFKJ || {};
     renderMixSidebar: renderMixSidebar,
     renderMixGrid: renderMixGrid,
     renderMix: renderMix,
+    applySuggestedSide: applySuggestedSide,
     syncMixFocusButtons: syncMixFocusButtons,
     syncMixModeButtons: syncMixModeButtons,
     buildMixHighlightMap: buildMixHighlightMap,

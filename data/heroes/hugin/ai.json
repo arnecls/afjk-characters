@@ -271,5 +271,12 @@
       "tone": "ally",
       "tile_zone": "behind_tiles"
     }
+  ],
+  "suggested_counters": [
+    "eironn",
+    "evie",
+    "bonnie",
+    "lumont",
+    "thador"
   ]
 }

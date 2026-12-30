@@ -385,6 +385,13 @@
     "temporary-stat-buffer"
   ],
   "summon_profile": null,
+  "suggested_counters": [
+    "bonnie",
+    "ravion",
+    "lily-may",
+    "thador",
+    "hugin"
+  ],
   "skill_summaries": {
     "ultimate": "linked duo performance inspires allied haste; linked allies become unaffected",
     "skill1": "form line link channeling blessings to recover linked allies' energy and HP",

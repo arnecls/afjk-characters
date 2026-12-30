@@ -435,6 +435,13 @@
     "temporary-stat-buffer"
   ],
   "summon_profile": null,
+  "suggested_counters": [
+    "ravion",
+    "bonnie",
+    "hugin",
+    "lily-may",
+    "rowan"
+  ],
   "skill_summaries": {
     "ultimate": "AoE damage and perform ritual inflicting debuffs on affected enemies",
     "skill1": "Passive: designate rear ally bond granting crit; Active: shield both",

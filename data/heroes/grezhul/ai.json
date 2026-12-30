@@ -602,5 +602,12 @@
       "tone": "ally",
       "tile_zone": "adjacent_ring"
     }
+  ],
+  "suggested_counters": [
+    "himmel",
+    "frieren",
+    "gwyneth",
+    "thane",
+    "lily-may"
   ]
 }

@@ -369,6 +369,14 @@
     "life-drain"
   ],
   "summon_profile": null,
+  "suggested_counters": [
+    "callan",
+    "igor",
+    "lily-may",
+    "frieren",
+    "gwyneth",
+    "shemira"
+  ],
   "skill_summaries": {
     "ultimate": "pull enemies together, knock them down, deal area damage, and heal herself",
     "skill1": "slash enemies in the area with an extra Fervor slash",

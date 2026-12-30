@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 import re
 import subprocess
 import sys
@@ -33,6 +34,37 @@ def _analyze_heroes_from_blocks(blocks: list[str]) -> tuple[list, dict[str, str]
     from test_roster_cache import analyze_heroes_from_blocks
 
     return analyze_heroes_from_blocks(blocks)
+
+
+class HeroAISchemaTests(unittest.TestCase):
+    def test_suggested_counters_schema(self) -> None:
+        from jsonschema import Draft202012Validator
+        from hero_pipeline.storage import empty_ai_document
+
+        schema_path = ROOT / "data" / "schema" / "hero_ai.schema.json"
+        validator = Draft202012Validator(
+            json.loads(schema_path.read_text(encoding="utf-8"))
+        )
+        initialized = empty_ai_document()
+        self.assertTrue(validator.is_valid(initialized))
+        self.assertTrue(validator.is_valid({
+            **initialized, "suggested_counters": ["smokey-meerky"]
+        }))
+        incomplete = dict(initialized)
+        del incomplete["suggested_counters"]
+        self.assertFalse(validator.is_valid(incomplete))
+        for invalid in (
+            None,
+            "twins",
+            [42],
+            ["Smokey & Meerky"],
+            ["twins", "twins"],
+            [f"hero-{i}" for i in range(13)],
+        ):
+            with self.subTest(invalid=invalid):
+                self.assertFalse(validator.is_valid({
+                    **initialized, "suggested_counters": invalid
+                }))
 
 
 class EnumMappingTests(unittest.TestCase):

@@ -1,5 +1,12 @@
 {
   "schema_version": 1,
+  "suggested_counters": [
+    "callan",
+    "hugin",
+    "shemira",
+    "frieren",
+    "thador"
+  ],
   "skill_effects": {
     "title": "Athalia - Harbinger of Justice",
     "skills": {

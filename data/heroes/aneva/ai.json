@@ -1,5 +1,13 @@
 {
   "schema_version": 1,
+  "suggested_counters": [
+    "callan",
+    "igor",
+    "lily-may",
+    "frieren",
+    "shemira",
+    "alna"
+  ],
   "skill_effects": {
     "title": "Aneva - Abyssal Slayer",
     "skills": {

@@ -450,5 +450,11 @@
       "effect_summary": "Buffs the allied hero deployed 1 tile in front at battle start.",
       "tone": "ally"
     }
+  ],
+  "suggested_counters": [
+    "ravion",
+    "himmel",
+    "thador",
+    "hugin"
   ]
 }

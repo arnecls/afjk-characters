@@ -6,6 +6,9 @@ import unittest
 
 from hero_pipeline.storage import (
     DATA,
+    analysis_inputs_hash,
+    empty_analysis_document,
+    empty_ai_document,
     load_bundles,
     load_manifest,
     load_roster_inputs,
@@ -62,7 +65,21 @@ class PerHeroStorageTests(unittest.TestCase):
     def test_schema_validation_accepts_empty_local_cache(self) -> None:
         manifest = load_manifest()
         bundles = load_bundles(manifest)
-        self.assertEqual(validate_schema_documents(manifest, bundles), [])
+        bundle = bundles["twins"]
+        bundle["analysis"] = empty_analysis_document(bundle["manifest"])
+        bundle["ai"]["suggested_counters"] = ["smokey-meerky"]
+        self.assertEqual(validate_schema_documents(manifest, bundles, hero_id="twins"), [])
+
+    def test_completed_roster_passes_bundle_validation(self) -> None:
+        manifest = load_manifest()
+        errors = validate_schema_documents(manifest, load_bundles(manifest))
+        self.assertEqual(errors, [], msg=errors[:10])
+
+    def test_suggested_counters_do_not_change_analysis_inputs_hash(self) -> None:
+        ai = empty_ai_document()
+        original = analysis_inputs_hash({}, ai, {})
+        ai["suggested_counters"] = ["smokey-meerky"]
+        self.assertEqual(analysis_inputs_hash({}, ai, {}), original)
 
 
 if __name__ == "__main__":

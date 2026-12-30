@@ -353,5 +353,12 @@
       "effect_summary": "Casts Verdant Cyclone without Energy at battle start, pulling in and immobilizing enemies within 2 tiles of the densest enemy cluster.",
       "tone": "enemy"
     }
+  ],
+  "suggested_counters": [
+    "lily-may",
+    "sherlock-holmes",
+    "callan",
+    "igor",
+    "shemira"
   ]
 }
