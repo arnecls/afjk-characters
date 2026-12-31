@@ -87,6 +87,12 @@
                 "target": "enemy",
                 "area": "single",
                 "target_count": 1,
+                "conditions": [
+                  {
+                    "type": "battle_phase",
+                    "phase": "start_of_battle"
+                  }
+                ],
                 "type": "debuff",
                 "name": "Haste",
                 "label": "debuff_offensive",
@@ -95,7 +101,9 @@
                     "type": "flat",
                     "value": 50.0
                   }
-                ]
+                ],
+                "persistence": "permanent",
+                "duration": -1.0
               },
               {
                 "tier": "base",
@@ -104,6 +112,12 @@
                 "target": "enemy",
                 "area": "single",
                 "target_count": 1,
+                "conditions": [
+                  {
+                    "type": "battle_phase",
+                    "phase": "start_of_battle"
+                  }
+                ],
                 "type": "damage",
                 "damage_type": "magic",
                 "name": "Magic",

@@ -72,26 +72,7 @@
             "special_requires": []
           },
           "mythic+": {
-            "effects": [
-              {
-                "tier": "mythic+",
-                "targeting_label": "Single target",
-                "is_max_known": true,
-                "target": "enemy",
-                "area": "single",
-                "target_count": 1,
-                "type": "damage",
-                "damage_type": "true",
-                "name": "True damage",
-                "label": "damage_true",
-                "value": [
-                  {
-                    "type": "percentage",
-                    "value": 1.0
-                  }
-                ]
-              }
-            ],
+            "effects": [],
             "summon_effects": [],
             "immunities": [
               {
@@ -296,7 +277,7 @@
                 "type": "immunity",
                 "tier": "mythic+",
                 "immunity_type": "unaffected",
-                "timing": "permanent",
+                "timing": "conditional",
                 "targeting_label": "Self",
                 "target": "self",
                 "area": "single",

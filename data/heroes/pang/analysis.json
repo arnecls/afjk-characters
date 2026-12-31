@@ -487,6 +487,12 @@
             "target": "self",
             "area": "single",
             "target_count": 1,
+            "conditions": [
+              {
+                "type": "skill_mode",
+                "mode": "unyielding_force"
+              }
+            ],
             "type": "buff",
             "name": "DEF Penetration",
             "label": "buff_defensive",
@@ -755,7 +761,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "124d7c876a8928d688d7d77bd1c92fe8c8c41514950123b53113ceb0a92065f0",
+    "inputs_hash": "5427000314379499f94372373d42717440cc26371968c6a3185f6c4da1d1f15d",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

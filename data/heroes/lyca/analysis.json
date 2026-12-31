@@ -353,6 +353,10 @@
             "target_count": 1,
             "conditions": [
               {
+                "type": "trigger_condition",
+                "trigger": "normal_attack"
+              },
+              {
                 "type": "status_condition",
                 "status": "shielded"
               },
@@ -461,6 +465,12 @@
             "target": "self",
             "area": "single",
             "target_count": 1,
+            "conditions": [
+              {
+                "type": "battle_phase",
+                "phase": "start_of_battle"
+              }
+            ],
             "type": "buff",
             "name": "Energy",
             "label": "buff_stat",
@@ -480,8 +490,8 @@
             "area": "single",
             "target_count": 1,
             "type": "damage",
-            "damage_type": "magic",
-            "name": "Magic",
+            "damage_type": "physical",
+            "name": "Physical",
             "label": "damage_normal",
             "value": [
               {
@@ -493,7 +503,7 @@
         ],
         "skill_card_tags": [
           {
-            "label": "Magic (Supreme+ Lv2)"
+            "label": "Physical (Supreme+ Lv2)"
           },
           {
             "label": "Energy — Self (Supreme+ Lv2)",
@@ -514,10 +524,6 @@
       [
         "physical",
         "All units, Area, Single target"
-      ],
-      [
-        "magic",
-        "Single target"
       ]
     ],
     "benefit_stats": [
@@ -673,7 +679,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "f06a95ba90b40def1f00a63170478dc777ef7b2222ba22a20b283f9f7c74e04e",
+    "inputs_hash": "d6a61e340c00f3e3b17b2003ee917e319dfe692b7e54c2d656a9804aeb49822f",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

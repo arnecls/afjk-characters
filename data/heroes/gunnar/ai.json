@@ -266,6 +266,7 @@
                     "value": 40.0
                   }
                 ],
+                "duration": 8.0,
                 "persistence": "temporary"
               }
             ],

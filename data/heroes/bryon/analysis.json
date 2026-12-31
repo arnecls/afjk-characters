@@ -92,7 +92,13 @@
             "area_count": 1,
             "type": "debuff",
             "name": "Haste",
-            "label": "debuff_offensive"
+            "label": "debuff_offensive",
+            "value": [
+              {
+                "type": "flat",
+                "value": 30.0
+              }
+            ]
           },
           {
             "tier": "base",
@@ -238,7 +244,13 @@
             "target_count": 1,
             "type": "debuff",
             "name": "Energy",
-            "label": "debuff_stat"
+            "label": "debuff_stat",
+            "value": [
+              {
+                "type": "flat",
+                "value": 50.0
+              }
+            ]
           },
           {
             "tier": "base",
@@ -403,6 +415,10 @@
                 "type": "trigger_condition",
                 "trigger": "fatal_blow",
                 "self": true
+              },
+              {
+                "type": "duration_gate",
+                "gate": "once_per_battle"
               }
             ],
             "type": "heal",
@@ -427,6 +443,10 @@
                 "type": "trigger_condition",
                 "trigger": "fatal_blow",
                 "self": true
+              },
+              {
+                "type": "duration_gate",
+                "gate": "once_per_battle"
               }
             ],
             "type": "dot",
@@ -757,7 +777,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "9fb478a93c6f419c64de875383396918ff5c035f00d70efd2b4f1fb488c2ab35",
+    "inputs_hash": "d019252337ce9374dd74bdfc64ba944953ad748f9ed9cb735f6f4a27c2a7286e",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

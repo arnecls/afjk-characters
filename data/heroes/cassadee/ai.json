@@ -279,7 +279,8 @@
                     "type": "percentage",
                     "value": 20.0
                   }
-                ]
+                ],
+                "duration": 10.0
               }
             ],
             "summon_effects": [],

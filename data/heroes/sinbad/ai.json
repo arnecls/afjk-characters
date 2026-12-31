@@ -217,7 +217,7 @@
                 "label": "debuff_stat",
                 "value": [
                   {
-                    "type": "flat",
+                    "type": "percentage",
                     "value": 60.0
                   }
                 ]

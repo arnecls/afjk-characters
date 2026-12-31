@@ -177,7 +177,8 @@
                 "type": "percentage",
                 "value": 450.0
               }
-            ]
+            ],
+            "duration": 12.0
           },
           {
             "tier": "base",
@@ -728,7 +729,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "69f1bde005d9b4e84d1a4b265b4cc9d751e067260d4aeff8a726440967adda3a",
+    "inputs_hash": "745d139717309cb3679cd8243633fc32beb5456bee021eed478ef8002a39bd6d",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

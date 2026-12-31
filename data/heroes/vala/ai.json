@@ -338,7 +338,13 @@
                   }
                 ],
                 "duration": 10.0,
-                "persistence": "temporary"
+                "persistence": "temporary",
+                "conditions": [
+                  {
+                    "type": "trigger_condition",
+                    "trigger": "defeat"
+                  }
+                ]
               }
             ],
             "summon_effects": [],

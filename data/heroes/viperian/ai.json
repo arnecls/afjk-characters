@@ -15,7 +15,7 @@
                 "is_max_known": true,
                 "target": "enemy",
                 "area": "zone",
-                "target_count": 1,
+                "target_count": -1,
                 "type": "damage",
                 "damage_type": "magic",
                 "name": "Magic",

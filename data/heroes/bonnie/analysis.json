@@ -140,6 +140,12 @@
             "target": "enemy",
             "area": "single",
             "target_count": 1,
+            "conditions": [
+              {
+                "type": "battle_phase",
+                "phase": "start_of_battle"
+              }
+            ],
             "type": "debuff",
             "name": "Haste",
             "label": "debuff_offensive",
@@ -157,6 +163,12 @@
             "target": "enemy",
             "area": "single",
             "target_count": 1,
+            "conditions": [
+              {
+                "type": "battle_phase",
+                "phase": "start_of_battle"
+              }
+            ],
             "type": "damage",
             "damage_type": "magic",
             "name": "Magic",
@@ -639,7 +651,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "a450a7d5cb5584ef8a3fad86359b7bd0b2214806784ff7a86765aa6a8d9a95e2",
+    "inputs_hash": "a8e7e42296547998e3d103e5cb6132a23040cf22425ed056d4ecd6372e9cdf49",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

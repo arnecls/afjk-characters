@@ -268,6 +268,12 @@
                 "area": "arc",
                 "target_count": -1,
                 "area_direction": "front",
+                "conditions": [
+                  {
+                    "type": "battle_phase",
+                    "phase": "start_of_battle"
+                  }
+                ],
                 "type": "crowd_control",
                 "cc-type": "stun",
                 "duration": 2.0
@@ -280,6 +286,12 @@
                 "area": "arc",
                 "target_count": -1,
                 "area_direction": "front",
+                "conditions": [
+                  {
+                    "type": "battle_phase",
+                    "phase": "start_of_battle"
+                  }
+                ],
                 "type": "damage",
                 "damage_type": "physical",
                 "name": "Physical",
@@ -293,11 +305,43 @@
               },
               {
                 "tier": "mythic+",
-                "targeting_label": "Single target",
+                "targeting_label": "Arc",
                 "is_max_known": true,
                 "target": "enemy",
-                "area": "single",
-                "target_count": 1,
+                "area": "arc",
+                "target_count": -1,
+                "area_direction": "front",
+                "conditions": [
+                  {
+                    "type": "battle_phase",
+                    "phase": "start_of_battle"
+                  }
+                ],
+                "type": "debuff",
+                "name": "Phys DEF",
+                "label": "debuff_defensive",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 10.0
+                  }
+                ],
+                "duration": 15.0
+              },
+              {
+                "tier": "ex+5",
+                "targeting_label": "Arc",
+                "is_max_known": true,
+                "target": "enemy",
+                "area": "arc",
+                "target_count": -1,
+                "area_direction": "front",
+                "conditions": [
+                  {
+                    "type": "battle_phase",
+                    "phase": "start_of_battle"
+                  }
+                ],
                 "type": "debuff",
                 "name": "Crit Resist",
                 "label": "debuff_offensive",
@@ -306,7 +350,8 @@
                     "type": "flat",
                     "value": 10.0
                   }
-                ]
+                ],
+                "duration": 15.0
               }
             ],
             "summon_effects": [],

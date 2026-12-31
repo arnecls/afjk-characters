@@ -327,7 +327,8 @@
                 "value": [
                   {
                     "type": "percentage",
-                    "value": 4.5
+                    "value": 4.5,
+                    "modifier": "max_hp"
                   }
                 ],
                 "duration": 6,

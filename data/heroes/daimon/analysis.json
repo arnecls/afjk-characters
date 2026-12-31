@@ -99,25 +99,6 @@
           },
           {
             "tier": "base",
-            "targeting_label": "Area",
-            "is_max_known": true,
-            "target": "enemy",
-            "area": "radius",
-            "target_count": -1,
-            "area_count": 2,
-            "type": "damage",
-            "damage_type": "true",
-            "name": "True damage",
-            "label": "damage_true",
-            "value": [
-              {
-                "type": "percentage",
-                "value": 90.0
-              }
-            ]
-          },
-          {
-            "tier": "base",
             "targeting_label": "Self",
             "is_max_known": true,
             "target": "self",
@@ -158,9 +139,6 @@
           },
           {
             "label": "Max HP-based damage"
-          },
-          {
-            "label": "True damage"
           },
           {
             "label": "Shield — Self",
@@ -243,35 +221,14 @@
                 "type": "percentage",
                 "value": 100.0
               }
-            ]
-          },
-          {
-            "tier": "base",
-            "targeting_label": "Area",
-            "is_max_known": true,
-            "target": "enemy",
-            "area": "single",
-            "target_count": -1,
-            "area_count": 1,
-            "type": "damage",
-            "damage_type": "true",
-            "name": "True damage",
-            "label": "damage_true",
-            "value": [
-              {
-                "type": "percentage",
-                "value": 20.0
-              }
-            ]
+            ],
+            "duration": 8.0
           }
         ],
         "cooldown": 8.0,
         "skill_card_tags": [
           {
             "label": "Max HP-based damage"
-          },
-          {
-            "label": "True damage"
           },
           {
             "label": "Shield — Self",
@@ -484,7 +441,8 @@
             "target_count": -1,
             "area_count": 3,
             "type": "crowd_control",
-            "cc-type": "frighten"
+            "cc-type": "frighten",
+            "duration": 2.0
           },
           {
             "tier": "ex+10",
@@ -574,10 +532,6 @@
       ],
       [
         "max_hp",
-        "Area"
-      ],
-      [
-        "true",
         "Area"
       ]
     ],
@@ -799,7 +753,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "b1bfc55ad27692f20c3179db24ba27911e38f551880d6a750dba94ae0a1badd8",
+    "inputs_hash": "22ac5d99e7cc02691e855c5ddaf919f0567a2fcbeb30435f5016f0aa651a4f37",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

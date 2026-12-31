@@ -18,15 +18,15 @@
                 "area_count": -1,
                 "is_max_known": true,
                 "type": "damage",
-                "name": "Magic",
-                "label": "damage_normal",
+                "name": "Max HP-based damage",
+                "label": "damage_max_hp",
                 "value": [
                   {
                     "type": "percentage",
-                    "value": 30.0
+                    "value": 33.0
                   }
                 ],
-                "damage_type": "magic"
+                "damage_type": "max_hp"
               },
               {
                 "tier": "base",
@@ -242,7 +242,7 @@
                 "value": [
                   {
                     "type": "percentage",
-                    "value": 30.0
+                    "value": 1.0
                   }
                 ],
                 "persistence": "permanent",
@@ -504,7 +504,7 @@
                 "value": [
                   {
                     "type": "flat",
-                    "value": 60.0
+                    "value": 4.0
                   }
                 ],
                 "duration": -1.0,

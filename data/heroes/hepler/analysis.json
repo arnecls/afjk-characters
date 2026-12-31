@@ -335,6 +335,12 @@
             "type": "buff",
             "name": "Damage taken",
             "label": "buff_stat",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 15.0
+              }
+            ],
             "persistence": "permanent"
           }
         ],
@@ -505,6 +511,12 @@
             "type": "buff",
             "name": "Damage taken",
             "label": "buff_stat",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 3.0
+              }
+            ],
             "persistence": "permanent"
           }
         ],
@@ -744,7 +756,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "cdefcdc77574294300e56a6e58cb0b3cd14852d28fa93c5e4142531ed18084dc",
+    "inputs_hash": "11628dc0d8ea58d6f9efe533e6e7d2fef956165fa33a4340de67474be56b3dc8",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

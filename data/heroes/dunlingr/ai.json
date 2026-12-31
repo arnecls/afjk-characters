@@ -11,16 +11,6 @@
             "effects": [
               {
                 "tier": "base",
-                "targeting_label": "Single target",
-                "is_max_known": true,
-                "target": "enemy",
-                "area": "single",
-                "target_count": 1,
-                "type": "crowd_control",
-                "cc-type": "silence"
-              },
-              {
-                "tier": "base",
                 "targeting_label": "All units",
                 "is_max_known": true,
                 "target": "enemy",

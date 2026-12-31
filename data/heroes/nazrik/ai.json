@@ -263,6 +263,13 @@
                 "target": "enemy",
                 "area": "single",
                 "target_count": 1,
+                "conditions": [
+                  {
+                    "type": "stack_count",
+                    "stacks": 15,
+                    "stack_comparison": "at_max"
+                  }
+                ],
                 "type": "debuff",
                 "name": "Vitality",
                 "label": "debuff_defensive",
@@ -280,6 +287,13 @@
                 "target": "enemy",
                 "area": "single",
                 "target_count": 1,
+                "conditions": [
+                  {
+                    "type": "stack_count",
+                    "stacks": 15,
+                    "stack_comparison": "at_max"
+                  }
+                ],
                 "type": "debuff",
                 "name": "Damage taken",
                 "label": "debuff_stat",

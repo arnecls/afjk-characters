@@ -137,7 +137,7 @@
             "value": [
               {
                 "type": "percentage",
-                "value": 0.45
+                "value": 45.0
               }
             ]
           },
@@ -627,7 +627,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "305375b0f958c81a2ccbfbd7f39c7d6a9f4d25a228afd1fd1e63030fcd816817",
+    "inputs_hash": "c2db4b4b31cfa17d371998d995eb454b9480c917d352a29214787e7473c802ae",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

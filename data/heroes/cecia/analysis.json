@@ -204,6 +204,7 @@
                 "value": 60.0
               }
             ],
+            "duration": 8.0,
             "persistence": "temporary"
           },
           {
@@ -222,6 +223,7 @@
                 "value": 60.0
               }
             ],
+            "duration": 8.0,
             "persistence": "temporary"
           },
           {
@@ -329,7 +331,8 @@
                 "value": 27.0
               }
             ],
-            "persistence": "unknown"
+            "duration": -1.0,
+            "persistence": "permanent"
           },
           {
             "tier": "base",
@@ -365,7 +368,8 @@
                 "value": 27.0
               }
             ],
-            "persistence": "unknown"
+            "duration": -1.0,
+            "persistence": "permanent"
           }
         ],
         "skill_range": 5,
@@ -518,7 +522,13 @@
             "target_count": 1,
             "type": "debuff",
             "name": "Phys DEF",
-            "label": "debuff_defensive"
+            "label": "debuff_defensive",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 1.5
+              }
+            ]
           },
           {
             "tier": "mythic+",
@@ -529,7 +539,13 @@
             "target_count": 1,
             "type": "debuff",
             "name": "Magic DEF",
-            "label": "debuff_defensive"
+            "label": "debuff_defensive",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 1.5
+              }
+            ]
           },
           {
             "tier": "ex+5",
@@ -540,7 +556,13 @@
             "target_count": 1,
             "type": "debuff",
             "name": "Vitality",
-            "label": "debuff_defensive"
+            "label": "debuff_defensive",
+            "value": [
+              {
+                "type": "flat",
+                "value": 1.0
+              }
+            ]
           }
         ],
         "cooldown": 15.0,
@@ -970,7 +992,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "b3e9dcaffc91934f485dc1059ca507736ef45ca778d8867bf172d4a787b57ac2",
+    "inputs_hash": "069f49fda66a24dea97f67f50768fc727947d170224285fa68f2b0f284c0d18e",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

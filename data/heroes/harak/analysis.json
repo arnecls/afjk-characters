@@ -148,12 +148,6 @@
             "target": "enemy",
             "area": "single",
             "target_count": 1,
-            "conditions": [
-              {
-                "type": "status_condition",
-                "status": "active_state"
-              }
-            ],
             "type": "debuff",
             "name": "Healing",
             "label": "debuff_healing"
@@ -286,6 +280,7 @@
                 "value": 50.0
               }
             ],
+            "duration": 12.0,
             "persistence": "temporary"
           },
           {
@@ -304,6 +299,7 @@
                 "value": 50.0
               }
             ],
+            "duration": 12.0,
             "persistence": "temporary"
           },
           {
@@ -892,7 +888,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "9d8ee939ad26b4733bea32974376cc5cd795d9ade8bacd796adf3dee55a973bd",
+    "inputs_hash": "2741555e1395dd110aa8833109453436775ff094e07d7f245bcbc27978e3bb91",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

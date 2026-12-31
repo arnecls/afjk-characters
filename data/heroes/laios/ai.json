@@ -99,7 +99,8 @@
                     "type": "percentage",
                     "value": 50.0
                   }
-                ]
+                ],
+                "duration": 3.0
               },
               {
                 "tier": "base",
@@ -117,7 +118,8 @@
                     "type": "percentage",
                     "value": 50.0
                   }
-                ]
+                ],
+                "duration": 3.0
               },
               {
                 "tier": "base",
@@ -206,11 +208,12 @@
               },
               {
                 "tier": "base",
-                "targeting_label": "Multiple targets",
+                "targeting_label": "Area",
                 "is_max_known": true,
                 "target": "ally",
-                "area": "single",
-                "target_count": 3,
+                "area": "radius",
+                "target_count": -1,
+                "area_count": 2,
                 "conditions": [
                   {
                     "type": "battle_phase",
@@ -226,6 +229,7 @@
                     "value": 20.0
                   }
                 ],
+                "duration": 8.0,
                 "persistence": "temporary"
               },
               {
@@ -251,6 +255,7 @@
                     "value": 30.0
                   }
                 ],
+                "duration": 8.0,
                 "persistence": "temporary"
               },
               {
@@ -276,6 +281,7 @@
                     "value": 40.0
                   }
                 ],
+                "duration": 8.0,
                 "persistence": "temporary"
               },
               {
@@ -301,6 +307,7 @@
                     "value": 40.0
                   }
                 ],
+                "duration": 8.0,
                 "persistence": "temporary"
               },
               {

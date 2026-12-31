@@ -42,7 +42,7 @@
                 "target": "enemy",
                 "area": "radius",
                 "target_count": -1,
-                "area_count": 1,
+                "area_count": 2,
                 "type": "crowd_control",
                 "cc-type": "taunt",
                 "duration": 1.0
@@ -60,7 +60,8 @@
                 "value": [
                   {
                     "type": "percentage",
-                    "value": 20.0
+                    "value": 20.0,
+                    "modifier": "max_hp"
                   }
                 ]
               },

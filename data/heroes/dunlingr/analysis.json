@@ -62,16 +62,6 @@
         "effects": [
           {
             "tier": "base",
-            "targeting_label": "Single target",
-            "is_max_known": true,
-            "target": "enemy",
-            "area": "single",
-            "target_count": 1,
-            "type": "crowd_control",
-            "cc-type": "silence"
-          },
-          {
-            "tier": "base",
             "targeting_label": "All units",
             "is_max_known": true,
             "target": "enemy",
@@ -95,9 +85,6 @@
         "skill_card_tags": [
           {
             "label": "Magic"
-          },
-          {
-            "label": "Silence — Single target"
           }
         ]
       },
@@ -778,7 +765,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "077e9f99797364a5f4e74e4e8384728deced23084d4f0ff2670846bcfab0667e",
+    "inputs_hash": "4228e753dc08bc116abbe5c1c3548bec0dc8e0925e98bb7a6b3a6a10c5ce4dd8",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

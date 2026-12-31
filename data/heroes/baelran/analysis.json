@@ -478,18 +478,41 @@
               {
                 "type": "unit_type",
                 "unit_type": "non_boss"
-              },
-              {
-                "type": "unit_type",
-                "unit_type": "boss"
               }
             ],
             "type": "debuff",
             "name": "Max HP",
             "label": "debuff_stat"
+          },
+          {
+            "tier": "supreme+",
+            "targeting_label": "Single target",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "single",
+            "target_count": 1,
+            "conditions": [
+              {
+                "type": "unit_type",
+                "unit_type": "boss"
+              }
+            ],
+            "type": "damage",
+            "damage_type": "max_hp",
+            "name": "Max HP-based damage",
+            "label": "damage_max_hp",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 0.7
+              }
+            ]
           }
         ],
         "skill_card_tags": [
+          {
+            "label": "Max HP-based damage"
+          },
           {
             "label": "Max HP",
             "polarity": "debuff"
@@ -528,7 +551,7 @@
       ],
       [
         "max_hp",
-        "Area"
+        "Area, Single target"
       ],
       [
         "true",
@@ -730,7 +753,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "72f4cd8a422702163ee79db2fc2b9e2dd17840cbb0f56b8f1e49ec3211326501",
+    "inputs_hash": "515f39dacb136a41489e9c28d71fb06b393aa513502e3e56cbd2c972ae643b56",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

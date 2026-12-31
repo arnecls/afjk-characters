@@ -80,11 +80,12 @@
             "effects": [
               {
                 "tier": "base",
-                "targeting_label": "Single target",
+                "targeting_label": "All units",
                 "is_max_known": true,
                 "target": "ally",
-                "area": "single",
-                "target_count": 1,
+                "area": "zone",
+                "target_count": -1,
+                "area_count": -1,
                 "type": "dot",
                 "healing_type": "over_time",
                 "name": "Healing over time",
@@ -94,8 +95,9 @@
                     "value": 100.0
                   }
                 ],
-                "duration": 2,
-                "tick": 1.0
+                "duration": -1,
+                "tick": 3.0,
+                "persistence": "permanent"
               },
               {
                 "tier": "base",
@@ -146,7 +148,7 @@
                 "is_max_known": true,
                 "target": "ally",
                 "area": "single",
-                "target_count": 3,
+                "target_count": 2,
                 "type": "heal",
                 "healing_type": "direct",
                 "name": "Direct healing",
@@ -163,7 +165,7 @@
                 "is_max_known": true,
                 "target": "ally",
                 "area": "single",
-                "target_count": 3,
+                "target_count": 2,
                 "type": "shield",
                 "name": "Shield",
                 "value": [

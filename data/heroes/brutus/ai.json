@@ -88,7 +88,8 @@
                     "type": "percentage",
                     "value": 30.0
                   }
-                ]
+                ],
+                "duration": 9.0
               },
               {
                 "tier": "base",
@@ -123,6 +124,13 @@
                 "target": "self",
                 "area": "single",
                 "target_count": 1,
+                "conditions": [
+                  {
+                    "type": "trigger_condition",
+                    "trigger": "fatal_blow",
+                    "self": true
+                  }
+                ],
                 "type": "buff",
                 "name": "Lifedrain",
                 "label": "buff_stat",
@@ -221,7 +229,7 @@
                 "targeting_label": "Arc",
                 "is_max_known": true,
                 "target": "enemy",
-                "area": "single",
+                "area": "arc",
                 "target_count": -1,
                 "area_direction": "front",
                 "type": "damage",
@@ -240,7 +248,7 @@
                 "targeting_label": "Arc",
                 "is_max_known": true,
                 "target": "enemy",
-                "area": "single",
+                "area": "arc",
                 "target_count": -1,
                 "area_direction": "front",
                 "type": "damage",

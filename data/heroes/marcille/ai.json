@@ -145,7 +145,7 @@
                 "value": [
                   {
                     "type": "percentage",
-                    "value": 300.0
+                    "value": 330.0
                   }
                 ]
               }
@@ -249,6 +249,12 @@
                   {
                     "type": "percentage",
                     "value": 250.0
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "duration_gate",
+                    "gate": "once_per_battle"
                   }
                 ],
                 "duration": 3.0,

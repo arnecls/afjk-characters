@@ -280,6 +280,23 @@
                 "target": "self",
                 "area": "single",
                 "target_count": 1,
+                "conditions": [
+                  {
+                    "type": "stack_count",
+                    "stacks": 6,
+                    "stack_comparison": "up_to"
+                  },
+                  {
+                    "type": "trigger_condition",
+                    "trigger": "skill_cast",
+                    "skill_type": "ultimate",
+                    "ally": true
+                  },
+                  {
+                    "type": "battle_phase",
+                    "phase": "conditional"
+                  }
+                ],
                 "type": "buff",
                 "name": "ATK",
                 "label": "buff_offensive",

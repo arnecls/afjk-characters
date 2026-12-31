@@ -383,6 +383,7 @@
                 "value": 40.0
               }
             ],
+            "duration": 8.0,
             "persistence": "temporary"
           }
         ],
@@ -864,7 +865,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "9d9b5d694b29bd49c542a6c10e304a0508593ddb2dcc6b72fa42f297c3e28f84",
+    "inputs_hash": "c41818253a5a78bddacd21cef6eeda07d128f5cab02daa30d1417f50655f7001",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

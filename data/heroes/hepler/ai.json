@@ -189,6 +189,12 @@
                 "type": "buff",
                 "name": "Damage taken",
                 "label": "buff_stat",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 15.0
+                  }
+                ],
                 "persistence": "permanent"
               }
             ],
@@ -331,6 +337,12 @@
                 "type": "buff",
                 "name": "Damage taken",
                 "label": "buff_stat",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 3.0
+                  }
+                ],
                 "persistence": "permanent"
               },
               {
@@ -375,6 +387,12 @@
                 "type": "buff",
                 "name": "Damage taken",
                 "label": "buff_stat",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 3.0
+                  }
+                ],
                 "persistence": "permanent"
               }
             ],

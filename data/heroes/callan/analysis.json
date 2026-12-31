@@ -317,6 +317,10 @@
               {
                 "type": "unit_type",
                 "unit_type": "non_summoned"
+              },
+              {
+                "type": "duration_gate",
+                "gate": "once_per_battle"
               }
             ],
             "type": "crowd_control",
@@ -340,6 +344,10 @@
               {
                 "type": "unit_type",
                 "unit_type": "non_summoned"
+              },
+              {
+                "type": "duration_gate",
+                "gate": "once_per_battle"
               }
             ],
             "type": "damage",
@@ -428,12 +436,11 @@
           },
           {
             "tier": "supreme+_2",
-            "targeting_label": "Area",
+            "targeting_label": "Self",
             "is_max_known": true,
-            "target": "ally",
-            "area": "radius",
-            "target_count": -1,
-            "area_count": 2,
+            "target": "self",
+            "area": "single",
+            "target_count": 1,
             "conditions": [
               {
                 "type": "trigger_condition",
@@ -456,7 +463,7 @@
             "polarity": "buff"
           },
           {
-            "label": "Shield — Area (Supreme+ Lv2)",
+            "label": "Shield — Self (Supreme+ Lv2)",
             "polarity": "buff"
           }
         ]
@@ -692,7 +699,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "8e7ea518cb61b70b5567155cd6cf6909b1254e684a2e4a2e7f51597c234a11e9",
+    "inputs_hash": "3a4acaf02457efd3d2753495c914508078c4927985a983729056aa38ccc6be56",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

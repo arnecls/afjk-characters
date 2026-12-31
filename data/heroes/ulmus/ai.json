@@ -209,7 +209,7 @@
                 "target": "self",
                 "area": "single",
                 "target_count": 1,
-                "type": "dot",
+                "type": "heal",
                 "healing_type": "over_time",
                 "name": "Healing over time",
                 "value": [
@@ -218,7 +218,7 @@
                     "value": 5.0
                   }
                 ],
-                "duration": 2,
+                "duration": -1,
                 "tick": 1.0
               },
               {

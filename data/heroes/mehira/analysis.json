@@ -61,7 +61,7 @@
             "targeting_label": "Area",
             "is_max_known": true,
             "target": "enemy",
-            "area": "single",
+            "area": "radius",
             "target_count": -1,
             "area_count": 2,
             "type": "damage",
@@ -149,7 +149,7 @@
             "value": [
               {
                 "type": "percentage",
-                "value": 23.0
+                "value": 35.0
               }
             ]
           },
@@ -344,7 +344,7 @@
             "value": [
               {
                 "type": "percentage",
-                "value": 30.0
+                "value": 10.0
               }
             ],
             "persistence": "permanent"
@@ -708,7 +708,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "b763c7a17439d11abbaad0876387acc4d748943c00af6b9e2486d8ba943b12bd",
+    "inputs_hash": "0bf38c93288d31de3d04c20d9c7a8d8c952f21c67e28f6f704da0649cd359ed3",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

@@ -19,6 +19,13 @@
                 "type": "buff",
                 "name": "ATK",
                 "label": "buff_offensive",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 10.0
+                  }
+                ],
+                "duration": 10.0,
                 "persistence": "temporary"
               },
               {
@@ -95,6 +102,12 @@
                 "type": "buff",
                 "name": "ATK",
                 "label": "buff_offensive",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 20.0
+                  }
+                ],
                 "persistence": "temporary",
                 "zone_anchor": "fixed_tile"
               },

@@ -375,6 +375,12 @@
             "target": "self",
             "area": "single",
             "target_count": 1,
+            "conditions": [
+              {
+                "type": "status_condition",
+                "status": "active_state"
+              }
+            ],
             "type": "buff",
             "name": "Energy Regen on Hit",
             "label": "buff_stat",
@@ -763,7 +769,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "365cde105f3eb45bd8d0909840b6652d47136951d730caf998cce3e94170f7b9",
+    "inputs_hash": "6a997463b234d58a2b970e488646971dbd72794e74e4d6d3982f9601d599386d",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

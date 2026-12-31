@@ -449,6 +449,12 @@
             "area": "arc",
             "target_count": -1,
             "area_direction": "front",
+            "conditions": [
+              {
+                "type": "battle_phase",
+                "phase": "start_of_battle"
+              }
+            ],
             "type": "crowd_control",
             "cc-type": "stun",
             "duration": 2.0
@@ -461,6 +467,12 @@
             "area": "arc",
             "target_count": -1,
             "area_direction": "front",
+            "conditions": [
+              {
+                "type": "battle_phase",
+                "phase": "start_of_battle"
+              }
+            ],
             "type": "damage",
             "damage_type": "physical",
             "name": "Physical",
@@ -474,11 +486,42 @@
           },
           {
             "tier": "mythic+",
-            "targeting_label": "Single target",
+            "targeting_label": "Arc",
             "is_max_known": true,
             "target": "enemy",
-            "area": "single",
-            "target_count": 1,
+            "area": "arc",
+            "target_count": -1,
+            "area_direction": "front",
+            "conditions": [
+              {
+                "type": "battle_phase",
+                "phase": "start_of_battle"
+              }
+            ],
+            "type": "debuff",
+            "name": "Phys DEF",
+            "label": "debuff_defensive",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 10.0
+              }
+            ]
+          },
+          {
+            "tier": "mythic+",
+            "targeting_label": "Arc",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "arc",
+            "target_count": -1,
+            "area_direction": "front",
+            "conditions": [
+              {
+                "type": "battle_phase",
+                "phase": "start_of_battle"
+              }
+            ],
             "type": "debuff",
             "name": "Crit Resist",
             "label": "debuff_offensive",
@@ -495,7 +538,11 @@
             "label": "Physical"
           },
           {
-            "label": "Crit Resist",
+            "label": "Crit Resist — Arc",
+            "polarity": "debuff"
+          },
+          {
+            "label": "Phys DEF — Arc",
             "polarity": "debuff"
           },
           {
@@ -842,7 +889,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "57597d8fc05cfcd9cc9a6bdf380e5502a27301e716f6d6ce855fe3ae30499094",
+    "inputs_hash": "f39b30a37cf909313d562582f0ff32084451185895f3a7ecc0a684919142329a",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

@@ -230,6 +230,7 @@
                   }
                 ],
                 "persistence": "temporary",
+                "duration": 10.0,
                 "zone_anchor": "summon"
               }
             ],

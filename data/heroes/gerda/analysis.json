@@ -363,6 +363,12 @@
             "type": "buff",
             "name": "Damage taken",
             "label": "buff_stat",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 20.0
+              }
+            ],
             "persistence": "permanent"
           }
         ],
@@ -463,7 +469,7 @@
             "target": "ally",
             "area": "radius",
             "target_count": -1,
-            "area_count": 1,
+            "area_count": 2,
             "conditions": [
               {
                 "type": "duration_gate",
@@ -674,7 +680,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "bb690ab197147550e81b8df2d8e31219f7323aa6cc4e0262e1a65f35c9e4dc38",
+    "inputs_hash": "f94b0e75d3b9c529849327e84f6f2af811d8c8010be037c1838cac842fc418ff",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

@@ -253,7 +253,7 @@
             "value": [
               {
                 "type": "percentage",
-                "value": 300.0
+                "value": 330.0
               }
             ]
           }
@@ -396,6 +396,12 @@
             "area": "zone",
             "target_count": -1,
             "area_count": -1,
+            "conditions": [
+              {
+                "type": "duration_gate",
+                "gate": "once_per_battle"
+              }
+            ],
             "type": "dot",
             "damage_type": "dot",
             "name": "DoT",
@@ -707,7 +713,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "d66ed8926365b4338eb3a076bdae17e82d16898df9321036ca006280471b2fd1",
+    "inputs_hash": "7e685f95a14c983547aa3ac7a5e8a7ddc45442498ecb9b1a5cf131eff15fdbc7",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

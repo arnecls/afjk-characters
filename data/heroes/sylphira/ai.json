@@ -351,25 +351,6 @@
                 "target_count": 2,
                 "area_count": 2,
                 "type": "damage",
-                "damage_type": "true",
-                "name": "True damage",
-                "label": "damage_true",
-                "value": [
-                  {
-                    "type": "percentage",
-                    "value": 25.0
-                  }
-                ]
-              },
-              {
-                "tier": "mythic+",
-                "targeting_label": "Multiple targets",
-                "is_max_known": true,
-                "target": "enemy",
-                "area": "radius",
-                "target_count": 2,
-                "area_count": 2,
-                "type": "damage",
                 "damage_type": "max_hp",
                 "name": "Max HP-based damage",
                 "label": "damage_max_hp",
@@ -434,24 +415,6 @@
                 "damage_type": "max_hp",
                 "name": "Max HP-based damage",
                 "label": "damage_max_hp",
-                "value": [
-                  {
-                    "type": "percentage",
-                    "value": 18.0
-                  }
-                ]
-              },
-              {
-                "tier": "supreme+",
-                "targeting_label": "Single target",
-                "is_max_known": true,
-                "target": "enemy",
-                "area": "single",
-                "target_count": 1,
-                "type": "damage",
-                "damage_type": "true",
-                "name": "True damage",
-                "label": "damage_true",
                 "value": [
                   {
                     "type": "percentage",

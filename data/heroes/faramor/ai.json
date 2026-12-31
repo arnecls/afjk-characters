@@ -36,27 +36,8 @@
                 "area": "radius",
                 "target_count": -1,
                 "area_count": 1,
-                "type": "damage",
-                "damage_type": "true",
-                "name": "True damage",
-                "label": "damage_true",
-                "value": [
-                  {
-                    "type": "percentage",
-                    "value": 20.0
-                  }
-                ]
-              },
-              {
-                "tier": "base",
-                "targeting_label": "Area",
-                "is_max_known": true,
-                "target": "enemy",
-                "area": "radius",
-                "target_count": -1,
-                "area_count": 1,
                 "type": "dot",
-                "damage_type": "dot",
+                "damage_type": "true",
                 "name": "DoT",
                 "label": "dot",
                 "value": [

@@ -121,12 +121,11 @@
               },
               {
                 "tier": "base",
-                "targeting_label": "Area",
+                "targeting_label": "Self",
                 "is_max_known": true,
-                "target": "ally",
-                "area": "radius",
-                "target_count": -1,
-                "area_count": 2,
+                "target": "self",
+                "area": "single",
+                "target_count": 1,
                 "conditions": [
                   {
                     "type": "unit_type",

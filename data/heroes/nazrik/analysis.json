@@ -400,6 +400,13 @@
             "target": "enemy",
             "area": "single",
             "target_count": 1,
+            "conditions": [
+              {
+                "type": "stack_count",
+                "stacks": 15,
+                "stack_comparison": "at_max"
+              }
+            ],
             "type": "debuff",
             "name": "Vitality",
             "label": "debuff_defensive",
@@ -417,6 +424,13 @@
             "target": "enemy",
             "area": "single",
             "target_count": 1,
+            "conditions": [
+              {
+                "type": "stack_count",
+                "stacks": 15,
+                "stack_comparison": "at_max"
+              }
+            ],
             "type": "debuff",
             "name": "Damage taken",
             "label": "debuff_stat",
@@ -669,7 +683,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "592235257c2dcba3e2018f525b7dda38af98af6843eaae5da161ae44ee838d59",
+    "inputs_hash": "eaf6c330982969583525c413bb8ba76667cd10951ee7ecc6e75f15e654c7ba9a",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

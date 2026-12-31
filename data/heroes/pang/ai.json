@@ -360,9 +360,15 @@
                 "target": "self",
                 "area": "single",
                 "target_count": 1,
+                "conditions": [
+                  {
+                    "type": "skill_mode",
+                    "mode": "unyielding_force"
+                  }
+                ],
                 "type": "buff",
                 "name": "DEF Penetration",
-                "label": "buff_defensive",
+                "label": "buff_offensive",
                 "value": [
                   {
                     "type": "flat",

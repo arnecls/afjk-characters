@@ -86,6 +86,12 @@
                 "target": "enemy",
                 "area": "single",
                 "target_count": 1,
+                "conditions": [
+                  {
+                    "type": "duration_gate",
+                    "gate": "once_per_battle"
+                  }
+                ],
                 "type": "damage",
                 "damage_type": "physical",
                 "name": "Physical",

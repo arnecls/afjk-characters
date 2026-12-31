@@ -113,26 +113,6 @@
             "cc-type": "knock_down"
           },
           {
-            "tier": "mythic+",
-            "targeting_label": "Area",
-            "is_max_known": true,
-            "target": "enemy",
-            "area": "path",
-            "target_count": -1,
-            "area_count": 1,
-            "area_direction": "selected_target",
-            "type": "damage",
-            "damage_type": "true",
-            "name": "True damage",
-            "label": "damage_true",
-            "value": [
-              {
-                "type": "percentage",
-                "value": 300.0
-              }
-            ]
-          },
-          {
             "tier": "supreme+",
             "targeting_label": "Area",
             "is_max_known": true,
@@ -174,9 +154,6 @@
         "skill_card_tags": [
           {
             "label": "Physical"
-          },
-          {
-            "label": "True damage (Mythic+)"
           },
           {
             "label": "Energy — Self",
@@ -479,7 +456,7 @@
             "type": "immunity",
             "tier": "mythic+",
             "immunity_type": "unaffected",
-            "timing": "permanent",
+            "timing": "conditional",
             "targeting_label": "Self",
             "target": "self",
             "area": "single",
@@ -638,10 +615,6 @@
       [
         "max_hp",
         "Single target"
-      ],
-      [
-        "true",
-        "Area"
       ]
     ],
     "benefit_stats": [
@@ -840,7 +813,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "1ba168b800432b3885c8a2b833f34368fd394fb7571d7bdc81dc72ef21db2a44",
+    "inputs_hash": "bd9d61aaba18b1c8329dd43b34473daa77b6c9d522d2f478c3865429fb17ecff",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

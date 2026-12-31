@@ -181,7 +181,8 @@
                     "type": "flat",
                     "value": 40.0
                   }
-                ]
+                ],
+                "duration": 4.0
               }
             ],
             "summon_effects": [],

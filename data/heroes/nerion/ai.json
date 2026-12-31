@@ -317,7 +317,7 @@
                     "value": 600.0
                   }
             ],
-            "persistence": "temporary"
+            "persistence": "permanent"
           },
           {
             "tier": "ex+10",

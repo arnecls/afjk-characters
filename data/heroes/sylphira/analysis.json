@@ -511,25 +511,6 @@
             "target_count": 3,
             "area_count": 2,
             "type": "damage",
-            "damage_type": "true",
-            "name": "True damage",
-            "label": "damage_true",
-            "value": [
-              {
-                "type": "percentage",
-                "value": 25.0
-              }
-            ]
-          },
-          {
-            "tier": "mythic+",
-            "targeting_label": "Multiple targets",
-            "is_max_known": true,
-            "target": "enemy",
-            "area": "radius",
-            "target_count": 3,
-            "area_count": 2,
-            "type": "damage",
             "damage_type": "max_hp",
             "name": "Max HP-based damage",
             "label": "damage_max_hp",
@@ -553,9 +534,6 @@
         ],
         "skill_range": 10,
         "skill_card_tags": [
-          {
-            "label": "True damage"
-          },
           {
             "label": "Max HP-based damage"
           },
@@ -622,32 +600,11 @@
                 "value": 18.0
               }
             ]
-          },
-          {
-            "tier": "supreme+",
-            "targeting_label": "Single target",
-            "is_max_known": true,
-            "target": "enemy",
-            "area": "single",
-            "target_count": 1,
-            "type": "damage",
-            "damage_type": "true",
-            "name": "True damage",
-            "label": "damage_true",
-            "value": [
-              {
-                "type": "percentage",
-                "value": 18.0
-              }
-            ]
           }
         ],
         "skill_card_tags": [
           {
             "label": "Max HP-based damage"
-          },
-          {
-            "label": "True damage"
           },
           {
             "label": "Lifedrain — Self",
@@ -667,10 +624,6 @@
       ],
       [
         "max_hp",
-        "Multiple targets, Single target"
-      ],
-      [
-        "true",
         "Multiple targets, Single target"
       ]
     ],
@@ -903,7 +856,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "aee7bb536b3b2720103c23227b7dc6e63d82e8792de195b7f97f4f6d6dbf2b63",
+    "inputs_hash": "e34f7b9dda62939f46f223b81ee31662a4d8dd90d97938139d78821187967715",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

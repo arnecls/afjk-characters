@@ -14,7 +14,7 @@
                 "targeting_label": "Area",
                 "is_max_known": true,
                 "target": "enemy",
-                "area": "single",
+                "area": "radius",
                 "target_count": -1,
                 "area_count": 2,
                 "type": "damage",
@@ -24,7 +24,7 @@
                 "value": [
                   {
                     "type": "percentage",
-                    "value": 215.0
+                    "value": 275.0
                   }
                 ]
               },
@@ -69,7 +69,7 @@
                 "value": [
                   {
                     "type": "percentage",
-                    "value": 23.0
+                    "value": 35.0
                   }
                 ]
               },
@@ -192,7 +192,7 @@
                 "value": [
                   {
                     "type": "percentage",
-                    "value": 30.0
+                    "value": 10.0
                   }
                 ],
                 "persistence": "permanent",
@@ -262,6 +262,7 @@
                 "tier": "mythic+",
                 "immunity_type": "untargetable",
                 "timing": "conditional",
+                "duration": 2.5,
                 "targeting_label": "Self",
                 "target": "self",
                 "area": "single",

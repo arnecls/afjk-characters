@@ -104,7 +104,7 @@
                 "is_max_known": true,
                 "target": "enemy",
                 "area": "radius",
-                "target_count": -1,
+                "target_count": 2,
                 "area_count": 2,
                 "conditions": [
                   {
@@ -286,7 +286,7 @@
                 "value": [
                   {
                     "type": "percentage",
-                    "value": 1.0
+                    "value": 100.0
                   }
                 ]
               }

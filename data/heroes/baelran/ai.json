@@ -326,15 +326,35 @@
                   {
                     "type": "unit_type",
                     "unit_type": "non_boss"
-                  },
-                  {
-                    "type": "unit_type",
-                    "unit_type": "boss"
                   }
                 ],
                 "type": "debuff",
                 "name": "Max HP",
                 "label": "debuff_stat"
+              },
+              {
+                "tier": "supreme+",
+                "targeting_label": "Single target",
+                "is_max_known": true,
+                "target": "enemy",
+                "area": "single",
+                "target_count": 1,
+                "conditions": [
+                  {
+                    "type": "unit_type",
+                    "unit_type": "boss"
+                  }
+                ],
+                "type": "damage",
+                "damage_type": "max_hp",
+                "name": "Max HP-based damage",
+                "label": "damage_max_hp",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 0.7
+                  }
+                ]
               }
             ],
             "summon_effects": [],

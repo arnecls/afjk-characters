@@ -42,7 +42,8 @@
                     "type": "percentage",
                     "value": 20.0
                   }
-                ]
+                ],
+                "persistence": "permanent"
               },
               {
                 "tier": "base",
@@ -59,7 +60,8 @@
                     "type": "percentage",
                     "value": 20.0
                   }
-                ]
+                ],
+                "persistence": "permanent"
               },
               {
                 "tier": "base",

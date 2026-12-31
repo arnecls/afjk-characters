@@ -35,13 +35,6 @@
                 "area": "single",
                 "target_count": -1,
                 "area_count": -1,
-                "conditions": [
-                  {
-                    "type": "stack_count",
-                    "stacks": 3,
-                    "stack_comparison": "up_to"
-                  }
-                ],
                 "type": "buff",
                 "name": "Haste",
                 "label": "buff_offensive",
@@ -51,6 +44,7 @@
                     "value": 60.0
                   }
                 ],
+                "duration": 9.0,
                 "persistence": "temporary"
               }
             ],
@@ -349,7 +343,7 @@
                 "value": [
                   {
                     "type": "flat",
-                    "value": 14.0
+                    "value": 40.0
                   }
                 ],
                 "persistence": "permanent"

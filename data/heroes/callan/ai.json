@@ -234,6 +234,10 @@
                   {
                     "type": "unit_type",
                     "unit_type": "non_summoned"
+                  },
+                  {
+                    "type": "duration_gate",
+                    "gate": "once_per_battle"
                   }
                 ],
                 "type": "crowd_control",
@@ -257,6 +261,10 @@
                   {
                     "type": "unit_type",
                     "unit_type": "non_summoned"
+                  },
+                  {
+                    "type": "duration_gate",
+                    "gate": "once_per_battle"
                   }
                 ],
                 "type": "damage",
@@ -342,11 +350,10 @@
               {
                 "tier": "supreme+_2",
                 "is_max_known": true,
-                "targeting_label": "Area",
-                "target": "ally",
-                "area": "radius",
-                "target_count": -1,
-                "area_count": 2,
+                "targeting_label": "Self",
+                "target": "self",
+                "area": "single",
+                "target_count": 1,
                 "type": "shield",
                 "name": "Shield",
                 "value": [

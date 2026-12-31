@@ -7,7 +7,7 @@
     "faction": "mauler",
     "class": "support",
     "role_category": "support",
-    "is_energy_provider": true,
+    "is_energy_provider": false,
     "is_melee": false,
     "is_dual_range": false,
     "default_range": 8,
@@ -213,12 +213,11 @@
           },
           {
             "tier": "base",
-            "targeting_label": "Area",
+            "targeting_label": "Self",
             "is_max_known": true,
-            "target": "ally",
-            "area": "radius",
-            "target_count": -1,
-            "area_count": 2,
+            "target": "self",
+            "area": "single",
+            "target_count": 1,
             "conditions": [
               {
                 "type": "unit_type",
@@ -244,7 +243,7 @@
             "polarity": "buff"
           },
           {
-            "label": "Energy — Area",
+            "label": "Energy — Self",
             "polarity": "buff"
           }
         ]
@@ -699,7 +698,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "804fd6a33063867af0561215b01797ae900f979995174ec71032457324981603",
+    "inputs_hash": "66da6e44944161a3d815399cbdbb6cad47a91a9e23a8c085eb8de24bdd95ec57",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

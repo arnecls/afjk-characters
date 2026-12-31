@@ -217,6 +217,12 @@
                 "type": "buff",
                 "name": "Damage taken",
                 "label": "buff_stat",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 20.0
+                  }
+                ],
                 "persistence": "permanent"
               }
             ],
@@ -284,7 +290,7 @@
                 "target": "ally",
                 "area": "radius",
                 "target_count": -1,
-                "area_count": 1,
+                "area_count": 2,
                 "type": "shield",
                 "name": "Shield",
                 "value": [
@@ -307,7 +313,7 @@
                 "target": "ally",
                 "area": "radius",
                 "target_count": -1,
-                "area_count": 1,
+                "area_count": 2,
                 "type": "shield",
                 "name": "Shield",
                 "value": [

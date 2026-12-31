@@ -311,7 +311,8 @@
                     "type": "percentage",
                     "value": 20.0
                   }
-                ]
+                ],
+                "duration": 5.0
               },
               {
                 "tier": "supreme+",
@@ -348,7 +349,8 @@
                     "type": "percentage",
                     "value": 30.0
                   }
-                ]
+                ],
+                "duration": 5.0
               }
             ],
             "summon_effects": [],

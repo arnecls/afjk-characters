@@ -511,37 +511,37 @@
             "effects": [
               {
                 "tier": "supreme+",
-                "targeting_label": "Multiple targets",
+                "targeting_label": "Single target",
                 "target": "enemy",
                 "is_max_known": true,
                 "type": "crowd_control",
                 "area": "single",
-                "target_count": -1,
+                "target_count": 1,
                 "cc-type": "silence",
                 "label": "cc",
                 "duration": 7.0,
                 "conditions": [
                   {
-                    "type": "battle_phase",
-                    "phase": "start_of_battle"
+                    "type": "status_condition",
+                    "status": "active_state"
                   }
                 ]
               },
               {
                 "tier": "supreme+",
-                "targeting_label": "Multiple targets",
+                "targeting_label": "Single target",
                 "target": "enemy",
                 "is_max_known": true,
                 "type": "crowd_control",
                 "area": "single",
-                "target_count": -1,
+                "target_count": 1,
                 "cc-type": "disarm",
                 "label": "cc",
                 "duration": 7.0,
                 "conditions": [
                   {
-                    "type": "battle_phase",
-                    "phase": "start_of_battle"
+                    "type": "status_condition",
+                    "status": "active_state"
                   }
                 ]
               },

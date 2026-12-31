@@ -196,6 +196,12 @@
                 "damage_type": "physical",
                 "name": "Physical",
                 "label": "damage_normal",
+                "conditions": [
+                  {
+                    "type": "trigger_condition",
+                    "trigger": "normal_attack"
+                  }
+                ],
                 "value": [
                   {
                     "type": "percentage",
@@ -362,6 +368,12 @@
                     "value": 300.0
                   }
                 ],
+                "conditions": [
+                  {
+                    "type": "battle_phase",
+                    "phase": "start_of_battle"
+                  }
+                ],
                 "persistence": "permanent"
               },
               {
@@ -372,8 +384,8 @@
                 "area": "single",
                 "target_count": 1,
                 "type": "damage",
-                "damage_type": "magic",
-                "name": "Magic",
+                "damage_type": "physical",
+                "name": "Physical",
                 "label": "damage_normal",
                 "value": [
                   {

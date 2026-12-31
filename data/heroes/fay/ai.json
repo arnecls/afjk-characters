@@ -16,6 +16,7 @@
                 "target": "ally",
                 "area": "arc",
                 "target_count": -1,
+                "area_count": 3,
                 "area_direction": "front",
                 "type": "buff",
                 "name": "ATK",
@@ -26,6 +27,7 @@
                     "value": 14.0
                   }
                 ],
+                "duration": 10.0,
                 "persistence": "temporary"
               },
               {
@@ -35,6 +37,7 @@
                 "target": "ally",
                 "area": "arc",
                 "target_count": -1,
+                "area_count": 3,
                 "area_direction": "front",
                 "type": "heal",
                 "healing_type": "direct",
@@ -53,6 +56,7 @@
                 "target": "ally",
                 "area": "arc",
                 "target_count": -1,
+                "area_count": 3,
                 "type": "buff",
                 "name": "ATK SPD",
                 "label": "buff_offensive",
@@ -62,6 +66,7 @@
                     "value": 15.0
                   }
                 ],
+                "duration": 10.0,
                 "persistence": "temporary",
                 "area_direction": "front"
               }

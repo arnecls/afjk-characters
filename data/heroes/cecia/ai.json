@@ -132,7 +132,8 @@
                     "value": 60.0
                   }
                 ],
-                "persistence": "temporary"
+                "persistence": "temporary",
+                "duration": 8.0
               }
             ],
             "summon_effects": [
@@ -152,7 +153,8 @@
                     "value": 60.0
                   }
                 ],
-                "persistence": "temporary"
+                "persistence": "temporary",
+                "duration": 8.0
               },
               {
                 "tier": "base",
@@ -220,7 +222,8 @@
                     "value": 27.0
                   }
                 ],
-                "persistence": "unknown"
+                "persistence": "permanent",
+                "duration": -1.0
               },
               {
                 "tier": "base",
@@ -258,7 +261,8 @@
                     "value": 27.0
                   }
                 ],
-                "persistence": "unknown"
+                "persistence": "permanent",
+                "duration": -1.0
               }
             ],
             "immunities": [],
@@ -345,7 +349,13 @@
                 "target_count": 1,
                 "type": "debuff",
                 "name": "Phys DEF",
-                "label": "debuff_defensive"
+                "label": "debuff_defensive",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 1.5
+                  }
+                ]
               },
               {
                 "tier": "mythic+",
@@ -356,7 +366,13 @@
                 "target_count": 1,
                 "type": "debuff",
                 "name": "Magic DEF",
-                "label": "debuff_defensive"
+                "label": "debuff_defensive",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 1.5
+                  }
+                ]
               }
             ],
             "summon_effects": [],
@@ -375,7 +391,13 @@
                 "target_count": 1,
                 "type": "debuff",
                 "name": "Vitality",
-                "label": "debuff_defensive"
+                "label": "debuff_defensive",
+                "value": [
+                  {
+                    "type": "flat",
+                    "value": 1.0
+                  }
+                ]
               }
             ],
             "summon_effects": [],

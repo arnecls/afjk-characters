@@ -159,11 +159,12 @@
         "effects": [
           {
             "tier": "base",
-            "targeting_label": "Single target",
+            "targeting_label": "All units",
             "is_max_known": true,
             "target": "ally",
-            "area": "single",
-            "target_count": 1,
+            "area": "zone",
+            "target_count": -1,
+            "area_count": -1,
             "type": "dot",
             "healing_type": "over_time",
             "name": "Healing over time",
@@ -173,8 +174,8 @@
                 "value": 100.0
               }
             ],
-            "duration": 2.0,
-            "tick": 1.0
+            "duration": -1.0,
+            "tick": 3.0
           },
           {
             "tier": "base",
@@ -207,7 +208,7 @@
         ],
         "skill_card_tags": [
           {
-            "label": "HoT",
+            "label": "HoT — All units",
             "polarity": "buff"
           },
           {
@@ -674,7 +675,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "fe91ee9f6e7a89e4780977fee396af2b02823fbc37298eec0074d36133451092",
+    "inputs_hash": "f09c76afb2c1d396ae065eedae061d5eebea430a40bc7bb19583a741406f5179",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

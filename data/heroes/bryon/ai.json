@@ -44,7 +44,13 @@
                 "area_count": 1,
                 "type": "debuff",
                 "name": "Haste",
-                "label": "debuff_offensive"
+                "label": "debuff_offensive",
+                "value": [
+                  {
+                    "type": "flat",
+                    "value": 30.0
+                  }
+                ]
               },
               {
                 "tier": "base",
@@ -141,7 +147,13 @@
                 "target_count": 1,
                 "type": "debuff",
                 "name": "Energy",
-                "label": "debuff_stat"
+                "label": "debuff_stat",
+                "value": [
+                  {
+                    "type": "flat",
+                    "value": 50.0
+                  }
+                ]
               },
               {
                 "tier": "base",
@@ -185,6 +197,12 @@
                 "type": "buff",
                 "name": "Haste",
                 "label": "buff_offensive",
+                "value": [
+                  {
+                    "type": "flat",
+                    "value": 17.0
+                  }
+                ],
                 "persistence": "permanent"
               }
             ],
@@ -250,6 +268,10 @@
                     "type": "trigger_condition",
                     "trigger": "fatal_blow",
                     "self": true
+                  },
+                  {
+                    "type": "duration_gate",
+                    "gate": "once_per_battle"
                   }
                 ],
                 "type": "heal",
@@ -274,6 +296,10 @@
                     "type": "trigger_condition",
                     "trigger": "fatal_blow",
                     "self": true
+                  },
+                  {
+                    "type": "duration_gate",
+                    "gate": "once_per_battle"
                   }
                 ],
                 "type": "heal",

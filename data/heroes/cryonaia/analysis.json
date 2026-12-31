@@ -328,7 +328,7 @@
                 "value": 12.0
               }
             ],
-            "persistence": "temporary"
+            "persistence": "permanent"
           }
         ],
         "skill_range": 1,
@@ -751,7 +751,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "c7a37dc2b38a4d21db8737253b7e6b4df3082afeb752982c15f5d949b63163ad",
+    "inputs_hash": "a285dbfc610c1f3277a24ac17a1f4c0e139d0d09a5683e7fc8e0e95a73a30d06",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

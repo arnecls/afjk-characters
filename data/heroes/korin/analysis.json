@@ -315,12 +315,11 @@
         "effects": [
           {
             "tier": "mythic+",
-            "targeting_label": "Area",
+            "targeting_label": "Single target",
             "is_max_known": true,
             "target": "enemy",
-            "area": "radius",
-            "target_count": -1,
-            "area_count": 2,
+            "area": "single",
+            "target_count": 1,
             "type": "damage",
             "damage_type": "true",
             "name": "True damage",
@@ -334,12 +333,11 @@
           },
           {
             "tier": "mythic+",
-            "targeting_label": "Area",
+            "targeting_label": "Single target",
             "is_max_known": true,
             "target": "enemy",
-            "area": "radius",
-            "target_count": -1,
-            "area_count": 2,
+            "area": "single",
+            "target_count": 1,
             "type": "damage",
             "damage_type": "max_hp",
             "name": "Max HP-based damage",
@@ -443,11 +441,11 @@
       ],
       [
         "max_hp",
-        "Area"
+        "Single target"
       ],
       [
         "true",
-        "Area, Single target"
+        "Single target"
       ]
     ],
     "benefit_stats": [
@@ -590,7 +588,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "c23f940215b7f280864e496c55912239cb4f66363ac32567868bd7244d80020d",
+    "inputs_hash": "6f207db7713194b977b797ce486d7a12aa32b7cbc676cd2a7b2de1b8c6f5a88c",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

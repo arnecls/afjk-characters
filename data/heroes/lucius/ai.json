@@ -24,7 +24,8 @@
                     "type": "percentage",
                     "value": 520.0
                   }
-                ]
+                ],
+                "duration": 10.0
               }
             ],
             "summon_effects": [],
@@ -82,7 +83,8 @@
                     "type": "percentage",
                     "value": 320.0
                   }
-                ]
+                ],
+                "duration": 8.0
               },
               {
                 "tier": "base",
@@ -177,9 +179,10 @@
                 "targeting_label": "Area",
                 "is_max_known": true,
                 "target": "enemy",
-                "area": "radius",
+                "area": "rectangle",
+                "area_direction": "front",
                 "target_count": -1,
-                "area_count": 3,
+                "area_count": 4,
                 "type": "debuff",
                 "name": "ATK",
                 "label": "debuff_offensive",
@@ -188,16 +191,18 @@
                     "type": "percentage",
                     "value": 8.0
                   }
-                ]
+                ],
+                "duration": 4.0
               },
               {
                 "tier": "mythic+",
                 "targeting_label": "Area",
                 "is_max_known": true,
                 "target": "enemy",
-                "area": "radius",
+                "area": "rectangle",
+                "area_direction": "front",
                 "target_count": -1,
-                "area_count": 3,
+                "area_count": 4,
                 "type": "damage",
                 "damage_type": "physical",
                 "name": "Physical",
@@ -260,7 +265,8 @@
                     "type": "percentage",
                     "value": 12.0
                   }
-                ]
+                ],
+                "duration": 4.0
               }
             ],
             "summon_effects": [],

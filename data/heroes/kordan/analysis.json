@@ -122,7 +122,7 @@
             "value": [
               {
                 "type": "flat",
-                "value": 40.0
+                "value": 60.0
               }
             ],
             "duration": 16.0,
@@ -854,7 +854,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "6f51e755dfa85d2477baafe3aa648793755d915160dd40e198e73cb777fdc621",
+    "inputs_hash": "8e74a60f65e9db5e827caa9d2ad4ef15be49d6d12b91ef20226f3fe0d604ddb6",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

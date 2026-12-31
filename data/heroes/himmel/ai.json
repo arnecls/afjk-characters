@@ -379,6 +379,12 @@
                 "target": "ally",
                 "area": "single",
                 "target_count": -1,
+                "conditions": [
+                  {
+                    "type": "unit_type",
+                    "unit_type": "boss"
+                  }
+                ],
                 "type": "buff",
                 "name": "HP loss modifier",
                 "label": "buff_hp_loss_modifier",

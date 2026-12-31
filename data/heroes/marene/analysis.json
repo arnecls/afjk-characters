@@ -68,13 +68,13 @@
             "target_count": -1,
             "area_count": -1,
             "type": "damage",
-            "damage_type": "magic",
-            "name": "Magic",
-            "label": "damage_normal",
+            "damage_type": "max_hp",
+            "name": "Max HP-based damage",
+            "label": "damage_max_hp",
             "value": [
               {
                 "type": "percentage",
-                "value": 165.0
+                "value": 33.0
               }
             ]
           },
@@ -162,7 +162,7 @@
         "initial_energy": 500.0,
         "skill_card_tags": [
           {
-            "label": "Magic"
+            "label": "Max HP-based damage"
           },
           {
             "label": "DoT"
@@ -435,7 +435,7 @@
             "value": [
               {
                 "type": "percentage",
-                "value": 30.0
+                "value": 10.0
               }
             ],
             "duration": -1.0,
@@ -687,7 +687,7 @@
             "value": [
               {
                 "type": "flat",
-                "value": 60.0
+                "value": 4.0
               }
             ]
           }
@@ -732,11 +732,15 @@
     "damage_entries": [
       [
         "magic",
-        "All units, Area"
+        "Area"
       ],
       [
         "dot",
         "All units, Area"
+      ],
+      [
+        "max_hp",
+        "All units"
       ],
       [
         "true",
@@ -962,7 +966,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "c4fa78b88760320843b6429fe490f6d5e701499823ad57b9a9ffc645cabb355d",
+    "inputs_hash": "281402f17db20f6afb620858a769994e2940933a1cffc93038cdf0486b15624d",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

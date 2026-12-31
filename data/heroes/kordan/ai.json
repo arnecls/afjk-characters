@@ -70,7 +70,7 @@
                 "value": [
                   {
                     "type": "flat",
-                    "value": 40.0
+                    "value": 60.0
                   }
                 ],
                 "persistence": "temporary",
@@ -277,7 +277,7 @@
                 "value": [
                   {
                     "type": "percentage",
-                    "value": 800.0
+                    "value": 400.0
                   }
                 ]
               },

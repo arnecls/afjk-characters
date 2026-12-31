@@ -86,13 +86,6 @@
             "area": "single",
             "target_count": -1,
             "area_count": -1,
-            "conditions": [
-              {
-                "type": "stack_count",
-                "stacks": 3,
-                "stack_comparison": "up_to"
-              }
-            ],
             "type": "buff",
             "name": "Haste",
             "label": "buff_offensive",
@@ -102,6 +95,7 @@
                 "value": 60.0
               }
             ],
+            "duration": 9.0,
             "persistence": "temporary"
           },
           {
@@ -501,7 +495,7 @@
             "value": [
               {
                 "type": "flat",
-                "value": 15.0
+                "value": 40.0
               }
             ],
             "persistence": "permanent"
@@ -816,7 +810,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "2a0a7500b92b4e685d068055ee351335644aa7efbff4237435967c0354df857a",
+    "inputs_hash": "bcb6baaff3a32a805b405fb540369bff3710c7336d0f97664425ab3822ea828c",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

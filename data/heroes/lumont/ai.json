@@ -91,7 +91,8 @@
                     "type": "percentage",
                     "value": 450.0
                   }
-                ]
+                ],
+                "duration": 12.0
               },
               {
                 "tier": "base",
@@ -308,7 +309,8 @@
                 "value": [
                   {
                     "type": "percentage",
-                    "value": 7.0
+                    "value": 7.0,
+                    "modifier": "max_hp"
                   }
                 ],
                 "duration": 2,

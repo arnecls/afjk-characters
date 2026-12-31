@@ -243,7 +243,13 @@
             "area_count": 1,
             "type": "debuff",
             "name": "Movement speed",
-            "label": "debuff_stat"
+            "label": "debuff_stat",
+            "value": [
+              {
+                "type": "flat",
+                "value": 60.0
+              }
+            ]
           },
           {
             "tier": "base",
@@ -447,6 +453,7 @@
                 "value": 35.0
               }
             ],
+            "duration": 10.0,
             "persistence": "temporary"
           }
         ],
@@ -779,7 +786,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "8ab7bd4fd9079a0e25f79378e8e884f946d0304e0bee8224624afe481d81e30f",
+    "inputs_hash": "427e5b0ef515b243eb8780273301cf2eaa42ee6c5bdab0df2d1dfad3d7ffe91a",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

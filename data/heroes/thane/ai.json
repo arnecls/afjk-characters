@@ -359,6 +359,12 @@
                     "type": "percentage",
                     "value": 100.0
                   }
+                ],
+                "conditions": [
+                  {
+                    "type": "trigger_condition",
+                    "trigger": "damage"
+                  }
                 ]
               }
             ],

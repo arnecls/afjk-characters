@@ -157,11 +157,11 @@
           },
           {
             "tier": "base",
-            "targeting_label": "Multiple targets",
+            "targeting_label": "Single target",
             "is_max_known": true,
             "target": "enemy",
             "area": "single",
-            "target_count": 3,
+            "target_count": 1,
             "type": "damage",
             "damage_type": "physical",
             "name": "Physical",
@@ -175,14 +175,14 @@
           },
           {
             "tier": "base",
-            "targeting_label": "Multiple targets",
+            "targeting_label": "Single target",
             "is_max_known": true,
             "target": "enemy",
             "area": "single",
-            "target_count": 3,
+            "target_count": 1,
             "type": "crowd_control",
             "cc-type": "stun",
-            "duration": 1.5
+            "duration": 2.0
           }
         ],
         "cooldown": 11.0,
@@ -195,7 +195,7 @@
             "label": "Knock back — Single target"
           },
           {
-            "label": "Stun — Multiple targets"
+            "label": "Stun — Single target"
           }
         ]
       },
@@ -496,7 +496,7 @@
     "damage_entries": [
       [
         "physical",
-        "Area, Multiple targets"
+        "Area, Single target"
       ]
     ],
     "benefit_stats": [
@@ -674,7 +674,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "75722550e58f925caca4c042b2bd190bebdca2fe87da2d7ee611a077fc8051f5",
+    "inputs_hash": "45af784573623e6a29ec1da5f85ab51dbceaec60ca4d59d523a8e9b31058e0d6",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

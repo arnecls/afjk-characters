@@ -183,6 +183,12 @@
             "target": "enemy",
             "area": "single",
             "target_count": 1,
+            "conditions": [
+              {
+                "type": "duration_gate",
+                "gate": "once_per_battle"
+              }
+            ],
             "type": "damage",
             "damage_type": "physical",
             "name": "Physical",
@@ -300,7 +306,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "1b10c4eb4a03428858a0880998cdb1b1454d5be6e9d7f6bf1fe379d78c171aca",
+    "inputs_hash": "34073110de6228030ac0fc0c47919908d3084462111ddebc707499e920999b6e",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

@@ -545,6 +545,11 @@
             "target_count": 1,
             "conditions": [
               {
+                "type": "count",
+                "trigger": "debuff",
+                "count": 6
+              },
+              {
                 "type": "unit_type",
                 "unit_type": "non_boss"
               }
@@ -570,6 +575,11 @@
             "area": "single",
             "target_count": 1,
             "conditions": [
+              {
+                "type": "count",
+                "trigger": "debuff",
+                "count": 6
+              },
               {
                 "type": "unit_type",
                 "unit_type": "non_boss"
@@ -947,7 +957,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "926b1de65819c1950fb05d07dfa24283fde6769cc37ba71ca0797d55d2056730",
+    "inputs_hash": "baf2dea92077613d79538ced1b4772bb78cb5a055a3944c585f0fc7156f352eb",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

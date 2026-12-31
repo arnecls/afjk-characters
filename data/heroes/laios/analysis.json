@@ -281,11 +281,12 @@
           },
           {
             "tier": "base",
-            "targeting_label": "Multiple targets",
+            "targeting_label": "Area",
             "is_max_known": true,
             "target": "ally",
-            "area": "single",
-            "target_count": 3,
+            "area": "radius",
+            "target_count": -1,
+            "area_count": 2,
             "conditions": [
               {
                 "type": "battle_phase",
@@ -301,6 +302,7 @@
                 "value": 20.0
               }
             ],
+            "duration": 8.0,
             "persistence": "temporary"
           },
           {
@@ -326,6 +328,7 @@
                 "value": 30.0
               }
             ],
+            "duration": 8.0,
             "persistence": "temporary"
           },
           {
@@ -351,6 +354,7 @@
                 "value": 40.0
               }
             ],
+            "duration": 8.0,
             "persistence": "temporary"
           },
           {
@@ -376,6 +380,7 @@
                 "value": 40.0
               }
             ],
+            "duration": 8.0,
             "persistence": "temporary"
           },
           {
@@ -422,7 +427,7 @@
             "polarity": "buff"
           },
           {
-            "label": "ATK — Multiple targets",
+            "label": "ATK — Area",
             "polarity": "buff"
           },
           {
@@ -876,7 +881,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "a7b2151129bf8bd1aad9643232f6d3c3659ee1093f09758fff4f310776c31da0",
+    "inputs_hash": "3d7f2660c7731ffd833502e2499fe0b8919ba884214122c64e88057ffffb8000",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

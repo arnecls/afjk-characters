@@ -281,11 +281,12 @@
               },
               {
                 "tier": "base",
-                "targeting_label": "Single target",
+                "targeting_label": "Area",
                 "is_max_known": true,
                 "target": "enemy",
-                "area": "single",
-                "target_count": 1,
+                "area": "radius",
+                "target_count": -1,
+                "area_count": 2,
                 "type": "damage",
                 "damage_type": "magic",
                 "name": "Magic",
@@ -299,11 +300,12 @@
               },
               {
                 "tier": "base",
-                "targeting_label": "Single target",
+                "targeting_label": "Area",
                 "is_max_known": true,
                 "target": "enemy",
-                "area": "single",
-                "target_count": 1,
+                "area": "radius",
+                "target_count": -1,
+                "area_count": 2,
                 "type": "damage",
                 "damage_type": "lost_hp",
                 "name": "Lost HP-based damage",
@@ -374,7 +376,7 @@
                 "value": [
                   {
                     "type": "flat",
-                    "value": 60.0
+                    "value": 40.0
                   }
                 ],
                 "persistence": "unknown"
@@ -392,7 +394,7 @@
                 "label": "debuff_stat",
                 "value": [
                   {
-                    "type": "flat",
+                    "type": "percentage",
                     "value": 80.0
                   }
                 ]

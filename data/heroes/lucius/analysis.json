@@ -69,7 +69,8 @@
                 "type": "percentage",
                 "value": 520.0
               }
-            ]
+            ],
+            "duration": 10.0
           }
         ],
         "cooldown": 1.0,
@@ -157,7 +158,8 @@
                 "type": "percentage",
                 "value": 320.0
               }
-            ]
+            ],
+            "duration": 8.0
           },
           {
             "tier": "base",
@@ -354,9 +356,10 @@
             "targeting_label": "Area",
             "is_max_known": true,
             "target": "enemy",
-            "area": "radius",
+            "area": "rectangle",
             "target_count": -1,
-            "area_count": 3,
+            "area_count": 4,
+            "area_direction": "front",
             "type": "damage",
             "damage_type": "physical",
             "name": "Physical",
@@ -586,7 +589,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "84086afcd74690e47dc454a581983dc440d3833294d0c24970eed78222f15f21",
+    "inputs_hash": "6888c700034db50f91dbdf447e75897b17cb80618e49980649f678c3be701a5d",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

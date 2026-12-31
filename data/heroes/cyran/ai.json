@@ -52,7 +52,7 @@
                 "value": [
                   {
                     "type": "percentage",
-                    "value": 600.0
+                    "value": 22.0
                   }
                 ],
                 "duration": 5,
@@ -80,10 +80,6 @@
                   {
                     "type": "unit_type",
                     "unit_type": "non_boss"
-                  },
-                  {
-                    "type": "unit_type",
-                    "unit_type": "boss"
                   }
                 ],
                 "type": "debuff",
@@ -172,37 +168,35 @@
             "effects": [
               {
                 "tier": "base",
-                "targeting_label": "Area",
+                "targeting_label": "Single target",
                 "is_max_known": true,
                 "target": "enemy",
-                "area": "radius",
-                "target_count": -1,
-                "area_count": 1,
+                "area": "single",
+                "target_count": 1,
                 "type": "crowd_control",
                 "cc-type": "bind",
                 "duration": 1.0
               },
               {
                 "tier": "base",
-                "targeting_label": "Area",
+                "targeting_label": "Single target",
                 "is_max_known": true,
                 "target": "enemy",
-                "area": "radius",
-                "target_count": -1,
-                "area_count": 1,
+                "area": "single",
+                "target_count": 1,
                 "type": "crowd_control",
                 "cc-type": "displace"
               },
               {
                 "tier": "base",
-                "targeting_label": "Area",
+                "targeting_label": "Single target",
                 "is_max_known": true,
                 "target": "enemy",
-                "area": "radius",
-                "target_count": -1,
-                "area_count": 1,
+                "area": "single",
+                "target_count": 1,
                 "type": "crowd_control",
-                "cc-type": "knock_down"
+                "cc-type": "knock_down",
+                "duration": 0.5
               },
               {
                 "tier": "base",
@@ -389,7 +383,7 @@
                     "value": 10.0
                   }
                 ],
-                "persistence": "temporary"
+                "persistence": "permanent"
               }
             ],
             "summon_effects": [],
