@@ -14,8 +14,11 @@ window.AFKJ = window.AFKJ || {};
   function readStoredViewMode() {
     try {
       const stored = localStorage.getItem(config.VIEW_MODE_KEY);
-      if (stored === "grid" || stored === "list" || stored === "mix") {
+      if (stored === "grid" || stored === "list" || stored === "map") {
         return stored;
+      }
+      if (stored === "mix") {
+        return "map";
       }
     } catch (e) {
       /* ignore quota / private-mode errors */
@@ -415,7 +418,7 @@ window.AFKJ = window.AFKJ || {};
     // Attach search event
     dom.searchInput.addEventListener("input", router.renderCurrentView);
 
-    // View toggles (grid / list / mix)
+    // View toggles (grid / list / map)
     if (dom.viewToggle) {
       dom.viewToggle.addEventListener("click", function (e) {
         const btn = e.target.closest(".view-btn");
@@ -594,7 +597,7 @@ window.AFKJ = window.AFKJ || {};
       const mixGridCard = e.target.closest("#mix-hero-grid .hero-card");
       if (
         mixGridCard &&
-        state.viewMode === "mix" &&
+        state.viewMode === "map" &&
         (e.key === "Enter" || e.key === " ")
       ) {
         e.preventDefault();

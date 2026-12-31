@@ -280,7 +280,7 @@ window.AFKJ = window.AFKJ || {};
 
   function fitHeroCardNames() {
     const state = window.AFKJ.state;
-    if (state.viewMode === "mix") {
+    if (state.viewMode === "map") {
       const roots = [];
       if (state.dom.mixHeroGrid) {
         roots.push(state.dom.mixHeroGrid);

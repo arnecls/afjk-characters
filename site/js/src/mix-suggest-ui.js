@@ -86,6 +86,16 @@
     }
   }
 
+  function storedPlacementOverrides(slug, side, prefStorage = storage()) {
+    if (side !== "attack" || !slug) return undefined;
+    const prefs = readPreferences(prefStorage);
+    if (!Object.hasOwn(prefs, slug)) return undefined;
+    return {
+      ascension: prefs[slug].ascension,
+      ex: prefs[slug].exTier,
+    };
+  }
+
   function eligibleCandidates(batch, prefs, round, getHeroModes = () => []) {
     return batch.flatMap(({ hero, counterScore }) => {
       const choice = normalizePreference(prefs[hero.slug]);
@@ -482,7 +492,7 @@
 
   const api = {
     DISABLED_TOOLTIP, canSuggest, rankCounterCandidates, readPreferences, writePreferences,
-    eligibleCandidates, buildSuggestInput, resolveWinningBoard, handleBoardChange,
+    storedPlacementOverrides, eligibleCandidates, buildSuggestInput, resolveWinningBoard, handleBoardChange,
   };
   if (root) root.AFKJ.mixSuggestUi = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;

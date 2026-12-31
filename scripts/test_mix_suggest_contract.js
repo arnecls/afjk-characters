@@ -78,3 +78,44 @@ test("saved candidate investment and exclusion survive reopening; invalid tiers 
     [],
   );
 });
+
+test("storedPlacementOverrides applies saved ascension and EX on the attack side only", () => {
+  const saved = new Map();
+  const storage = {
+    getItem: (key) => saved.get(key),
+    setItem: (key, value) => saved.set(key, value),
+  };
+  suggest.writePreferences(storage, {
+    alna: { ascension: "paragon_3", exTier: "r2", excluded: false },
+  });
+
+  assert.deepEqual(suggest.storedPlacementOverrides("alna", "attack", storage), {
+    ascension: "paragon_3",
+    ex: "r2",
+  });
+  assert.equal(suggest.storedPlacementOverrides("alna", "defense", storage), undefined);
+  assert.equal(suggest.storedPlacementOverrides("eironn", "attack", storage), undefined);
+
+  let sides = map.createDefaultMixSides();
+  const atk = map.placeHeroOnSide(
+    sides,
+    arena,
+    "attack",
+    "alna",
+    null,
+    suggest.storedPlacementOverrides("alna", "attack", storage),
+  );
+  assert.equal(atk.mixSides.attack.placements[atk.tileKey].ascension, "paragon_3");
+  assert.equal(atk.mixSides.attack.placements[atk.tileKey].ex, "r2");
+
+  const def = map.placeHeroOnSide(
+    atk.mixSides,
+    arena,
+    "defense",
+    "alna",
+    null,
+    suggest.storedPlacementOverrides("alna", "defense", storage),
+  );
+  assert.equal(def.mixSides.defense.placements[def.tileKey].ascension, map.DEFAULT_ASCENSION);
+  assert.equal(def.mixSides.defense.placements[def.tileKey].ex, map.DEFAULT_EX);
+});

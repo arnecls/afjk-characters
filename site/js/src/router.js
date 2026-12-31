@@ -8,7 +8,7 @@ window.AFKJ = window.AFKJ || {};
     const state = window.AFKJ.state;
     if (state.viewMode === "list") {
       window.AFKJ.views.list.renderList();
-    } else if (state.viewMode === "mix") {
+    } else if (state.viewMode === "map") {
       window.AFKJ.views.mix.loadMixData().then(function () {
         window.AFKJ.views.mix.renderMix();
       });
@@ -27,7 +27,7 @@ window.AFKJ = window.AFKJ || {};
     dom.gridView.classList.toggle("hidden", state.viewMode !== "grid");
     dom.listView.classList.toggle("hidden", state.viewMode !== "list");
     if (dom.mixView) {
-      dom.mixView.classList.toggle("hidden", state.viewMode !== "mix");
+      dom.mixView.classList.toggle("hidden", state.viewMode !== "map");
     }
     window.AFKJ.ui.updateHeaderNav(false);
     renderCurrentView();

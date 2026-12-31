@@ -134,9 +134,17 @@ window.AFKJ = window.AFKJ || {};
     return entry && Array.isArray(entry.modes) ? entry.modes : [];
   }
 
-  function defaultModeOverride(slug) {
+  function defaultPlacementOverrides(slug, side) {
+    const stored =
+      window.AFKJ.mixSuggestUi &&
+        typeof window.AFKJ.mixSuggestUi.storedPlacementOverrides === "function"
+        ? window.AFKJ.mixSuggestUi.storedPlacementOverrides(slug, side)
+        : undefined;
     const defaultMode = mixMap.getDefaultModeId(getHeroModes(slug));
-    return defaultMode !== null ? { mode: defaultMode } : undefined;
+    if (!stored && defaultMode === null) return undefined;
+    const overrides = stored ? Object.assign({}, stored) : {};
+    if (defaultMode !== null) overrides.mode = defaultMode;
+    return overrides;
   }
 
   function activeMarkedSet() {
@@ -346,7 +354,7 @@ window.AFKJ = window.AFKJ || {};
       side,
       sourceKey,
       slug,
-      defaultModeOverride(slug)
+      defaultPlacementOverrides(slug, side)
     );
     if (!res.ok) {
       return false;
@@ -384,7 +392,7 @@ window.AFKJ = window.AFKJ || {};
       targetSide,
       slug,
       null,
-      defaultModeOverride(slug)
+      defaultPlacementOverrides(slug, targetSide)
     );
     if (!res.ok) {
       showMixFeedback(describeRejectReason(res.reason, targetSide), true);
@@ -402,13 +410,14 @@ window.AFKJ = window.AFKJ || {};
     const state = window.AFKJ.state;
     const mapDef = getActiveMapDef();
     if (!mapDef) return false;
+    const overrides = defaultPlacementOverrides(slug, side);
     const res = mixMap.placeHeroOnSide(
       state.mixSides,
       mapDef,
       side,
       slug,
       tileKey,
-      defaultModeOverride(slug)
+      overrides
     );
     if (!res.ok) {
       if (res.reason === "occupied") {
@@ -419,7 +428,7 @@ window.AFKJ = window.AFKJ || {};
           side,
           tileKey,
           slug,
-          defaultModeOverride(slug)
+          overrides
         );
         if (!rep.ok) {
           showMixFeedback(describeRejectReason(rep.reason, side), true);
@@ -2684,7 +2693,7 @@ window.AFKJ = window.AFKJ || {};
         side,
         key,
         rep.slug,
-        defaultModeOverride(rep.slug)
+        defaultPlacementOverrides(rep.slug, side)
       );
       if (!res.ok) {
         showMixFeedback(describeRejectReason(res.reason, side), true);
@@ -3070,7 +3079,7 @@ window.AFKJ = window.AFKJ || {};
 
     // Prevent native HTML5 image/card drag inside hero grid so pointer-based morphing drag never cancels
     dom.mixView.addEventListener("dragstart", function (e) {
-      if (state.viewMode !== "mix") {
+      if (state.viewMode !== "map") {
         return;
       }
       if (e.target && e.target.closest && e.target.closest("#mix-hero-grid")) {
@@ -3105,7 +3114,7 @@ window.AFKJ = window.AFKJ || {};
     });
 
     dom.mixView.addEventListener("dragover", function (e) {
-      if (state.viewMode !== "mix") {
+      if (state.viewMode !== "map") {
         return;
       }
       const hexTile = e.target.closest(".mix-hex-tile");
@@ -3131,7 +3140,7 @@ window.AFKJ = window.AFKJ || {};
     });
 
     dom.mixView.addEventListener("drop", function (e) {
-      if (state.viewMode !== "mix") {
+      if (state.viewMode !== "map") {
         return;
       }
       e.preventDefault();
@@ -3153,7 +3162,7 @@ window.AFKJ = window.AFKJ || {};
     });
 
     dom.mixMapContainer?.addEventListener("dblclick", function (e) {
-      if (state.viewMode !== "mix" || mixMoveSelection) return;
+      if (state.viewMode !== "map" || mixMoveSelection) return;
       const tile = e.target.closest(".mix-hex-tile[data-slug]");
       if (!tile) return;
       e.preventDefault();
@@ -3162,7 +3171,7 @@ window.AFKJ = window.AFKJ || {};
 
     // Click / tap-to-add from hero grid
     dom.mixView.addEventListener("pointerdown", function (e) {
-      if (state.viewMode !== "mix" || e.button !== 0) {
+      if (state.viewMode !== "map" || e.button !== 0) {
         return;
       }
       const hexTile = e.target.closest(".mix-hex-tile.is-occupied");
@@ -3208,7 +3217,7 @@ window.AFKJ = window.AFKJ || {};
     });
 
     window.addEventListener("pointermove", function (e) {
-      if (state.viewMode !== "mix") {
+      if (state.viewMode !== "map") {
         return;
       }
       if (mixHexPointer) {
@@ -3274,7 +3283,7 @@ window.AFKJ = window.AFKJ || {};
     });
 
     window.addEventListener("pointerup", function (e) {
-      if (state.viewMode !== "mix") {
+      if (state.viewMode !== "map") {
         mixHexPointer = null;
         mixGridPointer = null;
         clearHexDragGhost();
@@ -3375,7 +3384,7 @@ window.AFKJ = window.AFKJ || {};
     });
 
     dom.mixView.addEventListener("contextmenu", function (e) {
-      if (state.viewMode !== "mix") {
+      if (state.viewMode !== "map") {
         return;
       }
       const hexTile = e.target.closest(".mix-hex-tile.is-occupied");
@@ -3394,7 +3403,7 @@ window.AFKJ = window.AFKJ || {};
     });
 
     dom.mixView.addEventListener("keydown", function (e) {
-      if (state.viewMode !== "mix") {
+      if (state.viewMode !== "map") {
         return;
       }
       if (e.key === "Escape" && mixMoveSelection) {
