@@ -246,7 +246,8 @@
                     "type": "duration_gate",
                     "gate": "first_time"
                   }
-                ]
+                ],
+                "cap_atk": 2.0
               }
             ],
             "summon_effects": [],
@@ -281,7 +282,8 @@
                     "type": "duration_gate",
                     "gate": "first_time"
                   }
-                ]
+                ],
+                "cap_atk": 2.0
               }
             ],
             "summon_effects": [],
@@ -336,7 +338,8 @@
                     "type": "duration_gate",
                     "gate": "first_time"
                   }
-                ]
+                ],
+                "cap_atk": 2.0
               }
             ],
             "summon_effects": [],

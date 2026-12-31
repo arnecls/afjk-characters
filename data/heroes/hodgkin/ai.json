@@ -182,7 +182,8 @@
                     "type": "percentage",
                     "value": 10.0
                   }
-                ]
+                ],
+                "cap_atk": 2.0
               },
               {
                 "tier": "mythic+",

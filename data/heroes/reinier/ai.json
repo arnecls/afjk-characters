@@ -45,7 +45,7 @@
                 "value": [
                   {
                     "type": "percentage",
-                    "value": 500.0
+                    "value": 270.0
                   }
                 ]
               }
@@ -78,7 +78,9 @@
                     "type": "percentage",
                     "value": 50.0
                   }
-                ]
+                ],
+                "timing": "conditional",
+                "cap_atk": 10.0
               }
             ],
             "summon_effects": [],

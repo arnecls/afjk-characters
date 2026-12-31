@@ -108,7 +108,8 @@
                     "type": "percentage",
                     "value": 20.0
                   }
-                ]
+                ],
+                "cap_atk": 5.0
               }
             ],
             "summon_effects": [],
@@ -386,7 +387,8 @@
                     "trigger": "normal_attack",
                     "self": true
                   }
-                ]
+                ],
+                "cap_atk": 1.5
               }
             ],
             "summon_effects": [],

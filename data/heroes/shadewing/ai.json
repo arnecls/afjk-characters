@@ -25,7 +25,8 @@
                     "type": "percentage",
                     "value": 5.0
                   }
-                ]
+                ],
+                "cap_atk": 1.0
               },
               {
                 "tier": "base",
@@ -253,7 +254,8 @@
                     "value": 44.0
                   }
                 ],
-                "damage_type": "max_hp"
+                "damage_type": "max_hp",
+                "cap_atk": 9.9
               }
             ],
             "summon_effects": [],

@@ -302,7 +302,8 @@
                     "type": "percentage",
                     "value": 15.0
                   }
-                ]
+                ],
+                "cap_atk": 1.8
               }
             ],
             "summon_effects": [],

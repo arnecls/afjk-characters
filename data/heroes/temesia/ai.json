@@ -394,7 +394,8 @@
                     "type": "percentage",
                     "value": 30.0
                   }
-                ]
+                ],
+                "cap_atk": 6.0
               },
               {
                 "tier": "supreme+_2",

@@ -149,7 +149,8 @@
                     "type": "status_condition",
                     "status": "active_state"
                   }
-                ]
+                ],
+                "cap_atk": 1.1
               }
             ],
             "summon_effects": [],

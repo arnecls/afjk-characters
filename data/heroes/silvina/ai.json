@@ -312,7 +312,8 @@
                     "trigger": "normal_attack",
                     "self": true
                   }
-                ]
+                ],
+                "cap_atk": 2.4
               }
             ],
             "summon_effects": [],

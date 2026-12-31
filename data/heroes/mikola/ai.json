@@ -14,7 +14,7 @@
                 "targeting_label": "Multiple targets",
                 "is_max_known": true,
                 "target": "ally",
-                "area": "single",
+                "area": "radius",
                 "target_count": 3,
                 "type": "buff",
                 "name": "Haste",
@@ -27,14 +27,15 @@
                 ],
                 "duration": 12.0,
                 "persistence": "temporary",
-                "zone_anchor": "caster"
+                "zone_anchor": "caster",
+                "area_count": 2
               },
               {
                 "tier": "base",
                 "targeting_label": "Multiple targets",
                 "is_max_known": true,
                 "target": "ally",
-                "area": "single",
+                "area": "radius",
                 "target_count": 3,
                 "type": "heal",
                 "healing_type": "direct",
@@ -44,14 +45,16 @@
                     "type": "percentage",
                     "value": 110.0
                   }
-                ]
+                ],
+                "area_count": 2,
+                "zone_anchor": "caster"
               },
               {
                 "tier": "base",
                 "targeting_label": "Multiple targets",
                 "is_max_known": true,
                 "target": "ally",
-                "area": "single",
+                "area": "radius",
                 "target_count": 3,
                 "type": "buff",
                 "name": "Ranged DEF",
@@ -64,7 +67,8 @@
                 "duration": 12.0,
                 "persistence": "temporary",
                 "label": "buff_defensive",
-                "zone_anchor": "caster"
+                "zone_anchor": "caster",
+                "area_count": 2
               },
               {
                 "tier": "base",
@@ -103,6 +107,26 @@
                 "duration": 12.0,
                 "persistence": "temporary",
                 "label": "buff_defensive"
+              },
+              {
+                "tier": "base",
+                "targeting_label": "Area",
+                "is_max_known": true,
+                "target": "enemy",
+                "area": "radius",
+                "area_count": 2,
+                "target_count": -1,
+                "zone_anchor": "caster",
+                "type": "damage",
+                "damage_type": "physical",
+                "name": "Physical",
+                "label": "damage_normal",
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 300.0
+                  }
+                ]
               }
             ],
             "summon_effects": [],
@@ -225,6 +249,26 @@
                     "value": 190.0
                   }
                 ]
+              },
+              {
+                "tier": "base",
+                "targeting_label": "Single target",
+                "is_max_known": true,
+                "target": "enemy",
+                "area": "single",
+                "target_count": 1,
+                "type": "dot",
+                "damage_type": "physical",
+                "name": "DoT",
+                "label": "damage_dot",
+                "duration": 6.0,
+                "tick": 1.0,
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 70.0
+                  }
+                ]
               }
             ],
             "summon_effects": [],
@@ -317,7 +361,62 @@
         "is_max_known": true,
         "tiers": {
           "supreme+": {
-            "effects": [],
+            "effects": [
+              {
+                "tier": "supreme+",
+                "targeting_label": "All allies",
+                "is_max_known": true,
+                "target": "ally",
+                "area": "single",
+                "target_count": -1,
+                "type": "buff",
+                "stat": "Melee damage",
+                "name": "Melee damage",
+                "duration": 6.0,
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 12.0
+                  }
+                ]
+              },
+              {
+                "tier": "supreme+",
+                "targeting_label": "Single target",
+                "is_max_known": true,
+                "target": "enemy",
+                "area": "single",
+                "target_count": 1,
+                "type": "debuff",
+                "stat": "Phys DEF",
+                "name": "Phys DEF",
+                "duration": 6.0,
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 50.0
+                  }
+                ]
+              },
+              {
+                "tier": "supreme+",
+                "targeting_label": "Single target",
+                "is_max_known": true,
+                "target": "enemy",
+                "area": "single",
+                "target_count": 1,
+                "type": "debuff",
+                "stat": "Magic DEF",
+                "name": "Magic DEF",
+                "duration": 6.0,
+                "value": [
+                  {
+                    "type": "percentage",
+                    "value": 50.0
+                  }
+                ]
+              }
+            ],
             "summon_effects": [],
             "immunities": [],
             "special_provides": [],

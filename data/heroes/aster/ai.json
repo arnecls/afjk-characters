@@ -392,7 +392,8 @@
                   }
                 ],
                 "tick": 1.0,
-                "type": "damage"
+                "type": "damage",
+                "cap_atk": 1.8
               },
               {
                 "tier": "mythic+",

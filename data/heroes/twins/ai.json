@@ -146,7 +146,7 @@
                 "value": [
                   {
                     "type": "flat",
-                    "value": 34.0
+                    "value": 45.0
                   }
                 ],
                 "persistence": "permanent"
@@ -229,7 +229,7 @@
                     "value": 180.0
                   }
                 ],
-                "duration": 4.4
+                "duration": 4.0
               },
               {
                 "tier": "base",
@@ -241,7 +241,7 @@
                 "area_count": 1,
                 "type": "crowd_control",
                 "cc-type": "blind",
-                "duration": 4.4
+                "duration": 4.0
               },
               {
                 "tier": "base",
@@ -258,7 +258,7 @@
                 "value": [
                   {
                     "type": "percentage",
-                    "value": 150.0
+                    "value": 140.0
                   }
                 ]
               },

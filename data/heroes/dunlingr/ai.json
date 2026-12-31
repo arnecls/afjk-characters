@@ -113,7 +113,8 @@
                   }
                 ],
                 "area_direction": "front",
-                "area_count": 3
+                "area_count": 3,
+                "cap_atk": 0.3
               }
             ],
             "summon_effects": [],

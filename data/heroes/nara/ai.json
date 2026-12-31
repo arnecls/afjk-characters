@@ -282,7 +282,8 @@
                     "self": true,
                     "skill_type": "ultimate"
                   }
-                ]
+                ],
+                "cap_atk": 6.0
               },
               {
                 "tier": "mythic+",

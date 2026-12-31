@@ -83,48 +83,6 @@
               },
               {
                 "tier": "base",
-                "targeting_label": "Self",
-                "target": "self",
-                "is_max_known": true,
-                "type": "heal",
-                "area": "single",
-                "target_count": 1,
-                "healing_type": "over_time",
-                "name": "Healing over time",
-                "value": [
-                  {
-                    "type": "percentage",
-                    "value": 3.0
-                  }
-                ],
-                "tick": 1.0
-              },
-              {
-                "tier": "base",
-                "targeting_label": "Single target",
-                "target": "ally",
-                "is_max_known": true,
-                "type": "heal",
-                "area": "single",
-                "target_count": 1,
-                "healing_type": "direct",
-                "name": "Direct healing",
-                "value": [
-                  {
-                    "type": "percentage",
-                    "value": 30.0
-                  }
-                ],
-                "conditions": [
-                  {
-                    "type": "trigger_condition",
-                    "trigger": "damage",
-                    "self": true
-                  }
-                ]
-              },
-              {
-                "tier": "base",
                 "targeting_label": "Single target",
                 "target": "ally",
                 "is_max_known": true,

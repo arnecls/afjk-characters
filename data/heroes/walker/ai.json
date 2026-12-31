@@ -36,7 +36,8 @@
                     "type": "percentage",
                     "value": 6.0
                   }
-                ]
+                ],
+                "cap_atk": 0.6
               },
               {
                 "tier": "base",
@@ -201,7 +202,8 @@
                     "type": "percentage",
                     "value": 4.0
                   }
-                ]
+                ],
+                "cap_atk": 0.25
               },
               {
                 "tier": "base",

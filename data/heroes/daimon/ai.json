@@ -44,7 +44,8 @@
                     "type": "percentage",
                     "value": 28.0
                   }
-                ]
+                ],
+                "cap_atk": 5.0
               },
               {
                 "tier": "base",
@@ -118,7 +119,8 @@
                     "type": "percentage",
                     "value": 20.0
                   }
-                ]
+                ],
+                "cap_atk": 4.0
               },
               {
                 "tier": "base",
@@ -289,7 +291,8 @@
                   }
                 ],
                 "duration": 2,
-                "tick": 0.5
+                "tick": 0.5,
+                "cap_atk": 1.0
               }
             ],
             "summon_effects": [],

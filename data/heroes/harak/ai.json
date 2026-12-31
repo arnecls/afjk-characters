@@ -43,7 +43,8 @@
                     "type": "percentage",
                     "value": 6.0
                   }
-                ]
+                ],
+                "cap_atk": 1.2
               },
               {
                 "tier": "base",
@@ -434,7 +435,8 @@
                     "type": "status_condition",
                     "status": "active_state"
                   }
-                ]
+                ],
+                "cap_atk": 1.6
               }
             ],
             "summon_effects": [],

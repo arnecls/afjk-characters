@@ -217,7 +217,8 @@
                     "type": "percentage",
                     "value": 2.0
                   }
-                ]
+                ],
+                "cap_atk": 0.4
               }
             ],
             "summon_effects": [],
@@ -288,7 +289,8 @@
                     "type": "percentage",
                     "value": 2.5
                   }
-                ]
+                ],
+                "cap_atk": 0.4
               }
             ],
             "summon_effects": [],
@@ -332,7 +334,8 @@
                     "type": "percentage",
                     "value": 2.8
                   }
-                ]
+                ],
+                "cap_atk": 0.4
               }
             ],
             "summon_effects": [],
@@ -395,5 +398,5 @@
     "bonnie",
     "evie"
   ],
-  "counter_overview": "[[Korin]] works as a protector first, so the shielded ally he jumps to is as important a target as he is. Team ultimate volume later enchants his spear with max-HP true damage, so long ult-spam fights favour him. Keep fronts from clustering into his ultimate sweep, and pressure him or the shielded ally before that buff stacks \u2014 [[filter:backline-inhibit]] like [[Bonnie]] or [[Evie]], or lasting wide ultimates like [[Gwyneth]] or [[Shemira]], work better than chasing every jump."
+  "counter_overview": "[[Korin]] works as a protector first, so the shielded ally he jumps to is as important a target as he is. Team ultimate volume later enchants his spear with max-HP true damage, so long ult-spam fights favour him. Keep fronts from clustering into his ultimate sweep, and pressure him or the shielded ally before that buff stacks — [[filter:backline-inhibit]] like [[Bonnie]] or [[Evie]], or lasting wide ultimates like [[Gwyneth]] or [[Shemira]], work better than chasing every jump."
 }

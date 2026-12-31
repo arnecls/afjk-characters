@@ -26,7 +26,8 @@
                     "value": 33.0
                   }
                 ],
-                "damage_type": "max_hp"
+                "damage_type": "max_hp",
+                "cap_atk": 5.5
               },
               {
                 "tier": "base",

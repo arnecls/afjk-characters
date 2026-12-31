@@ -63,7 +63,8 @@
                     "trigger": "damage",
                     "self": true
                   }
-                ]
+                ],
+                "cap_atk": 2.0
               },
               {
                 "tier": "base",
