@@ -7206,3 +7206,151 @@ a.chip-filter-link:focus-visible .chip {
     border-color: var(--border);
   }
 }
+
+/* ==========================================================================
+   Heroes configuration view
+   ========================================================================== */
+
+.heroes-view {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.heroes-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1rem;
+  border: 2px dashed transparent;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--surface) 60%, transparent);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.heroes-section--configured {
+  border-color: color-mix(in srgb, var(--border) 80%, transparent);
+  min-height: 11rem;
+}
+
+.heroes-section.is-drop-target {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+}
+
+.heroes-section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+}
+
+.heroes-section-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.heroes-section-count {
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.heroes-section-hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.heroes-drop-empty {
+  margin: 0;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+}
+
+.heroes-view .hero-card-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.heroes-view .hero-card-wrapper.is-dragging {
+  opacity: 0.45;
+}
+
+.heroes-view .hero-card {
+  cursor: grab;
+}
+
+.heroes-view .hero-card:active {
+  cursor: grabbing;
+}
+
+.heroes-card-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.3rem;
+}
+
+.heroes-tier-select-wrap .heroes-tier-select {
+  padding: 0.28rem 1.2rem 0.28rem 0.4rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  border-radius: 6px;
+  text-align: left;
+}
+
+.heroes-tier-select-wrap .mix-picker-chevron {
+  inset-inline-end: 0.32rem;
+}
+
+.heroes-card-action {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.35rem;
+  z-index: 6;
+  width: 1.5rem;
+  height: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1;
+  font-weight: 600;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.12s ease, background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.heroes-view .hero-card-wrapper:hover .heroes-card-action,
+.heroes-view .hero-card-wrapper:focus-within .heroes-card-action,
+.heroes-card-action:focus-visible {
+  opacity: 1;
+}
+
+.heroes-card-action:hover {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
+.heroes-card-action--reset:hover {
+  border-color: #d9534f;
+  color: #d9534f;
+}
+
+@media (hover: none) {
+  .heroes-card-action {
+    opacity: 0.92;
+  }
+}

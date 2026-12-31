@@ -14,7 +14,7 @@ window.AFKJ = window.AFKJ || {};
   function readStoredViewMode() {
     try {
       const stored = localStorage.getItem(config.VIEW_MODE_KEY);
-      if (stored === "grid" || stored === "list" || stored === "map") {
+      if (stored === "grid" || stored === "list" || stored === "map" || stored === "heroes") {
         return stored;
       }
       if (stored === "mix") {
@@ -325,6 +325,15 @@ window.AFKJ = window.AFKJ || {};
       gridView: document.getElementById("grid-view"),
       listView: document.getElementById("list-view"),
       mixView: document.getElementById("mix-view"),
+      heroesView: document.getElementById("heroes-view"),
+      heroesConfiguredSection: document.getElementById("heroes-configured-section"),
+      heroesUnconfiguredSection: document.getElementById("heroes-unconfigured-section"),
+      heroesConfiguredGrid: document.getElementById("heroes-configured-grid"),
+      heroesUnconfiguredGrid: document.getElementById("heroes-unconfigured-grid"),
+      heroesConfiguredCount: document.getElementById("heroes-configured-count"),
+      heroesUnconfiguredCount: document.getElementById("heroes-unconfigured-count"),
+      heroesConfiguredEmpty: document.getElementById("heroes-configured-empty"),
+      heroesUnconfiguredEmpty: document.getElementById("heroes-unconfigured-empty"),
       detailView: document.getElementById("detail-view"),
       heroGrid: document.getElementById("hero-grid"),
       mixHeroGrid: document.getElementById("mix-hero-grid"),
@@ -386,6 +395,9 @@ window.AFKJ = window.AFKJ || {};
 
     // Mix Mode interaction initialization
     mix.initMixInteractions();
+    if (window.AFKJ.views.heroes && window.AFKJ.views.heroes.initHeroesInteractions) {
+      window.AFKJ.views.heroes.initHeroesInteractions();
+    }
 
     // Attach filters click listener
     dom.filtersEl.addEventListener("click", function (e) {
@@ -570,7 +582,8 @@ window.AFKJ = window.AFKJ || {};
       if (card && card.dataset.slug) {
         if (
           card.closest("#mix-hero-grid") ||
-          card.closest(".mix-slot")
+          card.closest(".mix-slot") ||
+          card.closest("#heroes-view")
         ) {
           return;
         }
@@ -611,7 +624,8 @@ window.AFKJ = window.AFKJ || {};
       if (card && (e.key === "Enter" || e.key === " ")) {
         if (
           card.closest("#mix-hero-grid") ||
-          card.closest(".mix-slot")
+          card.closest(".mix-slot") ||
+          card.closest("#heroes-view")
         ) {
           return;
         }

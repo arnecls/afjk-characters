@@ -245,6 +245,16 @@
     return EX_TIERS.find(function (t) { return t.id === DEFAULT_EX; }) || EX_TIERS[0];
   }
 
+  function getAscensionRank(id) {
+    const tier = getAscensionTier(id);
+    return ASCENSION_TIERS.indexOf(tier);
+  }
+
+  function getExRank(id) {
+    const tier = getExTier(id);
+    return EX_TIERS.indexOf(tier);
+  }
+
   function ascensionShortLabel(id) {
     return getAscensionTier(id).short;
   }
@@ -1145,6 +1155,8 @@
     computeMapLayout: computeMapLayout,
     getAscensionTier: getAscensionTier,
     getExTier: getExTier,
+    getAscensionRank: getAscensionRank,
+    getExRank: getExRank,
     ascensionShortLabel: ascensionShortLabel,
     exShortLabel: exShortLabel,
     hasModes: hasModes,

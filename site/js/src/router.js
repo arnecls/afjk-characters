@@ -12,6 +12,8 @@ window.AFKJ = window.AFKJ || {};
       window.AFKJ.views.mix.loadMixData().then(function () {
         window.AFKJ.views.mix.renderMix();
       });
+    } else if (state.viewMode === "heroes") {
+      window.AFKJ.views.heroes.renderHeroes();
     } else {
       window.AFKJ.views.grid.renderGrid();
     }
@@ -28,6 +30,9 @@ window.AFKJ = window.AFKJ || {};
     dom.listView.classList.toggle("hidden", state.viewMode !== "list");
     if (dom.mixView) {
       dom.mixView.classList.toggle("hidden", state.viewMode !== "map");
+    }
+    if (dom.heroesView) {
+      dom.heroesView.classList.toggle("hidden", state.viewMode !== "heroes");
     }
     window.AFKJ.ui.updateHeaderNav(false);
     renderCurrentView();

@@ -1233,6 +1233,19 @@ window.AFKJ = window.AFKJ || {};
       state.mixSides, state.mixPlayerSide, state.mixSynergyIndex?.suggestedCounters
     );
     const counterWeight = state.mixConfig?.counterBonusWeight ?? 0;
+    const suggestUi = window.AFKJ.mixSuggestUi;
+    let prefStorage = null;
+    try {
+      prefStorage = window.localStorage;
+    } catch (_error) {
+      prefStorage = null;
+    }
+    const rawPrefs =
+      suggestUi && typeof suggestUi.readRawPreferences === "function"
+        ? suggestUi.readRawPreferences(prefStorage)
+        : {};
+    const defaultAscRank = mixMap.getAscensionRank(mixMap.DEFAULT_ASCENSION);
+    const defaultExRank = mixMap.getExRank(mixMap.DEFAULT_EX);
 
     pool.forEach(function (h) {
       const placed = getHeroPlacedSides(h.slug);
@@ -1251,12 +1264,32 @@ window.AFKJ = window.AFKJ || {};
         carryScores
       );
       const finalScore = score + promBonus + compBonus + (counterCounts[h.slug] || 0) * counterWeight;
-      candidates.push({ hero: h, score: finalScore, placedOnce: isPlacedOnce ? 1 : 0 });
+      const pref = rawPrefs[h.slug];
+      const configured =
+        pref &&
+        suggestUi &&
+        typeof suggestUi.isHeroConfigured === "function" &&
+        suggestUi.isHeroConfigured(pref);
+      const ascRank = configured ? mixMap.getAscensionRank(pref.ascension) : defaultAscRank;
+      const exRank = configured ? mixMap.getExRank(pref.exTier) : defaultExRank;
+      candidates.push({
+        hero: h,
+        score: finalScore,
+        placedOnce: isPlacedOnce ? 1 : 0,
+        ascRank: ascRank,
+        exRank: exRank,
+      });
     });
 
     candidates.sort(function (a, b) {
       if (a.placedOnce !== b.placedOnce) {
         return b.placedOnce - a.placedOnce;
+      }
+      if (a.ascRank !== b.ascRank) {
+        return b.ascRank - a.ascRank;
+      }
+      if (a.exRank !== b.exRank) {
+        return b.exRank - a.exRank;
       }
       if (Math.abs(a.score - b.score) < 0.0001) {
         return a.hero.name.localeCompare(b.hero.name);

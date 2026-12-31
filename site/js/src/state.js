@@ -33,7 +33,7 @@ window.AFKJ.state = {
   detailHero: null,
 
   // Popover state
-  closeSkillCardPopover: function () {},
+  closeSkillCardPopover: function () { },
 
   // Mix mode state (PVP-only hex map)
   mixSlots: [null, null, null, null, null], // synced from active side for compatibility
@@ -72,6 +72,15 @@ window.AFKJ.state = {
     gridView: null,
     listView: null,
     mixView: null,
+    heroesView: null,
+    heroesConfiguredSection: null,
+    heroesUnconfiguredSection: null,
+    heroesConfiguredGrid: null,
+    heroesUnconfiguredGrid: null,
+    heroesConfiguredCount: null,
+    heroesUnconfiguredCount: null,
+    heroesConfiguredEmpty: null,
+    heroesUnconfiguredEmpty: null,
     detailView: null,
     heroGrid: null,
     mixHeroGrid: null,

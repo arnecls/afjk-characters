@@ -293,6 +293,19 @@ window.AFKJ = window.AFKJ || {};
       });
       return;
     }
+    if (state.viewMode === "heroes") {
+      const roots = [];
+      if (state.dom.heroesConfiguredGrid) {
+        roots.push(state.dom.heroesConfiguredGrid);
+      }
+      if (state.dom.heroesUnconfiguredGrid) {
+        roots.push(state.dom.heroesUnconfiguredGrid);
+      }
+      roots.forEach(function (root) {
+        root.querySelectorAll(".hero-card-name h2").forEach(fitHeroCardName);
+      });
+      return;
+    }
     if (state.viewMode === "grid" && state.dom.heroGrid) {
       state.dom.heroGrid.querySelectorAll(".hero-card-name h2").forEach(fitHeroCardName);
     }

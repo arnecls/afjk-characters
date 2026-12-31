@@ -47,6 +47,7 @@
           <button type="button" class="view-btn active" data-view="grid" aria-pressed="true">Grid</button>
           <button type="button" class="view-btn" data-view="list" aria-pressed="false">List</button>
           <button type="button" class="view-btn" data-view="map" aria-pressed="false">Map</button>
+          <button type="button" class="view-btn" data-view="heroes" aria-pressed="false">Heroes</button>
         </div>
         <a class="submit-issue-btn" href="https://github.com/arnecls/afjk-characters/issues" target="_blank"
           rel="noopener noreferrer">Submit issue</a>
@@ -250,6 +251,30 @@
           <div id="mix-hero-grid" class="mix-hero-grid hero-grid"></div>
           <p id="mix-empty-state" class="empty-state hidden">No heroes match your filters.</p>
         </div>
+      </div>
+    </section>
+
+    <section id="heroes-view" class="heroes-view hidden">
+      <div class="heroes-section heroes-section--configured" id="heroes-configured-section"
+        data-heroes-zone="configured" aria-label="Configured heroes">
+        <header class="heroes-section-header">
+          <h2 class="heroes-section-title">Configured <span class="heroes-section-count"
+              id="heroes-configured-count">(0)</span></h2>
+          <span class="heroes-section-hint">Drag heroes here to set custom Ascension &amp; EX levels</span>
+        </header>
+        <div id="heroes-configured-grid" class="hero-grid heroes-grid heroes-grid--configured"></div>
+        <p id="heroes-configured-empty" class="heroes-drop-empty">Drop a hero here (or click +) to configure custom
+          Ascension and EX levels.</p>
+      </div>
+      <div class="heroes-section heroes-section--unconfigured" id="heroes-unconfigured-section"
+        data-heroes-zone="unconfigured" aria-label="Default heroes">
+        <header class="heroes-section-header">
+          <h2 class="heroes-section-title">Defaults <span class="heroes-section-count"
+              id="heroes-unconfigured-count">(0)</span></h2>
+          <span class="heroes-section-hint">Drag a configured hero back here to reset it to defaults</span>
+        </header>
+        <div id="heroes-unconfigured-grid" class="hero-grid heroes-grid heroes-grid--unconfigured"></div>
+        <p id="heroes-unconfigured-empty" class="empty-state hidden">No heroes match your filters.</p>
       </div>
     </section>
 

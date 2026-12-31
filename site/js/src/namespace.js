@@ -29,6 +29,7 @@ window.AFKJ.views = {
   grid: {},
   list: {},
   mix: {},
+  heroes: {},
   detail: {}
 };
 
