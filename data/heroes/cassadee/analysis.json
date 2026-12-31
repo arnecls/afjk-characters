@@ -65,7 +65,7 @@
             "area_direction": "selected_target",
             "type": "crowd_control",
             "cc-type": "knock_back",
-            "duration": 2.0
+            "duration": 0.2
           },
           {
             "tier": "base",
@@ -207,12 +207,6 @@
           },
           {
             "label": "Stun — Single target"
-          },
-          {
-            "label": "Knock up — Single target (EX+10)"
-          },
-          {
-            "label": "Stun — Single target (EX+10)"
           }
         ]
       },
@@ -643,7 +637,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "bde8e66be63242adef6a7808423607693c0fbb5877259ab32128a849a5da50e8",
+    "inputs_hash": "8a0d794563a854a01d56de8efd9d1ce0e7eaef9dd26c25fa5644d1605078eaf7",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

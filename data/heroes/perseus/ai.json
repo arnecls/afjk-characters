@@ -37,7 +37,8 @@
                     "type": "percentage",
                     "value": 115.0
                   }
-                ]
+                ],
+                "hit_count": 11
               },
               {
                 "tier": "base",

@@ -256,7 +256,7 @@
                   }
                 ],
                 "type": "debuff",
-                "name": "Energy",
+                "name": "Energy Regen Reduction",
                 "label": "debuff_stat",
                 "value": [
                   {
@@ -264,7 +264,8 @@
                     "value": 20.0
                   }
                 ],
-                "duration": 6.0
+                "duration": 6.0,
+                "stat": "Energy Regen Reduction"
               }
             ],
             "summon_effects": [],
@@ -325,7 +326,7 @@
                   }
                 ],
                 "type": "debuff",
-                "name": "Energy",
+                "name": "Energy Regen Reduction",
                 "label": "debuff_stat",
                 "value": [
                   {
@@ -333,7 +334,8 @@
                     "value": 3.0
                   }
                 ],
-                "persistence": "permanent"
+                "persistence": "permanent",
+                "stat": "Energy Regen Reduction"
               }
             ],
             "summon_effects": [],

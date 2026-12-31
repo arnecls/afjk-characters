@@ -139,49 +139,6 @@
           },
           {
             "tier": "base",
-            "targeting_label": "Self",
-            "is_max_known": true,
-            "target": "self",
-            "area": "single",
-            "target_count": 1,
-            "type": "dot",
-            "healing_type": "over_time",
-            "name": "Healing over time",
-            "value": [
-              {
-                "type": "percentage",
-                "value": 3.0
-              }
-            ],
-            "duration": 6.0,
-            "tick": 1.0
-          },
-          {
-            "tier": "base",
-            "targeting_label": "Single target",
-            "is_max_known": true,
-            "target": "ally",
-            "area": "single",
-            "target_count": 1,
-            "conditions": [
-              {
-                "type": "trigger_condition",
-                "trigger": "damage",
-                "self": true
-              }
-            ],
-            "type": "heal",
-            "healing_type": "direct",
-            "name": "Direct healing",
-            "value": [
-              {
-                "type": "percentage",
-                "value": 30.0
-              }
-            ]
-          },
-          {
-            "tier": "base",
             "targeting_label": "Single target",
             "is_max_known": true,
             "target": "ally",
@@ -288,14 +245,6 @@
           },
           {
             "label": "True damage"
-          },
-          {
-            "label": "Direct healing",
-            "polarity": "buff"
-          },
-          {
-            "label": "HoT — Self",
-            "polarity": "buff"
           },
           {
             "label": "ATK",
@@ -1072,7 +1021,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "746af3966c2c460aea8e069c2747612289a7bcfbb06df6bc91a1fad9869d9cbc",
+    "inputs_hash": "1504aa15b33273bd245709b30642c0d57e1c7c0ba61218c4eb671ea8c488cc1f",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

@@ -21,7 +21,8 @@
                 "value": [
                   {
                     "type": "percentage",
-                    "value": 60.0
+                    "value": 60.0,
+                    "modifier": "max_hp"
                   }
                 ],
                 "conditions": [
@@ -73,7 +74,8 @@
                     "type": "percentage",
                     "value": 280.0
                   }
-                ]
+                ],
+                "hit_count": 3
               },
               {
                 "tier": "base",
@@ -87,7 +89,8 @@
                 "value": [
                   {
                     "type": "percentage",
-                    "value": 60.0
+                    "value": 60.0,
+                    "modifier": "max_hp"
                   }
                 ]
               }
@@ -123,7 +126,8 @@
                     "type": "percentage",
                     "value": 180.0
                   }
-                ]
+                ],
+                "hit_count": 3
               },
               {
                 "tier": "base",
@@ -135,13 +139,14 @@
                 "area_count": 1,
                 "area_direction": "front",
                 "target_count": -1,
-                "damage_type": "lost_hp",
+                "damage_type": "magic",
                 "label": "damage_lost_hp",
                 "name": "Lost HP-based damage",
                 "value": [
                   {
                     "type": "percentage",
-                    "value": 5.0
+                    "value": 5.0,
+                    "modifier": "target_lost_hp"
                   }
                 ],
                 "conditions": [
@@ -150,7 +155,8 @@
                     "status": "active_state"
                   }
                 ],
-                "cap_atk": 1.1
+                "cap_atk": 1.1,
+                "hit_count": 3
               }
             ],
             "summon_effects": [],
@@ -530,7 +536,8 @@
                 "value": [
                   {
                     "type": "percentage",
-                    "value": 60.0
+                    "value": 60.0,
+                    "modifier": "max_hp"
                   }
                 ],
                 "conditions": [

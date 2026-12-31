@@ -60,9 +60,9 @@
             "targeting_label": "All units",
             "is_max_known": true,
             "target": "enemy",
-            "area": "zone",
+            "area": "rectangle",
             "target_count": -1,
-            "area_count": -1,
+            "area_count": 10,
             "type": "damage",
             "damage_type": "true",
             "name": "True damage",
@@ -79,9 +79,9 @@
             "targeting_label": "All units",
             "is_max_known": true,
             "target": "enemy",
-            "area": "zone",
+            "area": "rectangle",
             "target_count": -1,
-            "area_count": -1,
+            "area_count": 10,
             "type": "dot",
             "damage_type": "dot",
             "name": "DoT",
@@ -391,6 +391,12 @@
             "target": "self",
             "area": "single",
             "target_count": 1,
+            "conditions": [
+              {
+                "type": "trigger",
+                "trigger": "skill_power_up"
+              }
+            ],
             "type": "buff",
             "name": "ATK",
             "label": "buff_offensive",
@@ -757,7 +763,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "a15dd6729fbe4ac3fd6977f6d60a12c6bd3ee5ac39eb68f33527c303a711693e",
+    "inputs_hash": "62168d0318087d6187025ff4646b2a057cba46b2f0f4f25bb12f9af2c9f03246",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

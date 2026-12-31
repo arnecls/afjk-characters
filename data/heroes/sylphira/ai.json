@@ -80,7 +80,8 @@
                     "type": "percentage",
                     "value": 180.0
                   }
-                ]
+                ],
+                "hit_count": 5
               },
               {
                 "tier": "base",
@@ -144,7 +145,8 @@
                     "type": "flat",
                     "value": 150.0
                   }
-                ]
+                ],
+                "hit_count": 3
               },
               {
                 "tier": "base",
@@ -162,7 +164,8 @@
                     "type": "percentage",
                     "value": 200.0
                   }
-                ]
+                ],
+                "hit_count": 3
               }
             ],
             "summon_effects": [],
@@ -322,7 +325,8 @@
                 "value": [
                   {
                     "type": "percentage",
-                    "value": 50.0
+                    "value": 60.0,
+                    "modifier": "max_hp"
                   }
                 ]
               },
@@ -357,7 +361,7 @@
                 "value": [
                   {
                     "type": "percentage",
-                    "value": 25.0
+                    "value": 20.0
                   }
                 ],
                 "cap_atk": 10.0

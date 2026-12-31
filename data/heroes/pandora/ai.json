@@ -31,7 +31,8 @@
                 "type": "crowd_control",
                 "area_count": -1,
                 "cc-type": "frighten",
-                "duration": 5.0
+                "duration": 5.0,
+                "exclude_self": true
               },
               {
                 "tier": "base",
@@ -73,7 +74,8 @@
                 ],
                 "duration": 5,
                 "tick": 0.5,
-                "label": "damage_hp_loss"
+                "label": "damage_hp_loss",
+                "exclude_self": true
               },
               {
                 "tier": "base",
@@ -111,7 +113,8 @@
                   }
                 ],
                 "duration": 8.0,
-                "label": "debuff_offensive"
+                "label": "debuff_offensive",
+                "exclude_self": true
               }
             ],
             "summon_effects": [],
@@ -151,7 +154,8 @@
                 "name": "Invincible",
                 "label": "buff_stat",
                 "duration": 4.0,
-                "persistence": "temporary"
+                "persistence": "temporary",
+                "selector": "rearmost_ally"
               },
               {
                 "tier": "base",
@@ -169,7 +173,8 @@
                     "value": 1000.0
                   }
                 ],
-                "persistence": "permanent"
+                "persistence": "permanent",
+                "selector": "rearmost_ally"
               },
               {
                 "tier": "base",
@@ -188,7 +193,8 @@
                   }
                 ],
                 "duration": 10.0,
-                "persistence": "temporary"
+                "persistence": "temporary",
+                "selector": "rearmost_ally"
               }
             ],
             "summon_effects": [],

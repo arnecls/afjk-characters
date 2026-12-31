@@ -124,13 +124,14 @@
                 "area": "single",
                 "target_count": 1,
                 "type": "damage",
-                "damage_type": "max_hp",
+                "damage_type": "magic",
                 "name": "Max HP-based damage",
                 "label": "damage_max_hp",
                 "value": [
                   {
                     "type": "percentage",
-                    "value": 20.0
+                    "value": 20.0,
+                    "modifier": "target_max_hp"
                   }
                 ],
                 "cap_atk": 2.7
@@ -270,7 +271,7 @@
                 "value": [
                   {
                     "type": "percentage",
-                    "value": 240.0
+                    "value": 300.0
                   }
                 ]
               },

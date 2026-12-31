@@ -37,7 +37,8 @@
                 "value": [
                   {
                     "type": "percentage",
-                    "value": 30.0
+                    "value": 30.0,
+                    "modifier": "max_hp"
                   }
                 ]
               },
@@ -80,13 +81,14 @@
                 "target_count": -1,
                 "area_count": 1,
                 "type": "damage",
-                "damage_type": "max_hp",
+                "damage_type": "physical",
                 "name": "Max HP-based damage",
                 "label": "damage_max_hp",
                 "value": [
                   {
                     "type": "percentage",
-                    "value": 4.0
+                    "value": 4.0,
+                    "modifier": "caster_max_hp"
                   }
                 ]
               }
@@ -141,7 +143,8 @@
                 "value": [
                   {
                     "type": "percentage",
-                    "value": 35.0
+                    "value": 35.0,
+                    "modifier": "max_hp"
                   }
                 ],
                 "duration": 10.0
@@ -164,7 +167,8 @@
                 "value": [
                   {
                     "type": "percentage",
-                    "value": 35.0
+                    "value": 35.0,
+                    "modifier": "max_hp"
                   }
                 ],
                 "duration": 10.0
@@ -215,7 +219,8 @@
                 "value": [
                   {
                     "type": "percentage",
-                    "value": 5.0
+                    "value": 5.0,
+                    "modifier": "caster_lost_hp"
                   }
                 ],
                 "duration": -1,

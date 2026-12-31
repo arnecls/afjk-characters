@@ -172,7 +172,7 @@
             "area": "path",
             "target_count": -1,
             "area_direction": "selected_target",
-            "area_count": 2,
+            "area_count": 3,
             "type": "damage",
             "damage_type": "magic",
             "name": "Magic",
@@ -192,7 +192,7 @@
             "area": "path",
             "target_count": 3,
             "area_direction": "selected_target",
-            "area_count": 2,
+            "area_count": 3,
             "type": "debuff",
             "name": "Magic DEF",
             "label": "debuff_defensive",
@@ -634,7 +634,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "5686a0ec86fd60d90ca5e8343e50ca7878074b048fd3a6ddad96e0bd01d792b9",
+    "inputs_hash": "d91c9c208daa5eb03c8ee35fc482b47a9a270b96c59d56af74f65ef7a2558106",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

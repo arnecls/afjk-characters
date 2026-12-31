@@ -280,7 +280,7 @@
             "value": [
               {
                 "type": "percentage",
-                "value": 6.5
+                "value": 6.0
               }
             ]
           }
@@ -622,9 +622,19 @@
             "area": "radius",
             "target_count": -1,
             "area_count": 2,
-            "type": "debuff",
-            "name": "Healing",
-            "label": "debuff_healing"
+            "zone_anchor": "fixed_tile",
+            "type": "dot",
+            "damage_type": "dot",
+            "name": "DoT",
+            "label": "dot",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 80.0
+              }
+            ],
+            "duration": -1.0,
+            "tick": 1.0
           },
           {
             "tier": "supreme+",
@@ -634,19 +644,25 @@
             "area": "radius",
             "target_count": -1,
             "area_count": 2,
-            "type": "debuff",
-            "name": "Shield",
-            "label": "shield"
+            "zone_anchor": "fixed_tile",
+            "type": "damage",
+            "damage_type": "magic",
+            "name": "Magic",
+            "label": "damage_normal",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 80.0
+              }
+            ]
           }
         ],
         "skill_card_tags": [
           {
-            "label": "Healing — Area",
-            "polarity": "debuff"
+            "label": "DoT"
           },
           {
-            "label": "Shield — Area",
-            "polarity": "debuff"
+            "label": "Magic"
           }
         ]
       }
@@ -666,6 +682,10 @@
       [
         "physical",
         "Area, Single target"
+      ],
+      [
+        "magic",
+        "Area"
       ],
       [
         "dot",
@@ -865,7 +885,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "c41818253a5a78bddacd21cef6eeda07d128f5cab02daa30d1417f50655f7001",
+    "inputs_hash": "0bfd7612b6423dc63f0cbaed37794790e53f996f0398fcd8bd2174759f2babd0",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

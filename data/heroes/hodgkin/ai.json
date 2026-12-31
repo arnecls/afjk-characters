@@ -96,9 +96,10 @@
                 "value": [
                   {
                     "type": "flat",
-                    "value": 75.0
+                    "value": 100.0
                   }
-                ]
+                ],
+                "area_count": 2
               },
               {
                 "tier": "base",
@@ -117,7 +118,8 @@
                     "type": "percentage",
                     "value": 330.0
                   }
-                ]
+                ],
+                "area_count": 2
               }
             ],
             "summon_effects": [],

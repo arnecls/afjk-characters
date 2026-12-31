@@ -189,13 +189,14 @@
             "area": "arc",
             "target_count": -1,
             "area_direction": "front",
+            "area_count": 2,
             "type": "debuff",
             "name": "Energy",
             "label": "debuff_stat",
             "value": [
               {
                 "type": "flat",
-                "value": 75.0
+                "value": 100.0
               }
             ]
           },
@@ -207,6 +208,7 @@
             "area": "arc",
             "target_count": -1,
             "area_direction": "front",
+            "area_count": 2,
             "type": "damage",
             "damage_type": "physical",
             "name": "Physical",
@@ -714,7 +716,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "97dbc7ee8fd0e7e5fea9f7681a96b83a0821462baf2acf926cb6760379abf36f",
+    "inputs_hash": "fdd2f7449f382e7ef2b41cb6381332f61e2d878dce209c7ea49a234d6ac4b908",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

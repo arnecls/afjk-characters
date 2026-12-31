@@ -317,7 +317,7 @@
                 "value": 180.0
               }
             ],
-            "duration": 4.4
+            "duration": 4.0
           },
           {
             "tier": "base",
@@ -329,7 +329,7 @@
             "area_count": 1,
             "type": "crowd_control",
             "cc-type": "blind",
-            "duration": 4.4
+            "duration": 4.0
           },
           {
             "tier": "base",
@@ -810,7 +810,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "bcb6baaff3a32a805b405fb540369bff3710c7336d0f97664425ab3822ea828c",
+    "inputs_hash": "be5ebc8fc5b2b4bb16907a7a34d40da93f7ca1c9c4b83d82c9e02e4b24c5ebc2",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

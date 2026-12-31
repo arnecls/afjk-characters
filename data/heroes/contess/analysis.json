@@ -345,11 +345,11 @@
               }
             ],
             "type": "debuff",
-            "name": "Energy",
+            "name": "Energy Regen Reduction",
             "label": "debuff_stat",
             "value": [
               {
-                "type": "flat",
+                "type": "percentage",
                 "value": 20.0
               }
             ]
@@ -360,7 +360,7 @@
         "skill_range": 10,
         "skill_card_tags": [
           {
-            "label": "Energy — Multiple targets",
+            "label": "Energy Regen Reduction — Multiple targets",
             "polarity": "debuff"
           }
         ]
@@ -430,11 +430,11 @@
               }
             ],
             "type": "debuff",
-            "name": "Energy",
+            "name": "Energy Regen Reduction",
             "label": "debuff_stat",
             "value": [
               {
-                "type": "flat",
+                "type": "percentage",
                 "value": 3.0
               }
             ]
@@ -447,7 +447,7 @@
             "polarity": "debuff"
           },
           {
-            "label": "Energy",
+            "label": "Energy Regen Reduction",
             "polarity": "debuff"
           }
         ]
@@ -957,7 +957,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "baf2dea92077613d79538ced1b4772bb78cb5a055a3944c585f0fc7156f352eb",
+    "inputs_hash": "4ac82b0ab6972ca721f67cb439fe6430ecda268b84a315a829b2c642ca536003",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

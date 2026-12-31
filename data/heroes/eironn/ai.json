@@ -18,7 +18,9 @@
                 "target_count": -1,
                 "area_count": 2,
                 "type": "crowd_control",
-                "cc-type": "displace"
+                "cc-type": "displace",
+                "selector": "enemy_cluster",
+                "anchor": "tile"
               },
               {
                 "tier": "base",
@@ -30,7 +32,9 @@
                 "area_count": 2,
                 "type": "crowd_control",
                 "cc-type": "bind",
-                "duration": 3.0
+                "duration": 3.0,
+                "selector": "enemy_cluster",
+                "anchor": "tile"
               },
               {
                 "tier": "base",
@@ -49,7 +53,9 @@
                     "type": "percentage",
                     "value": 330.0
                   }
-                ]
+                ],
+                "selector": "enemy_cluster",
+                "anchor": "tile"
               }
             ],
             "summon_effects": [],
@@ -120,7 +126,7 @@
                   }
                 ],
                 "area_direction": "selected_target",
-                "area_count": 2,
+                "area_count": 3,
                 "duration": 5.0
               },
               {
@@ -131,7 +137,7 @@
                 "area": "path",
                 "target_count": -1,
                 "area_direction": "selected_target",
-                "area_count": 2,
+                "area_count": 3,
                 "type": "damage",
                 "damage_type": "magic",
                 "name": "Magic",

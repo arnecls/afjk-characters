@@ -41,7 +41,8 @@
                 "value": [
                   {
                     "type": "percentage",
-                    "value": 7.0
+                    "value": 7.0,
+                    "modifier": "max_hp"
                   }
                 ],
                 "duration": -1,
@@ -237,7 +238,8 @@
                 "value": [
                   {
                     "type": "percentage",
-                    "value": 30.0
+                    "value": 30.0,
+                    "modifier": "max_hp"
                   }
                 ]
               },
@@ -307,13 +309,14 @@
                 "target_count": -1,
                 "area_count": 2,
                 "type": "damage",
-                "damage_type": "lost_hp",
+                "damage_type": "magic",
                 "name": "Lost HP-based damage",
                 "label": "damage_lost_hp",
                 "value": [
                   {
                     "type": "percentage",
-                    "value": 15.0
+                    "value": 15.0,
+                    "modifier": "target_lost_hp"
                   }
                 ],
                 "cap_atk": 1.5

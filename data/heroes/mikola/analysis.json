@@ -61,8 +61,9 @@
             "targeting_label": "Multiple targets",
             "is_max_known": true,
             "target": "ally",
-            "area": "single",
+            "area": "radius",
             "target_count": 3,
+            "area_count": 2,
             "zone_anchor": "caster",
             "type": "buff",
             "name": "Haste",
@@ -81,8 +82,10 @@
             "targeting_label": "Multiple targets",
             "is_max_known": true,
             "target": "ally",
-            "area": "single",
+            "area": "radius",
             "target_count": 3,
+            "area_count": 2,
+            "zone_anchor": "caster",
             "type": "heal",
             "healing_type": "direct",
             "name": "Direct healing",
@@ -98,8 +101,9 @@
             "targeting_label": "Multiple targets",
             "is_max_known": true,
             "target": "ally",
-            "area": "single",
+            "area": "radius",
             "target_count": 3,
+            "area_count": 2,
             "zone_anchor": "caster",
             "type": "buff",
             "name": "Ranged DEF",
@@ -150,11 +154,34 @@
             ],
             "duration": 12.0,
             "persistence": "temporary"
+          },
+          {
+            "tier": "base",
+            "targeting_label": "Area",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "radius",
+            "target_count": -1,
+            "area_count": 2,
+            "zone_anchor": "caster",
+            "type": "damage",
+            "damage_type": "physical",
+            "name": "Physical",
+            "label": "damage_normal",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 300.0
+              }
+            ]
           }
         ],
         "skill_range": 2,
         "initial_energy": 0.0,
         "skill_card_tags": [
+          {
+            "label": "Physical"
+          },
           {
             "label": "Direct healing — Multiple targets",
             "polarity": "buff"
@@ -348,11 +375,55 @@
                 "value": 190.0
               }
             ]
+          },
+          {
+            "tier": "base",
+            "targeting_label": "Single target",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "single",
+            "target_count": 1,
+            "type": "dot",
+            "damage_type": "dot",
+            "name": "DoT",
+            "label": "dot",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 70.0
+              }
+            ],
+            "duration": 6.0,
+            "tick": 1.0
+          },
+          {
+            "tier": "base",
+            "targeting_label": "Single target",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "single",
+            "target_count": 1,
+            "type": "damage",
+            "damage_type": "physical",
+            "name": "Physical",
+            "label": "damage_normal",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 210.0
+              }
+            ]
           }
         ],
         "cooldown": 12.0,
         "initial_cooldown": 1.0,
         "skill_card_tags": [
+          {
+            "label": "DoT"
+          },
+          {
+            "label": "Physical"
+          },
           {
             "label": "Direct healing — Multiple targets",
             "polarity": "buff"
@@ -490,9 +561,74 @@
             "Mikola's Courage Sphere remains unaffected in duration if her side gains control of the Honor Arena."
           ]
         },
-        "effects": [],
-        "passive_only": true,
-        "skill_card_tags": []
+        "effects": [
+          {
+            "tier": "supreme+",
+            "targeting_label": "All allies",
+            "is_max_known": true,
+            "target": "ally",
+            "area": "single",
+            "target_count": 1,
+            "type": "buff",
+            "name": "Melee damage",
+            "label": "buff_stat",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 12.0
+              }
+            ],
+            "duration": 6.0
+          },
+          {
+            "tier": "supreme+",
+            "targeting_label": "Single target",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "single",
+            "target_count": 1,
+            "type": "debuff",
+            "name": "Phys DEF",
+            "label": "debuff_defensive",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 50.0
+              }
+            ]
+          },
+          {
+            "tier": "supreme+",
+            "targeting_label": "Single target",
+            "is_max_known": true,
+            "target": "enemy",
+            "area": "single",
+            "target_count": 1,
+            "type": "debuff",
+            "name": "Magic DEF",
+            "label": "debuff_defensive",
+            "value": [
+              {
+                "type": "percentage",
+                "value": 50.0
+              }
+            ]
+          }
+        ],
+        "skill_card_tags": [
+          {
+            "label": "Melee damage — All allies",
+            "polarity": "buff"
+          },
+          {
+            "label": "Magic DEF",
+            "polarity": "debuff"
+          },
+          {
+            "label": "Phys DEF",
+            "polarity": "debuff"
+          }
+        ]
       }
     },
     "synergy_profile": {
@@ -506,7 +642,16 @@
       ],
       "requires": []
     },
-    "damage_entries": [],
+    "damage_entries": [
+      [
+        "physical",
+        "Area, Single target"
+      ],
+      [
+        "dot",
+        "Single target"
+      ]
+    ],
     "benefit_stats": [
       "atk",
       "haste",
@@ -671,7 +816,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "3a8cac18bc37728158b0db1a47cb18fc9b6b0a5f4c307865ce5d966d242ecb1c",
+    "inputs_hash": "bb150e885156fb1e1c5325b59545916902292be039c1ece81baf4281b6a87ec3",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }
