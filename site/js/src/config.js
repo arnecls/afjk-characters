@@ -7,7 +7,7 @@ window.AFKJ.config = {
   MIX_SLOT_DOUBLE_TAP_MS: 400,
 
   SIM_LOCAL_URL: "http://127.0.0.1:8008",
-  SIM_PROD_URL: "",
+  SIM_PROD_URL: "https://afkj-combat-sim-532383948341.europe-west1.run.app",
   SIM_ALLOWED_ORIGINS: [],
   SIM_API_OVERRIDE_KEY: "afjk-sim-api-url",
   SIM_LOCAL_PROBE_TIMEOUT_MS: 400,

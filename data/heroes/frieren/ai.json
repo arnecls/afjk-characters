@@ -247,18 +247,19 @@
                 "area": "single",
                 "target_count": 1,
                 "type": "buff",
-                "stat": "ATK",
                 "name": "ATK",
+                "label": "buff_offensive",
                 "value": [
                   {
                     "type": "percentage",
                     "value": 10.0
                   }
                 ],
+                "persistence": "permanent",
                 "conditions": [
                   {
-                    "type": "trigger",
-                    "trigger": "skill_power_up"
+                    "type": "trigger_condition",
+                    "trigger": "skill_cast"
                   }
                 ]
               }

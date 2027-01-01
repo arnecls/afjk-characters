@@ -361,62 +361,7 @@
         "is_max_known": true,
         "tiers": {
           "supreme+": {
-            "effects": [
-              {
-                "tier": "supreme+",
-                "targeting_label": "All allies",
-                "is_max_known": true,
-                "target": "ally",
-                "area": "single",
-                "target_count": -1,
-                "type": "buff",
-                "stat": "Melee damage",
-                "name": "Melee damage",
-                "duration": 6.0,
-                "value": [
-                  {
-                    "type": "percentage",
-                    "value": 12.0
-                  }
-                ]
-              },
-              {
-                "tier": "supreme+",
-                "targeting_label": "Single target",
-                "is_max_known": true,
-                "target": "enemy",
-                "area": "single",
-                "target_count": 1,
-                "type": "debuff",
-                "stat": "Phys DEF",
-                "name": "Phys DEF",
-                "duration": 6.0,
-                "value": [
-                  {
-                    "type": "percentage",
-                    "value": 50.0
-                  }
-                ]
-              },
-              {
-                "tier": "supreme+",
-                "targeting_label": "Single target",
-                "is_max_known": true,
-                "target": "enemy",
-                "area": "single",
-                "target_count": 1,
-                "type": "debuff",
-                "stat": "Magic DEF",
-                "name": "Magic DEF",
-                "duration": 6.0,
-                "value": [
-                  {
-                    "type": "percentage",
-                    "value": 50.0
-                  }
-                ]
-              }
-            ],
+            "effects": [],
             "summon_effects": [],
             "immunities": [],
             "special_provides": [],

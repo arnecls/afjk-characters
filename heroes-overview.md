@@ -221,7 +221,7 @@ Common buffers are **Tephesia**, **Rowan**, **Rolan**, or **Solise**.
   - Phys DEF (multiple targets, average)
   - Magic DEF (multiple targets, average)
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
 - **Tilaya**
   - Max HP (area, average)
   - DEF (area, high)
@@ -423,7 +423,7 @@ These are the **4** strongest pairings:
 **Best overall replacement**
 
 - Galahad (65% `Damage`)
-- Cassadee (60% `Damage` `Crowd Control` `Debuffs on enemies`)
+- Cassadee (58% `Damage` `Crowd Control` `Debuffs on enemies`)
 - Aster (56% `Damage` `Crowd Control`)
 
 **Similar Skills**
@@ -539,13 +539,13 @@ Common buffers are **Tephesia**, **Ravion**, **Rolan**, or **Solise**.
   - Haste (all summons, high)
   - Damage dealt via Damage dealt (all summons, low)
   - Damage taken via Damage taken (all summons, low)
-- **Estrilda**
-  - ATK (area, high)
-  - Enables Buff zone (enemy backline) via Damage taken (area, average)
 - **Mikola**
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
   - ATK (all units, high)
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
+- **Estrilda**
+  - ATK (area, high)
+  - Enables Buff zone (enemy backline) via Damage taken (area, average)
 - **Alna**
   - Max HP (single target, high)
   - Protection via DMG+CC immunity (single target, recurring)
@@ -697,7 +697,7 @@ Common buffers are **Tephesia**, **Rolan**, **Solise**, or **Twins**.
   - Phys DEF (multiple targets, average)
   - ATK (all units, high)
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
 - **Kordan**
   - ATK (area, average)
   - Enables Buff zone (frontline) via DEF Penetration (area, high), Damage dealt (area, average), Lifedrain (area, average)
@@ -1267,13 +1267,13 @@ Common buffers are **Tephesia**, **Rolan**, **Solise**, or **Contess**.
 - **Rowan**
   - ATK (single target, high)
   - Energy via Energy recovery (energy potion, start of battle) `signature fuel`
-- **Estrilda**
-  - ATK (area, high)
-  - Enables Buff zone (enemy backline) via Damage taken (area, average)
 - **Mikola**
   - ATK (all units, high)
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
+- **Estrilda**
+  - ATK (area, high)
+  - Enables Buff zone (enemy backline) via Damage taken (area, average)
 
 ### Units benefitting most from Athalia
 
@@ -1563,7 +1563,7 @@ Common buffers are **Tephesia**, **Rolan**, **Twins**, or **Solise**.
 - **Mikola**
   - ATK (all units, high)
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
 
 ### Units benefitting most from Baden
 
@@ -1619,7 +1619,7 @@ Common buffers are **Tephesia**, **Rolan**, **Twins**, or **Solise**.
 
 #### Debuffs provided by Baden
 
-- Energy — Single target — `average`
+- Energy — Single target — `low`
 - Healing — Single target — `low`
 - Max HP — Single target — `high`
 - Vitality — Area — `low`
@@ -1703,7 +1703,7 @@ Common buffers are **Tephesia**, **Twins**, **Rolan**, or **Lorsan**.
   - ATK (all units, high)
   - Haste (multiple targets, low) `signature fuel`
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
 - **Rowan**
   - ATK (single target, high)
   - Energy via Energy recovery (energy potion, start of battle) `signature fuel`
@@ -2106,7 +2106,7 @@ Common buffers are **Tephesia**, **Ravion**, **Contess**, or **Twins**.
 - **Mikola**
   - ATK (all units, high)
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
 - **Kordan**
   - ATK (area, average)
   - Enables Buff zone (frontline) via DEF Penetration (area, high), Damage dealt (area, average), Lifedrain (area, average)
@@ -2385,13 +2385,13 @@ Common buffers are **Contess**, **Tephesia**, **Twins**, or **Evie**.
   - ATK (multiple targets, high)
   - ATK SPD via Haste (multiple targets, average) `signature fuel`
   - Energy via Energy recovery (150 early objective, multiple targets) `signature fuel`
-- **Rowan**
-  - ATK (single target, high)
-  - Energy via Energy recovery (energy potion, start of battle) `signature fuel`
 - **Mikola**
   - ATK (all units, high)
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
+- **Rowan**
+  - ATK (single target, high)
+  - Energy via Energy recovery (energy potion, start of battle) `signature fuel`
 - **Kordan**
   - ATK (area, average)
   - Enables Buff zone (frontline) via DEF Penetration (area, high), Damage dealt (area, average), Lifedrain (area, average)
@@ -2707,9 +2707,9 @@ These are the **4** strongest pairings:
 
 **Crowd Control**
 
-- Scarlita (90% `Knock back` `Stun` `Knock up`)
-- Lumont (66% `Knock back` `Stun` `Knock up`)
-- Perseus (65% `Knock back` `Stun`)
+- Zandrok (100% `Stun` `Knock up`)
+- Estrilda (100% `Stun` `Knock up`)
+- Nerion (100% `Stun` `Knock up` `Knock back`)
 
 ### Summary for Cassadee
 
@@ -2732,7 +2732,7 @@ These are the **4** strongest pairings:
 
 #### Crowd Control provided by Cassadee
 
-- Knock back — Area — `average`
+- Knock back — Area — `low`
 - Knock up — Single target — `low`
 - Stun — Single target — `low`
 
@@ -2942,7 +2942,7 @@ rare chance for massive single normal attack damage
 - **Mikola**
   - ATK (all units, high)
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
 - **Kordan**
   - ATK (area, average)
   - Enables Buff zone (frontline) via DEF Penetration (area, high), Damage dealt (area, average), Lifedrain (area, average)
@@ -3058,7 +3058,7 @@ Common buffers are **Tephesia**, **Hugin**, **Smokey & Meerky**, or **Twins**.
 
 Contess provides ATK to single targets `high`, Direct healing to multiple targets `high`, and Shield to single targets `average`.
 
-**36** units include this provider among their top 6 synergy partners. Why the match is common:
+**35** units include this provider among their top 6 synergy partners. Why the match is common:
 
 - ally buffs or enablers that match many receivers' benefit stats or Requires labels
 
@@ -3129,10 +3129,10 @@ These are the **4** strongest pairings:
 #### Debuffs provided by Contess
 
 - ATK — Multiple targets — `average`
-- Energy — Multiple targets — `low`
+- Energy Regen Reduction — Multiple targets — `average`
 - Max HP — Single target — `low`
 - ATK (Legendary+) — Single target — `low`
-- Energy (Legendary+) — Single target — `low`
+- Energy Regen Reduction (Legendary+) — Single target — `low`
 - HP loss modifier (Mythic+) — Single target — `average`
 
 #### Crowd Control provided by Contess
@@ -3465,13 +3465,13 @@ Common buffers are **Tephesia**, **Rolan**, **Solise**, or **Contess**.
   - Haste (all summons, high)
   - Damage dealt via Damage dealt (all summons, low)
   - Damage taken via Damage taken (all summons, low)
-- **Kordan**
-  - ATK (area, average)
-  - Enables Buff zone (frontline) via DEF Penetration (area, high), Damage dealt (area, average), Lifedrain (area, average)
 - **Mikola**
   - ATK (all units, high)
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
+- **Kordan**
+  - ATK (area, average)
+  - Enables Buff zone (frontline) via DEF Penetration (area, high), Damage dealt (area, average), Lifedrain (area, average)
 - **Estrilda**
   - ATK (area, high)
   - Enables Buff zone (enemy backline) via Damage taken (area, average)
@@ -3901,7 +3901,7 @@ Common buffers are **Tephesia**, **Rolan**, **Solise**, or **Contess**.
   - ATK (all units, high)
   - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
 - **Rowan**
-  - Direct healing (area, average)
+  - Direct healing (single target, average)
   - ATK (single target, high)
   - Energy via Energy recovery (energy potion, start of battle) `signature fuel`
 - **Ravion**
@@ -4030,7 +4030,7 @@ Common buffers are **Tephesia**, **Ravion**, **Rowan**, or **Twins**.
   - Phys DEF (multiple targets, average)
   - ATK (all units, high)
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
 - **Kordan**
   - ATK (area, average)
   - Enables Buff zone (frontline) via DEF Penetration (area, high), Damage dealt (area, average), Lifedrain (area, average)
@@ -4307,7 +4307,7 @@ Common buffers are **Tephesia**, **Contess**, **Twins**, or **Evie**.
 - **Mikola**
   - ATK (all units, high)
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
 - **Daimon**
   - ATK (single target, high)
 - **Kordan**
@@ -4474,7 +4474,7 @@ Common buffers are **Tephesia**, **Smokey & Meerky**, **Twins**, or **Rolan**.
 
 ### Units benefitting most from Evie
 
-Evie provides ATK to single targets `average`, Direct healing to multiple targets `average`, and Healing over time to single targets `high`.
+Evie provides ATK to single targets `average`, Direct healing to multiple targets `low`, and Healing over time to single targets `high`.
 
 **37** units include this provider among their top 6 synergy partners. Why the match is common:
 
@@ -4483,7 +4483,7 @@ Evie provides ATK to single targets `average`, Direct healing to multiple target
 These are the **4** strongest pairings: 
 
 - Eryndor (5.0 / 5)
-- Orion (3.9 / 5)
+- Orion (3.8 / 5)
 - Silven (3.4 / 5)
 - Marcille (3.3 / 5)
 
@@ -4531,7 +4531,7 @@ These are the **4** strongest pairings:
 #### Buffs provided by Evie
 
 - ATK — Single target — `average`
-- Direct healing — Multiple targets — `average`
+- Direct healing — Multiple targets — `low`
 - Healing over time — Single target — `high`
 
 #### Debuffs provided by Evie
@@ -4613,7 +4613,7 @@ Faramor also requires units **grouping enemies** and/or units **buffing them**
   - ATK (all units, high)
   - Haste (multiple targets, low) `signature fuel`
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
   - Enables Temporary ally stat buffs via Grants 6 distinct temporary stat buffs to Faramor
 - **Isabella**
   - ATK (single target, low, conditional (frequent))
@@ -4790,7 +4790,7 @@ These are the **4** strongest pairings:
 - Silven (3.9 / 5)
 - Marcille (3.8 / 5)
 - Lily May (3.8 / 5)
-- Perseus (3.4 / 5)
+- Perseus (3.3 / 5)
 
 ### Units that can act as a replacement for Fay
 
@@ -5310,13 +5310,13 @@ battle-start leap stuns enemies instead of interrupting
 Look for units providing: `Max HP` `Shield`  
 Common buffers are **Tephesia**, **Rolan**, **Ravion**, or **Solise**.
 
-- **Kordan**
-  - ATK (area, average)
-  - Enables Buff zone (frontline) via DEF Penetration (area, high), Damage dealt (area, average), Lifedrain (area, average)
 - **Mikola**
   - ATK (all units, high)
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
+- **Kordan**
+  - ATK (area, average)
+  - Enables Buff zone (frontline) via DEF Penetration (area, high), Damage dealt (area, average), Lifedrain (area, average)
 - **Daimon**
   - ATK (single target, high)
 - **Estrilda**
@@ -5461,19 +5461,19 @@ Common buffers are **Tephesia**, **Twins**, **Rolan**, or **Lorsan**.
   - Magic DEF (single target, average)
   - ATK (single target, high)
   - Energy via Energy recovery (energy potion, start of battle) `signature fuel`
-- **Ravion**
-  - Haste (multiple targets, average) `signature fuel`
-  - Energy (multiple targets, average) `signature fuel`
-  - ATK (multiple targets, high)
-  - ATK SPD via Haste (multiple targets, average) `signature fuel`
-  - Energy via Energy recovery (150 early objective, multiple targets) `signature fuel`
 - **Mikola**
   - Haste (multiple targets, low) `signature fuel`
   - Phys DEF (multiple targets, average)
   - Magic DEF (multiple targets, average)
   - ATK (all units, high)
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
+- **Ravion**
+  - Haste (multiple targets, average) `signature fuel`
+  - Energy (multiple targets, average) `signature fuel`
+  - ATK (multiple targets, high)
+  - ATK SPD via Haste (multiple targets, average) `signature fuel`
+  - Energy via Energy recovery (150 early objective, multiple targets) `signature fuel`
 - **Pandora**
   - Energy (single target, low) `signature fuel`
   - ATK (single target, high)
@@ -5609,6 +5609,12 @@ Common buffers are **Evie**, **Shadewing**, **Tephesia**, or **Twins**.
   - ATK (area, average)
   - Enables Buff zone (frontline) via DEF Penetration (area, high), Damage dealt (area, average), Lifedrain (area, average)
   - Enemy defense via DEF Penetration (area, high)
+- **Mikola**
+  - ATK (all units, high)
+  - Phys DEF (multiple targets, average)
+  - Magic DEF (multiple targets, average)
+  - ATK SPD via Haste (multiple targets, low) `signature fuel`
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
 - **Ravion**
   - ATK (multiple targets, high)
   - Energy (multiple targets, average) `signature fuel`
@@ -5618,12 +5624,6 @@ Common buffers are **Evie**, **Shadewing**, **Tephesia**, or **Twins**.
   - ATK (single target, high)
   - Energy (single target, low) `signature fuel`
   - Energy via Energy recovery (1000 at battle start, single target) `signature fuel`
-- **Mikola**
-  - ATK (all units, high)
-  - Phys DEF (multiple targets, average)
-  - Magic DEF (multiple targets, average)
-  - ATK SPD via Haste (multiple targets, low) `signature fuel`
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
 
 ### Units benefitting most from Grezhul
 
@@ -5799,8 +5799,9 @@ These are the **4** strongest pairings:
 
 **Best overall replacement**
 
-- Phraesto (54% `Crowd Control`)
-- Faramor (51% `Crowd Control` `Damage`)
+- Phraesto (65% `Crowd Control` `Debuffs on enemies`)
+- Faramor (59% `Crowd Control` `Damage` `Debuffs on enemies`)
+- Gwyneth (55% `Crowd Control` `Damage` `Debuffs on enemies`)
 
 **Similar Skills**
 
@@ -5816,9 +5817,9 @@ These are the **4** strongest pairings:
 
 **Debuffs on enemies**
 
-- Phraesto (64% `Vitality`)
-- Aneva (53% `Vitality`)
-- Alna (53% `Vitality`)
+- Frieren (100% `Vitality`)
+- Aneva (100% `Vitality`)
+- Gwyneth (100% `Vitality`)
 
 **Crowd Control**
 
@@ -5835,6 +5836,7 @@ These are the **4** strongest pairings:
 #### Damage types dealt by Gunnar
 
 - Physical — Area, Single target
+- Magic — Area
 - DoT — Area
 - Max HP-based damage — Single target — `low`
 
@@ -5849,8 +5851,6 @@ These are the **4** strongest pairings:
 #### Debuffs provided by Gunnar
 
 - Vitality — Area — `low`
-- Healing (Supreme+) — Area — `low`
-- Shield (Supreme+) — Area — `low`
 
 #### Crowd Control provided by Gunnar
 
@@ -6209,9 +6209,9 @@ Common buffers are **Thador**, **Shadewing**, **Kruger**, or **Ravion**.
 
 **Debuffs on enemies**
 
-- Gunnar (100% `Healing`)
 - Baden (100% `Healing`)
 - Nazrik (100% `Healing`)
+- Sherlock Holmes (100% `Healing`)
 
 **Crowd Control**
 
@@ -6307,7 +6307,7 @@ Common buffers are **Tephesia**, **Rolan**, **Twins**, or **Ravion**.
   - Phys DEF (multiple targets, average)
   - Magic DEF (multiple targets, average)
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
 - **Kordan**
   - ATK (area, average)
   - Enables Buff zone (frontline) via DEF Penetration (area, high), Damage dealt (area, average), Lifedrain (area, average)
@@ -6614,7 +6614,7 @@ Himmel also requires a party **with the right composition** and/or specific **na
   - ATK (all units, high)
   - Haste (multiple targets, low) `signature fuel`
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
   - Enables Party composition via Support (party slot)
 - **Twins**
   - ATK (multiple targets, average)
@@ -6783,9 +6783,10 @@ Common buffers are **Tephesia**, **Twins**, **Rolan**, or **Contess**.
   - ATK (single target, high)
   - Energy (area, high) `signature fuel`
   - Energy via Energy recovery (energy potion, start of battle) `signature fuel`
-- **Kordan**
-  - ATK (area, average)
-  - Enables Buff zone (frontline) via DEF Penetration (area, high), Damage dealt (area, average), Lifedrain (area, average)
+- **Mikola**
+  - ATK (all units, high)
+  - ATK SPD via Haste (multiple targets, low) `signature fuel`
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
 
 ### Units benefitting most from Hodgkin
 
@@ -6827,7 +6828,7 @@ Common buffers are **Tephesia**, **Twins**, **Rolan**, or **Contess**.
 
 #### Debuffs provided by Hodgkin
 
-- Energy — Arc — `average`
+- Energy — Arc — `low`
 - Energy (Mythic+) — Single target — `high`
 - Phys DEF (Supreme+) — Single target — `low`
 - Vitality (Supreme+ 2) — Area — `high`
@@ -7025,7 +7026,7 @@ battle-start ultimate summons an extra marker
 - **Mikola**
   - ATK (all units, high)
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
 - **Daimon**
   - ATK (single target, high)
 - **Kordan**
@@ -7056,7 +7057,6 @@ battle-start ultimate summons an extra marker
 
 - Nazrik (100% `Healing`)
 - Sherlock Holmes (100% `Healing`)
-- Gunnar (53% `Healing`)
 
 ### Summary for Igor
 
@@ -7311,7 +7311,7 @@ These are the **4** strongest pairings:
 - Lily May (5.0 / 5)
 - Marcille (5.0 / 5)
 - Silven (5.0 / 5)
-- Perseus (4.2 / 5)
+- Perseus (4.1 / 5)
 
 ### Units that can act as a replacement for Isabella
 
@@ -7319,7 +7319,7 @@ These are the **4** strongest pairings:
 
 - Fay (75% `Healing` `Buffs on allies`)
 - Mikola (72% `Healing` `Buffs on allies`)
-- Tephesia (61% `Healing`)
+- Tephesia (59% `Healing`)
 
 **Buffs on allies**
 
@@ -7450,7 +7450,7 @@ Common buffers are **Tephesia**, **Twins**, **Parisa**, or **Rolan**.
 - **Mikola**
   - ATK (all units, high)
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
 - **Kordan**
   - ATK (area, average)
   - Enables Buff zone (frontline) via DEF Penetration (area, high), Damage dealt (area, average), Lifedrain (area, average)
@@ -7591,7 +7591,7 @@ Common buffers are **Tephesia**, **Rowan**, **Rolan**, or **Solise**.
   - Magic DEF (multiple targets, average)
   - ATK (all units, high)
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
 - **Kordan**
   - ATK (area, average)
   - Enables Buff zone (frontline) via DEF Penetration (area, high), Damage dealt (area, average), Lifedrain (area, average)
@@ -8051,7 +8051,7 @@ Common buffers are **Tephesia**, **Twins**, **Rolan**, or **Parisa**.
   - Phys DEF (multiple targets, average)
   - Magic DEF (multiple targets, average)
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
 - **Pandora**
   - ATK (single target, high)
   - Energy (single target, low) `signature fuel`
@@ -8067,7 +8067,7 @@ Common buffers are **Tephesia**, **Twins**, **Rolan**, or **Parisa**.
 
 Kordan provides ATK in an area `high`, Damage dealt in an area `average`, Lifedrain in an area `high`, and DEF Penetration (Supreme+) in an area `high`.
 
-**63** units include this provider among their top 6 synergy partners. Why the match is common:
+**64** units include this provider among their top 6 synergy partners. Why the match is common:
 
 - ally buffs or enablers that match many receivers' benefit stats or Requires labels
 
@@ -8075,8 +8075,8 @@ These are the **4** strongest pairings:
 
 - Pang (5.0 / 5)
 - Lenya (4.6 / 5)
-- Orion (4.4 / 5)
-- Perseus (4.4 / 5)
+- Orion (4.3 / 5)
+- Perseus (4.3 / 5)
 
 ### Units that can act as a replacement for Kordan
 
@@ -8190,13 +8190,13 @@ Common buffers are **Tephesia**, **Rolan**, **Solise**, or **Twins**.
   - ATK (single target, high)
   - Energy (area, high) `signature fuel`
   - Energy via Energy recovery (energy potion, start of battle) `signature fuel`
-- **Kordan**
-  - ATK (area, average)
-  - Enables Buff zone (frontline) via DEF Penetration (area, high), Damage dealt (area, average), Lifedrain (area, average)
 - **Mikola**
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
   - ATK (all units, high)
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
+- **Kordan**
+  - ATK (area, average)
+  - Enables Buff zone (frontline) via DEF Penetration (area, high), Damage dealt (area, average), Lifedrain (area, average)
 - **Lyca**
   - ATK SPD (all units, average) `signature fuel`
   - Energy (all units, average) `signature fuel`
@@ -8308,15 +8308,15 @@ Common buffers are **Tephesia**, **Twins**, **Rolan**, or **Contess**.
 - **Pandora**
   - ATK (single target, high)
   - Energy via Energy recovery (1000 at battle start, single target) `signature fuel`
-- **Rowan**
-  - ATK (single target, high)
-  - Phys DEF (single target, average)
-  - Energy via Energy recovery (energy potion, start of battle) `signature fuel`
 - **Mikola**
   - ATK (all units, high)
   - Phys DEF (multiple targets, average)
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
+- **Rowan**
+  - ATK (single target, high)
+  - Phys DEF (single target, average)
+  - Energy via Energy recovery (energy potion, start of battle) `signature fuel`
 - **Alna**
   - Protection via DMG+CC immunity (single target, recurring)
 - **Kordan**
@@ -8575,7 +8575,7 @@ Common buffers are **Rowan**, **Tephesia**, **Ravion**, or **Rolan**.
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
   - Phys DEF (multiple targets, average)
   - Magic DEF (multiple targets, average)
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
 - **Aurora**
   - Haste (all summons, high)
   - Damage dealt via Damage dealt (all summons, low)
@@ -9277,7 +9277,7 @@ Common buffers are **Tephesia**, **Rolan**, **Solise**, or **Twins**.
 - **Mikola**
   - ATK (all units, high)
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
 - **Shakir**
   - ATK SPD via Haste (area, average) `signature fuel`
   - Enables Buff zone (frontline) via Damage taken (area, high)
@@ -9424,7 +9424,7 @@ Common buffers are **Tephesia**, **Contess**, **Twins**, or **Rolan**.
 - **Mikola**
   - ATK (all units, high)
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
 - **Kordan**
   - ATK (area, average)
   - Enables Buff zone (frontline) via DEF Penetration (area, high), Damage dealt (area, average), Lifedrain (area, average)
@@ -9577,13 +9577,13 @@ Common buffers are **Ravion**, **Tephesia**, **Parisa**, or **Twins**.
   - Damage taken via Damage taken (all summons, low)
 - **Alna**
   - Protection via DMG+CC immunity (single target, recurring)
-- **Estrilda**
-  - ATK (area, high)
-  - Enables Buff zone (enemy backline) via Damage taken (area, average)
 - **Mikola**
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
   - ATK (all units, high)
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
+- **Estrilda**
+  - ATK (area, high)
+  - Enables Buff zone (enemy backline) via Damage taken (area, average)
 - **Daimon**
   - ATK (single target, high)
 
@@ -9846,7 +9846,7 @@ Common buffers are **Tephesia**, **Twins**, **Rolan**, or **Lorsan**.
   - Haste (multiple targets, low) `signature fuel`
   - ATK (all units, high)
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
 - **Rowan**
   - ATK (single target, high)
   - Energy (area, high) `signature fuel`
@@ -10201,9 +10201,9 @@ Marcille provides Direct healing to single targets `low`.
 
 **Crowd Control**
 
-- Twins (100% `Blind`)
 - Pandora (100% `Blind`)
 - Hepler (100% `Blind`)
+- Sherlock Holmes (100% `Blind`)
 
 ### Summary for Marcille
 
@@ -10552,7 +10552,7 @@ Common buffers are **Tephesia**, **Lorsan**, **Twins**, or **Rolan**.
   - ATK (all units, high)
   - Haste (multiple targets, low) `signature fuel`
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
 - **Shakir**
   - Haste (area, average) `signature fuel`
   - ATK SPD via Haste (area, average) `signature fuel`
@@ -10716,7 +10716,7 @@ Common buffers are **Tephesia**, **Twins**, **Lorsan**, or **Rolan**.
 
 Mikola provides ATK to all units `average`, Direct healing to multiple targets `high`, Haste to multiple targets `average`, Healing over time to all units `low`, Magic DEF to multiple targets `average`, Phys DEF to multiple targets `average`, Ranged DEF to multiple targets `average`, and Vitality (EX+10) to multiple targets `high`.
 
-**63** units include this provider among their top 6 synergy partners. Why the match is common:
+**66** units include this provider among their top 6 synergy partners. Why the match is common:
 
 - **Haste** / **ATK SPD** buffs on all allies fuel slow signature skills via the signature-fuel weight
 
@@ -10750,6 +10750,11 @@ These are the **4** strongest pairings:
 #### Mikola Provides
 
 - Ally DoT on enemies (Mythic+) — Area
+
+#### Damage types dealt by Mikola
+
+- Physical — Area, Single target
+- DoT — Single target
 
 #### Buffs provided by Mikola
 
@@ -11081,7 +11086,7 @@ Natsu also requires specific **named allies**
   - Phys DEF (multiple targets, average)
   - Magic DEF (multiple targets, average)
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
 - **Eironn**
   - Enemy defense via Magic DEF debuff (multiple targets, high)
 - **Estrilda**
@@ -11504,10 +11509,10 @@ Niru also requires enemies **to be defeated**
   - Enables Enemy defeat via AoE magic (kills)
 - **Gunnar**
   - ATK (single target, high)
-  - Enables Enemy defeat via AoE physical (kills)
-- **Solise**
-  - ATK (single target, average)
   - Enables Enemy defeat via AoE magic (kills)
+- **Mikola**
+  - ATK (all units, high)
+  - Enables Enemy defeat via AoE physical (kills)
 
 ### Units benefitting most from Niru
 
@@ -11551,9 +11556,9 @@ Niru provides Direct healing to single targets `low`, Magic DEF (Supreme+ 2) to 
 
 **Debuffs on enemies**
 
-- Gunnar (100% `Healing`)
 - Baden (100% `Healing`)
 - Nazrik (100% `Healing`)
+- Sherlock Holmes (100% `Healing`)
 
 ### Summary for Niru
 
@@ -11767,7 +11772,7 @@ Orion also requires units **buffing them**
 - **Mikola**
   - ATK (all units, high)
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
   - Enables Temporary ally stat buffs via Grants 6 distinct temporary stat buffs to Orion
 - **Kordan**
   - ATK (area, average)
@@ -12109,6 +12114,8 @@ Common buffers are **Thador**, **Shadewing**, **Kruger**, or **Ravion**.
 Pang provides ATK (Mythic+) to multiple targets `average`.
 
 - Niru (3.4 / 5)
+- Vala (2.5 / 5)
+- Marcille (1.6 / 5)
 
 ### Units that can act as a replacement for Pang
 
@@ -12138,9 +12145,9 @@ Pang provides ATK (Mythic+) to multiple targets `average`.
 
 **Debuffs on enemies**
 
-- Contess (100% `Energy`)
 - Saida (100% `Energy`)
 - Sylphira (100% `Energy`)
+- Rowan (100% `Energy`)
 
 **Crowd Control**
 
@@ -12521,7 +12528,7 @@ Perseus also requires units **buffing them**
 - **Mikola**
   - ATK (all units, high)
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
   - Enables Temporary ally stat buffs via Grants 6 distinct temporary stat buffs to Perseus
 - **Kordan**
   - ATK (area, average)
@@ -13650,7 +13657,7 @@ These are the **4** strongest pairings:
 
 #### Debuffs provided by Rowan
 
-- Energy — Single target — `average`
+- Energy — Single target — `low`
 
 ## Saida
 
@@ -13711,13 +13718,13 @@ battle-start plant markers in nearby allies
 Look for units providing: `Max HP`  
 Common buffers are **Tephesia**, **Ravion**, **Rolan**, or **Solise**.
 
-- **Alna**
-  - Max HP (single target, high)
-  - Protection via DMG+CC immunity (single target, recurring)
 - **Mikola**
   - ATK (all units, high)
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
+- **Alna**
+  - Max HP (single target, high)
+  - Protection via DMG+CC immunity (single target, recurring)
 - **Kordan**
   - ATK (area, average)
   - Enables Buff zone (frontline) via DEF Penetration (area, high), Damage dealt (area, average), Lifedrain (area, average)
@@ -13992,7 +13999,7 @@ Common buffers are **Tephesia**, **Rolan**, **Solise**, or **Twins**.
 - **Mikola**
   - ATK (all units, high)
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
 - **Thador**
   - Energy (single target, high) `signature fuel`
   - Energy via Energy recovery (350 at battle start, lieutenant) `signature fuel`
@@ -14107,13 +14114,13 @@ shielding an ally also increases their Phys and Magic DEF
 Look for units providing: `ATK` `Execution` `Energy`  
 Common buffers are **Ravion**, **Tephesia**, **Rowan**, or **Twins**.
 
-- **Kordan**
-  - ATK (area, average)
-  - Enables Buff zone (frontline) via DEF Penetration (area, high), Damage dealt (area, average), Lifedrain (area, average)
 - **Mikola**
   - ATK (all units, high)
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
+- **Kordan**
+  - ATK (area, average)
+  - Enables Buff zone (frontline) via DEF Penetration (area, high), Damage dealt (area, average), Lifedrain (area, average)
 - **Daimon**
   - ATK (single target, high)
 - **Estrilda**
@@ -14394,7 +14401,7 @@ Common buffers are **Tephesia**, **Shadewing**, **Twins**, or **Kruger**.
   - Phys DEF (multiple targets, average)
   - Magic DEF (multiple targets, average)
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
 - **Pandora**
   - ATK (single target, high)
   - Energy (single target, low) `signature fuel`
@@ -14534,14 +14541,14 @@ Shadewing also requires units **dealing continuous damage** to enemies
 - **Daimon**
   - ATK (single target, high)
   - Enables Continuous damage on enemies via DoT
-- **Thador**
-  - Energy (single target, high) `signature fuel`
-  - Enables Continuous damage on enemies via DoT
 - **Mikola**
   - ATK (all units, high)
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
   - Enables Continuous damage on enemies via Ally-granted DoT
+- **Thador**
+  - Energy (single target, high) `signature fuel`
+  - Enables Continuous damage on enemies via DoT
 
 ### Units benefitting most from Shadewing
 
@@ -14666,7 +14673,7 @@ Common buffers are **Tephesia**, **Rolan**, **Twins**, or **Solise**.
   - Phys DEF (multiple targets, average)
   - ATK (all units, high)
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
 - **Pandora**
   - ATK (single target, high)
   - Energy via Energy recovery (1000 at battle start, single target) `signature fuel`
@@ -15387,13 +15394,13 @@ Common buffers are **Tephesia**, **Parisa**, **Twins**, or **Rolan**.
   - Energy (area, high) `signature fuel`
   - ATK (single target, high)
   - Energy via Energy recovery (energy potion, start of battle) `signature fuel`
-- **Kordan**
-  - ATK (area, average)
-  - Enables Buff zone (frontline) via DEF Penetration (area, high), Damage dealt (area, average), Lifedrain (area, average)
 - **Mikola**
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
   - ATK (all units, high)
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
+- **Kordan**
+  - ATK (area, average)
+  - Enables Buff zone (frontline) via DEF Penetration (area, high), Damage dealt (area, average), Lifedrain (area, average)
 - **Lyca**
   - ATK SPD (all units, average) `signature fuel`
   - Energy (all units, average) `signature fuel`
@@ -15533,7 +15540,7 @@ Common buffers are **Tephesia**, **Hugin**, **Twins**, or **Rolan**.
 
 Smokey & Meerky provides ATK in an area `average`, Direct healing in an area `high`, Haste in an area `average`, and Healing over time in an area `high`.
 
-**50** units include this provider among their top 6 synergy partners. Why the match is common:
+**48** units include this provider among their top 6 synergy partners. Why the match is common:
 
 - **Haste** / **ATK SPD** buffs on multiple allies fuel slow signature skills via the signature-fuel weight
 
@@ -15800,7 +15807,7 @@ Common buffers are **Tephesia**, **Rolan**, **Ravion**, or **Twins**.
   - ATK (all units, high)
   - Haste (multiple targets, low) `signature fuel`
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
 - **Kordan**
   - ATK (area, average)
   - Enables Buff zone (frontline) via DEF Penetration (area, high), Damage dealt (area, average), Lifedrain (area, average)
@@ -15957,7 +15964,7 @@ Common buffers are **Tephesia**, **Rolan**, **Twins**, or **Lorsan**.
   - Haste (multiple targets, low) `signature fuel`
   - ATK (all units, high)
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
 - **Shakir**
   - Haste (area, average) `signature fuel`
   - ATK SPD via Haste (area, average) `signature fuel`
@@ -16069,7 +16076,7 @@ Common buffers are **Ravion**, **Tephesia**, **Twins**, or **Rowan**.
   - ATK (all units, high)
   - Haste (multiple targets, low) `signature fuel`
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
 - **Kordan**
   - ATK (area, average)
   - Enables Buff zone (frontline) via DEF Penetration (area, high), Damage dealt (area, average), Lifedrain (area, average)
@@ -16192,21 +16199,25 @@ Temporarily increase allied ATK behind the caster and grant a named ally Energy.
 Look for units providing: `ATK` `Max HP` `Shield` `Energy` `DEF Penetration`  
 Common buffers are **Ravion**, **Tephesia**, **Rowan**, or **Rolan**.
 
+- **Kordan**
+  - ATK (area, average)
+  - DEF Penetration (area, high)
+  - Enables Buff zone (frontline) via Damage dealt (area, average), Lifedrain (area, average)
+- **Mikola**
+  - ATK (all units, high)
+  - ATK SPD via Haste (multiple targets, low) `signature fuel`
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
 - **Daimon**
   - ATK (single target, high)
+- **Estrilda**
+  - ATK (area, high)
+  - Enables Buff zone (enemy backline) via Damage taken (area, average)
+- **Perseus**
+  - ATK (multiple targets, average)
+  - Enables Buff zone (frontline) via Magic DEF (multiple targets, low), Phys DEF (multiple targets, low)
 - **Lyca**
   - Energy (all units, average) `signature fuel`
   - ATK SPD (all units, average) `signature fuel`
-- **Pang**
-  - ATK (multiple targets, average)
-- **Sonja**
-  - ATK (multiple targets, average)
-- **Alna**
-  - Max HP (single target, high)
-  - Protection via DMG+CC immunity (single target, recurring)
-- **Dunlingr**
-  - ATK (single target, low)
-  - ATK SPD via Haste (single target, low) `signature fuel`
 
 ### Units benefitting most from Taichi & Agumon
 
@@ -16217,6 +16228,12 @@ Taichi & Agumon provides ATK (Supreme+) in an area `high`.
 - Carolina (2.8 / 5)
 
 ### Units that can act as a replacement for Taichi & Agumon
+
+**Best overall replacement**
+
+- Perseus (55% `Crowd Control` `Buffs on allies`)
+- Estrilda (51% `Crowd Control` `Buffs on allies`)
+- Aneva (50% `Damage`)
 
 **Buffs on allies**
 
@@ -16232,7 +16249,7 @@ Taichi & Agumon provides ATK (Supreme+) in an area `high`.
 
 **Damage**
 
-- Aneva (98% `Physical` `HP loss`)
+- Aneva (100% `Physical` `HP loss`)
 - Yamato & Gabumon (83% `HP loss`)
 - Frieren (69% `HP loss`)
 
@@ -16329,7 +16346,7 @@ Common buffers are **Tephesia**, **Rolan**, **Solise**, or **Smokey & Meerky**.
   - Energy via Energy recovery (1000 at battle start, single target) `signature fuel`
 - **Rowan**
   - ATK (single target, high)
-  - Direct healing (area, average)
+  - Direct healing (single target, average)
   - Energy via Energy recovery (energy potion, start of battle) `signature fuel`
 - **Ravion**
   - ATK (multiple targets, high)
@@ -16457,7 +16474,7 @@ extra secondary form use gained per assist or kill
 ### Units improving Tasi
 
 Look for units providing: `ATK` `Haste` `Max HP`  
-Common buffers are **Tephesia**, **Rolan**, **Hugin**, or **Smokey & Meerky**.
+Common buffers are **Tephesia**, **Rolan**, **Twins**, or **Hugin**.
 
 - **Ravion**
   - ATK (multiple targets, high)
@@ -16470,14 +16487,17 @@ Common buffers are **Tephesia**, **Rolan**, **Hugin**, or **Smokey & Meerky**.
 - **Rowan**
   - ATK (single target, high)
   - Energy via Energy recovery (energy potion, start of battle) `signature fuel`
+- **Mikola**
+  - ATK (all units, high)
+  - Haste (multiple targets, low) `signature fuel`
+  - ATK SPD via Haste (multiple targets, low) `signature fuel`
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
+- **Estrilda**
+  - ATK (area, high)
+  - Enables Buff zone (enemy backline) via Damage taken (area, average)
 - **Hewynn**
   - Haste (single target, average) `signature fuel`
   - ATK SPD via Haste (single target, average) `signature fuel`
-- **Kazim**
-  - Haste (all units, average) `signature fuel`
-  - ATK SPD via Haste (all units, average) `signature fuel`
-- **Daimon**
-  - ATK (single target, high)
 
 ### Units benefitting most from Tasi
 
@@ -16496,8 +16516,8 @@ Common buffers are **Tephesia**, **Rolan**, **Hugin**, or **Smokey & Meerky**.
 **Damage**
 
 - Frieren (100% `DoT` `Magic`)
+- Thador (100% `DoT`)
 - Cyran (100% `DoT` `Magic`)
-- Dunlingr (100% `DoT` `Magic`)
 
 ### Summary for Tasi
 
@@ -16589,14 +16609,14 @@ Common buffers are **Tephesia**, **Rolan**, **Solise**, or **Twins**.
   - ATK (single target, high)
   - Energy (area, high) `signature fuel`
   - Energy via Energy recovery (energy potion, start of battle) `signature fuel`
+- **Mikola**
+  - ATK (all units, high)
+  - ATK SPD via Haste (multiple targets, low) `signature fuel`
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
 - **Lyca**
   - ATK SPD (all units, average) `signature fuel`
   - Energy (all units, average) `signature fuel`
   - Energy via Energy recovery (120 at battle start, all units) `signature fuel`
-- **Mikola**
-  - ATK (all units, high)
-  - ATK SPD via Haste (multiple targets, low) `signature fuel`
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
 - **Thador**
   - Energy (single target, high) `signature fuel`
   - Energy via Energy recovery (350 at battle start, lieutenant) `signature fuel`
@@ -16689,7 +16709,7 @@ Matchups against [[Tephesia]] turn on denying her **first ultimate**, because lo
 
 #### Skill overview
 
-- **Signature skill (ult)**: speed `average`, heal `average`, buffs `average`, damage `average`
+- **Signature skill (ult)**: speed `average`, buffs `average`, damage `average`
 - **Non-ultimate**: speed `fast`, heal `average`, buffs `average`, debuffs `average`, damage `high`
 
 ##### Ultimate
@@ -16727,7 +16747,7 @@ Common buffers are **Rolan**, **Smokey & Meerky**, **Solise**, or **Twins**.
   - ATK (single target, high)
   - Energy via Energy recovery (1000 at battle start, single target) `signature fuel`
 - **Rowan**
-  - Direct healing (area, average)
+  - Direct healing (single target, average)
   - Energy (area, high) `signature fuel`
   - ATK (single target, high)
   - Energy via Energy recovery (energy potion, start of battle) `signature fuel`
@@ -16750,7 +16770,7 @@ Common buffers are **Rolan**, **Smokey & Meerky**, **Solise**, or **Twins**.
 
 ### Units benefitting most from Tephesia
 
-Tephesia provides ATK to single targets `high`, Damage taken to single targets `low`, Direct healing to single targets `high`, Haste in an area `high`, Life Drain in an area `high`, Max HP to single targets `high`, and HP loss modifier (Supreme+) in an area `average`.
+Tephesia provides ATK to single targets `high`, Damage taken to single targets `low`, Haste in an area `high`, Life Drain in an area `high`, Max HP to single targets `high`, Direct healing (Mythic+) to single targets `high`, and HP loss modifier (Supreme+) in an area `average`.
 
 **115** units include this provider among their top 6 synergy partners. Why the match is common:
 
@@ -16809,10 +16829,10 @@ These are the **4** strongest pairings:
 
 - ATK — Single target — `high`
 - Damage taken — Single target — `low`
-- Direct healing — Single target — `high`
 - Haste — Area — `high`
 - Life Drain — Area — `high`
 - Max HP — Single target — `high`
+- Direct healing (Mythic+) — Single target — `high`
 - HP loss modifier (Supreme+) — Area — `average`
 
 #### Debuffs provided by Tephesia
@@ -16890,7 +16910,7 @@ Common buffers are **Tephesia**, **Rolan**, **Rowan**, or **Solise**.
 - **Mikola**
   - ATK (all units, high)
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
 - **Kordan**
   - ATK (area, average)
   - Enables Buff zone (frontline) via DEF Penetration (area, high), Damage dealt (area, average), Lifedrain (area, average)
@@ -17053,7 +17073,7 @@ Common buffers are **Tephesia**, **Rolan**, **Solise**, or **Twins**.
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
   - Phys DEF (multiple targets, average)
   - Magic DEF (multiple targets, average)
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
 - **Tilaya**
   - Max HP (area, average)
   - DEF (area, high)
@@ -17183,13 +17203,13 @@ ultimate additionally drains HP from enemy
 Look for units providing: `Max HP` `Energy`  
 Common buffers are **Tephesia**, **Rolan**, **Rowan**, or **Solise**.
 
-- **Kordan**
-  - ATK (area, average)
-  - Enables Buff zone (frontline) via DEF Penetration (area, high), Damage dealt (area, average), Lifedrain (area, average)
 - **Mikola**
   - ATK (all units, high)
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
+- **Kordan**
+  - ATK (area, average)
+  - Enables Buff zone (frontline) via DEF Penetration (area, high), Damage dealt (area, average), Lifedrain (area, average)
 - **Daimon**
   - ATK (single target, high)
 - **Estrilda**
@@ -17317,13 +17337,13 @@ Common buffers are **Tephesia**, **Rolan**, **Solise**, or **Twins**.
 - **Kordan**
   - ATK (area, average)
   - Enables Buff zone (frontline) via DEF Penetration (area, high), Damage dealt (area, average), Lifedrain (area, average)
-- **Rowan**
-  - ATK (single target, high)
-  - Energy via Energy recovery (energy potion, start of battle) `signature fuel`
 - **Mikola**
   - ATK (all units, high)
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
+- **Rowan**
+  - ATK (single target, high)
+  - Energy via Energy recovery (energy potion, start of battle) `signature fuel`
 - **Daimon**
   - ATK (single target, high)
 
@@ -17337,8 +17357,8 @@ Tilaya provides DEF (EX+10) in an area `high` and Max HP (EX+10) in an area `ave
 
 These are the **4** strongest pairings: 
 
-- Alna (3.9 / 5)
-- Karma (3.7 / 5)
+- Alna (3.8 / 5)
+- Karma (3.5 / 5)
 - Hepler (3.3 / 5)
 - Laios (2.9 / 5)
 
@@ -17516,9 +17536,9 @@ These are the **4** strongest pairings:
 
 **Crowd Control**
 
-- Pandora (97% `Blind`)
-- Hepler (81% `Blind`)
-- Marcille (81% `Blind`)
+- Pandora (96% `Blind`)
+- Aliceth (81% `Blind` `Knock back`)
+- Hepler (80% `Blind`)
 
 ### Summary for Twins
 
@@ -17619,7 +17639,7 @@ Common buffers are **Tephesia**, **Rolan**, **Ravion**, or **Solise**.
 - **Mikola**
   - ATK (all units, high)
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
 - **Daimon**
   - ATK (single target, high)
 - **Estrilda**
@@ -18036,13 +18056,13 @@ while shielded gain bonus energy from normal attacks
 Look for units providing: `ATK SPD / Haste` `Shield` `Energy`  
 Common buffers are **Ravion**, **Contess**, **Tephesia**, or **Rowan**.
 
-- **Kordan**
-  - ATK (area, average)
-  - Enables Buff zone (frontline) via DEF Penetration (area, high), Damage dealt (area, average), Lifedrain (area, average)
 - **Mikola**
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
   - ATK (all units, high)
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
+- **Kordan**
+  - ATK (area, average)
+  - Enables Buff zone (frontline) via DEF Penetration (area, high), Damage dealt (area, average), Lifedrain (area, average)
 - **Alna**
   - Protection via DMG+CC immunity (single target, recurring)
 - **Hepler**
@@ -18593,13 +18613,13 @@ Common buffers are **Tephesia**, **Rolan**, **Solise**, or **Twins**.
 - **Kordan**
   - ATK (area, average)
   - Enables Buff zone (frontline) via DEF Penetration (area, high), Damage dealt (area, average), Lifedrain (area, average)
-- **Rowan**
-  - ATK (single target, high)
-  - Energy via Energy recovery (energy potion, start of battle) `signature fuel`
 - **Mikola**
   - ATK (all units, high)
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
+- **Rowan**
+  - ATK (single target, high)
+  - Energy via Energy recovery (energy potion, start of battle) `signature fuel`
 - **Thador**
   - Crit (single target, low)
   - Energy via Energy recovery (350 at battle start, lieutenant) `signature fuel`
@@ -19110,15 +19130,15 @@ Zorya also requires allies **casting ultimates**
   - Energy (all units, average) `signature fuel`
   - ATK SPD (all units, average) `signature fuel`
   - Enables Ally Ultimate casts via Energy recovery (Ultimate pace)
-- **Pandora**
-  - ATK (single target, high)
-  - Energy (single target, low) `signature fuel`
-  - Enables Ally Ultimate casts via Energy recovery (Ultimate pace)
 - **Mikola**
   - ATK (all units, high)
   - Haste (multiple targets, low) `signature fuel`
   - ATK SPD via Haste (multiple targets, low) `signature fuel`
-  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average)
+  - Enables Buff zone (frontline) via Ranged DEF (multiple targets, average), Direct healing (multiple targets, low)
+- **Pandora**
+  - ATK (single target, high)
+  - Energy (single target, low) `signature fuel`
+  - Enables Ally Ultimate casts via Energy recovery (Ultimate pace)
 
 ### Units benefitting most from Zorya
 

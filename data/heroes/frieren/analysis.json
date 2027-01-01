@@ -393,8 +393,8 @@
             "target_count": 1,
             "conditions": [
               {
-                "type": "trigger",
-                "trigger": "skill_power_up"
+                "type": "trigger_condition",
+                "trigger": "skill_cast"
               }
             ],
             "type": "buff",
@@ -763,7 +763,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "62168d0318087d6187025ff4646b2a057cba46b2f0f4f25bb12f9af2c9f03246",
+    "inputs_hash": "bd81fa85e72b57b94831f53e2cd0f83d1f82e3eb3901813506f3aaaa956beb66",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

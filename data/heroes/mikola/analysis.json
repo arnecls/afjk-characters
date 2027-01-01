@@ -561,74 +561,9 @@
             "Mikola's Courage Sphere remains unaffected in duration if her side gains control of the Honor Arena."
           ]
         },
-        "effects": [
-          {
-            "tier": "supreme+",
-            "targeting_label": "All allies",
-            "is_max_known": true,
-            "target": "ally",
-            "area": "single",
-            "target_count": 1,
-            "type": "buff",
-            "name": "Melee damage",
-            "label": "buff_stat",
-            "value": [
-              {
-                "type": "percentage",
-                "value": 12.0
-              }
-            ],
-            "duration": 6.0
-          },
-          {
-            "tier": "supreme+",
-            "targeting_label": "Single target",
-            "is_max_known": true,
-            "target": "enemy",
-            "area": "single",
-            "target_count": 1,
-            "type": "debuff",
-            "name": "Phys DEF",
-            "label": "debuff_defensive",
-            "value": [
-              {
-                "type": "percentage",
-                "value": 50.0
-              }
-            ]
-          },
-          {
-            "tier": "supreme+",
-            "targeting_label": "Single target",
-            "is_max_known": true,
-            "target": "enemy",
-            "area": "single",
-            "target_count": 1,
-            "type": "debuff",
-            "name": "Magic DEF",
-            "label": "debuff_defensive",
-            "value": [
-              {
-                "type": "percentage",
-                "value": 50.0
-              }
-            ]
-          }
-        ],
-        "skill_card_tags": [
-          {
-            "label": "Melee damage — All allies",
-            "polarity": "buff"
-          },
-          {
-            "label": "Magic DEF",
-            "polarity": "debuff"
-          },
-          {
-            "label": "Phys DEF",
-            "polarity": "debuff"
-          }
-        ]
+        "effects": [],
+        "passive_only": true,
+        "skill_card_tags": []
       }
     },
     "synergy_profile": {
@@ -816,7 +751,7 @@
     ]
   },
   "provenance": {
-    "inputs_hash": "bb150e885156fb1e1c5325b59545916902292be039c1ece81baf4281b6a87ec3",
+    "inputs_hash": "801aedb6aae05a182d03861fd74be146d1eadd7554976ee666cd9fa7916650c4",
     "algorithm_hash": "4da9e3b9b2cf3ea91557744e63082ab4400456c1e41846b33287121daeafbc76"
   }
 }

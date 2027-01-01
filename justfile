@@ -69,6 +69,10 @@ assert-rendered-outputs: ensure-venv
 # Render heroes-overview.md + heroes-overview.csv (same views command).
 render-overview: render-heroes
 
+# Bundle and minify site/js/src/ into site/js/app.js (no hero pipeline re-run).
+bundle-js:
+    python3 scripts/bundle_js.py
+
 # Build site/data from overview views, cache faction/class icons, bundle JS.
 render-site: render-overview
     python3 scripts/download_hero_images.py
