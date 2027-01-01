@@ -2850,7 +2850,7 @@ window.AFKJ = window.AFKJ || {};
     if (!preserveNumericInput) numeric.value = level;
     const phase = mixMap.equipmentPhase(level);
     const output = document.getElementById("mix-equipment-phase");
-    const message = phase.label + " · Artifact +" + phase.artifact + " · Phantimal Lv. " + phase.phantimal;
+    const message = phase.label + " · Artifact +" + phase.artifact + " · Phantimal Lv. " + phase.phantimal + " · Charms: " + phase.charm;
     if (output.textContent !== message) output.textContent = message;
     document.querySelectorAll("#mix-equipment [data-equipment-phase]").forEach((btn) => {
       const active = btn.dataset.equipmentPhase === phase.label;

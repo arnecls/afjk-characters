@@ -497,7 +497,7 @@ test("renderResultPanel renders optional Phantimal separately and includes it in
     assert.match(panel.innerHTML, /Gervan/);
     assert.match(panel.innerHTML, />Phantimal</);
     assert.match(panel.innerHTML, /style="width:1%"/);
-    assert.match(panel.innerHTML, /Season 8 · Equipment Level 1200/);
+    assert.match(panel.innerHTML, /Season 8 · Equipment Level 1200 · Charms: Mythic\+/);
 
     result.sides.attack.phantimal.slug = "wedge-of-matter";
     ui.renderResultPanel(result, ui.computeBoardSignature(state.mixMapId, state.mixSides, options), options);

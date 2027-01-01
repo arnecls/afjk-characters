@@ -1397,7 +1397,9 @@
       "</div>" +
       renderEventsTimeline(result.events) +
       '<p class="mix-sim-disclaimer">Fast PVP approximation · ' +
-      (options?.mode === "seasonal" ? "Season 8 · Equipment Level " + options.equipmentLevel
+      (options?.mode === "seasonal"
+        ? "Season 8 · Equipment Level " + options.equipmentLevel +
+          (getMixMap()?.charmQuality ? " · Charms: " + getMixMap().charmQuality(options.equipmentLevel) : "")
         : "Classic · Level 240 · Starter Story") + ".</p>";
 
     bindCloseButton(panel);

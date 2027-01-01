@@ -47,17 +47,41 @@ test("equipment maps inclusive phase boundaries and clamps invalid values", () =
   assert.equal(map.clampEquipmentLevel(undefined), 900);
   assert.equal(map.clampEquipmentLevel(-1), 0);
   assert.equal(map.clampEquipmentLevel(2500), 1200);
-  for (const [level, artifact, phantimal, label] of [
-    [0, 1, 1, "Phase 1"],
-    [300, 11, 31, "Phase 1"],
-    [600, 20, 60, "Phase 1"],
-    [750, 23, 75, "Phase 2"],
-    [900, 25, 90, "Phase 2"],
-    [1050, 28, 105, "Phase 3"],
-    [1200, 30, 120, "Phase 3"],
+  for (const [level, artifact, phantimal, label, charm] of [
+    [0, 1, 1, "Phase 1", "None"],
+    [300, 11, 31, "Phase 1", "Elite"],
+    [600, 20, 60, "Phase 1", "Elite+"],
+    [750, 23, 75, "Phase 2", "Legendary"],
+    [900, 25, 90, "Phase 2", "Legendary+"],
+    [1050, 28, 105, "Phase 3", "Mythic"],
+    [1200, 30, 120, "Phase 3", "Mythic+"],
   ]) {
     const phase = map.equipmentPhase(level);
-    assert.deepEqual([phase.artifact, phase.phantimal, phase.label], [artifact, phantimal, label]);
+    assert.deepEqual([phase.artifact, phase.phantimal, phase.label, phase.charm], [artifact, phantimal, label, charm]);
+  }
+  for (const [level, charm] of [
+    [-5, "None"],
+    [0, "None"],
+    [1, "Rare"],
+    [200, "Rare"],
+    [201, "Elite"],
+    [400, "Elite"],
+    [401, "Elite+"],
+    [600, "Elite+"],
+    [601, "Epic"],
+    [700, "Epic"],
+    [701, "Legendary"],
+    [800, "Legendary"],
+    [801, "Legendary+"],
+    [900, "Legendary+"],
+    [901, "Mythic"],
+    [1050, "Mythic"],
+    [1051, "Mythic+"],
+    [1200, "Mythic+"],
+    [2500, "Mythic+"],
+  ]) {
+    assert.equal(map.charmQuality(level), charm, `charmQuality(${level})`);
+    assert.equal(map.equipmentPhase(level).charm, charm, `equipmentPhase(${level}).charm`);
   }
   assert.equal(map.snapEquipmentLevel(585), 600);
   assert.equal(map.snapEquipmentLevel(620), 600);

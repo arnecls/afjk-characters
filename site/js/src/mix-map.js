@@ -86,11 +86,25 @@
     return [30, 120];
   }
 
+  // Keep in sync with sim-service `charm_quality`: discrete steps per phase.
+  function charmQuality(level) {
+    const clamped = clampEquipmentLevel(level);
+    if (clamped === 0) return "None";
+    if (clamped <= 200) return "Rare";
+    if (clamped <= 400) return "Elite";
+    if (clamped <= 600) return "Elite+";
+    if (clamped <= 700) return "Epic";
+    if (clamped <= 800) return "Legendary";
+    if (clamped <= 900) return "Legendary+";
+    if (clamped <= 1050) return "Mythic";
+    return "Mythic+";
+  }
+
   function equipmentPhase(value) {
     const level = clampEquipmentLevel(value);
     const [artifact, phantimal] = seasonalTiers(level);
     const label = level <= 600 ? "Phase 1" : level <= 900 ? "Phase 2" : "Phase 3";
-    return { label: label, artifact: artifact, phantimal: phantimal };
+    return { label: label, artifact: artifact, phantimal: phantimal, charm: charmQuality(level) };
   }
 
   function supplementalKinds(slug) {
@@ -1171,6 +1185,7 @@
     clampEquipmentLevel: clampEquipmentLevel,
     snapEquipmentLevel: snapEquipmentLevel,
     EQUIPMENT_SNAP_POINTS: EQUIPMENT_SNAP_POINTS,
+    charmQuality: charmQuality,
     equipmentPhase: equipmentPhase,
     supplementalKinds: supplementalKinds,
     activeArtifactId: activeArtifactId,
