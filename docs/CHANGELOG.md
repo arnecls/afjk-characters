@@ -1,5 +1,43 @@
 # Changelog
 
+## 2027-01-01
+
+### New Features
+
+- Added a server-side simulation service for PVP battles.
+  - The service uses only publicly available game data and information.
+  - Game mechanics come from this data, combat summaries, and the author's
+    understanding of how the game works.
+  - Results get close to real battles, but the service does not guarantee
+    exact accuracy as not all game mechanics are publicly available.
+  - The service is imperfect but will hopefully improve over time.
+  - The Simulate and Suggest features are in beta for this reason.
+- Renamed the Mix view to Map view.
+- Added the Heroes view to save custom Ascension and EX levels for each hero.
+  - Shows Paragon borders and EX star indicators, with a base tier and up to
+    6 stars.
+  - Supports double-tap zone toggling.
+  - Applies saved Ascension and EX preferences to attack-side placements in
+    Map view.
+- Magic charms, equipent and synergy level are estimated by linear season progress.
+
+### Fixed
+
+- Updated linked ally selection and row targeting to follow battlefield rows.
+
+### Implementation changes
+
+- Added `site/js/src/views-heroes.js`, `site/js/src/hero-prefs.js`,
+  `site/data/heroes-index.json`, and `scripts/test_heroes_view.js`.
+- Updated `site/js/src/mix-suggest-ui.js`, `site/js/src/mix-sim-ui.js`,
+  `site/js/src/mix-map.js`, `site/js/src/mix-targeting.js`, and
+  `site/js/src/views-mix.js` for the Map view, Suggest upgrades, and
+  seasonal equipment updates.
+- Added a `bundle-js` command to `justfile`.
+- Updated `ai.json`, `analysis.json`, markdown docs, and overview files
+  across all 136 heroes, including `suggested_counters` and attack scaling
+  cap updates.
+
 ## 2026-12-29
 
 ### New Features
