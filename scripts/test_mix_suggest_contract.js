@@ -46,8 +46,9 @@ test("round two sends new candidates and retains round-one edits and locked hero
   };
   const first = suggest.eligibleCandidates(ranked.slice(0, 12), preferences, 1);
   const second = suggest.eligibleCandidates(ranked.slice(12, 24), preferences, 2);
-  const input = suggest.buildSuggestInput(arena, sides, "attack", { mode: "classic" }, [...first, ...second], false);
-  assert.equal(input.timeBudgetMs, 3000);
+  const input = suggest.buildSuggestInput(arena, sides, "attack", { mode: "classic" }, [...first, ...second], false, true);
+  assert.equal(input.timeBudgetMs, 5000);
+  assert.equal(input.skipPriorRounds, true);
   assert.equal(input.opposingSide.heroes.length, 5);
   assert.equal(input.lockedHeroes[0].slug, "tank");
   assert.equal(input.lockedHeroes[0].ascension, "paragon_3");
@@ -118,4 +119,52 @@ test("storedPlacementOverrides applies saved ascension and EX on the attack side
   );
   assert.equal(def.mixSides.defense.placements[def.tileKey].ascension, map.DEFAULT_ASCENSION);
   assert.equal(def.mixSides.defense.placements[def.tileKey].ex, map.DEFAULT_EX);
+});
+
+test("mirror heroes and configured high-investment heroes surface inside the first two rounds", () => {
+  const heroes = require("../site/data/heroes-index.json").heroes;
+  const syn = require("../site/data/mix-synergy-index.json");
+  let sides = map.createDefaultMixSides();
+  for (const [slug, tile] of [
+    ["gwyneth", "3,-4"],
+    ["thador", "2,-3"],
+    ["rolan", "2,-4"],
+    ["alna", "4,-3"],
+    ["evie", "3,-3"],
+  ]) {
+    sides = map.placeHeroOnSide(sides, arena, "defense", slug, tile).mixSides;
+  }
+  const rawPrefs = {
+    evie: { configured: true, ascension: "paragon_4", exTier: "25" },
+    thador: { configured: true, ascension: "paragon_4", exTier: "r4" },
+    gwyneth: { configured: true, ascension: "paragon_4", exTier: "r4" },
+    alna: { configured: true, ascension: "supreme_plus", exTier: "25" },
+    rolan: { configured: true, ascension: "paragon_1", exTier: "r1" },
+  };
+  const ranked = suggest.rankCounterCandidates(heroes, sides, "attack", syn, [], rawPrefs);
+  const slugs = ranked.map((entry) => entry.hero.slug);
+  for (const target of ["evie", "thador", "gwyneth", "alna", "rolan"]) {
+    const idx = slugs.indexOf(target);
+    assert.ok(idx >= 0 && idx < 24, `${target} should be in first 2 rounds, got rank ${idx + 1}`);
+  }
+  assert.equal(suggest.MAX_ROUNDS, 3);
+  assert.equal(suggest.DEFAULT_TIME_BUDGET_MS, 5000);
+});
+
+test("round three candidate batching keeps up to 36 unique candidates", () => {
+  const hero = (slug, roleCategory, pvp) => ({ slug, roleCategory, prydwenTiers: { pvp } });
+  const heroes = Array.from({ length: 40 }, (_, i) => hero(`hero-${i}`, "specialist", "A"));
+  let sides = map.createDefaultMixSides();
+  for (let i = 0; i < 5; i++) {
+    sides = map.addHeroToActiveSide(sides, arena, "defense", `enemy-${i}`).mixSides;
+  }
+  const ranked = suggest.rankCounterCandidates(heroes, sides, "attack", { suggestedCounters: {} });
+  const r1 = suggest.eligibleCandidates(ranked.slice(0, 12), {}, 1);
+  const r2 = suggest.eligibleCandidates(ranked.slice(12, 24), {}, 2);
+  const r3 = suggest.eligibleCandidates(ranked.slice(24, 36), {}, 3);
+  const payload = suggest.buildSuggestInput(arena, sides, "attack", { mode: "classic" }, [...r1, ...r2, ...r3], true, true);
+  assert.equal(payload.candidates.length, 36);
+  assert.equal(new Set(payload.candidates.map((c) => c.slug)).size, 36);
+  assert.ok(payload.candidates.some((c) => c.round === 3));
+  assert.equal(payload.skipPriorRounds, true);
 });

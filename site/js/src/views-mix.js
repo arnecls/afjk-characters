@@ -167,7 +167,7 @@ window.AFKJ = window.AFKJ || {};
     return mixMap.getMapById(state.mixMapsData, state.mixMapId);
   }
 
-  function showMixFeedback(message, isError) {
+  function showMixFeedback(message, isError, durationMs) {
     const el = window.AFKJ.state.dom.mixMapFeedback;
     if (!el) return;
     el.textContent = message || "";
@@ -175,10 +175,25 @@ window.AFKJ = window.AFKJ || {};
     el.classList.toggle("is-visible", !!message);
     clearTimeout(mixFeedbackTimer);
     if (message) {
+      const timeout = typeof durationMs === "number" && durationMs > 0 ? durationMs : 2600;
       mixFeedbackTimer = setTimeout(function () {
         el.classList.remove("is-visible");
-      }, 2600);
+      }, timeout);
     }
+  }
+
+  function formatSuggestionFeedback(suggestStats) {
+    const teams = Number(suggestStats && suggestStats.combinationsTried);
+    const sims = Number(suggestStats && suggestStats.simulationsRun);
+    if (Number.isFinite(teams) && teams > 0) {
+      const teamLabel = teams === 1 ? "team" : "teams";
+      if (Number.isFinite(sims) && sims > 0) {
+        const simLabel = sims === 1 ? "simulation" : "simulations";
+        return "Counter found — tested " + teams + " " + teamLabel + " (" + sims + " " + simLabel + ").";
+      }
+      return "Counter found — tested " + teams + " " + teamLabel + ".";
+    }
+    return "Counter found.";
   }
 
   function mixDataUrl(path) {
@@ -219,7 +234,7 @@ window.AFKJ = window.AFKJ || {};
       !state.heroSectionsLoaded &&
       Boolean(
         window.AFKJ.main &&
-          typeof window.AFKJ.main.loadFullHeroData === "function"
+        typeof window.AFKJ.main.loadFullHeroData === "function"
       );
     if (
       Object.keys(state.mixSynergyIndex).length &&
@@ -1052,8 +1067,8 @@ window.AFKJ = window.AFKJ || {};
       ctx && ctx.isMarked
         ? ctx.isMarked
         : function (s) {
-            return markedSet.has(s);
-          };
+          return markedSet.has(s);
+        };
     total += mixGroupingUplift(
       state.mixSynergyIndex, slug, team, isMarked, markMult
     );
@@ -1211,11 +1226,11 @@ window.AFKJ = window.AFKJ || {};
     const synergyIndex = state.mixSynergyIndex;
     const baseTileAssignment =
       synergyIndex &&
-      synergyIndex.tileBuff &&
-      synergyIndex.tileBuffers &&
-      team.some(function (s) {
-        return synergyIndex.tileBuffers.indexOf(s) !== -1;
-      })
+        synergyIndex.tileBuff &&
+        synergyIndex.tileBuffers &&
+        team.some(function (s) {
+          return synergyIndex.tileBuffers.indexOf(s) !== -1;
+        })
         ? mixBestTileAssignment(synergyIndex, team, isMarked, markMult)
         : 0;
     const slotHeroCache = {};
@@ -2161,7 +2176,7 @@ window.AFKJ = window.AFKJ || {};
     });
   }
 
-  function applySuggestedSide(side, winningSide, simulation, resolveBoard) {
+  function applySuggestedSide(side, winningSide, simulation, resolveBoard, suggestStats) {
     const state = window.AFKJ.state;
     if (side !== state.mixPlayerSide || typeof resolveBoard !== "function") return false;
     const options = window.AFKJ.mixSimUi.stateArenaOptions(state);
@@ -2182,6 +2197,7 @@ window.AFKJ = window.AFKJ || {};
     renderMix();
     const signature = window.AFKJ.mixSimUi.computeBoardSignature(state.mixMapId, state.mixSides, options);
     window.AFKJ.mixSimUi.renderResultPanel(simulation, signature, options, state.mixSides);
+    showMixFeedback(formatSuggestionFeedback(suggestStats), false, 6000);
     return true;
   }
 
@@ -3455,6 +3471,7 @@ window.AFKJ = window.AFKJ || {};
     renderMixGrid: renderMixGrid,
     renderMix: renderMix,
     applySuggestedSide: applySuggestedSide,
+    formatSuggestionFeedback: formatSuggestionFeedback,
     syncMixFocusButtons: syncMixFocusButtons,
     buildMixHighlightMap: buildMixHighlightMap,
     getMixOverallReplacement: getMixOverallReplacement,

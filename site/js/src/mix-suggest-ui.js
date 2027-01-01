@@ -19,8 +19,25 @@
   } = heroPrefs;
   const DISABLED_TOOLTIP = "Place 5 heroes on the opposing side to suggest a counter";
   const BATCH_SIZE = 12;
+  const MAX_ROUNDS = 3;
+  const DEFAULT_TIME_BUDGET_MS = 5000;
   const CORE_ROLES = ["tank", "damage_dealer", "support", "specialist"];
   const PVP_TIERS = ["C", "B", "A", "A+", "S", "S+"];
+  const DEFAULT_ASC_INDEX = map.ASCENSION_TIERS.findIndex((t) => t.id === map.DEFAULT_ASCENSION);
+  const DEFAULT_EX_INDEX = map.EX_TIERS.findIndex((t) => t.id === map.DEFAULT_EX);
+
+  function investmentScore(rawPrefs, slug) {
+    if (!rawPrefs || !Object.hasOwn(rawPrefs, slug)) return 0;
+    const raw = rawPrefs[slug];
+    if (!isHeroConfigured(raw)) return 0;
+    const pref = normalizePreference(raw);
+    if (pref.excluded) return 0;
+    const ascIdx = map.ASCENSION_TIERS.findIndex((t) => t.id === pref.ascension);
+    const exIdx = map.EX_TIERS.findIndex((t) => t.id === pref.exTier);
+    const ascDelta = ascIdx >= 0 && DEFAULT_ASC_INDEX >= 0 ? ascIdx - DEFAULT_ASC_INDEX : 0;
+    const exDelta = exIdx >= 0 && DEFAULT_EX_INDEX >= 0 ? exIdx - DEFAULT_EX_INDEX : 0;
+    return ascDelta * 2 + exDelta;
+  }
 
   function canSuggest(mixSides, playerSide) {
     return map.isValidSide(playerSide) &&
@@ -32,41 +49,52 @@
     return slugs.length < map.MIX_MAX_PER_SIDE ? slugs : [];
   }
 
-  function rankCounterCandidates(heroes, mixSides, playerSide, mixSynergyIndex, excludeSlugs = []) {
+  function rankCounterCandidates(heroes, mixSides, playerSide, mixSynergyIndex, excludeSlugs = [], rawPrefs = null) {
     const locked = new Set(lockedSlugs(mixSides, playerSide));
     const excluded = new Set([...locked, ...excludeSlugs]);
+    const opposing = new Set(map.getSideSlugs(mixSides, map.oppositeSide(playerSide)));
     const counts = map.computeEnemyCounterCounts(mixSides, playerSide, mixSynergyIndex?.suggestedCounters);
     const pairs = mixSynergyIndex?.byReceiver;
     const rankTier = root?.AFKJ?.tiers?.prydwenTierRank || ((tier) => PVP_TIERS.indexOf(tier));
     const pvpTier = (hero) => rankTier(hero.prydwenTiers?.pvp);
     const roster = new Map(heroes.filter((hero) => hero.slug).map((hero) => [hero.slug, hero]));
+    const compareEntry = (a, b) =>
+      b.counterScore - a.counterScore ||
+      Number(b.isMirror) - Number(a.isMirror) ||
+      b.investment - a.investment ||
+      pvpTier(b.hero) - pvpTier(a.hero) ||
+      b.synergy - a.synergy ||
+      a.hero.slug.localeCompare(b.hero.slug);
     const ranked = [...roster.values()]
       .filter((hero) => !excluded.has(hero.slug))
       .map((hero) => ({
         hero,
         counterScore: counts[hero.slug] || 0,
+        isMirror: opposing.has(hero.slug),
+        investment: investmentScore(rawPrefs, hero.slug),
         synergy: [...locked].reduce((sum, slug) => sum +
           (pairs?.[slug]?.[hero.slug] || 0) + (pairs?.[hero.slug]?.[slug] || 0), 0),
       }))
-      .sort((a, b) => b.counterScore - a.counterScore ||
-        pvpTier(b.hero) - pvpTier(a.hero) || b.synergy - a.synergy ||
-        a.hero.slug.localeCompare(b.hero.slug));
+      .sort(compareEntry);
 
-    // Counter mentions always win. Use the remaining places in each batch
-    // to cover missing roles before filling with the best available PvP picks.
+    // Explicit counter mentions always lead. Next prioritize opposing-team mirror
+    // heroes and configured high-investment heroes, then cover missing core roles
+    // before filling with remaining PvP picks.
     const counters = ranked.filter((candidate) => candidate.counterScore > 0);
-    const fallback = ranked.filter((candidate) => !candidate.counterScore);
+    const priority = ranked.filter((candidate) => !candidate.counterScore && (candidate.isMirror || candidate.investment > 0));
+    const fallback = ranked.filter((candidate) => !candidate.counterScore && !candidate.isMirror && candidate.investment <= 0)
+      .sort((a, b) => pvpTier(b.hero) - pvpTier(a.hero) || b.synergy - a.synergy || a.hero.slug.localeCompare(b.hero.slug));
     const covered = new Set([...locked, ...excludeSlugs].map((slug) => roster.get(slug)?.roleCategory));
     counters.forEach(({ hero }) => covered.add(hero.roleCategory));
+    priority.forEach(({ hero }) => covered.add(hero.roleCategory));
     const rolePicks = CORE_ROLES
       .filter((role) => !covered.has(role))
       .map((role) => fallback.find(({ hero }) => hero.roleCategory === role))
       .filter(Boolean);
-    // Retain every counter in the ranking; reserve only the open slots in
-    // the first batch with room for fallback picks.
-    const open = BATCH_SIZE - (counters.length % BATCH_SIZE);
+    const leadCount = counters.length + priority.length;
+    const open = BATCH_SIZE - (leadCount % BATCH_SIZE);
     const reserved = rolePicks.slice(0, open).sort((a, b) => fallback.indexOf(a) - fallback.indexOf(b));
-    return [...counters, ...reserved, ...fallback.filter((candidate) => !reserved.includes(candidate))];
+    return [...counters, ...priority, ...reserved, ...fallback.filter((candidate) => !reserved.includes(candidate))];
   }
 
   function eligibleCandidates(batch, prefs, round, getHeroModes = () => []) {
@@ -84,7 +112,7 @@
     });
   }
 
-  function buildSuggestInput(mapPreset, mixSides, playerSide, options, candidates, unlock) {
+  function buildSuggestInput(mapPreset, mixSides, playerSide, options, candidates, unlock, skipPriorRounds = false) {
     const input = sim.buildSimInput(mapPreset, mixSides, null, { options });
     const player = input[playerSide];
     return {
@@ -96,7 +124,8 @@
       currentArtifact: player.artifact,
       phantimal: player.phantimal,
       options: input.options,
-      timeBudgetMs: 3000,
+      timeBudgetMs: DEFAULT_TIME_BUDGET_MS,
+      skipPriorRounds: Boolean(skipPriorRounds),
     };
   }
 
@@ -254,7 +283,7 @@
     const s = state();
     return rankCounterCandidates(s.heroes,
       session.unlock ? { ...s.mixSides, [s.mixPlayerSide]: { placements: {} } } : s.mixSides,
-      s.mixPlayerSide, s.mixSynergyIndex);
+      s.mixPlayerSide, s.mixSynergyIndex, [], readRawPreferences(storage()));
   }
 
   function open() {
@@ -267,7 +296,8 @@
     preferences = readPreferences(storage());
     info = null;
     active = {
-      key: boardKey(s), round: 1, unlock: false, retained: [], error: "", controller: null,
+      key: boardKey(s), round: 1, unlock: false, retained: [], skipPriorRounds: false,
+      teamsTested: 0, simulationsRun: 0, error: "", controller: null,
     };
     active.ranked = rankForSession(active);
     root.addEventListener("resize", fitDialog);
@@ -335,9 +365,9 @@
   function render(session) {
     const busy = !!session.controller;
     const lockCount = lockedSlugs(state().mixSides, state().mixPlayerSide).length;
-    const extraMessage = session.round === 2 ?
-      `<p class="mix-suggest-notice">No winning counter found in the first batch — configure additional candidates to expand the search.
-        ${session.retained.length} from Round 1 kept.</p>` : "";
+    const extraMessage = session.round > 1 ?
+      `<p class="mix-suggest-notice">No winning counter found in Round ${session.round - 1} — configure additional candidates to expand the search.
+        ${session.retained.length} from previous ${session.round === 2 ? "round" : "rounds"} kept.</p>` : "";
     const lockNotice = lockCount && session.round === 1 ?
       `<label class="mix-suggest-notice"><input type="checkbox" data-suggest-unlock ${session.unlock ? "checked" : ""}>
         Unlock ${lockCount} placed ${lockCount === 1 ? "hero" : "heroes"} to search a new team</label>` :
@@ -437,7 +467,7 @@
     const s = state();
     const mapPreset = map.getMapById(s.mixMapsData, s.mixMapId);
     const payload = buildSuggestInput(mapPreset, s.mixSides, s.mixPlayerSide,
-      sim.stateArenaOptions(s), [...session.retained, ...candidates], session.unlock);
+      sim.stateArenaOptions(s), [...session.retained, ...candidates], session.unlock, session.skipPriorRounds);
     const controller = new AbortController();
     session.controller = controller;
     session.error = "";
@@ -449,20 +479,29 @@
         isCurrent: () => current(session),
       });
       if (!current(session) || controller.signal.aborted) return;
+      const roundTeams = Number(result?.stats?.combinationsTried) || 0;
+      const roundSims = Number(result?.stats?.simulationsRun) || 0;
+      session.teamsTested = (session.teamsTested || 0) + roundTeams;
+      session.simulationsRun = (session.simulationsRun || 0) + roundSims;
       if (result?.found === true) {
+        const totals = {
+          combinationsTried: session.teamsTested,
+          simulationsRun: session.simulationsRun,
+        };
         if (result.simulation?.winner !== payload.playerSide || result.simulation.valid === false ||
           !result.simulation.sides?.attack || !result.simulation.sides?.defense || result.simulation.emptySide ||
           typeof applySuggestedSideFn !== "function" ||
-          !applySuggestedSideFn(payload.playerSide, result.winningSide, result.simulation, resolveWinningBoard)) {
+          !applySuggestedSideFn(payload.playerSide, result.winningSide, result.simulation, resolveWinningBoard, totals)) {
           throw new Error("The simulator returned an invalid counter team.");
         }
         close(true);
         return;
       }
       if (result?.found !== false) throw new Error("The simulator returned an invalid suggestion response.");
-      if (session.round === 1 && session.ranked.length > BATCH_SIZE) {
-        session.retained = candidates;
-        session.round = 2;
+      if (session.round < MAX_ROUNDS && session.ranked.length > session.round * BATCH_SIZE) {
+        session.retained = [...session.retained, ...candidates];
+        session.skipPriorRounds = result.stats?.exhausted === true;
+        session.round += 1;
         session.controller = null;
         render(session);
         anchor.querySelector("h3").focus();
@@ -479,7 +518,8 @@
   }
 
   const api = {
-    PREFS_KEY, DISABLED_TOOLTIP, canSuggest, rankCounterCandidates,
+    PREFS_KEY, DISABLED_TOOLTIP, MAX_ROUNDS, DEFAULT_TIME_BUDGET_MS,
+    canSuggest, rankCounterCandidates,
     isHeroConfigured, readRawPreferences, readPreferences, writePreferences,
     configureHero, resetHeroConfig,
     storedPlacementOverrides, eligibleCandidates, buildSuggestInput, resolveWinningBoard, handleBoardChange, init,
