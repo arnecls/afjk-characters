@@ -41,3 +41,6 @@ window.AFKJ.listFilters = {};
 
 // Bootstrap hooks exposed for other modules
 window.AFKJ.main = {};
+
+// Shared per-hero roster preferences
+window.AFKJ.heroPrefs = window.AFKJ.heroPrefs || {};

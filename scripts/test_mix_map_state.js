@@ -107,9 +107,8 @@ test("map grid adds weighted mentions to existing tier scores without bypassing 
     heroBySlug: Object.fromEntries(heroes.map((hero) => [hero.slug, hero])),
   };
   const AFKJ = {
-    state, mixMap, views: {}, utils: { escapeHtml: String },
+    state, mixMap, views: {}, utils: { escapeHtml: String, filteredHeroes: () => heroes },
     tiers: { getHeroPrydwenTiers: (hero) => ({ pvp: hero.tier }), prydwenTierRank: Number },
-    router: { filteredHeroes: () => heroes },
   };
   const source = fs.readFileSync(path.join(__dirname, "../site/js/src/views-mix.js"), "utf8");
   vm.runInNewContext(source, { window: { AFKJ, matchMedia: () => ({}) } });

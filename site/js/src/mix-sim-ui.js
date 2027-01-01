@@ -24,10 +24,13 @@
   var FORBIDDEN_ERROR_TEXT = "Simulation request was rejected (origin or verification error).";
   var DEFAULT_LOCAL_URL = "http://127.0.0.1:8008";
   var DEFAULT_PROBE_TIMEOUT_MS = 400;
+  var DEFAULT_SESSION_TIMEOUT_MS = 10000;
+  var DEFAULT_REQUEST_TIMEOUT_MS = 30000;
   var DEFAULT_OVERRIDE_KEY = "afjk-sim-api-url";
   var TURNSTILE_SCRIPT_URL = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
   var SESSION_REFRESH_SKEW_MS = 30 * 1000;
   var TURNSTILE_TIMEOUT_MS = 15 * 1000;
+  var TURNSTILE_LOAD_TIMEOUT_MS = 10 * 1000;
 
   var FACTION_BONUS_LABELS = {
     faction_5: "+22%",
@@ -100,13 +103,62 @@
     var trimmed = raw.trim().replace(/\/+$/, "");
     if (!trimmed) return "";
     if (!/^https?:\/\//i.test(trimmed)) return "";
-    return trimmed;
+    try {
+      var parsed = new URL(trimmed);
+      if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return "";
+      return trimmed;
+    } catch (_err) {
+      return "";
+    }
+  }
+
+  function parseBaseUrl(raw) {
+    var normalized = normalizeBaseUrl(raw);
+    if (!normalized) return null;
+    try {
+      return new URL(normalized);
+    } catch (_err) {
+      return null;
+    }
   }
 
   function isLocalHostname(hostname) {
     if (!hostname) return false;
     var h = String(hostname).toLowerCase();
     return h === "localhost" || h === "127.0.0.1" || h === "[::1]";
+  }
+
+  function getAllowedOrigins() {
+    var cfg = getConfig();
+    var allowed = [];
+    function addOrigin(raw) {
+      var parsed = parseBaseUrl(raw);
+      if (!parsed) return;
+      if (parsed.protocol !== "https:" && !isLocalHostname(parsed.hostname)) return;
+      if (allowed.indexOf(parsed.origin) === -1) {
+        allowed.push(parsed.origin);
+      }
+    }
+    var configured = cfg.SIM_ALLOWED_ORIGINS;
+    if (Array.isArray(configured)) {
+      for (var i = 0; i < configured.length; i++) {
+        addOrigin(configured[i]);
+      }
+    }
+    addOrigin(cfg.SIM_PROD_URL);
+    return allowed;
+  }
+
+  function isAllowedApiUrl(raw, opts) {
+    var parsed = parseBaseUrl(raw);
+    if (!parsed) return false;
+    if (isLocalHostname(parsed.hostname)) {
+      var allowLoopback = opts && opts.allowLoopback !== undefined ? !!opts.allowLoopback : isLocalPage();
+      return allowLoopback;
+    }
+    if (parsed.protocol !== "https:") return false;
+    var allowed = getAllowedOrigins();
+    return allowed.indexOf(parsed.origin) !== -1;
   }
 
   function resolveCombatHeroSlug(slug, combatBundle) {
@@ -288,9 +340,10 @@
     try {
       if (root && root.location && root.location.search) {
         var params = new URLSearchParams(root.location.search);
-        var fromQuery = normalizeBaseUrl(params.get("simApi"));
-        if (fromQuery) {
-          return fromQuery;
+        var rawQuery = params.get("simApi");
+        if (rawQuery !== null && String(rawQuery).trim() !== "") {
+          var fromQuery = normalizeBaseUrl(rawQuery);
+          return fromQuery && isAllowedApiUrl(fromQuery) ? fromQuery : "";
         }
       }
     } catch (_err) {
@@ -298,9 +351,10 @@
     }
     try {
       if (root && root.localStorage) {
-        var fromStorage = normalizeBaseUrl(root.localStorage.getItem(storageKey));
-        if (fromStorage) {
-          return fromStorage;
+        var rawStorage = root.localStorage.getItem(storageKey);
+        if (rawStorage !== null && String(rawStorage).trim() !== "") {
+          var fromStorage = normalizeBaseUrl(rawStorage);
+          return fromStorage && isAllowedApiUrl(fromStorage) ? fromStorage : "";
         }
       }
     } catch (_err2) {
@@ -354,38 +408,76 @@
   }
 
   function fetchWithTimeout(fetchFn, url, opts, timeoutMs) {
-    var controller = typeof AbortController === "function" ? new AbortController() : null;
-    var timer = null;
     var reqOpts = Object.assign({}, opts || {});
-    if (controller) {
-      reqOpts.signal = controller.signal;
+    var externalSignal = reqOpts.signal || null;
+    var controller = typeof AbortController === "function" ? new AbortController() : null;
+    var hasTimeout = typeof timeoutMs === "number" && timeoutMs > 0;
+    if (!controller || (!hasTimeout && !externalSignal)) {
+      return fetchFn(url, reqOpts);
     }
-    var promise = fetchFn(url, reqOpts);
-    if (!controller || !timeoutMs) {
-      return promise;
-    }
-    return new Promise(function (resolve, reject) {
-      timer = setTimeout(function () {
+
+    var onExternalAbort = null;
+    var timer = null;
+
+    function abortFromExternal() {
+      var reason = externalSignal && externalSignal.reason;
+      try {
+        controller.abort(reason);
+      } catch (_err) {
         controller.abort();
-        reject(new Error("Request timed out"));
-      }, timeoutMs);
-      promise.then(
-        function (res) {
-          clearTimeout(timer);
-          resolve(res);
-        },
-        function (err) {
-          clearTimeout(timer);
-          reject(err);
-        }
-      );
+      }
+    }
+
+    if (externalSignal) {
+      if (externalSignal.aborted) {
+        abortFromExternal();
+      } else if (typeof externalSignal.addEventListener === "function") {
+        onExternalAbort = abortFromExternal;
+        externalSignal.addEventListener("abort", onExternalAbort, { once: true });
+      }
+    }
+
+    reqOpts.signal = controller.signal;
+
+    function cleanup() {
+      if (timer !== null) {
+        clearTimeout(timer);
+        timer = null;
+      }
+      if (externalSignal && onExternalAbort && typeof externalSignal.removeEventListener === "function") {
+        externalSignal.removeEventListener("abort", onExternalAbort);
+        onExternalAbort = null;
+      }
+    }
+
+    return new Promise(function (resolve, reject) {
+      if (hasTimeout && !controller.signal.aborted) {
+        timer = setTimeout(function () {
+          cleanup();
+          controller.abort();
+          reject(new Error("Request timed out after " + timeoutMs + "ms."));
+        }, timeoutMs);
+      }
+
+      var fetchPromise;
+      try {
+        fetchPromise = Promise.resolve(fetchFn(url, reqOpts));
+      } catch (err) {
+        fetchPromise = Promise.reject(err);
+      }
+
+      fetchPromise.then(resolve, reject).finally(cleanup);
     });
   }
 
   function probeLocalSimulator(opts) {
     var options = opts || {};
     var fetchFn = options.fetch || (typeof fetch === "function" ? fetch : null);
-    var overrideUrl = options.overrideUrl !== undefined ? normalizeBaseUrl(options.overrideUrl) : readApiOverride();
+    var hasExplicitOverride = options.overrideUrl !== undefined;
+    var overrideUrl = hasExplicitOverride ? normalizeBaseUrl(options.overrideUrl) : readApiOverride();
+    if (overrideUrl && !isAllowedApiUrl(overrideUrl, { allowLoopback: hasExplicitOverride || isLocalPage() })) {
+      overrideUrl = "";
+    }
     var prodUrl = options.prodUrl !== undefined ? normalizeBaseUrl(options.prodUrl) : getProdUrl();
     var localUrl = options.localUrl !== undefined ? normalizeBaseUrl(options.localUrl) : getLocalUrl();
     var allowLocalProbe = options.forceLocalProbe != null ? !!options.forceLocalProbe : isLocalPage();
@@ -477,35 +569,67 @@
     }
     turnstileLoadPromise = new Promise(function (resolve, reject) {
       var existing = document.querySelector('script[data-afkj-turnstile="1"]');
-      if (existing) {
-        existing.addEventListener("load", function () {
-          if (root && root.turnstile) resolve(root.turnstile);
-          else reject(new Error("Turnstile script loaded without API."));
-        });
-        existing.addEventListener("error", function () {
-          turnstileLoadPromise = null;
-          reject(new Error("Failed to load Cloudflare Turnstile."));
-        });
+      var script = existing || document.createElement("script");
+      var settled = false;
+      var timer = null;
+
+      function cleanup() {
+        if (timer !== null) {
+          clearTimeout(timer);
+          timer = null;
+        }
+        if (typeof script.removeEventListener === "function") {
+          script.removeEventListener("load", onLoad);
+          script.removeEventListener("error", onError);
+        }
+      }
+
+      function finishOk(turnstile) {
+        if (settled) return;
+        settled = true;
+        cleanup();
+        resolve(turnstile);
+      }
+
+      function finishErr(err) {
+        if (settled) return;
+        settled = true;
+        cleanup();
+        turnstileLoadPromise = null;
+        reject(err);
+      }
+
+      function onLoad() {
+        if (root && root.turnstile) {
+          finishOk(root.turnstile);
+        } else {
+          finishErr(new Error("Turnstile script loaded without API."));
+        }
+      }
+
+      function onError() {
+        finishErr(new Error("Failed to load Cloudflare Turnstile."));
+      }
+
+      if (existing && root && root.turnstile) {
+        finishOk(root.turnstile);
         return;
       }
-      var script = document.createElement("script");
-      script.src = TURNSTILE_SCRIPT_URL;
-      script.async = true;
-      script.defer = true;
-      script.setAttribute("data-afkj-turnstile", "1");
-      script.onload = function () {
-        if (root && root.turnstile) {
-          resolve(root.turnstile);
-        } else {
-          turnstileLoadPromise = null;
-          reject(new Error("Turnstile script loaded without API."));
-        }
-      };
-      script.onerror = function () {
-        turnstileLoadPromise = null;
-        reject(new Error("Failed to load Cloudflare Turnstile."));
-      };
-      document.head.appendChild(script);
+
+      timer = setTimeout(function () {
+        finishErr(new Error("Timed out loading Cloudflare Turnstile."));
+      }, TURNSTILE_LOAD_TIMEOUT_MS);
+
+      script.addEventListener("load", onLoad);
+      script.addEventListener("error", onError);
+
+      if (!existing) {
+        script.src = TURNSTILE_SCRIPT_URL;
+        script.async = true;
+        script.defer = true;
+        script.setAttribute("data-afkj-turnstile", "1");
+        document.head.appendChild(script);
+      }
     });
     return turnstileLoadPromise;
   }
@@ -580,9 +704,15 @@
     var nowMs = typeof options.nowMs === "number" ? options.nowMs : Date.now();
     var siteKey = options.siteKey !== undefined ? String(options.siteKey || "").trim() : getTurnstileSiteKey();
     var getTurnstileTokenFn = options.getTurnstileToken || executeTurnstileChallenge;
+    var timeoutMs = typeof options.timeoutMs === "number" && options.timeoutMs > 0
+      ? options.timeoutMs
+      : DEFAULT_SESSION_TIMEOUT_MS;
 
     if (!siteKey) {
       return Promise.resolve("");
+    }
+    if (!isAllowedApiUrl(baseUrl, { allowLoopback: isLocalPage() })) {
+      return Promise.reject(new Error(FORBIDDEN_ERROR_TEXT));
     }
     if (
       sessionCache.url === baseUrl &&
@@ -598,12 +728,17 @@
       if (!turnstileToken) {
         throw new Error("Human verification returned an empty token.");
       }
-      return fetchFn(baseUrl + "/v1/session", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ turnstileToken: turnstileToken }),
-        signal: options.signal,
-      });
+      return fetchWithTimeout(
+        fetchFn,
+        baseUrl + "/v1/session",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ turnstileToken: turnstileToken }),
+          signal: options.signal,
+        },
+        timeoutMs
+      );
     }).then(function (res) {
       checkRequestActive(options);
       if (!res || !res.ok) {
@@ -686,12 +821,20 @@
       if (bearerToken) {
         headers.Authorization = "Bearer " + bearerToken;
       }
-      return fetchFn(baseUrl + path, {
-        method: "POST",
-        headers: headers,
-        body: JSON.stringify(payload),
-        signal: options.signal,
-      }).then(function (res) {
+      var timeoutMs = typeof options.timeoutMs === "number" && options.timeoutMs > 0
+        ? options.timeoutMs
+        : DEFAULT_REQUEST_TIMEOUT_MS;
+      return fetchWithTimeout(
+        fetchFn,
+        baseUrl + path,
+        {
+          method: "POST",
+          headers: headers,
+          body: JSON.stringify(payload),
+          signal: options.signal,
+        },
+        timeoutMs
+      ).then(function (res) {
         checkRequestActive(options);
         if (res.status === 401 && bearerToken && !options._retriedAuth) {
           if (sessionCache.token === bearerToken) clearSessionToken();

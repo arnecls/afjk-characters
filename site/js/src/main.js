@@ -211,20 +211,84 @@ window.AFKJ = window.AFKJ || {};
     router.renderCurrentView();
   }
 
+  let fullHeroDataPromise = null;
+
   function initHeroes(data) {
     state.heroes = data.heroes || [];
     state.heroesMeta = data.meta || {};
-    state.heroBySlug = {};
-    state.heroByName = {};
+    state.heroBySlug = Object.create(null);
+    state.heroByName = Object.create(null);
     state.heroes.forEach(function (h) {
       state.heroBySlug[h.slug] = h;
       state.heroByName[h.name] = h;
     });
+    state.heroSectionsLoaded =
+      state.heroes.length > 0 &&
+      state.heroes.every(function (h) {
+        return Boolean(h && h.sections);
+      });
     window.AFKJ.tiers.augmentCsvWithTiers();
     list.buildColumnFilterOptions();
     buildFilters();
     router.route();
   }
+
+  function mergeFullHeroSections(data) {
+    const fullHeroes = (data && data.heroes) || [];
+    fullHeroes.forEach(function (fullHero) {
+      if (!fullHero || !fullHero.sections) {
+        return;
+      }
+      const existing =
+        (fullHero.slug && state.heroBySlug[fullHero.slug]) ||
+        (fullHero.name && state.heroByName[fullHero.name]);
+      if (existing) {
+        existing.sections = fullHero.sections;
+      } else {
+        state.heroes.push(fullHero);
+        if (fullHero.slug) {
+          state.heroBySlug[fullHero.slug] = fullHero;
+        }
+        if (fullHero.name) {
+          state.heroByName[fullHero.name] = fullHero;
+        }
+      }
+    });
+    if (data && data.meta && !Object.keys(state.heroesMeta).length) {
+      state.heroesMeta = data.meta;
+    }
+    state.heroSectionsLoaded = true;
+  }
+
+  function loadFullHeroData() {
+    if (state.heroSectionsLoaded) {
+      return Promise.resolve();
+    }
+    if (location.protocol === "file:") {
+      return Promise.reject(
+        new Error("Cannot load full hero data over file: protocol")
+      );
+    }
+    if (fullHeroDataPromise) {
+      return fullHeroDataPromise;
+    }
+    fullHeroDataPromise = fetch(utils.assetUrl("data/heroes.json"))
+      .then(function (r) {
+        if (!r.ok) throw new Error("Failed to load full hero data");
+        return r.json();
+      })
+      .then(function (data) {
+        mergeFullHeroSections(data);
+        return data;
+      })
+      .catch(function (err) {
+        fullHeroDataPromise = null;
+        throw err;
+      });
+    return fullHeroDataPromise;
+  }
+
+  window.AFKJ.main.loadFullHeroData = loadFullHeroData;
 
   function localServerHint() {
     return (
@@ -243,7 +307,16 @@ window.AFKJ = window.AFKJ || {};
         "</p>";
       return;
     }
-    fetch(utils.assetUrl("data/heroes.json"))
+    fetch(utils.assetUrl("data/heroes-index.json"))
+      .then(function (r) {
+        if (!r.ok) {
+          return fetch(utils.assetUrl("data/heroes.json"));
+        }
+        return r;
+      })
+      .catch(function () {
+        return fetch(utils.assetUrl("data/heroes.json"));
+      })
       .then(function (r) {
         if (!r.ok) throw new Error("Failed to load hero data");
         return r.json();
@@ -258,11 +331,12 @@ window.AFKJ = window.AFKJ || {};
   }
 
   function initListColumns(columns) {
-    const byId = {};
+    const byId = Object.create(null);
     (columns || []).forEach(function (col) {
       byId[col.id] = col;
     });
     state.listColumnsById = byId;
+    list.syncEffectTypeSetsFromColumns(byId);
   }
 
   function loadCounterFilterCombos() {
@@ -272,15 +346,18 @@ window.AFKJ = window.AFKJ || {};
     fetch(utils.assetUrl("data/counter_filter_combos.json"))
       .then(function (r) {
         if (!r.ok) {
-          return {};
+          return null;
         }
         return r.json();
       })
       .then(function (data) {
-        state.counterFilterCombos = data || {};
+        state.counterFilterCombos = Object.assign(
+          Object.create(null),
+          data || {}
+        );
       })
       .catch(function () {
-        state.counterFilterCombos = {};
+        state.counterFilterCombos = Object.create(null);
       });
   }
 
@@ -337,7 +414,6 @@ window.AFKJ = window.AFKJ || {};
       detailView: document.getElementById("detail-view"),
       heroGrid: document.getElementById("hero-grid"),
       mixHeroGrid: document.getElementById("mix-hero-grid"),
-      mixDropZone: document.getElementById("mix-drop-zone"),
       mixMapContainer: document.getElementById("mix-map-container"),
       mixMapActionsLeft: document.getElementById("mix-map-actions-left"),
       mixSimResultPanel: document.getElementById("mix-sim-result-panel"),
@@ -352,7 +428,6 @@ window.AFKJ = window.AFKJ || {};
       mixClearSideBtn: document.getElementById("mix-clear-side"),
       mixClearAllBtn: document.getElementById("mix-clear-all"),
       mixEmptyState: document.getElementById("mix-empty-state"),
-      mixRemoveAllBtn: document.getElementById("mix-remove-all"),
       heroDetail: document.getElementById("hero-detail"),
       emptyState: document.getElementById("empty-state"),
       listEmptyState: document.getElementById("list-empty-state"),
@@ -395,6 +470,10 @@ window.AFKJ = window.AFKJ || {};
 
     // Mix Mode interaction initialization
     mix.initMixInteractions();
+    window.AFKJ.mixSuggestUi?.init({
+      onBoardChange: mix.onBoardChange,
+      applySuggestedSide: mix.applySuggestedSide,
+    });
     if (window.AFKJ.views.heroes && window.AFKJ.views.heroes.initHeroesInteractions) {
       window.AFKJ.views.heroes.initHeroesInteractions();
     }
@@ -582,7 +661,6 @@ window.AFKJ = window.AFKJ || {};
       if (card && card.dataset.slug) {
         if (
           card.closest("#mix-hero-grid") ||
-          card.closest(".mix-slot") ||
           card.closest("#heroes-view")
         ) {
           return;
@@ -624,7 +702,6 @@ window.AFKJ = window.AFKJ || {};
       if (card && (e.key === "Enter" || e.key === " ")) {
         if (
           card.closest("#mix-hero-grid") ||
-          card.closest(".mix-slot") ||
           card.closest("#heroes-view")
         ) {
           return;

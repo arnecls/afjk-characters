@@ -285,9 +285,6 @@ window.AFKJ = window.AFKJ || {};
       if (state.dom.mixHeroGrid) {
         roots.push(state.dom.mixHeroGrid);
       }
-      if (state.dom.mixDropZone) {
-        roots.push(state.dom.mixDropZone);
-      }
       roots.forEach(function (root) {
         root.querySelectorAll(".hero-card-name h2").forEach(fitHeroCardName);
       });
@@ -374,7 +371,7 @@ window.AFKJ = window.AFKJ || {};
 
   function renderGrid() {
     const state = window.AFKJ.state;
-    const list = window.AFKJ.router.filteredHeroes();
+    const list = window.AFKJ.utils.filteredHeroes();
     state.dom.heroGrid.innerHTML = list
       .map(function (h) {
         return buildHeroCardHtml(h, { role: "link" });

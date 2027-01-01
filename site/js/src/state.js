@@ -7,9 +7,10 @@ window.AFKJ.state = {
   // Loaded data stores
   heroes: [],
   heroesMeta: {},
-  heroBySlug: {},
-  heroByName: {},
-  counterFilterCombos: {},
+  heroBySlug: Object.create(null),
+  heroByName: Object.create(null),
+  heroSectionsLoaded: false,
+  counterFilterCombos: Object.create(null),
   pendingListFilterMap: null,
   activeFaction: "",
   activeClass: "",
@@ -19,7 +20,7 @@ window.AFKJ.state = {
   // CSV List/Table data
   csvHeaders: [],
   csvRows: [],
-  listColumnsById: {},
+  listColumnsById: Object.create(null),
   sortColumn: 0,
   sortDir: 1,
   csvColumnFilters: {},
@@ -37,7 +38,6 @@ window.AFKJ.state = {
 
   // Mix mode state (PVP-only hex map)
   mixSlots: [null, null, null, null, null], // synced from active side for compatibility
-  mixMarked: [false, false, false, false, false],
   mixMapId: "arena-1",
   mixPlayerSide: "attack",
   mixArenaMode: "classic",
@@ -61,7 +61,6 @@ window.AFKJ.state = {
   mixSynergyIndex: {},
   mixConfig: {},
   mixRoleProminence: {},
-  mixContextSlotIndex: -1,
   mixContextSide: null,
   mixContextTileKey: null,
   mixContextGridSlug: null,
@@ -84,7 +83,6 @@ window.AFKJ.state = {
     detailView: null,
     heroGrid: null,
     mixHeroGrid: null,
-    mixDropZone: null,
     mixMapContainer: null,
     mixMapActionsLeft: null,
     mixSimResultPanel: null,
@@ -99,7 +97,6 @@ window.AFKJ.state = {
     mixClearSideBtn: null,
     mixClearAllBtn: null,
     mixEmptyState: null,
-    mixRemoveAllBtn: null,
     heroDetail: null,
     emptyState: null,
     listEmptyState: null,

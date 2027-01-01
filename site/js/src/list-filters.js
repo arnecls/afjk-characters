@@ -43,7 +43,7 @@ window.AFKJ = window.AFKJ || {};
 
   function comboDeepLinkById(comboId) {
     const combos = window.AFKJ.state.counterFilterCombos || {};
-    const combo = combos[comboId];
+    const combo = Object.hasOwn(combos, comboId) ? combos[comboId] : null;
     if (!combo) {
       return "#";
     }
@@ -64,7 +64,10 @@ window.AFKJ = window.AFKJ || {};
   }
 
   function parseFilterQuery(raw) {
-    const decoded = decodeURIComponent(raw);
+    const decoded = utils.safeDecodeURIComponent(raw);
+    if (decoded === null) {
+      return null;
+    }
     const result = {};
     decoded.split(";").forEach(function (pair) {
       if (!pair) {
@@ -74,10 +77,21 @@ window.AFKJ = window.AFKJ || {};
       if (eq === -1) {
         return;
       }
-      const column = decodeURIComponent(pair.slice(0, eq));
+      const column = utils.safeDecodeURIComponent(pair.slice(0, eq));
+      if (column === null) {
+        return;
+      }
       const valPart = pair.slice(eq + 1);
-      const values = valPart.split(",").map(decodeURIComponent);
-      result[column] = values;
+      const values = [];
+      valPart.split(",").forEach(function (part) {
+        const val = utils.safeDecodeURIComponent(part);
+        if (val !== null) {
+          values.push(val);
+        }
+      });
+      if (values.length) {
+        result[column] = values;
+      }
     });
     return Object.keys(result).length ? result : null;
   }
@@ -104,7 +118,10 @@ window.AFKJ = window.AFKJ || {};
     ) {
       return LEGACY_DMG_COLUMN_ALIASES[column];
     }
-    const meta = (window.AFKJ.state.listColumnsById || {})[column];
+    const listColumnsById = window.AFKJ.state.listColumnsById || {};
+    const meta = Object.hasOwn(listColumnsById, column)
+      ? listColumnsById[column]
+      : null;
     if (!meta || !meta.label) {
       return null;
     }

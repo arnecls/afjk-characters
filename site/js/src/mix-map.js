@@ -263,6 +263,11 @@
     return getExTier(id).short;
   }
 
+  function getHeroModes(targetingData, slug) {
+    const entry = targetingData && targetingData.bySlug && targetingData.bySlug[slug];
+    return entry && Array.isArray(entry.modes) ? entry.modes : [];
+  }
+
   function hasModes(heroModes) {
     return Array.isArray(heroModes) && heroModes.length > 0;
   }
@@ -285,12 +290,6 @@
       }
     }
     return "";
-  }
-
-  function modeShortLabel(heroModes, modeId) {
-    const label = getModeLabel(heroModes, modeId);
-    if (!label) return "";
-    return label.charAt(0).toUpperCase();
   }
 
   function formatPlacementBadge(placement, heroModes) {
@@ -716,10 +715,6 @@
     if (patch.ex != null) entry.ex = String(patch.ex);
     if (patch.mode !== undefined) entry.mode = patch.mode;
     return { ok: true, placement: entry, mixSides: next };
-  }
-
-  function updateHeroPlacementConfig(mixSides, side, key, patch) {
-    return updatePlacementConfig(mixSides, side, key, patch);
   }
 
   function remapSidesToMap(mixSides, newMapDef) {
@@ -1159,10 +1154,10 @@
     getExRank: getExRank,
     ascensionShortLabel: ascensionShortLabel,
     exShortLabel: exShortLabel,
+    getHeroModes: getHeroModes,
     hasModes: hasModes,
     getDefaultModeId: getDefaultModeId,
     getModeLabel: getModeLabel,
-    modeShortLabel: modeShortLabel,
     formatPlacementBadge: formatPlacementBadge,
     createPlacement: createPlacement,
     createDefaultPlacement: createDefaultPlacement,
@@ -1188,7 +1183,6 @@
     removeHeroAtTile: removeHeroAtTile,
     replaceHeroAtTile: replaceHeroAtTile,
     updatePlacementConfig: updatePlacementConfig,
-    updateHeroPlacementConfig: updateHeroPlacementConfig,
     remapSidesToMap: remapSidesToMap,
     clearSide: clearSide,
     clearAllSides: clearAllSides,

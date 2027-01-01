@@ -22,14 +22,27 @@ def render_site_data(
     return build_site_payload(view, generated_at=generated_at)
 
 
+def build_site_index(payload: Mapping[str, Any]) -> dict[str, Any]:
+    """Return a slim roster index with per-hero ``sections`` omitted."""
+    return {
+        "meta": payload.get("meta") or {},
+        "heroes": [
+            {k: v for k, v in hero.items() if k != "sections"}
+            for hero in (payload.get("heroes") or [])
+        ],
+    }
+
+
 def render_site_outputs(
     view: Mapping[str, Any],
     *,
     generated_at: str | None = None,
 ) -> dict[str, dict[str, Any]]:
     """Serialize every model-derived static-site JSON document."""
+    heroes_payload = render_site_data(view, generated_at=generated_at)
     return {
-        "heroes": render_site_data(view, generated_at=generated_at),
+        "heroes": heroes_payload,
+        "heroes_index": build_site_index(heroes_payload),
         "mix_synergy_index": build_mix_synergy_index(view),
         "mix_config": build_mix_config(view),
         "mix_role_prominence": build_mix_role_prominence(view),

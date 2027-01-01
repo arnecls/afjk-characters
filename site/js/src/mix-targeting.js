@@ -32,40 +32,6 @@
     ally: 1,
   };
 
-  function makeTileKey(q, r) {
-    if (mixMap && mixMap.tileKey) return mixMap.tileKey(q, r);
-    return String(q) + "," + String(r);
-  }
-
-  function parseKey(key) {
-    if (mixMap && mixMap.parseTileKey) return mixMap.parseTileKey(key);
-    var parts = String(key).split(",");
-    return { q: parseInt(parts[0], 10), r: parseInt(parts[1], 10) };
-  }
-
-  function hexDist(q1, r1, q2, r2) {
-    if (mixMap && mixMap.axialDistance) return mixMap.axialDistance(q1, r1, q2, r2);
-    var dq = q1 - q2;
-    var dr = r1 - r2;
-    return (Math.abs(dq) + Math.abs(dq + dr) + Math.abs(dr)) / 2;
-  }
-
-  function getOppositeSide(side) {
-    if (mixMap && mixMap.oppositeSide) return mixMap.oppositeSide(side);
-    return side === "attack" ? "defense" : "attack";
-  }
-
-  function getDefaultMode(heroModes) {
-    if (mixMap && mixMap.getDefaultModeId) return mixMap.getDefaultModeId(heroModes);
-    if (!Array.isArray(heroModes) || !heroModes.length) return null;
-    for (var i = 0; i < heroModes.length; i++) {
-      if (heroModes[i] && heroModes[i].default && heroModes[i].id) {
-        return heroModes[i].id;
-      }
-    }
-    return heroModes[0] && heroModes[0].id ? heroModes[0].id : null;
-  }
-
   function formatBadgeLabel(badge) {
     var key = String(badge || "").toLowerCase();
     if (BADGE_LABELS[key]) return BADGE_LABELS[key];
@@ -101,7 +67,7 @@
     for (var i = 0; i < tiles.length; i++) {
       var t = tiles[i];
       if (!t || typeof t.q !== "number" || typeof t.r !== "number") continue;
-      map[makeTileKey(t.q, t.r)] = t;
+      map[mixMap.tileKey(t.q, t.r)] = t;
     }
     return map;
   }
@@ -121,7 +87,7 @@
       var k = keys[i];
       var p = placements[k];
       if (!p || !p.slug) continue;
-      var coord = parseKey(k);
+      var coord = mixMap.parseTileKey(k);
       if (isNaN(coord.q) || isNaN(coord.r)) continue;
       out.push({
         side: side,
@@ -168,8 +134,8 @@
 
   function sortByDistance(units, q, r, descending) {
     return units.slice().sort(function (a, b) {
-      var da = hexDist(q, r, a.q, a.r);
-      var db = hexDist(q, r, b.q, b.r);
+      var da = mixMap.axialDistance(q, r, a.q, a.r);
+      var db = mixMap.axialDistance(q, r, b.q, b.r);
       var diff = descending ? db - da : da - db;
       if (diff !== 0) return diff;
       return sortDeterministic(a, b);
@@ -203,7 +169,7 @@
     var offsets = getAdjacentDirectionalOffsets(side, isBehind);
     var immediate = [];
     for (var j = 0; j < offsets.length; j++) {
-      var nk = makeTileKey(origin.q + offsets[j].dq, origin.r + offsets[j].dr);
+      var nk = mixMap.tileKey(origin.q + offsets[j].dq, origin.r + offsets[j].dr);
       if (byKey[nk]) immediate.push(byKey[nk]);
     }
     if (immediate.length) {
@@ -233,7 +199,7 @@
       var candidate = sorted[i];
       var count = 0;
       for (var j = 0; j < sorted.length; j++) {
-        if (hexDist(candidate.q, candidate.r, sorted[j].q, sorted[j].r) <= 2) {
+        if (mixMap.axialDistance(candidate.q, candidate.r, sorted[j].q, sorted[j].r) <= 2) {
           count++;
         }
       }
@@ -244,14 +210,14 @@
     }
     if (!bestUnit) return [];
     return sorted.filter(function (u) {
-      return hexDist(bestUnit.q, bestUnit.r, u.q, u.r) <= 2;
+      return mixMap.axialDistance(bestUnit.q, bestUnit.r, u.q, u.r) <= 2;
     });
   }
 
   function resolveMirroredEnemy(origin, enemies, mirrorAxis, entry, originSlug) {
     if (!enemies.length) return [];
     var mc = getMirroredCoord(origin.q, origin.r, mirrorAxis);
-    var mirrorKey = makeTileKey(mc.q, mc.r);
+    var mirrorKey = mixMap.tileKey(mc.q, mc.r);
     for (var i = 0; i < enemies.length; i++) {
       if (enemies[i].tileKey === mirrorKey) {
         return [enemies[i]];
@@ -273,7 +239,7 @@
 
   function resolveSelectorUnits(selector, entry, origin, allies, enemies, mapPreset) {
     var side = origin.side;
-    var enemySide = getOppositeSide(side);
+    var enemySide = mixMap.oppositeSide(side);
     var count = typeof entry.count === "number" && entry.count > 0 ? entry.count : 1;
 
     switch (selector) {
@@ -298,9 +264,8 @@
               return Boolean(colKeySet[u.tileKey]);
             });
           } else {
-            var originColX = origin.q + origin.r / 2;
             rearPool = enemies.filter(function (u) {
-              return Math.abs(u.q + u.r / 2 - originColX) <= 0.51;
+              return isInSameColumn(u, origin);
             });
           }
           if (!rearPool.length) return [];
@@ -326,7 +291,7 @@
       case "frontmost_ally": {
         var pool = allies.filter(function (u) {
           return entry.tile_zone === "adjacent_ring"
-            ? u.tileKey !== origin.tileKey && hexDist(origin.q, origin.r, u.q, u.r) <= 1
+            ? u.tileKey !== origin.tileKey && mixMap.axialDistance(origin.q, origin.r, u.q, u.r) <= 1
             : true;
         });
         if (!pool.length) return [];
@@ -347,7 +312,7 @@
         });
         if (typeof entry.count === "number" && entry.count > 0) {
           var adj1 = otherAllies.filter(function (u) {
-            return hexDist(origin.q, origin.r, u.q, u.r) === 1;
+            return mixMap.axialDistance(origin.q, origin.r, u.q, u.r) === 1;
           });
           if (adj1.length) {
             return sortByFrontmost(adj1, side).slice(0, entry.count);
@@ -356,7 +321,7 @@
         }
         return otherAllies
           .filter(function (u) {
-            return hexDist(origin.q, origin.r, u.q, u.r) <= 2;
+            return mixMap.axialDistance(origin.q, origin.r, u.q, u.r) <= 2;
           })
           .sort(sortDeterministic);
       }
@@ -390,6 +355,30 @@
     }
   }
 
+  function isInSameColumn(tile, origin) {
+    return Math.abs(tile.q + tile.r / 2 - (origin.q + origin.r / 2)) <= 0.51;
+  }
+
+  var ZONE_PREDICATES = {
+    adjacent_ring: function (tile, origin) {
+      return mixMap.axialDistance(origin.q, origin.r, tile.q, tile.r) === 1;
+    },
+    front_cone: function (tile, origin, fwd) {
+      var steps = (tile.r - origin.r) * fwd;
+      if (steps < 1 || steps > 4) return false;
+      var cx = tile.q + tile.r / 2;
+      var originX = origin.q + origin.r / 2;
+      return Math.abs(cx - originX) <= steps * 0.55 + 1.05;
+    },
+    row: function (tile, origin) {
+      return tile.q - tile.r === origin.q - origin.r;
+    },
+    column: isInSameColumn,
+    whole_map: function () {
+      return true;
+    },
+  };
+
   function resolveTileZoneKeys(zone, mapPreset, origin, entry) {
     if (!zone || !mapPreset || !Array.isArray(mapPreset.tiles)) return [];
     var tileByKey = buildTileMap(mapPreset);
@@ -399,87 +388,38 @@
     var fwd = forwardDeltaForSide(side);
 
     function addIfUsable(q, r) {
-      var k = makeTileKey(q, r);
+      var k = mixMap.tileKey(q, r);
       if (isTileUsable(tileByKey[k], includeWalls)) {
         keys.push(k);
       }
     }
 
-    switch (zone) {
-      case "mirrored_tile": {
-        var mc = getMirroredCoord(origin.q, origin.r, mapPreset.mirror_axis);
-        addIfUsable(mc.q, mc.r);
-        break;
+    if (zone === "mirrored_tile") {
+      var mc = getMirroredCoord(origin.q, origin.r, mapPreset.mirror_axis);
+      addIfUsable(mc.q, mc.r);
+      return keys;
+    }
+
+    if (zone === "behind_tiles") {
+      var behindOffsets = getAdjacentDirectionalOffsets(side, true);
+      for (var b = 0; b < behindOffsets.length; b++) {
+        addIfUsable(origin.q + behindOffsets[b].dq, origin.r + behindOffsets[b].dr);
       }
-      case "adjacent_ring": {
-        var tiles = mapPreset.tiles;
-        for (var i = 0; i < tiles.length; i++) {
-          var t = tiles[i];
-          if (!isTileUsable(t, includeWalls)) continue;
-          if (hexDist(origin.q, origin.r, t.q, t.r) === 1) {
-            keys.push(makeTileKey(t.q, t.r));
-          }
-        }
-        break;
+      return keys;
+    }
+
+    var predicate = Object.prototype.hasOwnProperty.call(ZONE_PREDICATES, zone)
+      ? ZONE_PREDICATES[zone]
+      : null;
+    if (!predicate) return keys;
+
+    var tiles = mapPreset.tiles;
+    for (var i = 0; i < tiles.length; i++) {
+      var t = tiles[i];
+      if (!isTileUsable(t, includeWalls)) continue;
+      if (predicate(t, origin, fwd)) {
+        keys.push(mixMap.tileKey(t.q, t.r));
       }
-      case "behind_tiles": {
-        var behindOffsets = getAdjacentDirectionalOffsets(side, true);
-        for (var b = 0; b < behindOffsets.length; b++) {
-          addIfUsable(origin.q + behindOffsets[b].dq, origin.r + behindOffsets[b].dr);
-        }
-        break;
-      }
-      case "front_cone": {
-        var originX = origin.q + origin.r / 2;
-        var coneTiles = mapPreset.tiles;
-        for (var c = 0; c < coneTiles.length; c++) {
-          var ct = coneTiles[c];
-          if (!isTileUsable(ct, includeWalls)) continue;
-          var steps = (ct.r - origin.r) * fwd;
-          if (steps >= 1 && steps <= 4) {
-            var cx = ct.q + ct.r / 2;
-            if (Math.abs(cx - originX) <= steps * 0.55 + 1.05) {
-              keys.push(makeTileKey(ct.q, ct.r));
-            }
-          }
-        }
-        break;
-      }
-      case "row": {
-        var rowTiles = mapPreset.tiles;
-        for (var rIdx = 0; rIdx < rowTiles.length; rIdx++) {
-          var rt = rowTiles[rIdx];
-          if (!isTileUsable(rt, includeWalls)) continue;
-          if (rt.q - rt.r === origin.q - origin.r) {
-            keys.push(makeTileKey(rt.q, rt.r));
-          }
-        }
-        break;
-      }
-      case "column": {
-        var colOriginX = origin.q + origin.r / 2;
-        var colTiles = mapPreset.tiles;
-        for (var colIdx = 0; colIdx < colTiles.length; colIdx++) {
-          var colT = colTiles[colIdx];
-          if (!isTileUsable(colT, includeWalls)) continue;
-          var colX = colT.q + colT.r / 2;
-          if (Math.abs(colX - colOriginX) <= 0.51) {
-            keys.push(makeTileKey(colT.q, colT.r));
-          }
-        }
-        break;
-      }
-      case "whole_map": {
-        var allTiles = mapPreset.tiles;
-        for (var w = 0; w < allTiles.length; w++) {
-          var wt = allTiles[w];
-          if (!isTileUsable(wt, includeWalls)) continue;
-          keys.push(makeTileKey(wt.q, wt.r));
-        }
-        break;
-      }
-      default:
-        break;
     }
 
     return keys;
@@ -511,7 +451,7 @@
       return empty;
     }
 
-    var originCoord = parseKey(selectedTileKey);
+    var originCoord = mixMap.parseTileKey(selectedTileKey);
     if (isNaN(originCoord.q) || isNaN(originCoord.r)) {
       return empty;
     }
@@ -525,9 +465,9 @@
       placement: placement,
     };
 
-    var effectiveMode = placement.mode || getDefaultMode(heroData.modes);
+    var effectiveMode = placement.mode || mixMap.getDefaultModeId(heroData.modes);
     var allies = buildUnits(sidesState, selectedSide);
-    var enemies = buildUnits(sidesState, getOppositeSide(selectedSide));
+    var enemies = buildUnits(sidesState, mixMap.oppositeSide(selectedSide));
     var isTwins = placement.slug === "twins" || placement.slug === "elijah-and-lailah";
     var partner = isTwins ? findSupplementalTile(sideObj, placement.slug, "lailah") : null;
     var bondTiles = isTwins ? exactHexLineBetween(selectedTileKey, partner) || [] : [];
@@ -573,7 +513,7 @@
         if (entry.skill_name === "Crimson Contract") continue;
         if (entry.skill_name === "Enhance Force") {
           var illusion = findSupplementalTile(sideObj, placement.slug, "illusion");
-          if (!illusion || parseKey(illusion).r !== origin.r) continue;
+          if (!illusion || mixMap.parseTileKey(illusion).r !== origin.r) continue;
         }
       }
 
@@ -622,15 +562,15 @@
   // Exact formation lines have no rounding or alternative shortest paths.
   function exactHexLineBetween(aKey, bKey) {
     if (!aKey || !bKey || aKey === bKey) return null;
-    var a = parseKey(aKey);
-    var b = parseKey(bKey);
+    var a = mixMap.parseTileKey(aKey);
+    var b = mixMap.parseTileKey(bKey);
     var dq = b.q - a.q;
     var dr = b.r - a.r;
     if (dq && dr && dq + dr) return null;
-    var steps = hexDist(a.q, a.r, b.q, b.r);
+    var steps = mixMap.axialDistance(a.q, a.r, b.q, b.r);
     var interior = [];
     for (var i = 1; i < steps; i++) {
-      interior.push(makeTileKey(a.q + i * Math.sign(dq), a.r + i * Math.sign(dr)));
+      interior.push(mixMap.tileKey(a.q + i * Math.sign(dq), a.r + i * Math.sign(dr)));
     }
     return interior;
   }
@@ -647,9 +587,9 @@
       var board = sidesState[side] || {};
       var placements = board.placements || {};
       var addDirection = function (source, direction, label, ownerKey) {
-        var origin = parseKey(source);
+        var origin = mixMap.parseTileKey(source);
         var offset = getAdjacentDirectionalOffsets(side, direction === "behind")[0];
-        var target = makeTileKey(origin.q + offset.dq, origin.r + offset.dr);
+        var target = mixMap.tileKey(origin.q + offset.dq, origin.r + offset.dr);
         directions.push({ source, target, offset, side, direction, label, ownerKey, active: !!placements[target] });
       };
       for (var [key, hero] of Object.entries(placements)) {
@@ -665,9 +605,9 @@
           var a = findExtra("laser-turret-1");
           var b = findExtra("laser-turret-2");
           if (a && b) {
-            var ac = parseKey(a);
-            var bc = parseKey(b);
-            if (hexDist(ac.q, ac.r, bc.q, bc.r) <= 2) links.push({ kind: "turret-beam", from: a, to: b });
+            var ac = mixMap.parseTileKey(a);
+            var bc = mixMap.parseTileKey(b);
+            if (mixMap.axialDistance(ac.q, ac.r, bc.q, bc.r) <= 2) links.push({ kind: "turret-beam", from: a, to: b });
           }
         } else if (hero.slug === "phraesto") {
           addDirection(key, "behind", "Energy Contract", key);

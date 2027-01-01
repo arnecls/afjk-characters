@@ -4,16 +4,14 @@ window.AFKJ = window.AFKJ || {};
   function renderMarkdown(md, options) {
     if (!md) return "";
     const chips = window.AFKJ.chips;
-    const detail = window.AFKJ.views.detail;
 
     const skillOverview = options && options.skillOverview;
     const behaviorSection = options && options.behaviorSection;
     const overviewList = skillOverview || behaviorSection;
-    const renderItem = skillOverview
-      ? detail.renderSkillOverviewItem
-      : function (text) {
-        return detail.renderBehaviorItem(text, options);
-      };
+    const renderItem =
+      options && typeof options.renderItem === "function"
+        ? options.renderItem
+        : chips.renderInline;
     const lines = md.split("\n");
     const parts = [];
     let inList = false;

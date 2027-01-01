@@ -102,6 +102,7 @@ def render_views(
     site_data.mkdir(parents=True, exist_ok=True)
     names = {
         "heroes": "heroes.json",
+        "heroes_index": "heroes-index.json",
         "mix_synergy_index": "mix-synergy-index.json",
         "mix_config": "mix-config.json",
         "mix_role_prominence": "mix-role-prominence.json",

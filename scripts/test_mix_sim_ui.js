@@ -649,7 +649,11 @@ test("ensureSessionToken caches Bearer token and refreshes near expiry", async (
     return Promise.resolve(makeMockResponse(200, { token: "tok-" + sessionCalls, expiresInS: 900 }));
   };
 
-  await withBrowserMixSimUi({}, null, {}, async ({ ui }) => {
+  await withBrowserMixSimUi(
+    {},
+    null,
+    { config: { SIM_PROD_URL: "https://sim.example.run.app" } },
+    async ({ ui }) => {
     const t0 = 1_000_000;
     const tok1 = await ui.ensureSessionToken("https://sim.example.run.app", {
       fetch: mockFetch,
@@ -688,6 +692,45 @@ test("ensureSessionToken caches Bearer token and refreshes near expiry", async (
     assert.equal(challengeCalls, 2);
     assert.equal(sessionCalls, 2);
   });
+});
+
+test("unapproved ?simApi= overrides are rejected and ensureSessionToken blocks unallowed origins", async () => {
+  await withBrowserMixSimUi(
+    {},
+    null,
+    {
+      location: { hostname: "arnecls.github.io", search: "?simApi=https://evil.example" },
+      config: {
+        SIM_PROD_URL: "https://sim.example.run.app",
+        SIM_ALLOWED_ORIGINS: ["https://staging.example.run.app"],
+      },
+    },
+    async ({ ui }) => {
+      const ep = await ui.probeLocalSimulator();
+      assert.equal(ep.activeUrl, "https://sim.example.run.app");
+      assert.equal(ep.isLocal, false);
+
+      let calledTurnstile = false;
+      let calledFetch = false;
+      await assert.rejects(
+        () =>
+          ui.ensureSessionToken("https://evil.example", {
+            siteKey: "site-key",
+            getTurnstileToken: () => {
+              calledTurnstile = true;
+              return Promise.resolve("should-not-send");
+            },
+            fetch: () => {
+              calledFetch = true;
+              return Promise.resolve(makeMockResponse(200, { token: "nope", expiresInS: 900 }));
+            },
+          }),
+        /rejected/i
+      );
+      assert.equal(calledTurnstile, false);
+      assert.equal(calledFetch, false);
+    }
+  );
 });
 
 test("runSimulation renders clear error states for 429, 403, and unconfigured endpoint", async () => {

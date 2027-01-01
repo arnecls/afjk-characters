@@ -3,7 +3,7 @@
   "use strict";
 
   const mixMap = root?.AFKJ?.mixMap || require("./mix-map.js");
-  const suggest = root?.AFKJ?.mixSuggestUi || require("./mix-suggest-ui.js");
+  const heroPrefs = root?.AFKJ?.heroPrefs || require("./hero-prefs.js");
 
   let interactionsBound = false;
   let dragState = null;
@@ -69,7 +69,7 @@
     const list = Array.isArray(heroes) ? heroes.slice().sort(compareHeroesByName) : [];
     for (let i = 0; i < list.length; i++) {
       const hero = list[i];
-      if (hero && hero.slug && Object.hasOwn(prefs, hero.slug) && suggest.isHeroConfigured(prefs[hero.slug])) {
+      if (hero && hero.slug && Object.hasOwn(prefs, hero.slug) && heroPrefs.isHeroConfigured(prefs[hero.slug])) {
         configured.push(hero);
       } else {
         unconfigured.push(hero);
@@ -144,9 +144,9 @@
   function toggleHeroZone(slug, zone) {
     if (!slug) return;
     if (zone === "unconfigured") {
-      suggest.configureHero(getStorage(), slug);
+      heroPrefs.configureHero(getStorage(), slug);
     } else if (zone === "configured") {
-      suggest.resetHeroConfig(getStorage(), slug);
+      heroPrefs.resetHeroConfig(getStorage(), slug);
     }
     renderHeroes();
   }
@@ -192,8 +192,8 @@
     if (!dom.heroesConfiguredGrid || !dom.heroesUnconfiguredGrid) {
       return;
     }
-    const rawPrefs = suggest.readRawPreferences(getStorage());
-    const filtered = root.AFKJ.router.filteredHeroes();
+    const rawPrefs = heroPrefs.readRawPreferences(getStorage());
+    const filtered = root.AFKJ.utils.filteredHeroes();
     const parts = partitionHeroes(filtered, rawPrefs);
 
     dom.heroesConfiguredGrid.innerHTML = parts.configured
@@ -268,7 +268,7 @@
       if (!slug || (field !== "ascension" && field !== "exTier")) return;
       const patch = {};
       patch[field] = select.value;
-      suggest.configureHero(getStorage(), slug, patch);
+      heroPrefs.configureHero(getStorage(), slug, patch);
       updateSelectTitle(select);
       if (field === "exTier") {
         const wrapper = select.closest(".hero-card-wrapper");
@@ -392,9 +392,9 @@
       if (targetZone === sourceZone || !slug) return;
       e.preventDefault();
       if (targetZone === "configured") {
-        suggest.configureHero(getStorage(), slug);
+        heroPrefs.configureHero(getStorage(), slug);
       } else {
-        suggest.resetHeroConfig(getStorage(), slug);
+        heroPrefs.resetHeroConfig(getStorage(), slug);
       }
       renderHeroes();
     });

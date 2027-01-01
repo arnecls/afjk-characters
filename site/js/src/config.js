@@ -8,6 +8,7 @@ window.AFKJ.config = {
 
   SIM_LOCAL_URL: "http://127.0.0.1:8008",
   SIM_PROD_URL: "",
+  SIM_ALLOWED_ORIGINS: [],
   SIM_API_OVERRIDE_KEY: "afjk-sim-api-url",
   SIM_LOCAL_PROBE_TIMEOUT_MS: 400,
   TURNSTILE_SITE_KEY: "0x4AAAAAAHHHwAxpOkH76GaZ",

@@ -4,7 +4,19 @@
 
   const map = root?.AFKJ?.mixMap || require("./mix-map.js");
   const sim = root?.AFKJ?.mixSimUi || require("./mix-sim-ui.js");
-  const PREFS_KEY = "afkj-suggest-roster-prefs:v1";
+  const heroPrefs = root?.AFKJ?.heroPrefs || require("./hero-prefs.js");
+  const {
+    PREFS_KEY,
+    normalizePreference,
+    isHeroConfigured,
+    readRawPreferences,
+    readPreferences,
+    writePreferences,
+    applyPreferencePatch,
+    configureHero,
+    resetHeroConfig,
+    storedPlacementOverrides,
+  } = heroPrefs;
   const DISABLED_TOOLTIP = "Place 5 heroes on the opposing side to suggest a counter";
   const BATCH_SIZE = 12;
   const CORE_ROLES = ["tank", "damage_dealer", "support", "specialist"];
@@ -55,108 +67,6 @@
     const open = BATCH_SIZE - (counters.length % BATCH_SIZE);
     const reserved = rolePicks.slice(0, open).sort((a, b) => fallback.indexOf(a) - fallback.indexOf(b));
     return [...counters, ...reserved, ...fallback.filter((candidate) => !reserved.includes(candidate))];
-  }
-
-  function normalizePreference(raw) {
-    return {
-      ascension: map.getAscensionTier(raw?.ascension).id,
-      exTier: map.getExTier(raw?.exTier).id,
-      excluded: raw?.excluded === true,
-    };
-  }
-
-  function isHeroConfigured(rawEntry) {
-    if (!rawEntry || typeof rawEntry !== "object") return false;
-    if (rawEntry.configured === true) return true;
-    if (rawEntry.configured === false) return false;
-    const hasTier = rawEntry.ascension != null || rawEntry.exTier != null;
-    if (!hasTier) return false;
-    if (
-      rawEntry.excluded === true &&
-      rawEntry.ascension === map.DEFAULT_ASCENSION &&
-      rawEntry.exTier === map.DEFAULT_EX
-    ) {
-      return false;
-    }
-    return true;
-  }
-
-  function readRawPreferences(prefStorage) {
-    const out = Object.create(null);
-    try {
-      const saved = JSON.parse(prefStorage?.getItem(PREFS_KEY) || "{}");
-      if (saved && typeof saved === "object") {
-        for (const [slug, prefs] of Object.entries(saved)) {
-          if (prefs && typeof prefs === "object") {
-            out[slug] = prefs;
-          }
-        }
-      }
-    } catch (_error) {
-      // Storage may be unavailable in private mode or have invalid data.
-    }
-    return out;
-  }
-
-  function readPreferences(prefStorage) {
-    const raw = readRawPreferences(prefStorage);
-    const out = Object.create(null);
-    for (const [slug, prefs] of Object.entries(raw)) {
-      out[slug] = normalizePreference(prefs);
-    }
-    return out;
-  }
-
-  function writePreferences(prefStorage, prefs) {
-    try {
-      prefStorage?.setItem(PREFS_KEY, JSON.stringify(prefs));
-    } catch (_error) {
-      // The current session can still use the in-memory preferences.
-    }
-  }
-
-  function configureHero(prefStorage, slug, patch) {
-    if (!slug) return Object.create(null);
-    const raw = readRawPreferences(prefStorage);
-    const existing = raw[slug];
-    const excluded = existing?.excluded === true;
-    const ascension = patch?.ascension != null
-      ? map.getAscensionTier(patch.ascension).id
-      : (existing?.ascension != null ? map.getAscensionTier(existing.ascension).id : map.DEFAULT_ASCENSION);
-    const exTier = patch?.exTier != null
-      ? map.getExTier(patch.exTier).id
-      : (existing?.exTier != null ? map.getExTier(existing.exTier).id : map.DEFAULT_EX);
-    const next = { ascension, exTier };
-    if (excluded) {
-      next.excluded = true;
-      next.configured = true;
-    }
-    raw[slug] = next;
-    writePreferences(prefStorage, raw);
-    return raw;
-  }
-
-  function resetHeroConfig(prefStorage, slug) {
-    if (!slug) return Object.create(null);
-    const raw = readRawPreferences(prefStorage);
-    if (raw[slug]?.excluded === true) {
-      raw[slug] = { excluded: true };
-    } else {
-      delete raw[slug];
-    }
-    writePreferences(prefStorage, raw);
-    return raw;
-  }
-
-  function storedPlacementOverrides(slug, side, prefStorage = storage()) {
-    if (side !== "attack" || !slug) return undefined;
-    const raw = readRawPreferences(prefStorage);
-    if (!Object.hasOwn(raw, slug) || !isHeroConfigured(raw[slug])) return undefined;
-    const pref = normalizePreference(raw[slug]);
-    return {
-      ascension: pref.ascension,
-      ex: pref.exTier,
-    };
   }
 
   function eligibleCandidates(batch, prefs, round, getHeroModes = () => []) {
@@ -255,9 +165,9 @@
   let button = null;
   let viewObserver = null;
   let preferences;
+  let applySuggestedSideFn = null;
 
   const state = () => root?.AFKJ?.state;
-  const view = () => root.AFKJ.views.mix;
   const escape = (value) => root.AFKJ.utils.escapeHtml(String(value));
 
   function storage() {
@@ -319,6 +229,16 @@
       (info && (s.dom.mixView?.classList.contains("hidden") || info !== boardKey(s)))) close();
   }
 
+  function init(options = {}) {
+    if (typeof options.applySuggestedSide === "function") {
+      applySuggestedSideFn = options.applySuggestedSide;
+    }
+    if (typeof options.onBoardChange === "function") {
+      options.onBoardChange(handleBoardChange);
+    }
+    handleBoardChange();
+  }
+
   function ensureAnchor() {
     const frame = state().dom.mixMapContainer?.parentElement;
     if (!frame) return null;
@@ -362,7 +282,9 @@
   }
 
   function newCandidates(session) {
-    return eligibleCandidates(rows(session), preferences, session.round, view().getHeroModes);
+    const targetingData = state()?.mixTargetingData;
+    return eligibleCandidates(rows(session), preferences, session.round,
+      (slug) => map.getHeroModes(targetingData, slug));
   }
 
   function optionsHtml(tiers, selected, placeholder = "") {
@@ -478,17 +400,7 @@
     const rawPrefs = readRawPreferences(storage());
     if (bulk) {
       for (const { hero } of rows(session)) {
-        const existing = rawPrefs[hero.slug];
-        const next = Object.assign(
-          {},
-          existing && isHeroConfigured(existing) ? existing : {},
-          { [bulk]: target.value }
-        );
-        if (existing?.excluded === true) {
-          next.excluded = true;
-          next.configured = true;
-        }
-        rawPrefs[hero.slug] = next;
+        const next = applyPreferencePatch(rawPrefs, hero.slug, { configured: true, [bulk]: target.value });
         preferences[hero.slug] = normalizePreference(next);
       }
       anchor.querySelectorAll(`[data-pref="${bulk}"]`).forEach((select) => { select.value = target.value; });
@@ -496,37 +408,11 @@
     } else if (pref) {
       const row = target.closest("[data-suggest-slug]");
       const slug = row.dataset.suggestSlug;
-      const existing = rawPrefs[slug];
-      if (pref === "excluded") {
-        if (target.checked) {
-          if (existing && isHeroConfigured(existing)) {
-            rawPrefs[slug] = Object.assign({}, existing, { excluded: true, configured: true });
-          } else {
-            rawPrefs[slug] = { excluded: true };
-          }
-        } else if (existing && isHeroConfigured(existing)) {
-          const next = Object.assign({}, existing);
-          delete next.excluded;
-          delete next.configured;
-          rawPrefs[slug] = next;
-        } else {
-          delete rawPrefs[slug];
-        }
-        preferences[slug] = normalizePreference(rawPrefs[slug]);
-        row.classList.toggle("is-excluded", target.checked);
-      } else {
-        const next = Object.assign(
-          {},
-          existing && isHeroConfigured(existing) ? existing : {},
-          { [pref]: target.value }
-        );
-        if (existing?.excluded === true) {
-          next.excluded = true;
-          next.configured = true;
-        }
-        rawPrefs[slug] = next;
-        preferences[slug] = normalizePreference(next);
-      }
+      const patch = pref === "excluded"
+        ? { excluded: target.checked }
+        : { configured: true, [pref]: target.value };
+      preferences[slug] = normalizePreference(applyPreferencePatch(rawPrefs, slug, patch));
+      if (pref === "excluded") row.classList.toggle("is-excluded", target.checked);
     } else {
       return;
     }
@@ -566,7 +452,8 @@
       if (result?.found === true) {
         if (result.simulation?.winner !== payload.playerSide || result.simulation.valid === false ||
           !result.simulation.sides?.attack || !result.simulation.sides?.defense || result.simulation.emptySide ||
-          !view().applySuggestedSide(payload.playerSide, result.winningSide, result.simulation)) {
+          typeof applySuggestedSideFn !== "function" ||
+          !applySuggestedSideFn(payload.playerSide, result.winningSide, result.simulation, resolveWinningBoard)) {
           throw new Error("The simulator returned an invalid counter team.");
         }
         close(true);
@@ -595,7 +482,7 @@
     PREFS_KEY, DISABLED_TOOLTIP, canSuggest, rankCounterCandidates,
     isHeroConfigured, readRawPreferences, readPreferences, writePreferences,
     configureHero, resetHeroConfig,
-    storedPlacementOverrides, eligibleCandidates, buildSuggestInput, resolveWinningBoard, handleBoardChange,
+    storedPlacementOverrides, eligibleCandidates, buildSuggestInput, resolveWinningBoard, handleBoardChange, init,
   };
   if (root) root.AFKJ.mixSuggestUi = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
