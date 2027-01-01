@@ -193,17 +193,11 @@
                 </div>
                 <fieldset class="mix-equipment" id="mix-equipment" aria-label="Seasonal equipment" disabled>
                   <input type="range" id="mix-equipment-slider" class="mix-equipment-slider" min="0" max="1200"
-                    value="900" list="mix-equipment-marks" aria-label="Equipment Level"
-                    aria-describedby="mix-equipment-phase">
-                  <datalist id="mix-equipment-marks">
-                    <option value="600"></option>
-                    <option value="900"></option>
-                    <option value="1200"></option>
-                  </datalist>
+                    value="900" aria-label="Equipment Level" aria-describedby="mix-equipment-phase">
                   <div class="mix-equipment-ticks" aria-label="Equipment Level presets">
-                    <button type="button" data-equipment-level="600">Phase 1</button>
-                    <button type="button" data-equipment-level="900">Phase 2</button>
-                    <button type="button" data-equipment-level="1200">Phase 3</button>
+                    <button type="button" data-equipment-level="600" data-equipment-phase="Phase 1">Phase 1</button>
+                    <button type="button" data-equipment-level="900" data-equipment-phase="Phase 2">Phase 2</button>
+                    <button type="button" data-equipment-level="1200" data-equipment-phase="Phase 3">Phase 3</button>
                   </div>
                   <output id="mix-equipment-phase" for="mix-equipment-slider mix-equipment-number"
                     aria-live="polite">Phase 2 · Artifact +25 · Phantimal Lv. 90</output>

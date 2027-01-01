@@ -2852,6 +2852,12 @@ window.AFKJ = window.AFKJ || {};
     const output = document.getElementById("mix-equipment-phase");
     const message = phase.label + " · Artifact +" + phase.artifact + " · Phantimal Lv. " + phase.phantimal;
     if (output.textContent !== message) output.textContent = message;
+    document.querySelectorAll("#mix-equipment [data-equipment-phase]").forEach((btn) => {
+      const active = btn.dataset.equipmentPhase === phase.label;
+      btn.classList.toggle("is-active", active);
+      if (active) btn.setAttribute("aria-current", "true");
+      else btn.removeAttribute("aria-current");
+    });
   }
 
   function focusMixTile(side, key) {
@@ -2899,7 +2905,7 @@ window.AFKJ = window.AFKJ || {};
     });
     const slider = document.getElementById("mix-equipment-slider");
     const numeric = document.getElementById("mix-equipment-number");
-    slider.addEventListener("input", () => setLevel(slider.value));
+    slider.addEventListener("input", () => setLevel(mixMap.snapEquipmentLevel(slider.value)));
     numeric.addEventListener("input", () => {
       if (numeric.value !== "") setLevel(numeric.value, true);
     });

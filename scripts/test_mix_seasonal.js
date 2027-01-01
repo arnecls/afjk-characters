@@ -59,6 +59,12 @@ test("equipment maps inclusive phase boundaries and clamps invalid values", () =
     const phase = map.equipmentPhase(level);
     assert.deepEqual([phase.artifact, phase.phantimal, phase.label], [artifact, phantimal, label]);
   }
+  assert.equal(map.snapEquipmentLevel(585), 600);
+  assert.equal(map.snapEquipmentLevel(620), 600);
+  assert.equal(map.snapEquipmentLevel(875), 900);
+  assert.equal(map.snapEquipmentLevel(925), 900);
+  assert.equal(map.snapEquipmentLevel(750), 750);
+  assert.equal(map.snapEquipmentLevel(560), 560);
 });
 
 test("metadata keeps source/site artifacts synchronized and all themed assets resolve", () => {

@@ -45,6 +45,23 @@
     return Number.isFinite(level) ? Math.max(0, Math.min(1200, Math.round(level))) : DEFAULT_EQUIPMENT_LEVEL;
   }
 
+  const EQUIPMENT_SNAP_POINTS = [600, 900];
+  const EQUIPMENT_SNAP_THRESHOLD = 30;
+
+  function snapEquipmentLevel(value, threshold = EQUIPMENT_SNAP_THRESHOLD) {
+    const level = clampEquipmentLevel(value);
+    let best = level;
+    let bestDist = Infinity;
+    for (const point of EQUIPMENT_SNAP_POINTS) {
+      const dist = Math.abs(level - point);
+      if (dist <= threshold && dist < bestDist) {
+        best = point;
+        bestDist = dist;
+      }
+    }
+    return best;
+  }
+
   // Keep in sync with sim-service `seasonal_tiers`: linear between phase ends.
   // 0→(1,1), 600→(20,60), 900→(25,90), 1200→(30,120).
   function seasonalTiers(level) {
@@ -1152,6 +1169,8 @@
     DEFAULT_EQUIPMENT_LEVEL: DEFAULT_EQUIPMENT_LEVEL,
     normalizeArenaMode: normalizeArenaMode,
     clampEquipmentLevel: clampEquipmentLevel,
+    snapEquipmentLevel: snapEquipmentLevel,
+    EQUIPMENT_SNAP_POINTS: EQUIPMENT_SNAP_POINTS,
     equipmentPhase: equipmentPhase,
     supplementalKinds: supplementalKinds,
     activeArtifactId: activeArtifactId,

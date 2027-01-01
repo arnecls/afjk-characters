@@ -7071,7 +7071,7 @@ a.chip-filter-link:focus-visible .chip {
   flex: 1 1 auto;
   min-block-size: 1.5rem;
   padding: 0.15rem 0.25rem;
-  color: var(--text);
+  color: color-mix(in srgb, var(--text) 70%, transparent);
   background: transparent;
   border: 0;
   border-radius: 0.25rem;
@@ -7079,8 +7079,14 @@ a.chip-filter-link:focus-visible .chip {
   font-size: 0.75rem;
 }
 
+.mix-equipment-ticks button.is-active {
+  color: var(--accent);
+  font-weight: 700;
+}
+
 .mix-equipment-ticks button:enabled:hover {
   background: var(--accent-soft);
+  color: var(--text);
 }
 
 .mix-arena-switch:focus-visible,
