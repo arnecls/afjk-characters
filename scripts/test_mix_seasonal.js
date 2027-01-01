@@ -47,11 +47,17 @@ test("equipment maps inclusive phase boundaries and clamps invalid values", () =
   assert.equal(map.clampEquipmentLevel(undefined), 900);
   assert.equal(map.clampEquipmentLevel(-1), 0);
   assert.equal(map.clampEquipmentLevel(2500), 1200);
-  for (const [level, artifact, phantimal] of [
-    [0, 1, 1], [1, 10, 60], [600, 10, 60], [601, 20, 90],
-    [900, 20, 90], [901, 30, 120], [1200, 30, 120],
+  for (const [level, artifact, phantimal, label] of [
+    [0, 1, 1, "Phase 1"],
+    [300, 11, 31, "Phase 1"],
+    [600, 20, 60, "Phase 1"],
+    [750, 23, 75, "Phase 2"],
+    [900, 25, 90, "Phase 2"],
+    [1050, 28, 105, "Phase 3"],
+    [1200, 30, 120, "Phase 3"],
   ]) {
-    assert.deepEqual([map.equipmentPhase(level).artifact, map.equipmentPhase(level).phantimal], [artifact, phantimal]);
+    const phase = map.equipmentPhase(level);
+    assert.deepEqual([phase.artifact, phase.phantimal, phase.label], [artifact, phantimal, label]);
   }
 });
 

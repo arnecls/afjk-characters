@@ -45,12 +45,35 @@
     return Number.isFinite(level) ? Math.max(0, Math.min(1200, Math.round(level))) : DEFAULT_EQUIPMENT_LEVEL;
   }
 
+  // Keep in sync with sim-service `seasonal_tiers`: linear between phase ends.
+  // 0→(1,1), 600→(20,60), 900→(25,90), 1200→(30,120).
+  function seasonalTiers(level) {
+    const points = [
+      [0, 1, 1],
+      [600, 20, 60],
+      [900, 25, 90],
+      [1200, 30, 120],
+    ];
+    const clamped = clampEquipmentLevel(level);
+    for (let i = 0; i < points.length - 1; i++) {
+      const [l0, a0, p0] = points[i];
+      const [l1, a1, p1] = points[i + 1];
+      if (clamped <= l1) {
+        const t = (clamped - l0) / (l1 - l0);
+        return [
+          Math.round(a0 + (a1 - a0) * t),
+          Math.round(p0 + (p1 - p0) * t),
+        ];
+      }
+    }
+    return [30, 120];
+  }
+
   function equipmentPhase(value) {
     const level = clampEquipmentLevel(value);
-    if (level === 0) return { label: "Base", artifact: 1, phantimal: 1 };
-    if (level <= 600) return { label: "Phase 1", artifact: 10, phantimal: 60 };
-    if (level <= 900) return { label: "Phase 2", artifact: 20, phantimal: 90 };
-    return { label: "Phase 3", artifact: 30, phantimal: 120 };
+    const [artifact, phantimal] = seasonalTiers(level);
+    const label = level <= 600 ? "Phase 1" : level <= 900 ? "Phase 2" : "Phase 3";
+    return { label: label, artifact: artifact, phantimal: phantimal };
   }
 
   function supplementalKinds(slug) {
