@@ -3354,9 +3354,25 @@ window.AFKJ = window.AFKJ || {};
           return;
         }
 
-        // Click/tap without dragging opens the hero context menu
+        // Click/tap without dragging opens the hero context menu; double-tap removes on touch
         e.preventDefault();
         e.stopPropagation();
+        if (e.pointerType === "touch") {
+          const now = Date.now();
+          const lastTap = state.mixSlotLastTap;
+          const threshold = window.AFKJ.config?.MIX_SLOT_DOUBLE_TAP_MS || 400;
+          if (
+            lastTap &&
+            lastTap.side === drag.side &&
+            lastTap.tileKey === drag.tileKey &&
+            now - lastTap.time <= threshold
+          ) {
+            state.mixSlotLastTap = null;
+            removePlacedMixHero(drag.side, drag.tileKey);
+            return;
+          }
+          state.mixSlotLastTap = { side: drag.side, tileKey: drag.tileKey, time: now };
+        }
         mixSuppressNextDocClick = true;
         setTimeout(function () {
           mixSuppressNextDocClick = false;

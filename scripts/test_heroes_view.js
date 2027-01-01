@@ -73,22 +73,48 @@ test("legacy excluded-only default entries stay unconfigured while custom exclud
   });
 });
 
-test("partitionHeroes splits configured and unconfigured heroes alphabetically", () => {
+test("partitionHeroes splits configured (sorted by ascension > ex > name) and unconfigured (alphabetical)", () => {
   const roster = [
     { slug: "rowan", name: "Rowan" },
     { slug: "alna", name: "Alna" },
     { slug: "eironn", name: "Eironn" },
     { slug: "shemira", name: "Shemira" },
+    { slug: "brutus", name: "Brutus" },
+    { slug: "cecia", name: "Cecia" },
   ];
   const rawPrefs = {
     shemira: { ascension: "paragon_1", exTier: "15" },
+    brutus: { ascension: "paragon_1", exTier: "r2" },
+    cecia: { ascension: "paragon_1", exTier: "15" },
     alna: { excluded: true },
     eironn: { ascension: map.DEFAULT_ASCENSION, exTier: map.DEFAULT_EX },
     rowan: { ascension: map.DEFAULT_ASCENSION, exTier: map.DEFAULT_EX, excluded: true },
   };
   const result = heroesView.partitionHeroes(roster, rawPrefs);
-  assert.deepEqual(result.configured.map((h) => h.slug), ["eironn", "shemira"]);
+  assert.deepEqual(result.configured.map((h) => h.slug), ["brutus", "cecia", "shemira", "eironn"]);
   assert.deepEqual(result.unconfigured.map((h) => h.slug), ["alna", "rowan"]);
+});
+
+test("getExStarSpec maps EX and refinement tiers to star count and color", () => {
+  assert.deepEqual(heroesView.getExStarSpec("0"), { count: 0, variant: null });
+  assert.deepEqual(heroesView.getExStarSpec("5"), { count: 1, variant: "white" });
+  assert.deepEqual(heroesView.getExStarSpec("10"), { count: 2, variant: "white" });
+  assert.deepEqual(heroesView.getExStarSpec("15"), { count: 3, variant: "white" });
+  assert.deepEqual(heroesView.getExStarSpec("20"), { count: 4, variant: "white" });
+  assert.deepEqual(heroesView.getExStarSpec("25"), { count: 5, variant: "white" });
+  assert.deepEqual(heroesView.getExStarSpec("r1"), { count: 5, variant: "pink" });
+  assert.deepEqual(heroesView.getExStarSpec("r2"), { count: 5, variant: "gold" });
+  assert.deepEqual(heroesView.getExStarSpec("r3"), { count: 5, variant: "purple" });
+  assert.deepEqual(heroesView.getExStarSpec("r4"), { count: 5, variant: "crystal" });
+});
+
+test("getParagonVariant maps Paragon tiers to border color variants", () => {
+  assert.equal(heroesView.getParagonVariant("epic"), null);
+  assert.equal(heroesView.getParagonVariant("supreme_plus"), null);
+  assert.equal(heroesView.getParagonVariant("paragon_1"), "pink");
+  assert.equal(heroesView.getParagonVariant("paragon_2"), "gold");
+  assert.equal(heroesView.getParagonVariant("paragon_3"), "purple");
+  assert.equal(heroesView.getParagonVariant("paragon_4"), "crystal");
 });
 
 test("getAscensionRank and getExRank order tiers from lowest to highest", () => {
