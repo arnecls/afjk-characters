@@ -4024,6 +4024,36 @@ a.chip-filter-link:focus-visible .chip {
   isolation: isolate;
 }
 
+.mix-beta-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0 0 1rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--warning-border);
+  border-radius: 12px;
+  background: var(--warning-bg);
+  color: var(--warning-fg);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.mix-beta-badge {
+  flex-shrink: 0;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--warning-border);
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.mix-beta-banner-text {
+  margin: 0;
+}
+
 .mix-grid-scroll {
   position: relative;
   z-index: 1;
