@@ -28,15 +28,16 @@
   function getExStarSpec(exTier) {
     const id = mixMap.getExTier(exTier).id;
     switch (id) {
-      case "5": return { count: 1, variant: "white" };
-      case "10": return { count: 2, variant: "white" };
-      case "15": return { count: 3, variant: "white" };
-      case "20": return { count: 4, variant: "white" };
-      case "25": return { count: 5, variant: "white" };
-      case "r1": return { count: 5, variant: "pink" };
-      case "r2": return { count: 5, variant: "gold" };
-      case "r3": return { count: 5, variant: "purple" };
-      case "r4": return { count: 5, variant: "crystal" };
+      case "0": return { count: 1, variant: "white" };
+      case "5": return { count: 2, variant: "white" };
+      case "10": return { count: 3, variant: "white" };
+      case "15": return { count: 4, variant: "white" };
+      case "20": return { count: 5, variant: "white" };
+      case "25": return { count: 6, variant: "white" };
+      case "r1": return { count: 6, variant: "pink" };
+      case "r2": return { count: 6, variant: "gold" };
+      case "r3": return { count: 6, variant: "purple" };
+      case "r4": return { count: 6, variant: "crystal" };
       default: return { count: 0, variant: null };
     }
   }

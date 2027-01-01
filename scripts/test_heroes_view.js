@@ -96,16 +96,16 @@ test("partitionHeroes splits configured (sorted by ascension > ex > name) and un
 });
 
 test("getExStarSpec maps EX and refinement tiers to star count and color", () => {
-  assert.deepEqual(heroesView.getExStarSpec("0"), { count: 0, variant: null });
-  assert.deepEqual(heroesView.getExStarSpec("5"), { count: 1, variant: "white" });
-  assert.deepEqual(heroesView.getExStarSpec("10"), { count: 2, variant: "white" });
-  assert.deepEqual(heroesView.getExStarSpec("15"), { count: 3, variant: "white" });
-  assert.deepEqual(heroesView.getExStarSpec("20"), { count: 4, variant: "white" });
-  assert.deepEqual(heroesView.getExStarSpec("25"), { count: 5, variant: "white" });
-  assert.deepEqual(heroesView.getExStarSpec("r1"), { count: 5, variant: "pink" });
-  assert.deepEqual(heroesView.getExStarSpec("r2"), { count: 5, variant: "gold" });
-  assert.deepEqual(heroesView.getExStarSpec("r3"), { count: 5, variant: "purple" });
-  assert.deepEqual(heroesView.getExStarSpec("r4"), { count: 5, variant: "crystal" });
+  assert.deepEqual(heroesView.getExStarSpec("0"), { count: 1, variant: "white" });
+  assert.deepEqual(heroesView.getExStarSpec("5"), { count: 2, variant: "white" });
+  assert.deepEqual(heroesView.getExStarSpec("10"), { count: 3, variant: "white" });
+  assert.deepEqual(heroesView.getExStarSpec("15"), { count: 4, variant: "white" });
+  assert.deepEqual(heroesView.getExStarSpec("20"), { count: 5, variant: "white" });
+  assert.deepEqual(heroesView.getExStarSpec("25"), { count: 6, variant: "white" });
+  assert.deepEqual(heroesView.getExStarSpec("r1"), { count: 6, variant: "pink" });
+  assert.deepEqual(heroesView.getExStarSpec("r2"), { count: 6, variant: "gold" });
+  assert.deepEqual(heroesView.getExStarSpec("r3"), { count: 6, variant: "purple" });
+  assert.deepEqual(heroesView.getExStarSpec("r4"), { count: 6, variant: "crystal" });
 });
 
 test("getParagonVariant maps Paragon tiers to border color variants", () => {

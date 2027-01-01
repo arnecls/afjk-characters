@@ -7403,6 +7403,10 @@ a.chip-filter-link:focus-visible .chip {
   animation-delay: 0.8s;
 }
 
+.heroes-ex-stars--crystal .heroes-ex-star:nth-child(6) {
+  animation-delay: 1s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .heroes-ex-stars--crystal .heroes-ex-star {
     animation: none;
