@@ -32,57 +32,8 @@ window.AFKJ = window.AFKJ || {};
     "Cleanse",
   ];
 
-  // Keep in sync with scripts/effect_labels.py BUFF_EFFECT_TYPES.
-  const BUFF_EFFECT_TYPES = [
-    "ATK",
-    "Basic stats",
-    "ATK SPD",
-    "Haste",
-    "Crit",
-    "DEF Penetration",
-    "DEF",
-    "Damage taken",
-    "HP loss modifier",
-    "Damage dealt",
-    "Ranged damage",
-    "Magic damage",
-    "Energy",
-    "Execution",
-    "Fatal blow immunity",
-    "Invincible",
-    "Lifedrain",
-    "Max HP",
-    "Attack range",
-    "Ranged DEF",
-    "Crit DMG boost",
-    "Vitality",
-    "Dodge chance",
-    "Movement speed",
-  ];
-
-  // Keep in sync with scripts/effect_labels.py DEBUFF_EFFECT_TYPES.
-  const DEBUFF_EFFECT_TYPES = [
-    "ATK",
-    "Basic stats",
-    "DoT",
-    "Damage taken",
-    "HP loss modifier",
-    "Damage dealt",
-    "Debuff duration",
-    "Magic damage",
-    "Energy",
-    "Execution",
-    "Haste",
-    "Magic DEF",
-    "Max HP",
-    "Movement speed",
-    "Phys DEF",
-    "Vitality",
-    "Healing",
-    "Crit Resist",
-    "Vulnerable",
-    "ATK SPD",
-  ];
+  let BUFF_EFFECT_TYPES = [];
+  let DEBUFF_EFFECT_TYPES = [];
 
   const EFFECT_CC_COLUMN = "Crowd Control";
   const EFFECT_ANTI_CC_COLUMN = "Crowd Control Counter";
@@ -90,10 +41,6 @@ window.AFKJ = window.AFKJ || {};
   const EFFECT_DEBUFF_COLUMN = "Debuffs";
   const EFFECT_NORMAL_DMG_COLUMN = "Normal DMG";
   const EFFECT_DEFENSE_IGNORING_DMG_COLUMN = "Defense ignoring DMG";
-  const EFFECT_CC_COLUMNS = [EFFECT_CC_COLUMN];
-  const EFFECT_ANTI_CC_COLUMNS = [EFFECT_ANTI_CC_COLUMN];
-  const EFFECT_BUFF_COLUMNS = [EFFECT_BUFF_COLUMN];
-  const EFFECT_DEBUFF_COLUMNS = [EFFECT_DEBUFF_COLUMN];
 
   const NORMAL_DMG_TYPES = [
     "Magic",
@@ -103,28 +50,93 @@ window.AFKJ = window.AFKJ || {};
   ];
   const DEFENSE_IGNORING_DMG_TYPES = ["True damage", "HP loss"];
 
-  const CC_EFFECT_TYPE_SET = {};
+  const CC_EFFECT_TYPE_SET = Object.create(null);
   CC_EFFECT_TYPES.forEach(function (label) {
     CC_EFFECT_TYPE_SET[label.toLowerCase()] = label;
   });
-  const ANTI_CC_EFFECT_TYPE_SET = {};
+  const ANTI_CC_EFFECT_TYPE_SET = Object.create(null);
   ANTI_CC_EFFECT_TYPES.forEach(function (label) {
     ANTI_CC_EFFECT_TYPE_SET[label.toLowerCase()] = label;
   });
-  const BUFF_EFFECT_TYPE_SET = {};
-  BUFF_EFFECT_TYPES.forEach(function (label) {
-    BUFF_EFFECT_TYPE_SET[label.toLowerCase()] = label;
-  });
-  const DEBUFF_EFFECT_TYPE_SET = {};
-  DEBUFF_EFFECT_TYPES.forEach(function (label) {
-    DEBUFF_EFFECT_TYPE_SET[label.toLowerCase()] = label;
-  });
-  const DMG_EFFECT_TYPE_SET = {};
+  let BUFF_EFFECT_TYPE_SET = Object.create(null);
+  let DEBUFF_EFFECT_TYPE_SET = Object.create(null);
+  const DMG_EFFECT_TYPE_SET = Object.create(null);
   NORMAL_DMG_TYPES.concat(DEFENSE_IGNORING_DMG_TYPES).forEach(function (
     label
   ) {
     DMG_EFFECT_TYPE_SET[label.toLowerCase()] = label;
   });
+
+  const ROLE_BY_LABEL = Object.create(null);
+  Object.keys(config.ROLE_CATEGORY_META).forEach(function (key) {
+    const meta = config.ROLE_CATEGORY_META[key];
+    const lower = meta.label.toLowerCase();
+    if (!ROLE_BY_LABEL[lower]) {
+      ROLE_BY_LABEL[lower] = { key: key, meta: meta };
+    }
+  });
+
+  const MOVEMENT_BY_LOWER = Object.create(null);
+  chips.MOVEMENT_KEYS.forEach(function (key) {
+    const lower = key.toLowerCase();
+    if (!MOVEMENT_BY_LOWER[lower]) {
+      MOVEMENT_BY_LOWER[lower] = chips.MOVEMENT_DEFINITIONS[key];
+    }
+  });
+
+  const CATEGORY_ICON_DIR = {
+    Faction: "factions",
+    Class: "class",
+  };
+
+  function lookupColumnCategory(column, value) {
+    if (Object.hasOwn(CATEGORY_ICON_DIR, column)) {
+      return {
+        kind: column.toLowerCase(),
+        icon: utils.iconPath(CATEGORY_ICON_DIR[column], value),
+      };
+    }
+    if (column === "Role") {
+      const role = ROLE_BY_LABEL[String(value || "").trim().toLowerCase()];
+      return {
+        kind: "role",
+        key: role ? role.key : null,
+        meta: role ? role.meta : null,
+      };
+    }
+    return null;
+  }
+
+  function syncEffectTypeSetsFromColumns(listColumnsById) {
+    const buffs = [];
+    const debuffs = [];
+    const buffSet = Object.create(null);
+    const debuffSet = Object.create(null);
+    const byId = listColumnsById || Object.create(null);
+    Object.keys(byId).forEach(function (id) {
+      const col = byId[id];
+      if (!col || !col.label) {
+        return;
+      }
+      const label = col.label;
+      const lower = label.toLowerCase();
+      if (col.polarity === "buff") {
+        if (!buffSet[lower]) {
+          buffs.push(label);
+          buffSet[lower] = label;
+        }
+      } else if (col.polarity === "debuff") {
+        if (!debuffSet[lower]) {
+          debuffs.push(label);
+          debuffSet[lower] = label;
+        }
+      }
+    });
+    BUFF_EFFECT_TYPES = buffs;
+    DEBUFF_EFFECT_TYPES = debuffs;
+    BUFF_EFFECT_TYPE_SET = buffSet;
+    DEBUFF_EFFECT_TYPE_SET = debuffSet;
+  }
 
   function canonicalCcEffectType(label) {
     const trimmed = (label || "").trim();
@@ -251,7 +263,9 @@ window.AFKJ = window.AFKJ || {};
 
   function listColumnMeta(columnId) {
     const state = window.AFKJ.state;
-    return state.listColumnsById[columnId] || null;
+    return state.listColumnsById && Object.hasOwn(state.listColumnsById, columnId)
+      ? state.listColumnsById[columnId]
+      : null;
   }
 
   function listColumnDisplayLabel(columnId) {
@@ -508,7 +522,7 @@ window.AFKJ = window.AFKJ || {};
     if (isTimingSegment(trimmed)) {
       return "timing";
     }
-    if (config.TARGETING_DEFINITIONS[lower]) {
+    if (Object.hasOwn(config.TARGETING_DEFINITIONS, lower)) {
       return "targeting";
     }
     return "other";
@@ -823,17 +837,93 @@ window.AFKJ = window.AFKJ || {};
     });
   }
 
-  function rowMatchesColumnFilters(row) {
+  const rowCellAtomCache = new WeakMap();
+
+  function getCachedRowCellAtoms(row, colIdx, col, isEffect, rawVal) {
+    let byCol = rowCellAtomCache.get(row);
+    if (!byCol) {
+      byCol = Object.create(null);
+      rowCellAtomCache.set(row, byCol);
+    }
+    const cached = byCol[colIdx];
+    if (cached && cached.raw === rawVal && cached.col === col) {
+      return cached.value;
+    }
+    const value = isEffect
+      ? effectEntryAtomSets(rawVal)
+      : extractCellFilterAtoms(col, rawVal);
+    byCol[colIdx] = { raw: rawVal, col: col, value: value };
+    return value;
+  }
+
+  function buildActiveColumnFilters() {
     const state = window.AFKJ.state;
+    const active = [];
     for (let i = 1; i < state.csvHeaders.length; i++) {
-      const col = state.csvHeaders[i];
       const selected = state.csvColumnFilters[i] || [];
-      if (selected.length > 0) {
-        const combine = columnFilterCombineMode(i);
-        const cellValue = row[i];
-        if (!cellMatchesColumnFilter(col, cellValue, selected, combine)) {
+      if (selected.length === 0) {
+        continue;
+      }
+      const col = state.csvHeaders[i];
+      const isEffect = isEffectSortColumn(col);
+      active.push({
+        colIdx: i,
+        col: col,
+        isEffect: isEffect,
+        selected: selected,
+        selectedByGroup: isEffect ? splitSelectedByFilterGroup(selected) : null,
+        groupMeta: isEffect ? filterGroupMetaForColumn(col) : null,
+        combine: columnFilterCombineMode(i),
+      });
+    }
+    return active;
+  }
+
+  function rowMatchesColumnFilters(row, activeFilters) {
+    const filters = activeFilters || buildActiveColumnFilters();
+    for (let f = 0; f < filters.length; f++) {
+      const filter = filters[f];
+      const rawVal = (row[filter.colIdx] || "").trim();
+      if (!rawVal) {
+        return false;
+      }
+      if (filter.isEffect) {
+        const entrySets = getCachedRowCellAtoms(
+          row,
+          filter.colIdx,
+          filter.col,
+          true,
+          rawVal
+        );
+        const matches = entrySets.some(function (atomSet) {
+          return atomSetMatchesGroupedSelection(
+            atomSet,
+            filter.selectedByGroup,
+            filter.groupMeta
+          );
+        });
+        if (!matches) {
           return false;
         }
+        continue;
+      }
+      const atoms = getCachedRowCellAtoms(
+        row,
+        filter.colIdx,
+        filter.col,
+        false,
+        rawVal
+      );
+      const matches =
+        filter.combine === "and"
+          ? filter.selected.every(function (value) {
+              return atoms.has(value);
+            })
+          : filter.selected.some(function (value) {
+              return atoms.has(value);
+            });
+      if (!matches) {
+        return false;
       }
     }
     return true;
@@ -846,48 +936,32 @@ window.AFKJ = window.AFKJ || {};
     }
     const lower = trimmed.toLowerCase();
 
-    if (column === "Faction") {
-      const icon = utils.iconPath("factions", value);
-      if (icon) {
+    const category = lookupColumnCategory(column, value);
+    if (category) {
+      if (category.kind === "role") {
+        if (category.meta) {
+          return (
+            '<span class="col-filter-opt-emoji" aria-hidden="true">' +
+            category.meta.emoji +
+            "</span>"
+          );
+        }
+      } else if (category.icon) {
         return (
           '<img class="col-filter-opt-icon" src="' +
-          utils.assetUrl(icon) +
+          utils.assetUrl(category.icon) +
           '" alt="">'
-        );
-      }
-    }
-    if (column === "Class") {
-      const icon = utils.iconPath("class", value);
-      if (icon) {
-        return (
-          '<img class="col-filter-opt-icon" src="' +
-          utils.assetUrl(icon) +
-          '" alt="">'
-        );
-      }
-    }
-    if (column === "Role") {
-      const roleKey = Object.keys(config.ROLE_CATEGORY_META).find(function (key) {
-        return config.ROLE_CATEGORY_META[key].label.toLowerCase() === lower;
-      });
-      if (roleKey) {
-        return (
-          '<span class="col-filter-opt-emoji" aria-hidden="true">' +
-          config.ROLE_CATEGORY_META[roleKey].emoji +
-          "</span>"
         );
       }
     }
 
-    for (let i = 0; i < chips.MOVEMENT_KEYS.length; i++) {
-      const key = chips.MOVEMENT_KEYS[i];
-      if (lower === key.toLowerCase()) {
-        return (
-          '<span class="col-filter-opt-emoji" aria-hidden="true">' +
-          chips.MOVEMENT_DEFINITIONS[key].emoji +
-          "</span>"
-        );
-      }
+    const movement = MOVEMENT_BY_LOWER[lower];
+    if (movement) {
+      return (
+        '<span class="col-filter-opt-emoji" aria-hidden="true">' +
+        movement.emoji +
+        "</span>"
+      );
     }
 
     if (chips.SPEED_CLASS[lower]) {
@@ -908,7 +982,9 @@ window.AFKJ = window.AFKJ || {};
       );
     }
 
-    const targeting = config.TARGETING_DEFINITIONS[lower];
+    const targeting = Object.hasOwn(config.TARGETING_DEFINITIONS, lower)
+      ? config.TARGETING_DEFINITIONS[lower]
+      : null;
     if (targeting) {
       return (
         '<span class="col-filter-opt-emoji" aria-hidden="true">' +
@@ -1065,12 +1141,9 @@ window.AFKJ = window.AFKJ || {};
       }
     }
     const lower = trimmed.toLowerCase();
-    for (let i = 0; i < chips.MOVEMENT_KEYS.length; i++) {
-      const key = chips.MOVEMENT_KEYS[i];
-      if (lower === key.toLowerCase()) {
-        const def = chips.MOVEMENT_DEFINITIONS[key];
-        return chips.chipSpan(def.emoji, trimmed, def.cls);
-      }
+    const def = MOVEMENT_BY_LOWER[lower];
+    if (def) {
+      return chips.chipSpan(def.emoji, trimmed, def.cls);
     }
     return null;
   }
@@ -1082,23 +1155,19 @@ window.AFKJ = window.AFKJ || {};
     }
     if (column === "Hero") {
       const state = window.AFKJ.state;
-      const hero = state.heroByName[rawVal];
+      const hero = Object.hasOwn(state.heroByName, rawVal)
+        ? state.heroByName[rawVal]
+        : null;
       return utils.linkifyHero(rawVal, hero ? hero.slug : null);
     }
-    if (column === "Faction") {
-      return renderBadgeChip(rawVal, "faction");
-    }
-    if (column === "Class") {
-      return renderBadgeChip(rawVal, "class");
-    }
-    if (column === "Role") {
-      const roleKey = Object.keys(config.ROLE_CATEGORY_META).find(function (key) {
-        return config.ROLE_CATEGORY_META[key].label.toLowerCase() === rawVal.toLowerCase();
-      });
-      if (roleKey) {
-        return window.AFKJ.views.detail.renderRoleCategoryBadge(roleKey);
+    const category = lookupColumnCategory(column, rawVal);
+    if (category) {
+      if (category.kind === "role") {
+        return category.key
+          ? window.AFKJ.views.detail.renderRoleCategoryBadge(category.key)
+          : escapeHtml(rawVal);
       }
-      return escapeHtml(rawVal);
+      return renderBadgeChip(rawVal, category.kind);
     }
     if (
       column === "Signature skill speed" ||
@@ -1293,15 +1362,19 @@ window.AFKJ = window.AFKJ || {};
     if (!trimmed) {
       return null;
     }
-    const parts = trimmed
-      .split(/\s*;\s*/)
-      .map(function (s) {
-        return s.trim();
-      })
-      .filter(Boolean);
-    const parsed = parts.map(parseEffectEntry);
-    parsed.sort(compareEffectSortKeys);
-    return parsed[0] || null;
+    const parts = trimmed.split(/\s*;\s*/);
+    let best = null;
+    for (let i = 0; i < parts.length; i++) {
+      const part = parts[i].trim();
+      if (!part) {
+        continue;
+      }
+      const key = parseEffectEntry(part);
+      if (best === null || compareEffectSortKeys(key, best) < 0) {
+        best = key;
+      }
+    }
+    return best;
   }
 
   function compareEffectSortKeys(ka, kb) {
@@ -1317,9 +1390,7 @@ window.AFKJ = window.AFKJ || {};
     return ka.label.localeCompare(kb.label);
   }
 
-  function compareEffectCells(av, bv) {
-    const ka = effectSortKey(av);
-    const kb = effectSortKey(bv);
+  function compareNullableEffectSortKeys(ka, kb) {
     if (ka === null && kb === null) {
       return 0;
     }
@@ -1330,6 +1401,10 @@ window.AFKJ = window.AFKJ || {};
       return -1;
     }
     return compareEffectSortKeys(ka, kb);
+  }
+
+  function compareEffectCells(av, bv) {
+    return compareNullableEffectSortKeys(effectSortKey(av), effectSortKey(bv));
   }
 
   function compareCsvRows(a, b) {
@@ -1628,11 +1703,29 @@ window.AFKJ = window.AFKJ || {};
       return;
     }
 
-    const allowed = window.AFKJ.router.filteredHeroNames();
+    const allowed = window.AFKJ.utils.filteredHeroNames();
+    const activeColumnFilters = buildActiveColumnFilters();
     let rows = state.csvRows.filter(function (row) {
-      return allowed[row[0]] && rowMatchesColumnFilters(row);
+      return (
+        allowed[row[0]] && rowMatchesColumnFilters(row, activeColumnFilters)
+      );
     });
-    rows = rows.slice().sort(compareCsvRows);
+    const sortIdx = state.sortColumn;
+    const sortCol = state.csvHeaders[sortIdx];
+    if (isEffectSortColumn(sortCol)) {
+      const sortDir = state.sortDir;
+      const decorated = rows.map(function (row) {
+        return { row: row, key: effectSortKey(row[sortIdx]) };
+      });
+      decorated.sort(function (a, b) {
+        return compareNullableEffectSortKeys(a.key, b.key) * sortDir;
+      });
+      rows = decorated.map(function (item) {
+        return item.row;
+      });
+    } else {
+      rows = rows.slice().sort(compareCsvRows);
+    }
 
     let labelRowHtml = '<tr class="heroes-table-label-row">';
     let filterRowHtml = '<tr class="heroes-table-filter-row">';
@@ -1722,16 +1815,19 @@ window.AFKJ = window.AFKJ || {};
     const tableScroll = getTableScrollEl();
 
     if (!state.columnWidthsLocked && allRows.length) {
+      const sameRows = rows.length === allRows.length;
       if (tableScroll) {
         tableScroll.style.visibility = "hidden";
       }
-      dom.heroesTableBody.innerHTML = buildListBodyHtml(allRows);
+      dom.heroesTableBody.innerHTML = buildListBodyHtml(sameRows ? rows : allRows);
       dom.listEmptyState.classList.toggle("hidden", rows.length > 0);
       requestAnimationFrame(function () {
         measureColumnWidths();
         state.columnWidthsLocked = state.csvColumnWidths.length > 0;
         updateTableColgroup();
-        dom.heroesTableBody.innerHTML = buildListBodyHtml(rows);
+        if (!sameRows) {
+          dom.heroesTableBody.innerHTML = buildListBodyHtml(rows);
+        }
         dom.listEmptyState.classList.toggle("hidden", rows.length > 0);
         if (tableScroll) {
           tableScroll.style.visibility = "";
@@ -1747,10 +1843,6 @@ window.AFKJ = window.AFKJ || {};
 
   // Export module API to window.AFKJ.views.list
   window.AFKJ.views.list = {
-    EFFECT_CC_COLUMNS: EFFECT_CC_COLUMNS,
-    EFFECT_ANTI_CC_COLUMNS: EFFECT_ANTI_CC_COLUMNS,
-    EFFECT_BUFF_COLUMNS: EFFECT_BUFF_COLUMNS,
-    EFFECT_DEBUFF_COLUMNS: EFFECT_DEBUFF_COLUMNS,
     TIMING_RANK: TIMING_RANK,
     parseCsv: parseCsv,
     parseEffectColumnLabel: parseEffectColumnLabel,
@@ -1775,6 +1867,7 @@ window.AFKJ = window.AFKJ || {};
     updateTableColgroup: updateTableColgroup,
     buildListBodyHtml: buildListBodyHtml,
     renderList: renderList,
+    syncEffectTypeSetsFromColumns: syncEffectTypeSetsFromColumns,
     toggleColumnFilterCombine: toggleColumnFilterCombine,
   };
 })();

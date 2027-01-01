@@ -57,20 +57,31 @@ window.AFKJ.utils = {
     return window.AFKJ.state.BASE;
   },
 
+  safeDecodeURIComponent: function (value) {
+    try {
+      return decodeURIComponent(value);
+    } catch (e) {
+      if (e instanceof URIError) {
+        return null;
+      }
+      throw e;
+    }
+  },
+
   slugFromLocation: function () {
     const hashMatch = location.hash.match(/^#hero\/([^/?#]+)/);
     if (hashMatch) {
-      return decodeURIComponent(hashMatch[1]);
+      return this.safeDecodeURIComponent(hashMatch[1]);
     }
     const path = location.pathname;
     const prefix = window.AFKJ.state.BASE.replace(/\/$/, "");
     if (path.startsWith(prefix + "/hero/")) {
-      return decodeURIComponent(
+      return this.safeDecodeURIComponent(
         path.slice((prefix + "/hero/").length).replace(/\/$/, "")
       );
     }
     if (path.indexOf("/hero/") !== -1) {
-      return decodeURIComponent(
+      return this.safeDecodeURIComponent(
         path.split("/hero/")[1].replace(/\/$/, "")
       );
     }
@@ -90,8 +101,12 @@ window.AFKJ.utils = {
     if (!slug) {
       return;
     }
+    const decoded = this.safeDecodeURIComponent(slug);
+    if (decoded === null) {
+      return;
+    }
     const base = path.slice(0, idx + 1);
-    history.replaceState(null, "", base + this.heroHash(decodeURIComponent(slug)));
+    history.replaceState(null, "", base + this.heroHash(decoded));
   },
 
   iconPath: function (kind, value) {
@@ -168,5 +183,54 @@ window.AFKJ.utils = {
       y >= rect.top - pad &&
       y <= rect.bottom + pad
     );
+  },
+
+  heroMatchesSearch: function (h, q) {
+    if (!q) {
+      return true;
+    }
+    const config = window.AFKJ.config;
+    const tokens = q.split(/\s+/).filter(Boolean);
+    return tokens.every(function (token) {
+      const meta =
+        window.AFKJ.tiers.roleCategoryMeta(h.roleCategory) ||
+        config.ROLE_CATEGORY_META[h.roleCategory];
+      const roleLabel = meta ? meta.label : "";
+      return (
+        h.name.toLowerCase().indexOf(token) !== -1 ||
+        (h.faction || "").toLowerCase().indexOf(token) !== -1 ||
+        (h.class || "").toLowerCase().indexOf(token) !== -1 ||
+        roleLabel.toLowerCase().indexOf(token) !== -1
+      );
+    });
+  },
+
+  filteredHeroes: function () {
+    const self = this;
+    const state = window.AFKJ.state;
+    const q = (state.dom.searchInput.value || "").trim().toLowerCase();
+    return state.heroes.filter(function (h) {
+      if (state.activeFaction && h.faction !== state.activeFaction) {
+        return false;
+      }
+      if (state.activeClass && h.class !== state.activeClass) {
+        return false;
+      }
+      if (state.activeRole && h.roleCategory !== state.activeRole) {
+        return false;
+      }
+      if (!self.heroMatchesSearch(h, q)) {
+        return false;
+      }
+      return true;
+    });
+  },
+
+  filteredHeroNames: function () {
+    const names = {};
+    this.filteredHeroes().forEach(function (h) {
+      names[h.name] = true;
+    });
+    return names;
   }
 };

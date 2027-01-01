@@ -46,12 +46,15 @@
         <div class="view-toggle" role="group" aria-label="View mode">
           <button type="button" class="view-btn active" data-view="grid" aria-pressed="true">Grid</button>
           <button type="button" class="view-btn" data-view="list" aria-pressed="false">List</button>
-          <button type="button" class="view-btn" data-view="mix" aria-pressed="false">Mix</button>
+          <button type="button" class="view-btn" data-view="map" aria-pressed="false">Map</button>
+          <button type="button" class="view-btn" data-view="heroes" aria-pressed="false">Heroes</button>
         </div>
         <a class="submit-issue-btn" href="https://github.com/arnecls/afjk-characters/issues" target="_blank"
           rel="noopener noreferrer">Submit issue</a>
       </div>
       <div class="theme-toggle-wrap">
+        <span id="sim-local-badge" class="sim-local-badge hidden"
+          title="Using local simulator on port 8008">local</span>
         <label class="theme-toggle" for="theme-toggle">
           <input type="checkbox" class="theme-toggle-input" id="theme-toggle" role="switch">
           <span class="theme-toggle-track" aria-hidden="true">
@@ -125,38 +128,145 @@
       </div>
       <div class="mix-view-content">
         <div class="mix-sticky-toolbar">
-          <div class="mix-toolbar-row">
-            <div class="mix-drop-zone" id="mix-drop-zone" aria-label="Team slots"></div>
-            <div class="mix-zone-actions">
-              <button type="button" class="mix-action-btn mix-action-btn--remove mix-action-btn--icon"
-                id="mix-remove-all" aria-label="Remove all" title="Remove all">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" />
-                </svg>
-              </button>
+          <div class="mix-map-workspace">
+            <div class="mix-map-stage">
+              <div class="mix-map-frame">
+                <div class="mix-map-artifacts mix-map-artifacts--defense">
+                  <div class="mix-artifact-picker" data-artifact-picker="defense">
+                    <select id="mix-artifact-defense" class="mix-artifact-native-select" data-artifact-side="defense"
+                      aria-hidden="true" tabindex="-1" hidden></select>
+                    <button type="button" id="mix-artifact-btn-defense" class="mix-artifact-btn"
+                      data-artifact-side="defense" aria-haspopup="listbox" aria-controls="mix-artifact-menu"
+                      aria-expanded="false" aria-label="Defense side artifact"></button>
+                  </div>
+                </div>
+                <div class="mix-map-container" id="mix-map-container" aria-label="PVP hex battle map"></div>
+                <div class="mix-map-artifacts mix-map-artifacts--attack">
+                  <div class="mix-artifact-picker" data-artifact-picker="attack">
+                    <select id="mix-artifact-attack" class="mix-artifact-native-select" data-artifact-side="attack"
+                      aria-hidden="true" tabindex="-1" hidden></select>
+                    <button type="button" id="mix-artifact-btn-attack" class="mix-artifact-btn"
+                      data-artifact-side="attack" aria-haspopup="listbox" aria-controls="mix-artifact-menu"
+                      aria-expanded="false" aria-label="Attack side artifact"></button>
+                  </div>
+                  <div class="mix-map-legend" aria-label="Tile legend">
+                    <span class="mix-legend-item"><span
+                        class="mix-legend-swatch mix-legend-swatch--attacker"></span>Attack</span>
+                    <span class="mix-legend-item"><span
+                        class="mix-legend-swatch mix-legend-swatch--defender"></span>Defense</span>
+                    <span class="mix-legend-item"><span
+                        class="mix-legend-swatch mix-legend-swatch--wall"></span>Wall</span>
+                    <span class="mix-legend-item"><span
+                        class="mix-legend-swatch mix-legend-swatch--special"></span>Special</span>
+                  </div>
+                </div>
+              </div>
+              <div class="mix-focus-selector" role="group" aria-label="Focus modifiers">
+                <span class="mix-focus-label">Focus</span>
+                <button type="button" class="mix-focus-btn" data-focus="cc">Crowd Control</button>
+                <button type="button" class="mix-focus-btn" data-focus="ccImmunity">Immunity</button>
+                <button type="button" class="mix-focus-btn" data-focus="sustain">Sustain</button>
+                <button type="button" class="mix-focus-btn" data-focus="speed">Speed</button>
+                <button type="button" class="mix-focus-btn" data-focus="noUltimate">No ultimate</button>
+              </div>
+              <div class="mix-map-feedback" id="mix-map-feedback" role="status" aria-live="polite"></div>
             </div>
-          </div>
-          <div class="mix-selector-row">
-            <div class="mix-focus-selector" role="group" aria-label="Focus modifiers">
-              <span class="mix-focus-label">Focus</span>
-              <button type="button" class="mix-focus-btn" data-focus="cc">Crowd Control</button>
-              <button type="button" class="mix-focus-btn" data-focus="ccImmunity">Immunity</button>
-              <button type="button" class="mix-focus-btn" data-focus="sustain">Sustain</button>
-              <button type="button" class="mix-focus-btn" data-focus="speed">Speed</button>
-              <button type="button" class="mix-focus-btn" data-focus="noUltimate">No ultimate</button>
-            </div>
-            <div class="mix-mode-selector" role="group" aria-label="Tier mode">
-              <span class="mix-focus-label">Mode</span>
-              <button type="button" class="mix-mode-btn" data-mode="pvp">PVP</button>
-              <button type="button" class="mix-mode-btn" data-mode="afk">AFK</button>
-              <button type="button" class="mix-mode-btn" data-mode="boss">Boss</button>
-            </div>
+            <aside class="mix-map-sidebar" aria-label="Map and team controls">
+              <div class="mix-control-group">
+                <label class="mix-control-label" for="mix-map-preset">Map Preset</label>
+                <div class="mix-chevron-select">
+                  <select id="mix-map-preset" class="mix-select" aria-label="Select PVP map preset"></select>
+                  <span class="mix-picker-chevron" aria-hidden="true"></span>
+                </div>
+              </div>
+              <fieldset class="mix-control-box">
+                <legend>Seasonal Progress</legend>
+                <div class="mix-equipment-controls">
+                  <button type="button" class="mix-arena-switch" id="mix-arena-switch" role="switch"
+                    aria-checked="false" aria-label="Seasonal Arena (Season 8)">
+                    <span class="mix-arena-switch-classic" aria-hidden="true">Classic</span>
+                    <span class="mix-arena-switch-track" aria-hidden="true"></span>
+                    <span class="mix-arena-switch-seasonal" aria-hidden="true">Seasonal (S8)</span>
+                  </button>
+                  <input type="number" id="mix-equipment-number" class="mix-equipment-number" min="0" max="1200"
+                    value="900" aria-label="Equipment Level (numeric)" aria-describedby="mix-equipment-phase" disabled>
+                </div>
+                <fieldset class="mix-equipment" id="mix-equipment" aria-label="Seasonal equipment" disabled>
+                  <input type="range" id="mix-equipment-slider" class="mix-equipment-slider" min="0" max="1200"
+                    value="900" aria-label="Equipment Level" aria-describedby="mix-equipment-phase">
+                  <div class="mix-equipment-ticks" aria-label="Equipment Level presets">
+                    <button type="button" data-equipment-level="600" data-equipment-phase="Phase 1">Phase 1</button>
+                    <button type="button" data-equipment-level="900" data-equipment-phase="Phase 2">Phase 2</button>
+                    <button type="button" data-equipment-level="1200" data-equipment-phase="Phase 3">Phase 3</button>
+                  </div>
+                  <output id="mix-equipment-phase" for="mix-equipment-slider mix-equipment-number"
+                    aria-live="polite">Phase 2 · Artifact +25 · Phantimal Lv. 90 · Charms: Legendary+</output>
+                </fieldset>
+              </fieldset>
+              <div class="mix-side-cards">
+                <fieldset class="mix-control-box mix-side-card mix-side-card--attack">
+                  <legend>Attack</legend>
+                  <div class="mix-side-summary">
+                    <span class="mix-side-count" id="mix-side-count-attack">0/5</span>
+                    <span class="mix-side-faction-bonus" id="mix-faction-bonus-attack">Faction bonus: 0%</span>
+                  </div>
+                </fieldset>
+                <fieldset class="mix-control-box mix-side-card mix-side-card--defense">
+                  <legend>Defense</legend>
+                  <div class="mix-side-summary">
+                    <span class="mix-side-count" id="mix-side-count-defense">0/5</span>
+                    <span class="mix-side-faction-bonus" id="mix-faction-bonus-defense">Faction bonus: 0%</span>
+                  </div>
+                </fieldset>
+              </div>
+              <div class="mix-clear-actions">
+                <button type="button" class="mix-action-btn mix-action-btn--neutral" id="mix-clear-side">Clear
+                  attack</button>
+                <button type="button" class="mix-action-btn mix-action-btn--remove" id="mix-clear-all">Clear
+                  all</button>
+              </div>
+              <fieldset class="mix-control-box">
+                <legend>Battle Actions</legend>
+                <div class="mix-map-actions-left" id="mix-map-actions-left">
+                  <button type="button" class="mix-map-action-btn" id="mix-save-setup-btn"
+                    title="Save current PVP setup as JSON"><span aria-hidden="true">💾</span> Save</button>
+                  <button type="button" class="mix-map-action-btn" id="mix-load-setup-btn"
+                    title="Load a saved PVP setup JSON file"><span aria-hidden="true">📂</span> Load</button>
+                  <input type="file" id="mix-load-setup-input" accept=".json,application/json" hidden>
+                </div>
+              </fieldset>
+            </aside>
           </div>
         </div>
+        <div id="mix-sim-result-panel" class="mix-sim-result-panel hidden" aria-live="polite"></div>
         <div class="mix-grid-scroll">
           <div id="mix-hero-grid" class="mix-hero-grid hero-grid"></div>
           <p id="mix-empty-state" class="empty-state hidden">No heroes match your filters.</p>
         </div>
+      </div>
+    </section>
+
+    <section id="heroes-view" class="heroes-view hidden">
+      <div class="heroes-section heroes-section--configured" id="heroes-configured-section"
+        data-heroes-zone="configured" aria-label="Configured heroes">
+        <header class="heroes-section-header">
+          <h2 class="heroes-section-title">Configured <span class="heroes-section-count"
+              id="heroes-configured-count">(0)</span></h2>
+          <span class="heroes-section-hint">Drag heroes here to set custom Ascension &amp; EX levels</span>
+        </header>
+        <div id="heroes-configured-grid" class="hero-grid heroes-grid heroes-grid--configured"></div>
+        <p id="heroes-configured-empty" class="heroes-drop-empty">Drop a hero here (or double-click) to configure
+          custom Ascension and EX levels.</p>
+      </div>
+      <div class="heroes-section heroes-section--unconfigured" id="heroes-unconfigured-section"
+        data-heroes-zone="unconfigured" aria-label="Default heroes">
+        <header class="heroes-section-header">
+          <h2 class="heroes-section-title">Defaults <span class="heroes-section-count"
+              id="heroes-unconfigured-count">(0)</span></h2>
+          <span class="heroes-section-hint">Drag a configured hero back here to reset it to defaults</span>
+        </header>
+        <div id="heroes-unconfigured-grid" class="hero-grid heroes-grid heroes-grid--unconfigured"></div>
+        <p id="heroes-unconfigured-empty" class="empty-state hidden">No heroes match your filters.</p>
       </div>
     </section>
 

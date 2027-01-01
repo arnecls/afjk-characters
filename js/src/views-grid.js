@@ -280,13 +280,23 @@ window.AFKJ = window.AFKJ || {};
 
   function fitHeroCardNames() {
     const state = window.AFKJ.state;
-    if (state.viewMode === "mix") {
+    if (state.viewMode === "map") {
       const roots = [];
       if (state.dom.mixHeroGrid) {
         roots.push(state.dom.mixHeroGrid);
       }
-      if (state.dom.mixDropZone) {
-        roots.push(state.dom.mixDropZone);
+      roots.forEach(function (root) {
+        root.querySelectorAll(".hero-card-name h2").forEach(fitHeroCardName);
+      });
+      return;
+    }
+    if (state.viewMode === "heroes") {
+      const roots = [];
+      if (state.dom.heroesConfiguredGrid) {
+        roots.push(state.dom.heroesConfiguredGrid);
+      }
+      if (state.dom.heroesUnconfiguredGrid) {
+        roots.push(state.dom.heroesUnconfiguredGrid);
       }
       roots.forEach(function (root) {
         root.querySelectorAll(".hero-card-name h2").forEach(fitHeroCardName);
@@ -361,7 +371,7 @@ window.AFKJ = window.AFKJ || {};
 
   function renderGrid() {
     const state = window.AFKJ.state;
-    const list = window.AFKJ.router.filteredHeroes();
+    const list = window.AFKJ.utils.filteredHeroes();
     state.dom.heroGrid.innerHTML = list
       .map(function (h) {
         return buildHeroCardHtml(h, { role: "link" });

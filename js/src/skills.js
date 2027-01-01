@@ -68,6 +68,33 @@ window.AFKJ = window.AFKJ || {};
     },
   ];
 
+  function compileWordBoundaryRegex(key) {
+    return new RegExp(
+      "\\b" + key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b",
+      "gi"
+    );
+  }
+
+  const SKILL_DEF_COMBO_RE = /\bphys(?:ical)?\s*&\s*magic\s+def\b/gi;
+
+  const SKILL_STAT_PATTERNS = chips.STAT_KEYS.map(function (key) {
+    return { key: key, re: compileWordBoundaryRegex(key) };
+  });
+
+  const SKILL_HEAL_PATTERNS = chips.HEAL_CHIP_KEYS.map(function (key) {
+    return { key: key, re: compileWordBoundaryRegex(key) };
+  });
+
+  const SKILL_CC_FAMILY_PATTERNS = chips.ccFamilyChipKeys().map(function (key) {
+    return { key: key, re: compileWordBoundaryRegex(key) };
+  });
+
+  const SKILL_DURATION_PATTERNS = [
+    /\d+(?:\.\d+)?\s*\+\s*\d+(?:\.\d+)?\s*s\b/gi,
+    /\d+(?:\.\d+)?\s*-\s*\d+(?:\.\d+)?\s*s\b/gi,
+    /\d+(?:\.\d+)?\s*s\b/gi,
+  ];
+
   function normalizeScalingDurationModifiers(text) {
     return text.replace(SKILL_SCALING_DURATION_MOD_RE, "$1s $2");
   }
@@ -90,7 +117,7 @@ window.AFKJ = window.AFKJ || {};
     });
     out = chips.replaceOutsideChips(
       out,
-      /\bphys(?:ical)?\s*&\s*magic\s+def\b/gi,
+      SKILL_DEF_COMBO_RE,
       function () {
         const physDef = TAG_DEFINITIONS["Phys DEF"];
         const magicDef = TAG_DEFINITIONS["Magic DEF"];
@@ -101,23 +128,15 @@ window.AFKJ = window.AFKJ || {};
         );
       }
     );
-    chips.STAT_KEYS.forEach(function (key) {
-      const def = TAG_DEFINITIONS[key];
-      const re = new RegExp(
-        "\\b" + key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b",
-        "gi"
-      );
-      out = chips.replaceOutsideChips(out, re, function (match) {
+    SKILL_STAT_PATTERNS.forEach(function (entry) {
+      const def = TAG_DEFINITIONS[entry.key];
+      out = chips.replaceOutsideChips(out, entry.re, function (match) {
         return chips.chipSpan(def.emoji, match, def.cls);
       });
     });
-    chips.HEAL_CHIP_KEYS.forEach(function (key) {
-      const def = TAG_DEFINITIONS[key];
-      const re = new RegExp(
-        "\\b" + key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b",
-        "gi"
-      );
-      out = chips.replaceOutsideChips(out, re, function (match) {
+    SKILL_HEAL_PATTERNS.forEach(function (entry) {
+      const def = TAG_DEFINITIONS[entry.key];
+      out = chips.replaceOutsideChips(out, entry.re, function (match) {
         return chips.chipSpan(def.emoji, match, def.cls);
       });
     });
@@ -127,21 +146,12 @@ window.AFKJ = window.AFKJ || {};
         return chips.chipSpan(def.emoji, match, def.cls);
       });
     });
-    chips.ccFamilyChipKeys().forEach(function (key) {
-      const def = TAG_DEFINITIONS[key];
-      const re = new RegExp(
-        "\\b" + key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b",
-        "gi"
-      );
-      out = chips.replaceOutsideChips(out, re, function (match) {
+    SKILL_CC_FAMILY_PATTERNS.forEach(function (entry) {
+      const def = TAG_DEFINITIONS[entry.key];
+      out = chips.replaceOutsideChips(out, entry.re, function (match) {
         return chips.chipSpan(def.emoji, match, def.cls);
       });
     });
-    const SKILL_DURATION_PATTERNS = [
-      /\d+(?:\.\d+)?\s*\+\s*\d+(?:\.\d+)?\s*s\b/gi,
-      /\d+(?:\.\d+)?\s*-\s*\d+(?:\.\d+)?\s*s\b/gi,
-      /\d+(?:\.\d+)?\s*s\b/gi,
-    ];
     SKILL_DURATION_PATTERNS.forEach(function (re) {
       out = chips.replaceOutsideChips(out, re, function (match) {
         return (
@@ -370,7 +380,7 @@ window.AFKJ = window.AFKJ || {};
       if (tags.length) {
         html +=
           '<div class="skill-card-tags">' +
-          chips.renderSkillCardTags(tags) +
+          renderSkillCardTags(tags) +
           "</div>";
       }
       html += "</div></div>";
@@ -523,7 +533,4 @@ window.AFKJ = window.AFKJ || {};
     skillCardTagLabel: skillCardTagLabel,
     renderSkillCardTags: renderSkillCardTags,
   };
-
-  // Add renderSkillCardTags and chipifySkillCardTag into window.AFKJ.chips for compatibility
-  window.AFKJ.chips.renderSkillCardTags = renderSkillCardTags;
 })();

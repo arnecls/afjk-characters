@@ -6,6 +6,13 @@ window.AFKJ.config = {
   THEME_OVERRIDE_KEY: "afjk-theme-override",
   MIX_SLOT_DOUBLE_TAP_MS: 400,
 
+  SIM_LOCAL_URL: "http://127.0.0.1:8008",
+  SIM_PROD_URL: "https://afkj-combat-sim-532383948341.europe-west1.run.app",
+  SIM_ALLOWED_ORIGINS: [],
+  SIM_API_OVERRIDE_KEY: "afjk-sim-api-url",
+  SIM_LOCAL_PROBE_TIMEOUT_MS: 400,
+  TURNSTILE_SITE_KEY: "0x4AAAAAAHHHwAxpOkH76GaZ",
+
   TAG_DEFINITIONS: {
     Physical: { emoji: "⚔️", cls: "chip-damage" },
     Magic: { emoji: "🪄", cls: "chip-damage" },

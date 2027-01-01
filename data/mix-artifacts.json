@@ -1,0 +1,22 @@
+{
+  "artifacts": [
+    { "id": "awakening", "name": "Awakening Spell", "skill_name": "Radiant Life", "season": 0 },
+    { "id": "starshard", "name": "Starshard Spell", "skill_name": "Blazing Inferno", "season": 0 },
+    { "id": "enlightening", "name": "Enlightening Spell", "skill_name": "Booming Horn", "season": 0 },
+    { "id": "blazing", "name": "Blazing Spell", "skill_name": "Burning Wrath", "season": 0 },
+    { "id": "confining", "name": "Confining Spell", "skill_name": "Spatial Prison", "season": 0 },
+    { "id": "ironwall", "name": "Ironwall Spell", "skill_name": "Vanguard Armor", "season": 0 },
+    { "id": "candleflame", "name": "Candleflame Spell", "season": 8 },
+    { "id": "tidesurge", "name": "Tidesurge Spell", "season": 8 },
+    { "id": "soulshock", "name": "Soulshock Spell", "season": 8 },
+    { "id": "meteorfall", "name": "Meteorfall Spell", "season": 8 },
+    { "id": "healwind", "name": "Healwind Spell", "season": 8 },
+    { "id": "thundermight", "name": "Thundermight Spell", "season": 8 },
+    { "id": "bladesummon", "name": "Bladesummon Spell", "season": 8 },
+    { "id": "soulbound", "name": "Soulbound Spell", "season": 8 },
+    { "id": "bladestorm", "name": "Bladestorm Spell", "season": 8 },
+    { "id": "hurricane", "name": "Hurricane Spell", "season": 8 },
+    { "id": "synergy", "name": "Synergy Spell", "season": 8 },
+    { "id": "coreforge", "name": "Coreforge Spell", "season": 8 }
+  ]
+}

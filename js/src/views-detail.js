@@ -72,14 +72,6 @@ window.AFKJ = window.AFKJ || {};
     );
   }
 
-  function formatBeneficiaryRatingDisplay(scoreRating) {
-    const count = boxedRatingIconCount(scoreRating);
-    if (!count) {
-      return "";
-    }
-    return BENEFIT_STAR.repeat(count);
-  }
-
   function beneficiaryScoreTooltip(scoreRating) {
     const clamped = clampBenefitRating(scoreRating);
     if (!clamped) {
@@ -160,29 +152,6 @@ window.AFKJ = window.AFKJ || {};
       "</div>" +
       (bodyHtml || "") +
       (footerHtml || "") +
-      "</div></article>"
-    );
-  }
-
-  function renderHeroRowCard(slug, name, bodyHtml) {
-    const hero = window.AFKJ.state.heroBySlug[slug];
-    const portraitSrc = utils.assetUrl(
-      utils.characterPortraitPath(hero || { name: name })
-    );
-    return (
-      '<article class="hero-row-card" data-slug="' +
-      escapeHtml(slug) +
-      '" tabindex="0" role="link" aria-label="' +
-      escapeHtml(name) +
-      '">' +
-      '<img src="' +
-      escapeHtml(portraitSrc) +
-      '" alt="" loading="lazy" onerror="this.style.opacity=0.3">' +
-      '<div class="hero-row-body">' +
-      '<div class="hero-row-name">' +
-      utils.linkifyHero(name, slug) +
-      "</div>" +
-      (bodyHtml || "") +
       "</div></article>"
     );
   }
@@ -797,25 +766,6 @@ window.AFKJ = window.AFKJ || {};
     );
   }
 
-  function renderInlineHeroPortrait(slug, name) {
-    const hero = window.AFKJ.state.heroBySlug[slug];
-    const factionKey = hero ? utils.factionDataKey(hero.faction) : "";
-    const portraitSrc = utils.assetUrl(
-      utils.characterPortraitPath(hero || { name: name })
-    );
-    return (
-      '<span class="inline-hero-hex" data-faction="' +
-      escapeHtml(factionKey) +
-      '" aria-hidden="true">' +
-      '<span class="inline-hero-hex-wrap">' +
-      '<span class="inline-hero-hex-inner">' +
-      '<img class="inline-hero-hex-icon" src="' +
-      escapeHtml(portraitSrc) +
-      '" alt="" loading="lazy" onerror="this.style.opacity=0.3">' +
-      "</span></span></span>"
-    );
-  }
-
   function synergyIntroWithoutCommonBuffers(intro) {
     if (!intro) {
       return "";
@@ -1342,7 +1292,10 @@ window.AFKJ = window.AFKJ || {};
     const lines = metrics.split("\n").filter(function (line) {
       return !line.startsWith("#### ");
     });
-    return markdown.renderMarkdown(lines.join("\n"), { skillOverview: true });
+    return markdown.renderMarkdown(lines.join("\n"), {
+      skillOverview: true,
+      renderItem: renderSkillOverviewItem,
+    });
   }
 
   function stripSkillSummarySubsections(md) {
@@ -1465,7 +1418,46 @@ window.AFKJ = window.AFKJ || {};
     }
     html += "</div></div>";
 
-    if (hero.sections.behavior) {
+    if (!hero.sections) {
+      html += '<div class="detail-section"><p class="empty-state">Loading hero details…</p></div>';
+      html += "</div>";
+      state.dom.heroDetail.innerHTML = html;
+      state.dom.heroDetail.setAttribute(
+        "data-faction",
+        utils.factionDataKey(hero.faction) || ""
+      );
+      document.title = hero.name + " — AFK Journey Heroes";
+      window.AFKJ.ui.updateHeaderNav(true);
+      window.scrollTo(0, 0);
+      if (
+        window.AFKJ.main &&
+        typeof window.AFKJ.main.loadFullHeroData === "function"
+      ) {
+        window.AFKJ.main
+          .loadFullHeroData()
+          .then(function () {
+            if (state.detailHero !== hero) {
+              return;
+            }
+            if (hero.sections) {
+              showDetail(hero);
+            }
+          })
+          .catch(function (err) {
+            if (state.detailHero !== hero) {
+              return;
+            }
+            const loading = state.dom.heroDetail.querySelector(".empty-state");
+            if (loading) {
+              loading.textContent =
+                "Could not load hero details: " + String(err);
+            }
+          });
+      }
+      return;
+    }
+
+    if (hero.sections && hero.sections.behavior) {
       const parts = splitBehavior(hero.sections.behavior);
       if (parts.behavior) {
         html +=
@@ -1479,8 +1471,10 @@ window.AFKJ = window.AFKJ || {};
         if (behaviorParts.body) {
           html += '<div class="skill-overview-metrics">';
           html += markdown.renderMarkdown(behaviorParts.body, {
-            behaviorHero: hero,
             behaviorSection: true,
+            renderItem: function (text) {
+              return renderBehaviorItem(text, { behaviorHero: hero });
+            },
           });
           html += "</div>";
         }
@@ -1539,10 +1533,8 @@ window.AFKJ = window.AFKJ || {};
 
   // Export module API to window.AFKJ.views.detail
   window.AFKJ.views.detail = {
-    formatBeneficiaryRatingDisplay: formatBeneficiaryRatingDisplay,
     renderBeneficiaryScore: renderBeneficiaryScore,
     renderHeroCompactCard: renderHeroCompactCard,
-    renderHeroRowCard: renderHeroRowCard,
     renderHeroRowList: renderHeroRowList,
     renderDamageTypesOverviewLine: renderDamageTypesOverviewLine,
     formatMovementChip: formatMovementChip,
@@ -1563,7 +1555,6 @@ window.AFKJ = window.AFKJ || {};
     sortSynergyHeroes: sortSynergyHeroes,
     renderSynergyHeroCard: renderSynergyHeroCard,
     renderSynergyHeroGrid: renderSynergyHeroGrid,
-    renderInlineHeroPortrait: renderInlineHeroPortrait,
     synergyIntroWithoutCommonBuffers: synergyIntroWithoutCommonBuffers,
     renderCommonBuffers: renderCommonBuffers,
     renderSynergyOverflowTooltipGrid: renderSynergyOverflowTooltipGrid,

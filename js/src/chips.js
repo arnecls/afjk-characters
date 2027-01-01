@@ -141,6 +141,22 @@ window.AFKJ = window.AFKJ || {};
       return b.length - a.length;
     });
 
+  const TAG_DEFINITIONS_BY_LOWER = Object.create(null);
+  Object.keys(config.TAG_DEFINITIONS).forEach(function (key) {
+    const lower = key.toLowerCase();
+    if (!TAG_DEFINITIONS_BY_LOWER[lower]) {
+      TAG_DEFINITIONS_BY_LOWER[lower] = key;
+    }
+  });
+
+  const CC_FAMILY_CHIP_KEYS = Object.keys(config.TAG_DEFINITIONS)
+    .filter(function (key) {
+      return isCcFamilyChipClass(config.TAG_DEFINITIONS[key].cls);
+    })
+    .sort(function (a, b) {
+      return b.length - a.length;
+    });
+
   function healingChipDisplay(text) {
     if (text === "Healing over time") {
       return "HoT";
@@ -165,7 +181,9 @@ window.AFKJ = window.AFKJ || {};
   function renderCharacterPill(name) {
     const utils = window.AFKJ.utils;
     const state = window.AFKJ.state;
-    const hero = state.heroByName[name];
+    const hero = Object.hasOwn(state.heroByName, name)
+      ? state.heroByName[name]
+      : null;
     if (!hero) {
       return escapeHtml(name);
     }
@@ -290,9 +308,9 @@ window.AFKJ = window.AFKJ || {};
     return lastOpen > lastClose;
   }
 
-  function isInsideChipSpan(html, index) {
+  function isInsideSpanClass(html, index, className, prefix) {
     const before = html.slice(0, index);
-    const openTag = "<span class=\"chip";
+    const openTag = '<span class="' + className + (prefix ? "" : '"');
     let openPos = -1;
     let searchFrom = 0;
     for (; ;) {
@@ -310,24 +328,8 @@ window.AFKJ = window.AFKJ || {};
     return closePos === -1 || closePos >= index;
   }
 
-  function isInsideSpanClass(html, index, className) {
-    const before = html.slice(0, index);
-    const openTag = '<span class="' + className + '"';
-    let openPos = -1;
-    let searchFrom = 0;
-    for (; ;) {
-      const idx = before.indexOf(openTag, searchFrom);
-      if (idx === -1) {
-        break;
-      }
-      openPos = idx;
-      searchFrom = idx + 1;
-    }
-    if (openPos === -1) {
-      return false;
-    }
-    const closePos = before.indexOf("</span>", openPos);
-    return closePos === -1 || closePos >= index;
+  function isInsideChipSpan(html, index) {
+    return isInsideSpanClass(html, index, "chip", true);
   }
 
   function isInsideSkillInlineStat(html, index) {
@@ -362,18 +364,78 @@ window.AFKJ = window.AFKJ || {};
     );
   }
 
+  function isTagNameBoundary(ch) {
+    return (
+      !ch ||
+      ch === ">" ||
+      ch === "/" ||
+      ch === " " ||
+      ch === "\t" ||
+      ch === "\n" ||
+      ch === "\r"
+    );
+  }
+
+  function buildOutsideChipsMask(html) {
+    const len = html.length;
+    const mask = new Uint8Array(len);
+    const spanStack = [];
+    let protectedSpanCount = 0;
+    let strongDepth = 0;
+    let inTag = false;
+
+    for (let i = 0; i < len; i++) {
+      const code = html.charCodeAt(i);
+      if (code === 60) {
+        inTag = true;
+        if (html.startsWith("<span", i) && isTagNameBoundary(html[i + 5])) {
+          const isProtected =
+            html.startsWith('<span class="chip', i) ||
+            html.startsWith('<span class="skill-inline-stat"', i) ||
+            html.startsWith('<span class="skill-inline-time"', i) ||
+            html.startsWith('<span class="skill-inline-num"', i);
+          spanStack.push(isProtected);
+          if (isProtected) {
+            protectedSpanCount += 1;
+          }
+        } else if (html.startsWith("</span>", i)) {
+          if (spanStack.length > 0 && spanStack.pop()) {
+            protectedSpanCount -= 1;
+          }
+        } else if (
+          html.startsWith("<strong", i) &&
+          isTagNameBoundary(html[i + 7])
+        ) {
+          strongDepth += 1;
+        } else if (html.startsWith("</strong>", i)) {
+          if (strongDepth > 0) {
+            strongDepth -= 1;
+          }
+        }
+      }
+
+      if (inTag || protectedSpanCount > 0 || strongDepth > 0) {
+        mask[i] = 1;
+      }
+
+      if (code === 62) {
+        inTag = false;
+      }
+    }
+
+    return mask;
+  }
+
   function replaceOutsideChips(text, re, replacer) {
+    if (text.indexOf("<") === -1) {
+      return text.replace(re, replacer);
+    }
+    const mask = buildOutsideChipsMask(text);
     return text.replace(re, function () {
       const args = Array.prototype.slice.call(arguments);
       const offset = args[args.length - 2];
       const match = args[0];
-      if (
-        isInsideHtmlTag(text, offset) ||
-        isInsideChipSpan(text, offset) ||
-        isInsideSkillInlineStat(text, offset) ||
-        isInsideSkillInlineTime(text, offset) ||
-        isInsideSkillInlineNum(text, offset)
-      ) {
+      if (mask[offset]) {
         return match;
       }
       return replacer.apply(null, args);
@@ -406,7 +468,9 @@ window.AFKJ = window.AFKJ || {};
       return null;
     }
     const lower = text.toLowerCase();
-    const def = config.TARGETING_DEFINITIONS[lower];
+    const def = Object.hasOwn(config.TARGETING_DEFINITIONS, lower)
+      ? config.TARGETING_DEFINITIONS[lower]
+      : null;
     if (!def) {
       return null;
     }
@@ -639,7 +703,7 @@ window.AFKJ = window.AFKJ || {};
 
   function renderFilterComboChips(comboId) {
     const combos = window.AFKJ.state.counterFilterCombos || {};
-    const combo = combos[comboId];
+    const combo = Object.hasOwn(combos, comboId) ? combos[comboId] : null;
     if (!combo || !combo.chips || !combo.chips.length) {
       return escapeHtml("[[filter:" + comboId + "]]");
     }
@@ -700,7 +764,9 @@ window.AFKJ = window.AFKJ || {};
         emoji: "🐾",
       };
     }
-    const def = config.TARGETING_DEFINITIONS[lower];
+    const def = Object.hasOwn(config.TARGETING_DEFINITIONS, lower)
+      ? config.TARGETING_DEFINITIONS[lower]
+      : null;
     if (def) {
       const label =
         lower === "self"
@@ -800,14 +866,12 @@ window.AFKJ = window.AFKJ || {};
           cls: moveMeta.cls,
           tierSuffix: "",
         },
-        walkMeta,
-        false
+        walkMeta
       );
     }
     return formatMergedIndicator(
       { textOnly: movementLabel, tierSuffix: "" },
-      walkMeta,
-      true
+      walkMeta
     );
   }
 
@@ -820,13 +884,7 @@ window.AFKJ = window.AFKJ || {};
   }
 
   function ccFamilyChipKeys() {
-    return Object.keys(config.TAG_DEFINITIONS)
-      .filter(function (key) {
-        return isCcFamilyChipClass(config.TAG_DEFINITIONS[key].cls);
-      })
-      .sort(function (a, b) {
-        return b.length - a.length;
-      });
+    return CC_FAMILY_CHIP_KEYS;
   }
 
   function exactTagDefinitionKey(label) {
@@ -834,7 +892,7 @@ window.AFKJ = window.AFKJ || {};
     if (!trimmed) {
       return null;
     }
-    if (config.TAG_DEFINITIONS[trimmed]) {
+    if (Object.hasOwn(config.TAG_DEFINITIONS, trimmed)) {
       return trimmed;
     }
     const labelLower = trimmed.toLowerCase();
@@ -844,12 +902,7 @@ window.AFKJ = window.AFKJ || {};
     ) {
       return "Max HP damage";
     }
-    for (const key of Object.keys(config.TAG_DEFINITIONS)) {
-      if (key.toLowerCase() === labelLower) {
-        return key;
-      }
-    }
-    return null;
+    return TAG_DEFINITIONS_BY_LOWER[labelLower] || null;
   }
 
   function isStatModifierLabel(label) {
@@ -1056,13 +1109,6 @@ window.AFKJ = window.AFKJ || {};
     );
   }
 
-  function formatMergedTierSuffix(tierSuffix) {
-    if (!tierSuffix) {
-      return "";
-    }
-    return formatAscensionTierDisplay(tierSuffix);
-  }
-
   function targetingSegmentCompact(iconOnlyTargeting, index, segmentCount) {
     if (iconOnlyTargeting) {
       return segmentCount > 1;
@@ -1073,7 +1119,6 @@ window.AFKJ = window.AFKJ || {};
   function formatMergedIndicator(
     left,
     indicatorMeta,
-    textOnlyLeft,
     iconOnlyRight,
     skillCardDisplay
   ) {
@@ -1086,7 +1131,7 @@ window.AFKJ = window.AFKJ || {};
         left.emoji +
         " " +
         escapeHtml(chipDisplayLabel(left.text)) +
-        formatMergedTierSuffix(left.tierSuffix) +
+        formatAscensionTierDisplay(left.tierSuffix) +
         "</span>";
     } else {
       const leftTipAttrs = left.tooltipHtml
@@ -1099,7 +1144,7 @@ window.AFKJ = window.AFKJ || {};
         leftTipAttrs +
         ">" +
         escapeHtml(chipDisplayLabel(left.textOnly)) +
-        formatMergedTierSuffix(left.tierSuffix) +
+        formatAscensionTierDisplay(left.tierSuffix) +
         "</span>";
     }
 
@@ -1139,63 +1184,67 @@ window.AFKJ = window.AFKJ || {};
     );
   }
 
+  function formatLeadingWithIndicator(label, indicatorMeta, opts) {
+    const options = opts || {};
+    const tierSuffix = options.tierSuffix || "";
+    const iconOnlyRight = Boolean(options.iconOnlyRight);
+    const skillCardDisplay = Boolean(options.skillCardDisplay);
+    if (options.withIcon === false) {
+      return formatMergedIndicator(
+        { textOnly: label, tierSuffix: tierSuffix },
+        indicatorMeta,
+        iconOnlyRight,
+        skillCardDisplay
+      );
+    }
+    const leading = options.leading || resolveLeadingChip(label, options.polarity);
+    if (leading.emoji) {
+      const merged = formatMergedIndicator(
+        {
+          hasIcon: true,
+          emoji: leading.emoji,
+          text: leading.text,
+          cls: leading.cls,
+          tierSuffix: tierSuffix,
+        },
+        indicatorMeta,
+        iconOnlyRight,
+        skillCardDisplay
+      );
+      return options.appendRemainder === false
+        ? merged
+        : merged + escapeHtml(effectChipRemainder(leading.remainder));
+    }
+    return formatMergedIndicator(
+      { textOnly: label, tierSuffix: tierSuffix },
+      indicatorMeta,
+      iconOnlyRight,
+      skillCardDisplay
+    );
+  }
+
   function mergeLabelWithIndicator(label, indicator, tierSuffix, polarity) {
     const leading = resolveLeadingChip(label, polarity);
     const meta = resolveIndicatorMeta(label, indicator, leading.isCc);
     if (!meta) {
       return null;
     }
-    if (leading.emoji) {
-      return (
-        formatMergedIndicator(
-          {
-            hasIcon: true,
-            emoji: leading.emoji,
-            text: leading.text,
-            cls: leading.cls,
-            tierSuffix: tierSuffix || "",
-          },
-          meta,
-          false
-        ) + escapeHtml(effectChipRemainder(leading.remainder))
-      );
-    }
-    return formatMergedIndicator(
-      { textOnly: label, tierSuffix: tierSuffix || "" },
-      meta,
-      true
-    );
+    return formatLeadingWithIndicator(label, meta, {
+      leading: leading,
+      tierSuffix: tierSuffix,
+    });
   }
 
   function mergeEffectWithQuality(effectLabel, qualityValue, tierSuffix, polarity) {
-    const qualityMeta = qualityIndicatorMeta(
-      qualityValue,
-      resolveLeadingChip(effectLabel, polarity).isCc
-    );
+    const leading = resolveLeadingChip(effectLabel, polarity);
+    const qualityMeta = qualityIndicatorMeta(qualityValue, leading.isCc);
     if (!qualityMeta) {
       return null;
     }
-    const leading = resolveLeadingChip(effectLabel, polarity);
-    if (leading.emoji) {
-      return (
-        formatMergedIndicator(
-          {
-            hasIcon: true,
-            emoji: leading.emoji,
-            text: leading.text,
-            cls: leading.cls,
-            tierSuffix: tierSuffix || "",
-          },
-          qualityMeta,
-          false
-        ) + escapeHtml(effectChipRemainder(leading.remainder))
-      );
-    }
-    return formatMergedIndicator(
-      { textOnly: effectLabel, tierSuffix: tierSuffix || "" },
-      qualityMeta,
-      true
-    );
+    return formatLeadingWithIndicator(effectLabel, qualityMeta, {
+      leading: leading,
+      tierSuffix: tierSuffix,
+    });
   }
 
   function classRankIndicatorMeta(value) {
@@ -1250,8 +1299,7 @@ window.AFKJ = window.AFKJ || {};
           entry.covers
         ),
       },
-      qualityMeta,
-      true
+      qualityMeta
     );
   }
 
@@ -1260,34 +1308,10 @@ window.AFKJ = window.AFKJ || {};
     if (!qualityMeta) {
       return "";
     }
-    if (withIcon === false) {
-      return formatMergedIndicator(
-        { textOnly: label, tierSuffix: "" },
-        qualityMeta,
-        true
-      );
-    }
-    const leading = resolveLeadingChip(label, polarity);
-    if (leading.emoji) {
-      return (
-        formatMergedIndicator(
-          {
-            hasIcon: true,
-            emoji: leading.emoji,
-            text: leading.text,
-            cls: leading.cls,
-            tierSuffix: "",
-          },
-          qualityMeta,
-          false
-        ) + escapeHtml(effectChipRemainder(leading.remainder))
-      );
-    }
-    return formatMergedIndicator(
-      { textOnly: label, tierSuffix: "" },
-      qualityMeta,
-      true
-    );
+    return formatLeadingWithIndicator(label, qualityMeta, {
+      polarity: polarity,
+      withIcon: withIcon,
+    });
   }
 
   function mergeEffectWithTargeting(effectLabel, targeting, tierSuffix, polarity) {
@@ -1295,31 +1319,11 @@ window.AFKJ = window.AFKJ || {};
     if (!targetingMeta) {
       return null;
     }
-    const leading = resolveLeadingChip(effectLabel, polarity);
-    if (leading.emoji) {
-      return (
-        formatMergedIndicator(
-          {
-            hasIcon: true,
-            emoji: leading.emoji,
-            text: leading.text,
-            cls: leading.cls,
-            tierSuffix: tierSuffix || "",
-          },
-          targetingMeta,
-          false,
-          false,
-          true
-        ) + escapeHtml(effectChipRemainder(leading.remainder))
-      );
-    }
-    return formatMergedIndicator(
-      { textOnly: effectLabel, tierSuffix: tierSuffix || "" },
-      targetingMeta,
-      true,
-      false,
-      true
-    );
+    return formatLeadingWithIndicator(effectLabel, targetingMeta, {
+      polarity: polarity,
+      tierSuffix: tierSuffix,
+      skillCardDisplay: true,
+    });
   }
 
   function tryChipify(token) {
@@ -1336,20 +1340,17 @@ window.AFKJ = window.AFKJ || {};
       return formatTag(text);
     }
 
-    const targeting = config.TARGETING_DEFINITIONS[lower];
+    const targeting = Object.hasOwn(config.TARGETING_DEFINITIONS, lower)
+      ? config.TARGETING_DEFINITIONS[lower]
+      : null;
     if (targeting) {
       return chipSpan(targeting.emoji, text, targeting.cls);
     }
 
-    if (config.TAG_DEFINITIONS[text]) {
-      const def = config.TAG_DEFINITIONS[text];
-      return chipSpan(def.emoji, healingChipDisplay(text), def.cls);
-    }
-    for (const key of Object.keys(config.TAG_DEFINITIONS)) {
-      if (key.toLowerCase() === lower) {
-        const def = config.TAG_DEFINITIONS[key];
-        return chipSpan(def.emoji, healingChipDisplay(key), def.cls);
-      }
+    const tagKey = exactTagDefinitionKey(text);
+    if (tagKey) {
+      const def = config.TAG_DEFINITIONS[tagKey];
+      return chipSpan(def.emoji, healingChipDisplay(tagKey), def.cls);
     }
 
     return null;
@@ -1396,7 +1397,7 @@ window.AFKJ = window.AFKJ || {};
         } else if (rightOnly) {
           rightHtml = injectTierIntoChipHtml(rightOnly, tier) + rightHtml.slice(rightOnly.length);
         } else {
-          leftHtml += formatMergedTierSuffix(tier);
+          leftHtml += formatAscensionTierDisplay(tier);
         }
       }
       return leftHtml + " via " + rightHtml;
@@ -1475,11 +1476,11 @@ window.AFKJ = window.AFKJ || {};
     }
     const closeIdx = chipHtml.lastIndexOf("</span>");
     if (closeIdx === -1) {
-      return chipHtml + formatMergedTierSuffix(tier);
+      return chipHtml + formatAscensionTierDisplay(tier);
     }
     return (
       chipHtml.slice(0, closeIdx) +
-      formatMergedTierSuffix(tier) +
+      formatAscensionTierDisplay(tier) +
       chipHtml.slice(closeIdx)
     );
   }
@@ -1502,7 +1503,7 @@ window.AFKJ = window.AFKJ || {};
         leading.emoji +
         " " +
         escapeHtml(chipDisplayLabel(leading.text)) +
-        formatMergedTierSuffix(tier) +
+        formatAscensionTierDisplay(tier) +
         escapeHtml(effectChipRemainder(leading.remainder) || "") +
         "</span>"
       );
@@ -1530,7 +1531,7 @@ window.AFKJ = window.AFKJ || {};
       effectChipClassForPolarity(polarity, "chip-generic") +
       '">' +
       escapeHtml(chipDisplayLabel(base)) +
-      formatMergedTierSuffix(tier) +
+      formatAscensionTierDisplay(tier) +
       "</span>"
     );
   }
@@ -1547,8 +1548,7 @@ window.AFKJ = window.AFKJ || {};
     if (qMeta) {
       return formatMergedIndicator(
         { textOnly: base, tierSuffix: tier || "" },
-        qMeta,
-        true
+        qMeta
       );
     }
     return renderStandaloneEffectChip(base, tier, polarity) + (quality ? " " + formatTag(quality) : "");
@@ -1706,20 +1706,17 @@ window.AFKJ = window.AFKJ || {};
       return chipSpan(mMeta.emoji, tag, mMeta.cls, mMeta.tooltip);
     }
 
-    const targeting = config.TARGETING_DEFINITIONS[lower];
+    const targeting = Object.hasOwn(config.TARGETING_DEFINITIONS, lower)
+      ? config.TARGETING_DEFINITIONS[lower]
+      : null;
     if (targeting) {
       return chipSpan(targeting.emoji, tag, targeting.cls);
     }
 
-    const def = config.TAG_DEFINITIONS[tag] || null;
-    if (def) {
-      return chipSpan(def.emoji, healingChipDisplay(tag), def.cls);
-    }
-    for (const key of Object.keys(config.TAG_DEFINITIONS)) {
-      if (key.toLowerCase() === lower) {
-        const entry = config.TAG_DEFINITIONS[key];
-        return chipSpan(entry.emoji, healingChipDisplay(key), entry.cls);
-      }
+    const tagKey = exactTagDefinitionKey(tag);
+    if (tagKey) {
+      const entry = config.TAG_DEFINITIONS[tagKey];
+      return chipSpan(entry.emoji, healingChipDisplay(tagKey), entry.cls);
     }
 
     return '<span class="chip chip-generic">' + escapeHtml(chipDisplayLabel(tag)) + "</span>";
@@ -1728,20 +1725,19 @@ window.AFKJ = window.AFKJ || {};
   function renderMergedEffectPill(baseLabel, quality, tier, conditional, polarity) {
     const resolvedPolarity = polarity || effectLabelPolarity(baseLabel) || "buff";
     const leading = resolveLeadingChip(baseLabel, resolvedPolarity);
-    const qMeta = qualityIndicatorMeta(quality, leading.isCc);
-    let merged = mergeEffectWithQuality(baseLabel, quality, tier, resolvedPolarity) ||
-      mergeLabelWithIndicator(baseLabel, quality, tier, resolvedPolarity);
-    if (!merged && qMeta) {
-      merged = formatMergedIndicator(
-        { textOnly: baseLabel, tierSuffix: tier || "" },
-        qMeta,
-        true
-      );
-    }
+    const indicatorMeta =
+      qualityIndicatorMeta(quality, leading.isCc) ||
+      resolveIndicatorMeta(baseLabel, quality, leading.isCc);
+    let merged = indicatorMeta
+      ? formatLeadingWithIndicator(baseLabel, indicatorMeta, {
+        leading: leading,
+        tierSuffix: tier,
+      })
+      : null;
     if (!merged) {
       merged =
         chipifyEffectName(baseLabel, resolvedPolarity) +
-        formatMergedTierSuffix(tier) +
+        formatAscensionTierDisplay(tier) +
         (quality ? " " + formatTag(quality) : "");
     }
     if (conditional) {
@@ -1947,7 +1943,8 @@ window.AFKJ = window.AFKJ || {};
     let targeting = "";
     let quality = "";
     let conditional = "";
-    let timing = "";
+    const timingParts = [];
+    let seg1Fallback = false;
     for (let i = 1; i < segments.length; i++) {
       const seg = unwrapBackticks(segments[i]);
       const lower = seg.toLowerCase();
@@ -1956,36 +1953,18 @@ window.AFKJ = window.AFKJ || {};
       } else if (/conditional\s*\(/i.test(seg)) {
         conditional = seg;
       } else if (targetingIndicatorMeta(seg)) {
-        if (targeting) {
-          targeting += ", " + seg;
-        } else {
-          targeting = seg;
-        }
-      } else if (!timing) {
-        timing = seg;
+        targeting = targeting ? targeting + ", " + seg : seg;
       } else {
-        timing += " + " + seg;
+        if (i === 1) {
+          seg1Fallback = true;
+        }
+        timingParts.push(seg);
       }
     }
-    if (
-      !targeting &&
-      segments[1] &&
-      !isQualityToken(unwrapBackticks(segments[1]).toLowerCase()) &&
-      !/conditional\s*\(/i.test(segments[1])
-    ) {
-      targeting = unwrapBackticks(segments[1]);
-      if (
-        segments[2] &&
-        isQualityToken(unwrapBackticks(segments[2]).toLowerCase())
-      ) {
-        quality = unwrapBackticks(segments[2]).toLowerCase();
-      }
-      if (segments[3] && /conditional\s*\(/i.test(segments[3])) {
-        conditional = segments[3];
-      } else if (segments[3]) {
-        timing = segments[3];
-      }
+    if (!targeting && seg1Fallback) {
+      targeting = timingParts.shift();
     }
+    const timing = timingParts.join(" + ");
     const polarity =
       cardPolarity || effectLabelPolarity(parsed.base) || "buff";
     return {
@@ -2034,10 +2013,6 @@ window.AFKJ = window.AFKJ || {};
       return b.rank - a.rank;
     });
     return parts;
-  }
-
-  function mergedVariantSep() {
-    return '<span class="chip-merged-sep" aria-hidden="true">|</span>';
   }
 
   function qualityRangeMeta(qualityValue, isCc) {
@@ -2089,24 +2064,10 @@ window.AFKJ = window.AFKJ || {};
     if (!qMeta) {
       return "";
     }
-    if (leading.emoji) {
-      return formatMergedIndicator(
-        {
-          hasIcon: true,
-          emoji: leading.emoji,
-          text: leading.text,
-          cls: leading.cls,
-          tierSuffix: "",
-        },
-        qMeta,
-        false
-      );
-    }
-    return formatMergedIndicator(
-      { textOnly: base, tierSuffix: "" },
-      qMeta,
-      true
-    );
+    return formatLeadingWithIndicator(base, qMeta, {
+      leading: leading,
+      appendRemainder: false,
+    });
   }
 
   function renderTargetingMergedPill(
@@ -2258,7 +2219,7 @@ window.AFKJ = window.AFKJ || {};
         leading.emoji +
         " " +
         escapeHtml(chipDisplayLabel(leading.text)) +
-        formatMergedTierSuffix(tier) +
+        formatAscensionTierDisplay(tier) +
         "</span>"
       );
     }
@@ -2342,18 +2303,6 @@ window.AFKJ = window.AFKJ || {};
       label +
       "</span>"
     );
-  }
-
-  function variantTierOnTrailingSegment(variant) {
-    if (!variant.tier) {
-      return false;
-    }
-    const segments = splitSummarySegments(variant.raw);
-    if (!segments.length) {
-      return false;
-    }
-    const parsed = parseEffectLabelParts(segments[0]);
-    return !parsed.tier;
   }
 
   function renderVariantTooltipContent(variant) {
@@ -2690,7 +2639,7 @@ window.AFKJ = window.AFKJ || {};
     effectChipRemainder: effectChipRemainder,
     shortAscensionTierName: shortAscensionTierName,
     formatAscensionTierDisplay: formatAscensionTierDisplay,
-    formatMergedTierSuffix: formatMergedTierSuffix,
+    formatMergedTierSuffix: formatAscensionTierDisplay,
     formatMergedIndicator: formatMergedIndicator,
     mergeLabelWithIndicator: mergeLabelWithIndicator,
     mergeEffectWithQuality: mergeEffectWithQuality,

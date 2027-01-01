@@ -101,7 +101,13 @@ window.AFKJ = window.AFKJ || {};
     if (!root) {
       return;
     }
-    if (localStorage.getItem(config.WELCOME_WARNING_KEY) === "1") {
+    let dismissed = false;
+    try {
+      dismissed = localStorage.getItem(config.WELCOME_WARNING_KEY) === "1";
+    } catch (e) {
+      /* ignore quota / private-mode errors */
+    }
+    if (dismissed) {
       root.hidden = true;
       document.documentElement.classList.remove("welcome-warning-pending");
       return;
