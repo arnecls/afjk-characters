@@ -63,7 +63,8 @@
                 "value": [
                   {
                     "type": "percentage",
-                    "value": 150.0
+                    "value": 150.0,
+                    "modifier": "atk"
                   }
                 ],
                 "area_direction": "selected_target",

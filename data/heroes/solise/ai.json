@@ -252,7 +252,8 @@
                 "value": [
                   {
                     "type": "percentage",
-                    "value": 450.0
+                    "value": 450.0,
+                    "modifier": "atk"
                   }
                 ],
                 "persistence": "permanent"

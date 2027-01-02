@@ -76,7 +76,8 @@
                 "value": [
                   {
                     "type": "percentage",
-                    "value": 15.0
+                    "value": 15.0,
+                    "modifier": "max_hp"
                   }
                 ]
               }
@@ -187,7 +188,8 @@
                 "value": [
                   {
                     "type": "percentage",
-                    "value": 20.0
+                    "value": 20.0,
+                    "modifier": "max_hp"
                   }
                 ],
                 "duration": 5,

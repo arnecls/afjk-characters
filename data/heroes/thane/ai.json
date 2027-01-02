@@ -126,7 +126,8 @@
                 "value": [
                   {
                     "type": "percentage",
-                    "value": 50.0
+                    "value": 50.0,
+                    "modifier": "max_hp"
                   }
                 ]
               },

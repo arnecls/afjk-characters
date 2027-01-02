@@ -93,7 +93,8 @@
                 "value": [
                   {
                     "type": "percentage",
-                    "value": 200.0
+                    "value": 200.0,
+                    "modifier": "atk"
                   }
                 ]
               },

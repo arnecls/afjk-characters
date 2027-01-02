@@ -309,7 +309,8 @@
                 "value": [
                   {
                     "type": "percentage",
-                    "value": 1.4
+                    "value": 1.4,
+                    "modifier": "max_hp"
                   }
                 ],
                 "tick": 1.0
